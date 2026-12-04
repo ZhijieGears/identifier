@@ -8,6 +8,7 @@ functions:
         - {own: true, lang: go, cases: 15/15, ns: [208, 176], cpu: [221, 188], alloc: [28, 28], mem: [97840, 97728], chosen: true, note: 多查出生日期与地区，所以比只算校验位的库慢}
         - {name: issue9/webfilter gb11643, project: https://github.com/issue9/webfilter, version: v0.9.0, lang: go, license: MIT, cases: 11/15, ns: [50, 52], cpu: [51, 53], alloc: [2, 2], mem: [9208, 9000], why: 不查出生日期与地区}
         - {name: guanguans/id-validator, project: https://github.com/guanguans/id-validator, version: v1.3.0, lang: go, license: MIT, cases: 15/15, ns: [105830, 112754], cpu: [190421, 194336], alloc: [148317, 148380], mem: [38400, 38064], why: 每次调用都重新加载区划表，慢约 500 倍，每个值分配约 145 KiB}
+        - {name: 同一算法的 Rust 版本, project: https://github.com/ZhijieGears/identifier/tree/main/bench/lang, version: 本仓库 bench/lang, lang: rust, license: Apache-2.0, why: "不在候选的对比程序里跑，另用 bench/lang 比了语言与调用方式（17 个用例全部相同），不是候选库：同一算法 Go 与 Rust 在波动之内（一次 1000 个值都约 0.12–0.14 µs）；Rust 只能经 cgo、WASM 或单独进程调，单独进程每次 50–110 µs。读数与表在 README 的“语言与调用方式”"}
         - {name: sleagon/chinaid, project: https://github.com/sleagon/chinaid, version: v0.4.2, lang: go, license: MIT, cases: 11/15, ns: [52, 51], cpu: [52, 52], alloc: [2, 2], mem: [0, 1040], why: 不查出生日期与地区}
     - part: 中国港澳台居民居住证
       status: 已发布
