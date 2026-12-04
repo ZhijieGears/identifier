@@ -34,7 +34,7 @@ func EsNif(value string) gen.BusinessIdResult {
 	case len(v) != 9:
 		ps.add(ProblemLength)
 	case entity:
-		if !allDigits(v[1:8]) || !(v[8] >= '0' && v[8] <= '9' || v[8] >= 'A' && v[8] <= 'J') {
+		if !allDigits(v[1:8]) || (v[8] < '0' || v[8] > '9') && (v[8] < 'A' || v[8] > 'J') {
 			ps.add(ProblemCharset)
 		} else if d, l := nifEntityCheck(v[1:8]); v[8] != d && v[8] != l {
 			ps.add(ProblemChecksum)

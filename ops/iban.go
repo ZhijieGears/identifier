@@ -15,7 +15,7 @@ func Iban(value string) gen.IbanResult {
 	switch {
 	case v == "":
 		ps.add(ProblemEmpty)
-	case !isAlnumString(v):
+	case !allUpperAlnum(v):
 		ps.add(ProblemCharset)
 	}
 	if len(ps) > 0 {

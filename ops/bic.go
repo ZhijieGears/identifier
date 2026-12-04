@@ -24,7 +24,7 @@ func Bic(value string) gen.BicResult {
 		ps.add(ProblemEmpty)
 	case len(v) != 8 && len(v) != 11:
 		ps.add(ProblemLength)
-	case !isAlnumString(v):
+	case !allUpperAlnum(v):
 		ps.add(ProblemCharset)
 	case !bicCountry(v[4:6]):
 		ps.add(ProblemCountry)

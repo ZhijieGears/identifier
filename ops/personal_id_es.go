@@ -27,7 +27,7 @@ func esPersonal(v string) (scheme string, ps problems) {
 	case c >= '0' && c <= '9':
 		scheme, digits = "dni", v[:8]
 	case c == 'X' || c == 'Y' || c == 'Z':
-		scheme, digits = "nie", string([]byte{byte('0' + strings.IndexByte("XYZ", c))})+v[1:8]
+		scheme, digits = "nie", string("012"[strings.IndexByte("XYZ", c)])+v[1:8]
 	case c == 'K' || c == 'L' || c == 'M':
 		scheme, digits = "klm", v[1:8]
 	default:

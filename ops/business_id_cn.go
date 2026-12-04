@@ -85,8 +85,8 @@ func OrgCode(value string) gen.BusinessIdResult {
 		ps.add(ProblemEmpty)
 	case len(v) != 9:
 		ps.add(ProblemLength)
-	case strings.IndexFunc(v[:8], func(c rune) bool { return !isUpperAlnum(byte(c)) || c > 0x7f }) >= 0,
-		!(v[8] >= '0' && v[8] <= '9' || v[8] == 'X'):
+	case !allUpperAlnum(v[:8]),
+		(v[8] < '0' || v[8] > '9') && v[8] != 'X':
 		ps.add(ProblemCharset)
 	case orgCheckChar(v[:8]) != v[8]:
 		ps.add(ProblemChecksum)

@@ -30,7 +30,6 @@ func refIDCheckChar(body string) byte {
 
 var refEarliestBirth = time.Date(1800, 1, 1, 0, 0, 0, 0, time.UTC)
 
-// refCnResidentID is the reference for CnResidentID: map lookup and time.Parse, plain to read.
 func refCnResidentID(value string, today time.Time) gen.PersonalIdResult {
 	r := gen.PersonalIdResult{Value: value, Problems: []gen.ValueProblem{}}
 	v := compact(value, "")
@@ -40,7 +39,7 @@ func refCnResidentID(value string, today time.Time) gen.PersonalIdResult {
 		ps.add(ProblemEmpty)
 	case len(v) != 18 && len(v) != 15:
 		ps.add(ProblemLength)
-	case len(v) == 15 && !allDigits(v), len(v) == 18 && (!allDigits(v[:17]) || !(allDigits(v[17:]) || v[17] == 'X')):
+	case len(v) == 15 && !allDigits(v), len(v) == 18 && (!allDigits(v[:17]) || !allDigits(v[17:]) && v[17] != 'X'):
 		ps.add(ProblemCharset)
 	}
 	if len(ps) > 0 {
@@ -87,8 +86,6 @@ func refCnResidentID(value string, today time.Time) gen.PersonalIdResult {
 	return r
 }
 
-// TestCnResidentIDMatchesReference is the differential test against the reference: random values
-// shaped like ID numbers, so most reach the region, date and checksum checks.
 func TestCnResidentIDMatchesReference(t *testing.T) {
 	rng := rand.New(rand.NewPCG(1, 2))
 	today := time.Date(2026, 12, 4, 15, 0, 0, 0, time.UTC)

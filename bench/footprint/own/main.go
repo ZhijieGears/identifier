@@ -15,6 +15,7 @@ func main() {
 			ops.PersonalID(c, v, time.Now())
 			ops.BusinessID(c, v)
 			ops.Plate(c, v)
+			ops.TravelDocument(c, v)
 		}
 		ops.BankCard(v)
 		ops.Iban(v)

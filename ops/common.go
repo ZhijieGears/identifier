@@ -25,15 +25,6 @@ func luhnValid(d string) bool {
 	return sum%10 == 0
 }
 
-func isAlnumString(s string) bool {
-	for i := 0; i < len(s); i++ {
-		if !isUpperAlnum(s[i]) {
-			return false
-		}
-	}
-	return true
-}
-
 func countryAssigned(c string) bool {
 	code, err := iso3166.ParseAlpha2(c)
 	return err == nil && code.Status == iso3166.OfficiallyAssigned

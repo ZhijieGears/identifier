@@ -15,7 +15,7 @@ func Isin(value string) gen.IsinResult {
 		ps.add(ProblemEmpty)
 	case len(v) != 12:
 		ps.add(ProblemLength)
-	case !(v[0] >= 'A' && v[0] <= 'Z' && v[1] >= 'A' && v[1] <= 'Z') || !allUpperAlnum(v[2:11]) || !allDigits(v[11:]):
+	case v[0] < 'A' || v[0] > 'Z' || v[1] < 'A' || v[1] > 'Z' || !allUpperAlnum(v[2:11]) || !allDigits(v[11:]):
 		ps.add(ProblemCharset)
 	case !isinAgencies[v[:2]] && !countryAssigned(v[:2]):
 		ps.add(ProblemCountry)
@@ -24,7 +24,7 @@ func Isin(value string) gen.IsinResult {
 		for i := 0; i < len(v); i++ {
 			if c := v[i]; c >= 'A' {
 				n := int(c-'A') + 10
-				digits = append(digits, byte('0'+n/10), byte('0'+n%10))
+				digits = append(digits, "0123456789"[n/10], "0123456789"[n%10])
 			} else {
 				digits = append(digits, c)
 			}

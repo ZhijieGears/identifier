@@ -34,44 +34,50 @@ func param(c map[string]any, k string) any {
 	return p[k]
 }
 
+func str(v any) string {
+	s, _ := v.(string)
+	return s
+}
+
 type marshaler interface{ MarshalJSON() ([]byte, error) }
 
 var testToday = time.Date(2026, 12, 4, 0, 0, 0, 0, time.UTC)
 
 var run = map[string]func(c map[string]any) marshaler{
 	"personal-id.json": func(c map[string]any) marshaler {
-		r := PersonalID(gen.CountryCheckRequestCountry(param(c, "country").(string)), c["value"].(string), testToday)
+		r := PersonalID(gen.CountryCheckRequestCountry(str(param(c, "country"))), str(c["value"]), testToday)
 		return &r
 	},
 	"business-id.json": func(c map[string]any) marshaler {
-		r := BusinessID(gen.CountryCheckRequestCountry(param(c, "country").(string)), c["value"].(string))
+		r := BusinessID(gen.CountryCheckRequestCountry(str(param(c, "country"))), str(c["value"]))
 		return &r
 	},
 	"plate.json": func(c map[string]any) marshaler {
-		r := Plate(gen.CountryCheckRequestCountry(param(c, "country").(string)), c["value"].(string))
-		return &r
-	},	"travel-document.json": func(c map[string]any) marshaler {
-		r := TravelDocument(gen.CountryCheckRequestCountry(param(c, "country").(string)), c["value"].(string))
+		r := Plate(gen.CountryCheckRequestCountry(str(param(c, "country"))), str(c["value"]))
 		return &r
 	},
-	"bank-card.json": func(c map[string]any) marshaler { r := BankCard(c["value"].(string)); return &r },
+	"travel-document.json": func(c map[string]any) marshaler {
+		r := TravelDocument(gen.CountryCheckRequestCountry(str(param(c, "country"))), str(c["value"]))
+		return &r
+	},
+	"bank-card.json": func(c map[string]any) marshaler { r := BankCard(str(c["value"])); return &r },
 	"vin.json": func(c map[string]any) marshaler {
 		require := true
 		if v, ok := param(c, "require_check_digit").(bool); ok {
 			require = v
 		}
-		r := Vin(c["value"].(string), require)
+		r := Vin(str(c["value"]), require)
 		return &r
 	},
-	"container.json": func(c map[string]any) marshaler { r := Container(c["value"].(string)); return &r },
-	"isbn.json":      func(c map[string]any) marshaler { r := Isbn(c["value"].(string)); return &r },
-	"imei.json":      func(c map[string]any) marshaler { r := Imei(c["value"].(string)); return &r },
-	"lei.json":       func(c map[string]any) marshaler { r := Lei(c["value"].(string)); return &r },
-	"isin.json":      func(c map[string]any) marshaler { r := Isin(c["value"].(string)); return &r },
-	"waybill.json":   func(c map[string]any) marshaler { r := Waybill(c["value"].(string)); return &r },
-	"mrz.json":       func(c map[string]any) marshaler { r := Mrz(c["value"].(string), testToday); return &r },
-	"iban.json":      func(c map[string]any) marshaler { r := Iban(c["value"].(string)); return &r },
-	"bic.json":       func(c map[string]any) marshaler { r := Bic(c["value"].(string)); return &r },
+	"container.json": func(c map[string]any) marshaler { r := Container(str(c["value"])); return &r },
+	"isbn.json":      func(c map[string]any) marshaler { r := Isbn(str(c["value"])); return &r },
+	"imei.json":      func(c map[string]any) marshaler { r := Imei(str(c["value"])); return &r },
+	"lei.json":       func(c map[string]any) marshaler { r := Lei(str(c["value"])); return &r },
+	"isin.json":      func(c map[string]any) marshaler { r := Isin(str(c["value"])); return &r },
+	"waybill.json":   func(c map[string]any) marshaler { r := Waybill(str(c["value"])); return &r },
+	"mrz.json":       func(c map[string]any) marshaler { r := Mrz(str(c["value"]), testToday); return &r },
+	"iban.json":      func(c map[string]any) marshaler { r := Iban(str(c["value"])); return &r },
+	"bic.json":       func(c map[string]any) marshaler { r := Bic(str(c["value"])); return &r },
 }
 
 func TestCases(t *testing.T) {

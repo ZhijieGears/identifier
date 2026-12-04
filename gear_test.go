@@ -60,6 +60,11 @@ func params(c map[string]any) map[string]any {
 	return p
 }
 
+func str(v any) string {
+	s, _ := v.(string)
+	return s
+}
+
 func results(c map[string]any) map[string]any {
 	r := map[string]any{}
 	for k, v := range c {
@@ -77,7 +82,7 @@ func post(t *testing.T, url string, body any) (int, string, []byte) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 	out, _ := io.ReadAll(resp.Body)
 	return resp.StatusCode, resp.Header.Get("Content-Type"), out
 }
@@ -112,7 +117,7 @@ func TestCasesOverHTTP(t *testing.T) {
 			req := params(cases[0])
 			values := []string{}
 			for _, c := range cases {
-				values = append(values, c["value"].(string))
+				values = append(values, str(c["value"]))
 			}
 			req["values"] = values
 			code, _, body := post(t, s.URL+paths[f.Operation], req)
@@ -167,7 +172,7 @@ func TestManifest(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 	b, _ := io.ReadAll(resp.Body)
 	if !bytes.Equal(b, Manifest) || !strings.Contains(string(b), "name: identifier") {
 		t.Fatalf("manifest: %s", b)

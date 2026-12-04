@@ -46,7 +46,7 @@ func read(path string) round {
 	if err != nil {
 		fail(err)
 	}
-	defer f.Close()
+	defer func() { _ = f.Close() }()
 	r := round{samples: map[key]map[string][]float64{}, heap: map[string]float64{}}
 	sc := bufio.NewScanner(f)
 	for sc.Scan() {

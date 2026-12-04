@@ -35,7 +35,7 @@ func Isbn(value string) gen.IsbnResult {
 		ps.add(ProblemEmpty)
 	case len(v) != 10 && len(v) != 13:
 		ps.add(ProblemLength)
-	case len(v) == 10 && (!allDigits(v[:9]) || !(v[9] == 'X' || v[9] >= '0' && v[9] <= '9')),
+	case len(v) == 10 && (!allDigits(v[:9]) || v[9] != 'X' && (v[9] < '0' || v[9] > '9')),
 		len(v) == 13 && !allDigits(v):
 		ps.add(ProblemCharset)
 	case len(v) == 10 && isbn10Check(v[:9]) != v[9],

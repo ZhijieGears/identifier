@@ -74,13 +74,18 @@ func country(want string) func(map[string]any) bool {
 
 func all(map[string]any) bool { return true }
 
+func str(v any) string {
+	s, _ := v.(string)
+	return s
+}
+
 func permit(c map[string]any) bool {
-	v := upper(c["value"].(string))
+	v := upper(str(c["value"]))
 	return country("CN")(c) && len(v) >= 2 && (v[:2] == "81" || v[:2] == "82" || v[:2] == "83")
 }
 
 func permanent(c map[string]any) bool {
-	v := upper(c["value"].(string))
+	v := upper(str(c["value"]))
 	return country("CN")(c) && (len(v) == 18 && v[0] == '9' || len(v) == 15 && v[0] >= 'A' && v[0] <= 'Z')
 }
 
@@ -93,7 +98,7 @@ func not(f func(map[string]any) bool) func(map[string]any) bool {
 }
 
 func long(n int) func(map[string]any) bool {
-	return func(c map[string]any) bool { return len(drop(" -")(c["value"].(string))) == n }
+	return func(c map[string]any) bool { return len(drop(" -")(str(c["value"]))) == n }
 }
 
 const cn, es = gen.CountryCheckRequestCountryCN, gen.CountryCheckRequestCountryES

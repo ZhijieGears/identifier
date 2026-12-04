@@ -18,6 +18,7 @@ func main() {
 		ops.PersonalID(c, "x", time.Now())
 		ops.BusinessID(c, "x")
 		ops.Plate(c, "x")
+		ops.TravelDocument(c, "x")
 	}
 	ops.BankCard("x")
 	ops.Iban("x")
@@ -37,8 +38,11 @@ func main() {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
-	defer f.Close()
-	if err := pprof.Lookup("heap").WriteTo(f, 0); err != nil {
+	err = pprof.Lookup("heap").WriteTo(f, 0)
+	if cerr := f.Close(); err == nil {
+		err = cerr
+	}
+	if err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}

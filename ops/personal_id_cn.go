@@ -9,8 +9,8 @@ import (
 )
 
 // Province-level codes of GB/T 2260, and 81, 82 and 83 of the residence permits for Hong Kong, Macao
-// and Taiwan residents. A switch and a hand-checked date, not a map and time.Parse: bench/lang measured
-// that version at about twice the time per value (0.25 against 0.12 µs in batches of 1000).
+// and Taiwan residents. A switch and a hand-checked date, not a map and time.Parse: bench/lang (tag tried/rust)
+// measured that version at about twice the time per value (0.25 against 0.12 µs in batches of 1000).
 func cnProvince(a, b byte) bool {
 	switch string([]byte{a, b}) {
 	case "11", "12", "13", "14", "15", "21", "22", "23", "31", "32", "33", "34", "35", "36", "37",
@@ -63,7 +63,7 @@ func CnResidentID(value string, today time.Time) gen.PersonalIdResult {
 		ps.add(ProblemEmpty)
 	case len(v) != 18 && len(v) != 15:
 		ps.add(ProblemLength)
-	case len(v) == 15 && !allDigits(v), len(v) == 18 && (!allDigits(v[:17]) || !(allDigits(v[17:]) || v[17]|0x20 == 'x')):
+	case len(v) == 15 && !allDigits(v), len(v) == 18 && (!allDigits(v[:17]) || !allDigits(v[17:]) && v[17]|0x20 != 'x'):
 		ps.add(ProblemCharset)
 	}
 	if len(ps) > 0 {
@@ -117,8 +117,6 @@ func CnResidentID(value string, today time.Time) gen.PersonalIdResult {
 	return r
 }
 
-// The province where a foreign permanent resident card is applied for is on the mainland: not Taiwan (71)
-// nor the codes 81 to 83 of the residence permits.
 func cnApplicationProvince(a, b byte) bool { return cnProvince(a, b) && a != '7' && a != '8' }
 
 func isoCountry(code string) string {
@@ -138,7 +136,7 @@ func CnPermanentResident(value string, today time.Time) gen.PersonalIdResult {
 	if v[17] == 'x' {
 		v[17] = 'X'
 	}
-	if !allDigits(string(v[:17])) || !(isDigit(v[17]) || v[17] == 'X') {
+	if !allDigits(string(v[:17])) || !isDigit(v[17]) && v[17] != 'X' {
 		r.Problems = []gen.ValueProblem{ProblemCharset}
 		return r
 	}

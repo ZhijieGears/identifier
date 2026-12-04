@@ -2,7 +2,7 @@ package ops
 
 import "github.com/ZhijieGears/identifier/gen"
 
-// ogen generates no constants for an x-extensible-enum.
+// ogen v1.27.0 generates no constants for an x-extensible-enum.
 const (
 	ProblemEmpty       gen.ValueProblem = "empty"
 	ProblemLength      gen.ValueProblem = "length"

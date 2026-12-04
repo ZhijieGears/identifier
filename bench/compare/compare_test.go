@@ -53,8 +53,9 @@ func TestCorrectness(t *testing.T) {
 		for _, c := range p.Candidates {
 			var wrong []string
 			for _, k := range cases {
-				if safe(p.Input(c), k["value"].(string)) != k["valid"].(bool) {
-					wrong = append(wrong, k["value"].(string))
+				valid, _ := k["valid"].(bool)
+				if safe(p.Input(c), str(k["value"])) != valid {
+					wrong = append(wrong, str(k["value"]))
 				}
 			}
 			t.Logf("CASES\t%s\t%s\t%d/%d\twrong %q", p.Name, c.Name, len(cases)-len(wrong), len(cases), wrong)
@@ -83,7 +84,7 @@ func BenchmarkCheck(b *testing.B) {
 		cases := load(b, p)
 		values := make([]string, len(cases))
 		for i, k := range cases {
-			values[i] = k["value"].(string)
+			values[i] = str(k["value"])
 		}
 		b.Run(BenchPart(p.Name), func(b *testing.B) { benchPart(b, p, values) })
 	}
