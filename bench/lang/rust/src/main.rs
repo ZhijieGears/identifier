@@ -1,10 +1,16 @@
-//! The check served the way a compiled Gear runs: HTTP over a Unix socket, the contract's request and
-//! result. Only country CN.
+//! The check served the way a compiled Gear could run: HTTP (the contract's JSON) or gRPC
+//! (../proto/identifier.proto), on a Unix socket or a TCP address. Only country CN.
+//! Usage: identifier-rs http|grpc unix:PATH|tcp:HOST:PORT
 
-use axum::{Json, Router, routing::post};
+use axum::{Json, Router, routing::post, serve::ListenerExt};
+use tokio_stream::StreamExt;
 use identifier_rs::{BIRTH_DATE, CHARSET, CHECKSUM, EMPTY, LENGTH, REGION_CODE, check};
 use serde::{Deserialize, Serialize};
 use std::time::{SystemTime, UNIX_EPOCH};
+
+mod pb {
+    tonic::include_proto!("identifier.bench");
+}
 
 #[derive(Deserialize)]
 struct Request {
@@ -90,11 +96,62 @@ async fn personal_id(Json(req): Json<Request>) -> Json<Response> {
     Json(Response { results: req.values.iter().map(|v| result(v, t)).collect() })
 }
 
+struct Grpc;
+
+#[tonic::async_trait]
+impl pb::personal_id_service_server::PersonalIdService for Grpc {
+    async fn check(&self, req: tonic::Request<pb::CheckRequest>) -> Result<tonic::Response<pb::CheckResponse>, tonic::Status> {
+        let t = today();
+        let results = req
+            .into_inner()
+            .values
+            .iter()
+            .map(|v| {
+                let r = result(v, t);
+                pb::PersonalId {
+                    value: r.value,
+                    valid: r.valid,
+                    normalized: r.normalized,
+                    problems: r.problems.iter().map(|p| p.to_string()).collect(),
+                    scheme: r.scheme.map(str::to_string),
+                    region_code: r.region_code,
+                    birth_date: r.birth_date,
+                    gender: r.gender.map(str::to_string),
+                    from_15_digits: r.from_15_digits,
+                }
+            })
+            .collect();
+        Ok(tonic::Response::new(pb::CheckResponse { results }))
+    }
+}
+
 #[tokio::main]
 async fn main() {
-    let path = std::env::args().nth(1).expect("usage: identifier-rs SOCKET");
-    let _ = std::fs::remove_file(&path);
-    let listener = tokio::net::UnixListener::bind(&path).unwrap();
-    let app = Router::new().route("/personal-id/check", post(personal_id));
-    axum::serve(listener, app).await.unwrap();
+    let args: Vec<String> = std::env::args().collect();
+    let (proto, addr) = match args.as_slice() {
+        [_, p, a] => (p.as_str(), a.as_str()),
+        _ => panic!("usage: identifier-rs http|grpc unix:PATH|tcp:HOST:PORT"),
+    };
+    let grpc = tonic::transport::Server::builder().add_service(pb::personal_id_service_server::PersonalIdServiceServer::new(Grpc));
+    let http = Router::new().route("/personal-id/check", post(personal_id));
+    if let Some(path) = addr.strip_prefix("unix:") {
+        let _ = std::fs::remove_file(path);
+        let listener = tokio::net::UnixListener::bind(path).unwrap();
+        match proto {
+            "http" => axum::serve(listener, http).await.unwrap(),
+            _ => grpc.serve_with_incoming(tokio_stream::wrappers::UnixListenerStream::new(listener)).await.unwrap(),
+        }
+    } else {
+        // Go's net/http and gRPC turn Nagle off on every connection; do the same.
+        let listener = tokio::net::TcpListener::bind(addr.strip_prefix("tcp:").expect("unix: or tcp:")).await.unwrap();
+        match proto {
+            "http" => axum::serve(listener.tap_io(|tcp| tcp.set_nodelay(true).unwrap()), http).await.unwrap(),
+            _ => {
+                let conns = tokio_stream::wrappers::TcpListenerStream::new(listener).map(|c| {
+                    c.inspect(|tcp| tcp.set_nodelay(true).unwrap())
+                });
+                grpc.serve_with_incoming(conns).await.unwrap()
+            }
+        }
+    }
 }

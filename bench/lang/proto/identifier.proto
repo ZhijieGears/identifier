@@ -1,0 +1,31 @@
+// The personal ID check of the contract over gRPC, only to compare transports (bench/lang); the Gear's
+// interface stays contract/openapi.yaml. Fields mirror PersonalIdResult.
+syntax = "proto3";
+
+package identifier.bench;
+
+option go_package = "github.com/ZhijieGears/identifier/bench/lang/pb";
+
+message CheckRequest {
+  repeated string values = 1;
+}
+
+message PersonalId {
+  string value = 1;
+  bool valid = 2;
+  optional string normalized = 3;
+  repeated string problems = 4;
+  optional string scheme = 5;
+  optional string region_code = 6;
+  optional string birth_date = 7;
+  optional string gender = 8;
+  optional bool from_15_digits = 9;
+}
+
+message CheckResponse {
+  repeated PersonalId results = 1;
+}
+
+service PersonalIdService {
+  rpc Check(CheckRequest) returns (CheckResponse);
+}

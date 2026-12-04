@@ -1,12 +1,23 @@
 // Command lang compares the ways launchpad could call the Chinese resident ID check written in Go and
-// in Rust (lang/rust): Go in the same process (how a Go Gear runs); Rust linked in with cgo; Rust
-// compiled to WebAssembly and run in the same process by wazero; and the Go and the Rust version each as
-// its own process over a Unix socket (how a compiled Gear runs).
-// It first checks that all three give the same results on every Chinese case, then times calls of 1
-// and of 1000 values: wall time, CPU of the caller and of the server process, per value, and the
+// in Rust (lang/rust):
+//
+//   - in the caller's process: Go (how a Go Gear runs); the Rust algorithm ported line for line to Go
+//     (to separate language from implementation); Rust linked in with cgo; Rust compiled to
+//     WebAssembly and run by wazero;
+//
+//   - as a server process, Go and Rust each, both without middleware: HTTP with the contract's JSON, and gRPC
+//     (lang/proto/identifier.proto), each on a Unix socket (same machine) and on loopback TCP (the
+//     transport another machine would need).
+//
+//   - the Go Gear as it is served today (gearkit's middleware included), on a Unix socket.
+//
+// It first checks that every path gives the same results on every Chinese case, then times calls of 1
+// and of 1000 values: wall time, CPU of the caller and of the server process, per value, and each
 // server's resident set size.
 //
 // Usage: lang -go GEAR-BINARY -rust RUST-BINARY -wasm RUST-WASM [-samples 5] [-time 1s]
+//
+//	lang http-serve|grpc-serve unix:PATH|tcp:HOST:PORT   (the Go servers it starts itself)
 package main
 
 import (
@@ -26,7 +37,11 @@ import (
 	"syscall"
 	"time"
 
+	"google.golang.org/grpc"
+	"google.golang.org/grpc/credentials/insecure"
+
 	"github.com/ZhijieGears/identifier"
+	"github.com/ZhijieGears/identifier/bench/lang/pb"
 	"github.com/ZhijieGears/identifier/gen"
 )
 
@@ -66,26 +81,39 @@ func cnValues() []string {
 	return out
 }
 
-func serve(dir, name string, args ...string) (*exec.Cmd, call) {
-	sock := filepath.Join(dir, name+".sock")
-	cmd := exec.Command(args[0], append(args[1:], sock)...)
+// freePort returns a loopback TCP port nothing listens on.
+func freePort() int {
+	l, err := net.Listen("tcp", "127.0.0.1:0")
+	if err != nil {
+		fail(err)
+	}
+	defer l.Close()
+	return l.Addr().(*net.TCPAddr).Port
+}
+
+// start runs a server and waits until network, address accepts connections.
+func start(name, network, address string, args ...string) *exec.Cmd {
+	cmd := exec.Command(args[0], args[1:]...)
 	cmd.Stderr = os.Stderr
 	if err := cmd.Start(); err != nil {
 		fail(err)
 	}
 	for i := 0; ; i++ {
-		if c, err := net.Dial("unix", sock); err == nil {
+		if c, err := net.Dial(network, address); err == nil {
 			c.Close()
-			break
+			return cmd
 		}
-		if i > 200 {
-			fail(fmt.Errorf("%s: socket never opened", name))
+		if i > 300 {
+			fail(fmt.Errorf("%s: %s %s never opened", name, network, address))
 		}
 		time.Sleep(10 * time.Millisecond)
 	}
+}
+
+func httpCall(network, address string) call {
 	hc := &http.Client{Transport: &http.Transport{
 		DialContext: func(ctx context.Context, _, _ string) (net.Conn, error) {
-			return (&net.Dialer{}).DialContext(ctx, "unix", sock)
+			return (&net.Dialer{}).DialContext(ctx, network, address)
 		},
 		MaxIdleConnsPerHost: 4,
 	}}
@@ -93,7 +121,7 @@ func serve(dir, name string, args ...string) (*exec.Cmd, call) {
 	if err != nil {
 		fail(err)
 	}
-	return cmd, func(ctx context.Context, values []string) ([]gen.PersonalIdResult, error) {
+	return func(ctx context.Context, values []string) ([]gen.PersonalIdResult, error) {
 		res, err := client.CheckPersonalId(ctx, &gen.CountryCheckRequest{Country: gen.CountryCheckRequestCountryCN, Values: values})
 		if err != nil {
 			return nil, err
@@ -102,33 +130,150 @@ func serve(dir, name string, args ...string) (*exec.Cmd, call) {
 	}
 }
 
+// grpcCall calls the gRPC service and turns its reply into the contract's results, as launchpad would.
+func grpcCall(target string) call {
+	conn, err := grpc.NewClient(target, grpc.WithTransportCredentials(insecure.NewCredentials()))
+	if err != nil {
+		fail(err)
+	}
+	client := pb.NewPersonalIdServiceClient(conn)
+	return func(ctx context.Context, values []string) ([]gen.PersonalIdResult, error) {
+		res, err := client.Check(ctx, &pb.CheckRequest{Values: values})
+		if err != nil {
+			return nil, err
+		}
+		out := make([]gen.PersonalIdResult, len(res.Results))
+		for i, r := range res.Results {
+			out[i] = fromPB(r)
+		}
+		return out, nil
+	}
+}
+
+func fromPB(r *pb.PersonalId) gen.PersonalIdResult {
+	out := gen.PersonalIdResult{Value: r.Value, Valid: r.Valid, Problems: make([]gen.ValueProblem, len(r.Problems))}
+	for i, p := range r.Problems {
+		out.Problems[i] = gen.ValueProblem(p)
+	}
+	if r.Normalized != nil {
+		out.Normalized = gen.NewOptString(*r.Normalized)
+	}
+	if r.Scheme != nil {
+		out.Scheme = gen.NewOptPersonalIdResultScheme(gen.PersonalIdResultScheme(*r.Scheme))
+	}
+	if r.RegionCode != nil {
+		out.RegionCode = gen.NewOptString(*r.RegionCode)
+	}
+	if r.BirthDate != nil {
+		d, err := time.Parse("2006-01-02", *r.BirthDate)
+		if err == nil {
+			out.BirthDate = gen.NewOptDate(d)
+		}
+	}
+	if r.Gender != nil {
+		out.Gender = gen.NewOptPersonalIdResultGender(gen.PersonalIdResultGender(*r.Gender))
+	}
+	if r.From_15Digits != nil {
+		out.From15Digits = gen.NewOptBool(*r.From_15Digits)
+	}
+	return out
+}
+
+func toPB(r gen.PersonalIdResult) *pb.PersonalId {
+	out := &pb.PersonalId{Value: r.Value, Valid: r.Valid, Problems: make([]string, len(r.Problems))}
+	for i, p := range r.Problems {
+		out.Problems[i] = string(p)
+	}
+	if v, ok := r.Normalized.Get(); ok {
+		out.Normalized = &v
+	}
+	if v, ok := r.Scheme.Get(); ok {
+		s := string(v)
+		out.Scheme = &s
+	}
+	if v, ok := r.RegionCode.Get(); ok {
+		out.RegionCode = &v
+	}
+	if v, ok := r.BirthDate.Get(); ok {
+		s := v.Format("2006-01-02")
+		out.BirthDate = &s
+	}
+	if v, ok := r.Gender.Get(); ok {
+		s := string(v)
+		out.Gender = &s
+	}
+	if v, ok := r.From15Digits.Get(); ok {
+		out.From_15Digits = &v
+	}
+	return out
+}
+
+type grpcServer struct {
+	pb.UnimplementedPersonalIdServiceServer
+	g *identifier.Gear
+}
+
+func (s grpcServer) Check(ctx context.Context, req *pb.CheckRequest) (*pb.CheckResponse, error) {
+	res, err := s.g.CheckPersonalId(ctx, &gen.CountryCheckRequest{Country: gen.CountryCheckRequestCountryCN, Values: req.Values})
+	if err != nil {
+		return nil, err
+	}
+	out := &pb.CheckResponse{Results: make([]*pb.PersonalId, len(res.Results))}
+	for i, r := range res.Results {
+		out.Results[i] = toPB(r)
+	}
+	return out, nil
+}
+
+func listen(addr string) net.Listener {
+	var ln net.Listener
+	var err error
+	if p, ok := strings.CutPrefix(addr, "unix:"); ok {
+		os.Remove(p)
+		ln, err = net.Listen("unix", p)
+	} else {
+		ln, err = net.Listen("tcp", strings.TrimPrefix(addr, "tcp:"))
+	}
+	if err != nil {
+		fail(err)
+	}
+	return ln
+}
+
+// httpServe serves the generated HTTP handler alone, without gearkit's middleware, like the bare axum
+// server of the Rust version.
+func httpServe(addr string) {
+	srv, err := identifier.Server(identifier.New())
+	if err != nil {
+		fail(err)
+	}
+	fail(http.Serve(listen(addr), srv))
+}
+
+func grpcServe(addr string) {
+	ln := listen(addr)
+	s := grpc.NewServer()
+	pb.RegisterPersonalIdServiceServer(s, grpcServer{g: identifier.New()})
+	fail(s.Serve(ln))
+}
+
 func selfCPU() time.Duration {
 	var u syscall.Rusage
 	_ = syscall.Getrusage(syscall.RUSAGE_SELF, &u)
 	return time.Duration(u.Utime.Nano() + u.Stime.Nano())
 }
 
-// procCPU reads a process's time on the CPU from /proc/PID/schedstat, in nanoseconds.
+// procCPU sums the time every thread of a process has spent on a CPU (/proc/PID/task/*/schedstat).
 func procCPU(pid int) time.Duration {
-	b, err := os.ReadFile(fmt.Sprintf("/proc/%d/schedstat", pid))
-	if err != nil {
-		return 0
-	}
-	f := strings.Fields(string(b))
-	var total time.Duration
-	// The task's own line covers only its main thread; sum every thread.
 	tasks, _ := filepath.Glob(fmt.Sprintf("/proc/%d/task/*/schedstat", pid))
+	var total time.Duration
 	for _, t := range tasks {
-		tb, err := os.ReadFile(t)
+		b, err := os.ReadFile(t)
 		if err != nil {
 			continue
 		}
-		n, _ := strconv.ParseInt(strings.Fields(string(tb))[0], 10, 64)
+		n, _ := strconv.ParseInt(strings.Fields(string(b))[0], 10, 64)
 		total += time.Duration(n)
-	}
-	if len(tasks) == 0 && len(f) > 0 {
-		n, _ := strconv.ParseInt(f[0], 10, 64)
-		total = time.Duration(n)
 	}
 	return total
 }
@@ -149,6 +294,14 @@ func rss(pid int) string {
 }
 
 func main() {
+	if len(os.Args) == 3 && os.Args[1] == "grpc-serve" {
+		grpcServe(os.Args[2])
+		return
+	}
+	if len(os.Args) == 3 && os.Args[1] == "http-serve" {
+		httpServe(os.Args[2])
+		return
+	}
 	goBin := flag.String("go", "", "the gear-identifier binary")
 	rustBin := flag.String("rust", "", "the identifier-rs binary")
 	wasm := flag.String("wasm", "", "identifier_rs.wasm")
@@ -158,6 +311,10 @@ func main() {
 	if *goBin == "" || *rustBin == "" || *wasm == "" {
 		flag.Usage()
 		os.Exit(2)
+	}
+	self, err := os.Executable()
+	if err != nil {
+		fail(err)
 	}
 	dir, err := os.MkdirTemp("", "lang")
 	if err != nil {
@@ -172,17 +329,55 @@ func main() {
 		}
 		return res.Results, nil
 	}
-	goSrv, goCall := serve(dir, "go", *goBin, "serve", "--socket")
-	rustSrv, rustCall := serve(dir, "rust", *rustBin)
-	defer goSrv.Process.Kill()
-	defer rustSrv.Process.Kill()
 	paths := []path{
 		{"go-in-process", inproc, nil},
 		{"go-port", portCall, nil},
 		{"rust-cgo", cgoCall, nil},
 		{"rust-wasm", wasmCaller(*wasm, 1000, 64*1000), nil},
-		{"go-socket", goCall, goSrv},
-		{"rust-socket", rustCall, rustSrv},
+	}
+	sock := func(n string) string { return filepath.Join(dir, n+".sock") }
+	servers := []struct {
+		name   string
+		listen func() (network, address string, args []string)
+		client func(network, address string) call
+	}{
+		{"go-gear-http-unix", func() (string, string, []string) {
+			return "unix", sock("go-gear"), []string{*goBin, "serve", "--socket", sock("go-gear")}
+		}, httpCall},
+		{"go-http-unix", func() (string, string, []string) {
+			return "unix", sock("go-http"), []string{self, "http-serve", "unix:" + sock("go-http")}
+		}, httpCall},
+		{"rust-http-unix", func() (string, string, []string) {
+			return "unix", sock("rust-http"), []string{*rustBin, "http", "unix:" + sock("rust-http")}
+		}, httpCall},
+		{"go-grpc-unix", func() (string, string, []string) {
+			return "unix", sock("go-grpc"), []string{self, "grpc-serve", "unix:" + sock("go-grpc")}
+		}, func(_, a string) call { return grpcCall("unix:" + a) }},
+		{"rust-grpc-unix", func() (string, string, []string) {
+			return "unix", sock("rust-grpc"), []string{*rustBin, "grpc", "unix:" + sock("rust-grpc")}
+		}, func(_, a string) call { return grpcCall("unix:" + a) }},
+		{"go-http-tcp", func() (string, string, []string) {
+			a := fmt.Sprintf("127.0.0.1:%d", freePort())
+			return "tcp", a, []string{self, "http-serve", "tcp:" + a}
+		}, httpCall},
+		{"rust-http-tcp", func() (string, string, []string) {
+			a := fmt.Sprintf("127.0.0.1:%d", freePort())
+			return "tcp", a, []string{*rustBin, "http", "tcp:" + a}
+		}, httpCall},
+		{"go-grpc-tcp", func() (string, string, []string) {
+			a := fmt.Sprintf("127.0.0.1:%d", freePort())
+			return "tcp", a, []string{self, "grpc-serve", "tcp:" + a}
+		}, func(_, a string) call { return grpcCall(a) }},
+		{"rust-grpc-tcp", func() (string, string, []string) {
+			a := fmt.Sprintf("127.0.0.1:%d", freePort())
+			return "tcp", a, []string{*rustBin, "grpc", "tcp:" + a}
+		}, func(_, a string) call { return grpcCall(a) }},
+	}
+	for _, s := range servers {
+		network, address, args := s.listen()
+		cmd := start(s.name, network, address, args...)
+		defer cmd.Process.Kill()
+		paths = append(paths, path{s.name, s.client(network, address), cmd})
 	}
 
 	ctx := context.Background()
@@ -191,18 +386,19 @@ func main() {
 	if err != nil {
 		fail(err)
 	}
+	wantJSON, _ := json.Marshal(want)
+	var wantAny any
+	_ = json.Unmarshal(wantJSON, &wantAny)
 	for _, p := range paths[1:] {
 		got, err := p.call(ctx, cases)
 		if err != nil {
 			fail(fmt.Errorf("%s: %w", p.name, err))
 		}
-		a, _ := json.Marshal(got)
-		b, _ := json.Marshal(want)
-		var x, y any
-		_ = json.Unmarshal(a, &x)
-		_ = json.Unmarshal(b, &y)
-		if !reflect.DeepEqual(x, y) {
-			fail(fmt.Errorf("%s differs from in-process on the Chinese cases:\n%s\n%s", p.name, a, b))
+		gotJSON, _ := json.Marshal(got)
+		var gotAny any
+		_ = json.Unmarshal(gotJSON, &gotAny)
+		if !reflect.DeepEqual(gotAny, wantAny) {
+			fail(fmt.Errorf("%s differs from in-process on the Chinese cases:\n%s\n%s", p.name, gotJSON, wantJSON))
 		}
 	}
 	fmt.Printf("# %d Chinese cases agree on all %d paths\n", len(cases), len(paths))
