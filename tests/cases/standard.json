@@ -1,0 +1,1171 @@
+{
+ "operation": "checkStandard",
+ "note": "International: ISO/IEC Directives Part 2:2021, 10.4 and 10.5 (https://www.cta.tech/media/1ebl2xah/iso-iec-directives-part-2.pdf): parts follow the number after a hyphen, dated references add :year (or :year-month, IEC 60417-5017:2002-10), amendments are ISO 7131:2009/Amd 1:2017 in ISO style and IEC 62271-1:2007/AMD1:2011 in IEC style; undated references (ISO 80000-1) have no date. IEC corrigenda and consolidated versions as the IEC webstore names them (IEC 60664-1:2020/COR1:2020, https://webstore.iec.ch/publication/67718; IEC 60601-1:2005+AMD1:2012+AMD2:2020 CSV, https://webstore.iec.ch/en/publication/67497). European: CEN-CENELEC Internal Regulations Part 2:2026, 12.1 (ENs identical to an international standard take its number; https://boss.cen.eu/media/BOSS%20CEN/ref/ir2_e.pdf); CEN BOSS, updating of CEN publications 2.3.3 (amended edition EN 12345:2005+A1:2006, https://boss.cen.eu/reference-material/guidancedoc/pages/update/) and corrigenda 1.5 (a corrigendum is dated, not numbered: /AC:year, https://boss.cen.eu/maintenance/corrcenpub/pages/). CN: 国家标准管理办法 (SAMR order 59, 2022) art. 32: GB, GB/T, GB/Z, sequence number and year; 行业标准管理办法 (SAMR order 86, 2023) art. 17: industry code, /T, number and year (YY 0505-2012 keeps its leading zero); 地方标准管理办法 (SAMR order 26, 2020) art. 18: DB and the first two or four digits of the division code (https://zh.wikisource.org/zh-hans/地方标准管理办法), no local standards for 71 Taiwan; 团体标准管理规定 (2019): T/, the organisation's code, number and year; SAMR announcement of 15 mandatory national standards and 3 amendment sheets (2026: GB 26396—2026 replacing GB/T 26396—2011 from 2027-05-01, GB 12021.4—2013 《第 1 号修改单》; https://scjgj.xinjiang.gov.cn/xjaic/tzgg/202605/89f889a233124ec5a0582f8c77c13441/files/关于批准发布《外科植入物金属材料第1部分：锻造不锈钢》等15项强制性国家标准和3项强制性国家标准修改单的公告.pdf); the /XG1-2020 form as standard catalogues list it (https://www.codeofchina.com/standard/GBT26686-2017XG1-2020.html); IDT, MOD and NEQ of GB/T 1.2-2020; GB 2312-80 is the two-digit year of the old designations. DB4403/T 176.1—2021 and DB11/T 064-2017 are published local standards; T/CECS 123-2020, JB/T 1234-2010, GB/Z 1234-2020 and the MOD adoption are made up in the published shapes. ES: UNE FAQ (ISO 123:2019 adopted as UNE-EN ISO 123:2019, https://www.en.une.org/normalizacion/preguntas-frecuentes); the BOE's monthly lists of UNE standards: May and October 2026 (https://boe.es/boe/dias/2026/06/10/pdfs/BOE-A-2026-12595.pdf, https://www.boe.es/boe/dias/2026/11/12/pdfs/BOE-A-2026-23732.pdf: UNE 23035-2:2026, UNE-ISO/TR 8344:2026 IN, UNE-EN 13141-7:2021+A1:2026, UNE-EN ISO 9612:2009/ERRATUM:2011, UNE-EN ISO 9000:2026 replacing UNE-EN ISO 9000:2015), European standards ratified in May 2026 (https://boe.es/boe/dias/2026/06/10/pdfs/BOE-A-2026-12593.pdf: UNE-EN IEC 60112:2025/AC:2026-04, UNE-HD 60364-8-82:2026/A11:2026), UNE 85160:2017/1M:2022 (https://boe.es/boe/dias/2022/10/13/pdfs/BOE-A-2022-16739.pdf) and UNE-CEN ISO/TS 15011-6:2013 EX (https://boe.es/boe/dias/2013/05/28/pdfs/BOE-A-2013-5608.pdf). The statuses are the caller's data: GB 26396 as announced, the ISO and UNE ones made up for the test.",
+ "cases": [
+  {
+   "value": "ISO 9001:2015",
+   "valid": true,
+   "problems": [],
+   "normalized": "ISO 9001:2015",
+   "kind": "standard",
+   "number": "9001",
+   "prefix": "ISO",
+   "scheme": "international",
+   "year": 2015
+  },
+  {
+   "value": "iso 9001 : 2015",
+   "valid": true,
+   "problems": [],
+   "normalized": "ISO 9001:2015",
+   "kind": "standard",
+   "number": "9001",
+   "prefix": "ISO",
+   "scheme": "international",
+   "year": 2015
+  },
+  {
+   "value": "ISO 80000-1",
+   "valid": true,
+   "problems": [],
+   "normalized": "ISO 80000-1",
+   "kind": "standard",
+   "number": "80000",
+   "part": "1",
+   "prefix": "ISO",
+   "scheme": "international"
+  },
+  {
+   "value": "ISO 7131:2009/Amd 1:2017",
+   "valid": true,
+   "problems": [],
+   "normalized": "ISO 7131:2009/Amd 1:2017",
+   "kind": "standard",
+   "number": "7131",
+   "prefix": "ISO",
+   "scheme": "international",
+   "supplements": [
+    {
+     "consolidated": false,
+     "number": 1,
+     "type": "amendment",
+     "year": 2017
+    }
+   ],
+   "year": 2009
+  },
+  {
+   "value": "ISO 23537:2016/Amd 1:2018",
+   "valid": true,
+   "problems": [],
+   "normalized": "ISO 23537:2016/Amd 1:2018",
+   "kind": "standard",
+   "number": "23537",
+   "prefix": "ISO",
+   "scheme": "international",
+   "supplements": [
+    {
+     "consolidated": false,
+     "number": 1,
+     "type": "amendment",
+     "year": 2018
+    }
+   ],
+   "year": 2016
+  },
+  {
+   "value": "IEC 62271-1:2007/AMD1:2011",
+   "valid": true,
+   "problems": [],
+   "normalized": "IEC 62271-1:2007/AMD1:2011",
+   "kind": "standard",
+   "number": "62271",
+   "part": "1",
+   "prefix": "IEC",
+   "scheme": "international",
+   "supplements": [
+    {
+     "consolidated": false,
+     "number": 1,
+     "type": "amendment",
+     "year": 2011
+    }
+   ],
+   "year": 2007
+  },
+  {
+   "value": "IEC 60601-1:2005+AMD1:2012+AMD2:2020 CSV",
+   "valid": true,
+   "problems": [],
+   "normalized": "IEC 60601-1:2005+AMD1:2012+AMD2:2020 CSV",
+   "kind": "standard",
+   "number": "60601",
+   "part": "1",
+   "prefix": "IEC",
+   "scheme": "international",
+   "supplements": [
+    {
+     "consolidated": true,
+     "number": 1,
+     "type": "amendment",
+     "year": 2012
+    },
+    {
+     "consolidated": true,
+     "number": 2,
+     "type": "amendment",
+     "year": 2020
+    }
+   ],
+   "year": 2005
+  },
+  {
+   "value": "IEC 60664-1:2020/COR1:2020",
+   "valid": true,
+   "problems": [],
+   "normalized": "IEC 60664-1:2020/COR1:2020",
+   "kind": "standard",
+   "number": "60664",
+   "part": "1",
+   "prefix": "IEC",
+   "scheme": "international",
+   "supplements": [
+    {
+     "consolidated": false,
+     "number": 1,
+     "type": "corrigendum",
+     "year": 2020
+    }
+   ],
+   "year": 2020
+  },
+  {
+   "value": "IEC 60417-5017:2002-10",
+   "valid": true,
+   "problems": [],
+   "normalized": "IEC 60417-5017:2002-10",
+   "kind": "standard",
+   "number": "60417",
+   "part": "5017",
+   "prefix": "IEC",
+   "scheme": "international",
+   "year": 2002
+  },
+  {
+   "value": "ISO/IEC 27001:2022",
+   "valid": true,
+   "problems": [],
+   "normalized": "ISO/IEC 27001:2022",
+   "kind": "standard",
+   "number": "27001",
+   "prefix": "ISO/IEC",
+   "scheme": "international",
+   "year": 2022
+  },
+  {
+   "value": "ISO/IEC/IEEE 29119-1:2022",
+   "valid": true,
+   "problems": [],
+   "normalized": "ISO/IEC/IEEE 29119-1:2022",
+   "kind": "standard",
+   "number": "29119",
+   "part": "1",
+   "prefix": "ISO/IEC/IEEE",
+   "scheme": "international",
+   "year": 2022
+  },
+  {
+   "value": "ISO/TS 16949:2009",
+   "valid": true,
+   "problems": [],
+   "normalized": "ISO/TS 16949:2009",
+   "kind": "technical_specification",
+   "number": "16949",
+   "prefix": "ISO/TS",
+   "scheme": "international",
+   "year": 2009
+  },
+  {
+   "value": "ISO/IEC TR 20000-11:2015",
+   "valid": true,
+   "problems": [],
+   "normalized": "ISO/IEC TR 20000-11:2015",
+   "kind": "technical_report",
+   "number": "20000",
+   "part": "11",
+   "prefix": "ISO/IEC TR",
+   "scheme": "international",
+   "year": 2015
+  },
+  {
+   "value": "ISO Guide 73:2009",
+   "valid": true,
+   "problems": [],
+   "normalized": "ISO Guide 73:2009",
+   "kind": "guide",
+   "number": "73",
+   "prefix": "ISO Guide",
+   "scheme": "international",
+   "year": 2009
+  },
+  {
+   "value": "ISO 9001:2030",
+   "valid": false,
+   "problems": [
+    "year"
+   ]
+  },
+  {
+   "value": "ISO 9001:2015/Amd 1:2010",
+   "valid": false,
+   "problems": [
+    "year"
+   ]
+  },
+  {
+   "value": "ISO 9001/Amd 1:2010",
+   "valid": false,
+   "problems": [
+    "format"
+   ]
+  },
+  {
+   "value": "ISO/DIS 1234",
+   "valid": false,
+   "problems": [
+    "format"
+   ]
+  },
+  {
+   "value": "",
+   "valid": false,
+   "problems": [
+    "empty"
+   ]
+  },
+  {
+   "value": "EN 12345:2005+A1:2006",
+   "valid": true,
+   "problems": [],
+   "normalized": "EN 12345:2005+A1:2006",
+   "kind": "standard",
+   "number": "12345",
+   "prefix": "EN",
+   "scheme": "european",
+   "supplements": [
+    {
+     "consolidated": true,
+     "number": 1,
+     "type": "amendment",
+     "year": 2006
+    }
+   ],
+   "year": 2005
+  },
+  {
+   "value": "EN 1993-1-1:2005/AC:2009",
+   "valid": true,
+   "problems": [],
+   "normalized": "EN 1993-1-1:2005/AC:2009",
+   "kind": "standard",
+   "number": "1993",
+   "part": "1-1",
+   "prefix": "EN",
+   "scheme": "european",
+   "supplements": [
+    {
+     "consolidated": false,
+     "type": "corrigendum",
+     "year": 2009
+    }
+   ],
+   "year": 2005
+  },
+  {
+   "value": "EN 1993-1-1:2005/AC1:2009",
+   "valid": false,
+   "problems": [
+    "format"
+   ]
+  },
+  {
+   "value": "EN IEC 60112:2025/AC:2026-04",
+   "valid": true,
+   "problems": [],
+   "normalized": "EN IEC 60112:2025/AC:2026-04",
+   "adopts": [
+    "IEC 60112"
+   ],
+   "equivalence": "idt",
+   "kind": "standard",
+   "number": "60112",
+   "prefix": "EN IEC",
+   "scheme": "european",
+   "supplements": [
+    {
+     "consolidated": false,
+     "type": "corrigendum",
+     "year": 2026
+    }
+   ],
+   "year": 2025
+  },
+  {
+   "value": "EN ISO/IEC 22123-1:2026",
+   "valid": true,
+   "problems": [],
+   "normalized": "EN ISO/IEC 22123-1:2026",
+   "adopts": [
+    "ISO/IEC 22123-1"
+   ],
+   "equivalence": "idt",
+   "kind": "standard",
+   "number": "22123",
+   "part": "1",
+   "prefix": "EN ISO/IEC",
+   "scheme": "european",
+   "year": 2026
+  },
+  {
+   "value": "CEN ISO/TS 18683:2026",
+   "valid": true,
+   "problems": [],
+   "normalized": "CEN ISO/TS 18683:2026",
+   "adopts": [
+    "ISO/TS 18683"
+   ],
+   "equivalence": "idt",
+   "kind": "technical_specification",
+   "number": "18683",
+   "prefix": "CEN ISO/TS",
+   "scheme": "european",
+   "year": 2026
+  },
+  {
+   "value": "CEN/TS 18212-1:2026",
+   "valid": true,
+   "problems": [],
+   "normalized": "CEN/TS 18212-1:2026",
+   "kind": "technical_specification",
+   "number": "18212",
+   "part": "1",
+   "prefix": "CEN/TS",
+   "scheme": "european",
+   "year": 2026
+  },
+  {
+   "value": "HD 60364-8-82:2026",
+   "valid": true,
+   "problems": [],
+   "normalized": "HD 60364-8-82:2026",
+   "kind": "harmonization_document",
+   "number": "60364",
+   "part": "8-82",
+   "prefix": "HD",
+   "scheme": "european",
+   "year": 2026
+  },
+  {
+   "value": "GB/T 19001-2016/ISO 9001:2015",
+   "valid": true,
+   "problems": [],
+   "normalized": "GB/T 19001-2016/ISO 9001:2015",
+   "adopts": [
+    "ISO 9001:2015"
+   ],
+   "equivalence": "idt",
+   "kind": "standard",
+   "mandatory": false,
+   "number": "19001",
+   "prefix": "GB/T",
+   "scheme": "cn_national",
+   "year": 2016
+  },
+  {
+   "value": "GB 26396—2026",
+   "valid": true,
+   "problems": [],
+   "normalized": "GB 26396-2026",
+   "kind": "standard",
+   "mandatory": true,
+   "number": "26396",
+   "prefix": "GB",
+   "scheme": "cn_national",
+   "year": 2026
+  },
+  {
+   "value": "GB/T 1.1—2020",
+   "valid": true,
+   "problems": [],
+   "normalized": "GB/T 1.1-2020",
+   "kind": "standard",
+   "mandatory": false,
+   "number": "1",
+   "part": "1",
+   "prefix": "GB/T",
+   "scheme": "cn_national",
+   "year": 2020
+  },
+  {
+   "value": "GB/Z 1234-2020",
+   "valid": true,
+   "problems": [],
+   "normalized": "GB/Z 1234-2020",
+   "kind": "guidance_document",
+   "mandatory": false,
+   "number": "1234",
+   "prefix": "GB/Z",
+   "scheme": "cn_national",
+   "year": 2020
+  },
+  {
+   "value": "GB 2312-80",
+   "valid": true,
+   "problems": [],
+   "normalized": "GB 2312-1980",
+   "kind": "standard",
+   "mandatory": true,
+   "number": "2312",
+   "prefix": "GB",
+   "scheme": "cn_national",
+   "year": 1980
+  },
+  {
+   "value": "GB 12021.4—2013 《第 1 号修改单》",
+   "valid": true,
+   "problems": [],
+   "normalized": "GB 12021.4-2013/XG1",
+   "kind": "standard",
+   "mandatory": true,
+   "number": "12021",
+   "part": "4",
+   "prefix": "GB",
+   "scheme": "cn_national",
+   "supplements": [
+    {
+     "consolidated": false,
+     "number": 1,
+     "type": "amendment"
+    }
+   ],
+   "year": 2013
+  },
+  {
+   "value": "GB/T 26686-2017/XG1-2020",
+   "valid": true,
+   "problems": [],
+   "normalized": "GB/T 26686-2017/XG1-2020",
+   "kind": "standard",
+   "mandatory": false,
+   "number": "26686",
+   "prefix": "GB/T",
+   "scheme": "cn_national",
+   "supplements": [
+    {
+     "consolidated": false,
+     "number": 1,
+     "type": "amendment",
+     "year": 2020
+    }
+   ],
+   "year": 2017
+  },
+  {
+   "value": "GB/T 26686/XG1-2020",
+   "valid": false,
+   "problems": [
+    "format"
+   ]
+  },
+  {
+   "value": "DB4403/T 176.1—2021",
+   "valid": true,
+   "problems": [],
+   "normalized": "DB4403/T 176.1-2021",
+   "kind": "standard",
+   "mandatory": false,
+   "number": "176",
+   "part": "1",
+   "prefix": "DB4403/T",
+   "scheme": "cn_local",
+   "year": 2021
+  },
+  {
+   "value": "DB11/T 064-2017",
+   "valid": true,
+   "problems": [],
+   "normalized": "DB11/T 064-2017",
+   "kind": "standard",
+   "mandatory": false,
+   "number": "064",
+   "prefix": "DB11/T",
+   "scheme": "cn_local",
+   "year": 2017
+  },
+  {
+   "value": "DB71/T 1-2020",
+   "valid": false,
+   "problems": [
+    "region_code"
+   ]
+  },
+  {
+   "value": "T/CECS 123-2020",
+   "valid": true,
+   "problems": [],
+   "normalized": "T/CECS 123-2020",
+   "kind": "standard",
+   "number": "123",
+   "prefix": "T/CECS",
+   "scheme": "cn_group",
+   "year": 2020
+  },
+  {
+   "value": "JB/T 1234-2010",
+   "valid": true,
+   "problems": [],
+   "normalized": "JB/T 1234-2010",
+   "kind": "standard",
+   "mandatory": false,
+   "number": "1234",
+   "prefix": "JB/T",
+   "scheme": "cn_industry",
+   "year": 2010
+  },
+  {
+   "value": "YY 0505-2012",
+   "valid": true,
+   "problems": [],
+   "normalized": "YY 0505-2012",
+   "kind": "standard",
+   "mandatory": true,
+   "number": "0505",
+   "prefix": "YY",
+   "scheme": "cn_industry",
+   "year": 2012
+  },
+  {
+   "value": "ＧＢ／Ｔ　１２３４－２０２０（ＩＳＯ　５６７８：２０１９，ＭＯＤ）",
+   "valid": true,
+   "problems": [],
+   "normalized": "GB/T 1234-2020 (ISO 5678:2019, MOD)",
+   "adopts": [
+    "ISO 5678:2019"
+   ],
+   "equivalence": "mod",
+   "kind": "standard",
+   "mandatory": false,
+   "number": "1234",
+   "prefix": "GB/T",
+   "scheme": "cn_national",
+   "year": 2020
+  },
+  {
+   "value": "GB/T 1234-2020 (ISO 5678:2019, XYZ)",
+   "valid": false,
+   "problems": [
+    "format"
+   ]
+  },
+  {
+   "value": "BS EN 1234:2020",
+   "valid": false,
+   "problems": [
+    "body"
+   ]
+  },
+  {
+   "value": "UNE-EN ISO 123:2019",
+   "valid": true,
+   "problems": [],
+   "normalized": "UNE-EN ISO 123:2019",
+   "adopts": [
+    "EN ISO 123",
+    "ISO 123"
+   ],
+   "equivalence": "idt",
+   "kind": "standard",
+   "number": "123",
+   "prefix": "UNE-EN ISO",
+   "scheme": "es_une",
+   "year": 2019
+  },
+  {
+   "value": "UNE EN ISO 9001:2015",
+   "valid": true,
+   "problems": [],
+   "normalized": "UNE-EN ISO 9001:2015",
+   "adopts": [
+    "EN ISO 9001",
+    "ISO 9001"
+   ],
+   "equivalence": "idt",
+   "kind": "standard",
+   "number": "9001",
+   "prefix": "UNE-EN ISO",
+   "scheme": "es_une",
+   "year": 2015
+  },
+  {
+   "value": "UNE 23035-2:2026",
+   "valid": true,
+   "problems": [],
+   "normalized": "UNE 23035-2:2026",
+   "kind": "standard",
+   "number": "23035",
+   "part": "2",
+   "prefix": "UNE",
+   "scheme": "es_une",
+   "year": 2026
+  },
+  {
+   "value": "UNE-EN 13141-7:2021+A1:2026",
+   "valid": true,
+   "problems": [],
+   "normalized": "UNE-EN 13141-7:2021+A1:2026",
+   "adopts": [
+    "EN 13141-7"
+   ],
+   "equivalence": "idt",
+   "kind": "standard",
+   "number": "13141",
+   "part": "7",
+   "prefix": "UNE-EN",
+   "scheme": "es_une",
+   "supplements": [
+    {
+     "consolidated": true,
+     "number": 1,
+     "type": "amendment",
+     "year": 2026
+    }
+   ],
+   "year": 2021
+  },
+  {
+   "value": "UNE 85160:2017/1M:2022",
+   "valid": true,
+   "problems": [],
+   "normalized": "UNE 85160:2017/1M:2022",
+   "kind": "standard",
+   "number": "85160",
+   "prefix": "UNE",
+   "scheme": "es_une",
+   "supplements": [
+    {
+     "consolidated": false,
+     "number": 1,
+     "type": "amendment",
+     "year": 2022
+    }
+   ],
+   "year": 2017
+  },
+  {
+   "value": "UNE-EN ISO 9612:2009/ERRATUM:2011",
+   "valid": true,
+   "problems": [],
+   "normalized": "UNE-EN ISO 9612:2009/ERRATUM:2011",
+   "adopts": [
+    "EN ISO 9612",
+    "ISO 9612"
+   ],
+   "equivalence": "idt",
+   "kind": "standard",
+   "number": "9612",
+   "prefix": "UNE-EN ISO",
+   "scheme": "es_une",
+   "supplements": [
+    {
+     "consolidated": false,
+     "type": "erratum",
+     "year": 2011
+    }
+   ],
+   "year": 2009
+  },
+  {
+   "value": "UNE-ISO/TR 8344:2026 IN",
+   "valid": true,
+   "problems": [],
+   "normalized": "UNE-ISO/TR 8344:2026 IN",
+   "adopts": [
+    "ISO/TR 8344"
+   ],
+   "equivalence": "idt",
+   "kind": "technical_report",
+   "number": "8344",
+   "prefix": "UNE-ISO/TR",
+   "scheme": "es_une",
+   "year": 2026
+  },
+  {
+   "value": "UNE-CEN ISO/TS 15011-6:2013 EX",
+   "valid": true,
+   "problems": [],
+   "normalized": "UNE-CEN ISO/TS 15011-6:2013 EX",
+   "adopts": [
+    "CEN ISO/TS 15011-6",
+    "ISO/TS 15011-6"
+   ],
+   "equivalence": "idt",
+   "kind": "technical_specification",
+   "number": "15011",
+   "part": "6",
+   "prefix": "UNE-CEN ISO/TS",
+   "scheme": "es_une",
+   "year": 2013
+  },
+  {
+   "value": "UNE-HD 60364-8-82:2026/A11:2026",
+   "valid": true,
+   "problems": [],
+   "normalized": "UNE-HD 60364-8-82:2026/A11:2026",
+   "adopts": [
+    "HD 60364-8-82"
+   ],
+   "equivalence": "idt",
+   "kind": "harmonization_document",
+   "number": "60364",
+   "part": "8-82",
+   "prefix": "UNE-HD",
+   "scheme": "es_une",
+   "supplements": [
+    {
+     "consolidated": false,
+     "number": 11,
+     "type": "amendment",
+     "year": 2026
+    }
+   ],
+   "year": 2026
+  },
+  {
+   "value": "UNE-XYZ 1:2020",
+   "valid": false,
+   "problems": [
+    "format"
+   ]
+  },
+  {
+   "params": {
+    "statuses": [
+     {
+      "designation": "GB/T 26396-2011",
+      "replaced_by": "GB 26396—2026",
+      "status": "withdrawn"
+     },
+     {
+      "designation": "GB 26396-2026",
+      "status": "upcoming"
+     },
+     {
+      "designation": "ISO 9001:2015",
+      "status": "current"
+     },
+     {
+      "designation": "ISO 9001:2008",
+      "replaced_by": "ISO 9001:2015",
+      "status": "withdrawn"
+     },
+     {
+      "designation": "UNE-EN ISO 9000:2015",
+      "replaced_by": "UNE-EN ISO 9000:2026",
+      "status": "withdrawn"
+     },
+     {
+      "designation": "UNE-EN ISO 9000:2026",
+      "status": "current"
+     }
+    ]
+   },
+   "value": "GB/T 26396-2011",
+   "valid": false,
+   "problems": [
+    "withdrawn"
+   ],
+   "normalized": "GB/T 26396-2011",
+   "kind": "standard",
+   "mandatory": false,
+   "number": "26396",
+   "prefix": "GB/T",
+   "replaced_by": "GB 26396-2026",
+   "scheme": "cn_national",
+   "status": "withdrawn",
+   "year": 2011
+  },
+  {
+   "params": {
+    "statuses": [
+     {
+      "designation": "GB/T 26396-2011",
+      "replaced_by": "GB 26396—2026",
+      "status": "withdrawn"
+     },
+     {
+      "designation": "GB 26396-2026",
+      "status": "upcoming"
+     },
+     {
+      "designation": "ISO 9001:2015",
+      "status": "current"
+     },
+     {
+      "designation": "ISO 9001:2008",
+      "replaced_by": "ISO 9001:2015",
+      "status": "withdrawn"
+     },
+     {
+      "designation": "UNE-EN ISO 9000:2015",
+      "replaced_by": "UNE-EN ISO 9000:2026",
+      "status": "withdrawn"
+     },
+     {
+      "designation": "UNE-EN ISO 9000:2026",
+      "status": "current"
+     }
+    ]
+   },
+   "value": "GB 26396-2026",
+   "valid": false,
+   "problems": [
+    "not_in_force"
+   ],
+   "normalized": "GB 26396-2026",
+   "kind": "standard",
+   "mandatory": true,
+   "number": "26396",
+   "prefix": "GB",
+   "scheme": "cn_national",
+   "status": "upcoming",
+   "year": 2026
+  },
+  {
+   "params": {
+    "statuses": [
+     {
+      "designation": "GB/T 26396-2011",
+      "replaced_by": "GB 26396—2026",
+      "status": "withdrawn"
+     },
+     {
+      "designation": "GB 26396-2026",
+      "status": "upcoming"
+     },
+     {
+      "designation": "ISO 9001:2015",
+      "status": "current"
+     },
+     {
+      "designation": "ISO 9001:2008",
+      "replaced_by": "ISO 9001:2015",
+      "status": "withdrawn"
+     },
+     {
+      "designation": "UNE-EN ISO 9000:2015",
+      "replaced_by": "UNE-EN ISO 9000:2026",
+      "status": "withdrawn"
+     },
+     {
+      "designation": "UNE-EN ISO 9000:2026",
+      "status": "current"
+     }
+    ]
+   },
+   "value": "GB/T 26396",
+   "valid": false,
+   "problems": [
+    "withdrawn"
+   ],
+   "normalized": "GB/T 26396",
+   "kind": "standard",
+   "mandatory": false,
+   "number": "26396",
+   "prefix": "GB/T",
+   "replaced_by": "GB 26396-2026",
+   "scheme": "cn_national",
+   "status": "withdrawn"
+  },
+  {
+   "params": {
+    "statuses": [
+     {
+      "designation": "GB/T 26396-2011",
+      "replaced_by": "GB 26396—2026",
+      "status": "withdrawn"
+     },
+     {
+      "designation": "GB 26396-2026",
+      "status": "upcoming"
+     },
+     {
+      "designation": "ISO 9001:2015",
+      "status": "current"
+     },
+     {
+      "designation": "ISO 9001:2008",
+      "replaced_by": "ISO 9001:2015",
+      "status": "withdrawn"
+     },
+     {
+      "designation": "UNE-EN ISO 9000:2015",
+      "replaced_by": "UNE-EN ISO 9000:2026",
+      "status": "withdrawn"
+     },
+     {
+      "designation": "UNE-EN ISO 9000:2026",
+      "status": "current"
+     }
+    ]
+   },
+   "value": "ISO 9001",
+   "valid": true,
+   "problems": [],
+   "normalized": "ISO 9001",
+   "current_edition": "ISO 9001:2015",
+   "kind": "standard",
+   "number": "9001",
+   "prefix": "ISO",
+   "scheme": "international",
+   "status": "current"
+  },
+  {
+   "params": {
+    "statuses": [
+     {
+      "designation": "GB/T 26396-2011",
+      "replaced_by": "GB 26396—2026",
+      "status": "withdrawn"
+     },
+     {
+      "designation": "GB 26396-2026",
+      "status": "upcoming"
+     },
+     {
+      "designation": "ISO 9001:2015",
+      "status": "current"
+     },
+     {
+      "designation": "ISO 9001:2008",
+      "replaced_by": "ISO 9001:2015",
+      "status": "withdrawn"
+     },
+     {
+      "designation": "UNE-EN ISO 9000:2015",
+      "replaced_by": "UNE-EN ISO 9000:2026",
+      "status": "withdrawn"
+     },
+     {
+      "designation": "UNE-EN ISO 9000:2026",
+      "status": "current"
+     }
+    ]
+   },
+   "value": "ISO 9001:2015/Amd 1:2024",
+   "valid": true,
+   "problems": [],
+   "normalized": "ISO 9001:2015/Amd 1:2024",
+   "kind": "standard",
+   "number": "9001",
+   "prefix": "ISO",
+   "scheme": "international",
+   "status": "current",
+   "supplements": [
+    {
+     "consolidated": false,
+     "number": 1,
+     "type": "amendment",
+     "year": 2024
+    }
+   ],
+   "year": 2015
+  },
+  {
+   "params": {
+    "statuses": [
+     {
+      "designation": "GB/T 26396-2011",
+      "replaced_by": "GB 26396—2026",
+      "status": "withdrawn"
+     },
+     {
+      "designation": "GB 26396-2026",
+      "status": "upcoming"
+     },
+     {
+      "designation": "ISO 9001:2015",
+      "status": "current"
+     },
+     {
+      "designation": "ISO 9001:2008",
+      "replaced_by": "ISO 9001:2015",
+      "status": "withdrawn"
+     },
+     {
+      "designation": "UNE-EN ISO 9000:2015",
+      "replaced_by": "UNE-EN ISO 9000:2026",
+      "status": "withdrawn"
+     },
+     {
+      "designation": "UNE-EN ISO 9000:2026",
+      "status": "current"
+     }
+    ]
+   },
+   "value": "iso 9001:2008",
+   "valid": false,
+   "problems": [
+    "withdrawn"
+   ],
+   "normalized": "ISO 9001:2008",
+   "kind": "standard",
+   "number": "9001",
+   "prefix": "ISO",
+   "replaced_by": "ISO 9001:2015",
+   "scheme": "international",
+   "status": "withdrawn",
+   "year": 2008
+  },
+  {
+   "params": {
+    "statuses": [
+     {
+      "designation": "GB/T 26396-2011",
+      "replaced_by": "GB 26396—2026",
+      "status": "withdrawn"
+     },
+     {
+      "designation": "GB 26396-2026",
+      "status": "upcoming"
+     },
+     {
+      "designation": "ISO 9001:2015",
+      "status": "current"
+     },
+     {
+      "designation": "ISO 9001:2008",
+      "replaced_by": "ISO 9001:2015",
+      "status": "withdrawn"
+     },
+     {
+      "designation": "UNE-EN ISO 9000:2015",
+      "replaced_by": "UNE-EN ISO 9000:2026",
+      "status": "withdrawn"
+     },
+     {
+      "designation": "UNE-EN ISO 9000:2026",
+      "status": "current"
+     }
+    ]
+   },
+   "value": "UNE-EN ISO 9000",
+   "valid": true,
+   "problems": [],
+   "normalized": "UNE-EN ISO 9000",
+   "adopts": [
+    "EN ISO 9000",
+    "ISO 9000"
+   ],
+   "current_edition": "UNE-EN ISO 9000:2026",
+   "equivalence": "idt",
+   "kind": "standard",
+   "number": "9000",
+   "prefix": "UNE-EN ISO",
+   "scheme": "es_une",
+   "status": "current"
+  },
+  {
+   "params": {
+    "statuses": [
+     {
+      "designation": "GB/T 26396-2011",
+      "replaced_by": "GB 26396—2026",
+      "status": "withdrawn"
+     },
+     {
+      "designation": "GB 26396-2026",
+      "status": "upcoming"
+     },
+     {
+      "designation": "ISO 9001:2015",
+      "status": "current"
+     },
+     {
+      "designation": "ISO 9001:2008",
+      "replaced_by": "ISO 9001:2015",
+      "status": "withdrawn"
+     },
+     {
+      "designation": "UNE-EN ISO 9000:2015",
+      "replaced_by": "UNE-EN ISO 9000:2026",
+      "status": "withdrawn"
+     },
+     {
+      "designation": "UNE-EN ISO 9000:2026",
+      "status": "current"
+     }
+    ]
+   },
+   "value": "UNE-EN ISO 9000:2015",
+   "valid": false,
+   "problems": [
+    "withdrawn"
+   ],
+   "normalized": "UNE-EN ISO 9000:2015",
+   "adopts": [
+    "EN ISO 9000",
+    "ISO 9000"
+   ],
+   "equivalence": "idt",
+   "kind": "standard",
+   "number": "9000",
+   "prefix": "UNE-EN ISO",
+   "replaced_by": "UNE-EN ISO 9000:2026",
+   "scheme": "es_une",
+   "status": "withdrawn",
+   "year": 2015
+  },
+  {
+   "params": {
+    "statuses": [
+     {
+      "designation": "GB/T 26396-2011",
+      "replaced_by": "GB 26396—2026",
+      "status": "withdrawn"
+     },
+     {
+      "designation": "GB 26396-2026",
+      "status": "upcoming"
+     },
+     {
+      "designation": "ISO 9001:2015",
+      "status": "current"
+     },
+     {
+      "designation": "ISO 9001:2008",
+      "replaced_by": "ISO 9001:2015",
+      "status": "withdrawn"
+     },
+     {
+      "designation": "UNE-EN ISO 9000:2015",
+      "replaced_by": "UNE-EN ISO 9000:2026",
+      "status": "withdrawn"
+     },
+     {
+      "designation": "UNE-EN ISO 9000:2026",
+      "status": "current"
+     }
+    ]
+   },
+   "value": "ISO 14001:2015",
+   "valid": true,
+   "problems": [],
+   "normalized": "ISO 14001:2015",
+   "kind": "standard",
+   "number": "14001",
+   "prefix": "ISO",
+   "scheme": "international",
+   "year": 2015
+  }
+ ]
+}

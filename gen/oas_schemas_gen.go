@@ -385,6 +385,20 @@ func (s *CheckRequest) SetValues(val []string) {
 	s.Values = val
 }
 
+type CheckStandardOK struct {
+	Results []StandardResult `json:"results"`
+}
+
+// GetResults returns the value of Results.
+func (s *CheckStandardOK) GetResults() []StandardResult {
+	return s.Results
+}
+
+// SetResults sets the value of Results.
+func (s *CheckStandardOK) SetResults(val []StandardResult) {
+	s.Results = val
+}
+
 type CheckTravelDocumentOK struct {
 	Results []TravelDocumentResult `json:"results"`
 }
@@ -1823,6 +1837,52 @@ func (o OptPlateResultEnergy) Or(d PlateResultEnergy) PlateResultEnergy {
 	return d
 }
 
+// NewOptStandardResultEquivalence returns new OptStandardResultEquivalence with value set to v.
+func NewOptStandardResultEquivalence(v StandardResultEquivalence) OptStandardResultEquivalence {
+	return OptStandardResultEquivalence{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptStandardResultEquivalence is optional StandardResultEquivalence.
+type OptStandardResultEquivalence struct {
+	Value StandardResultEquivalence
+	Set   bool
+}
+
+// IsSet returns true if OptStandardResultEquivalence was set.
+func (o OptStandardResultEquivalence) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptStandardResultEquivalence) Reset() {
+	var v StandardResultEquivalence
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptStandardResultEquivalence) SetTo(v StandardResultEquivalence) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptStandardResultEquivalence) Get() (v StandardResultEquivalence, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptStandardResultEquivalence) Or(d StandardResultEquivalence) StandardResultEquivalence {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewOptString returns new OptString with value set to v.
 func NewOptString(v string) OptString {
 	return OptString{
@@ -2381,6 +2441,434 @@ func (s *SimpleResult) SetNormalized(val OptString) {
 // SetProblems sets the value of Problems.
 func (s *SimpleResult) SetProblems(val []ValueProblem) {
 	s.Problems = val
+}
+
+// Ref: #/components/schemas/StandardCheckRequest
+type StandardCheckRequest struct {
+	Values []string `json:"values"`
+	// What the caller knows about the currency of standards, for example the entries of its own status
+	// data that share a number with the values. Entries whose designation the Gear does not recognise
+	// match no value; when two entries have the same designation, the first is used.
+	Statuses []StandardStatus `json:"statuses"`
+}
+
+// GetValues returns the value of Values.
+func (s *StandardCheckRequest) GetValues() []string {
+	return s.Values
+}
+
+// GetStatuses returns the value of Statuses.
+func (s *StandardCheckRequest) GetStatuses() []StandardStatus {
+	return s.Statuses
+}
+
+// SetValues sets the value of Values.
+func (s *StandardCheckRequest) SetValues(val []string) {
+	s.Values = val
+}
+
+// SetStatuses sets the value of Statuses.
+func (s *StandardCheckRequest) SetStatuses(val []StandardStatus) {
+	s.Statuses = val
+}
+
+// Ref: #/components/schemas/StandardResult
+type StandardResult struct {
+	Value string `json:"value"`
+	// The designation is well formed, and when the caller's statuses cover it, in force.
+	Valid bool `json:"valid"`
+	// The body's own way of writing it; present when the designation is well formed. CN uses the ASCII
+	// hyphen before the year (GB/T 19001-2016), as the national standards platforms do, and four-digit
+	// years.
+	Normalized OptString      `json:"normalized"`
+	Problems   []ValueProblem `json:"problems"`
+	// The standards system the document belongs to; more are added with countries.
+	Scheme OptString `json:"scheme"`
+	// Everything before the number, normalised: ISO/IEC, ISO/TS, EN ISO, GB/T, DB11/T, T/CECS, UNE-EN ISO.
+	Prefix OptString `json:"prefix"`
+	// The type of deliverable. UNE documents marked IN are technical_report, marked EX
+	// technical_specification. guidance_document: CN GB/Z. More are added with bodies.
+	Kind OptString `json:"kind"`
+	// CN national, industry and local standards: no /T (or /Z) in the prefix.
+	Mandatory OptBool   `json:"mandatory"`
+	Number    OptString `json:"number"`
+	// The part number, as written after the number (1-1 for EN 1993-1-1, 1 for GB/T 1.1).
+	Part OptString `json:"part"`
+	// Year of the edition; absent for an undated reference. A CN two-digit year is read as 19xx.
+	Year OptInt `json:"year"`
+	// Amendments and corrigenda the designation names, in order.
+	Supplements []StandardSupplement `json:"supplements"`
+	// The documents this one adopts, outermost first, normalised; undated unless the value dates them (the
+	// year of an adoption is the adopting body's year, which may differ from the original's).
+	Adopts []string `json:"adopts"`
+	// Degree of correspondence with the adopted document (ISO/IEC Guide 21-1); present with adopts.
+	Equivalence OptStandardResultEquivalence `json:"equivalence"`
+	// From the caller's statuses; absent when they do not cover the value.
+	Status OptString `json:"status"`
+	// Undated value: the current edition named in the caller's statuses.
+	CurrentEdition OptString `json:"current_edition"`
+	// Withdrawn: what replaces it, from the caller's statuses.
+	ReplacedBy OptString `json:"replaced_by"`
+}
+
+// GetValue returns the value of Value.
+func (s *StandardResult) GetValue() string {
+	return s.Value
+}
+
+// GetValid returns the value of Valid.
+func (s *StandardResult) GetValid() bool {
+	return s.Valid
+}
+
+// GetNormalized returns the value of Normalized.
+func (s *StandardResult) GetNormalized() OptString {
+	return s.Normalized
+}
+
+// GetProblems returns the value of Problems.
+func (s *StandardResult) GetProblems() []ValueProblem {
+	return s.Problems
+}
+
+// GetScheme returns the value of Scheme.
+func (s *StandardResult) GetScheme() OptString {
+	return s.Scheme
+}
+
+// GetPrefix returns the value of Prefix.
+func (s *StandardResult) GetPrefix() OptString {
+	return s.Prefix
+}
+
+// GetKind returns the value of Kind.
+func (s *StandardResult) GetKind() OptString {
+	return s.Kind
+}
+
+// GetMandatory returns the value of Mandatory.
+func (s *StandardResult) GetMandatory() OptBool {
+	return s.Mandatory
+}
+
+// GetNumber returns the value of Number.
+func (s *StandardResult) GetNumber() OptString {
+	return s.Number
+}
+
+// GetPart returns the value of Part.
+func (s *StandardResult) GetPart() OptString {
+	return s.Part
+}
+
+// GetYear returns the value of Year.
+func (s *StandardResult) GetYear() OptInt {
+	return s.Year
+}
+
+// GetSupplements returns the value of Supplements.
+func (s *StandardResult) GetSupplements() []StandardSupplement {
+	return s.Supplements
+}
+
+// GetAdopts returns the value of Adopts.
+func (s *StandardResult) GetAdopts() []string {
+	return s.Adopts
+}
+
+// GetEquivalence returns the value of Equivalence.
+func (s *StandardResult) GetEquivalence() OptStandardResultEquivalence {
+	return s.Equivalence
+}
+
+// GetStatus returns the value of Status.
+func (s *StandardResult) GetStatus() OptString {
+	return s.Status
+}
+
+// GetCurrentEdition returns the value of CurrentEdition.
+func (s *StandardResult) GetCurrentEdition() OptString {
+	return s.CurrentEdition
+}
+
+// GetReplacedBy returns the value of ReplacedBy.
+func (s *StandardResult) GetReplacedBy() OptString {
+	return s.ReplacedBy
+}
+
+// SetValue sets the value of Value.
+func (s *StandardResult) SetValue(val string) {
+	s.Value = val
+}
+
+// SetValid sets the value of Valid.
+func (s *StandardResult) SetValid(val bool) {
+	s.Valid = val
+}
+
+// SetNormalized sets the value of Normalized.
+func (s *StandardResult) SetNormalized(val OptString) {
+	s.Normalized = val
+}
+
+// SetProblems sets the value of Problems.
+func (s *StandardResult) SetProblems(val []ValueProblem) {
+	s.Problems = val
+}
+
+// SetScheme sets the value of Scheme.
+func (s *StandardResult) SetScheme(val OptString) {
+	s.Scheme = val
+}
+
+// SetPrefix sets the value of Prefix.
+func (s *StandardResult) SetPrefix(val OptString) {
+	s.Prefix = val
+}
+
+// SetKind sets the value of Kind.
+func (s *StandardResult) SetKind(val OptString) {
+	s.Kind = val
+}
+
+// SetMandatory sets the value of Mandatory.
+func (s *StandardResult) SetMandatory(val OptBool) {
+	s.Mandatory = val
+}
+
+// SetNumber sets the value of Number.
+func (s *StandardResult) SetNumber(val OptString) {
+	s.Number = val
+}
+
+// SetPart sets the value of Part.
+func (s *StandardResult) SetPart(val OptString) {
+	s.Part = val
+}
+
+// SetYear sets the value of Year.
+func (s *StandardResult) SetYear(val OptInt) {
+	s.Year = val
+}
+
+// SetSupplements sets the value of Supplements.
+func (s *StandardResult) SetSupplements(val []StandardSupplement) {
+	s.Supplements = val
+}
+
+// SetAdopts sets the value of Adopts.
+func (s *StandardResult) SetAdopts(val []string) {
+	s.Adopts = val
+}
+
+// SetEquivalence sets the value of Equivalence.
+func (s *StandardResult) SetEquivalence(val OptStandardResultEquivalence) {
+	s.Equivalence = val
+}
+
+// SetStatus sets the value of Status.
+func (s *StandardResult) SetStatus(val OptString) {
+	s.Status = val
+}
+
+// SetCurrentEdition sets the value of CurrentEdition.
+func (s *StandardResult) SetCurrentEdition(val OptString) {
+	s.CurrentEdition = val
+}
+
+// SetReplacedBy sets the value of ReplacedBy.
+func (s *StandardResult) SetReplacedBy(val OptString) {
+	s.ReplacedBy = val
+}
+
+// Degree of correspondence with the adopted document (ISO/IEC Guide 21-1); present with adopts.
+type StandardResultEquivalence string
+
+const (
+	StandardResultEquivalenceIdt StandardResultEquivalence = "idt"
+	StandardResultEquivalenceMod StandardResultEquivalence = "mod"
+	StandardResultEquivalenceNeq StandardResultEquivalence = "neq"
+)
+
+// AllValues returns all StandardResultEquivalence values.
+func (StandardResultEquivalence) AllValues() []StandardResultEquivalence {
+	return []StandardResultEquivalence{
+		StandardResultEquivalenceIdt,
+		StandardResultEquivalenceMod,
+		StandardResultEquivalenceNeq,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s StandardResultEquivalence) MarshalText() ([]byte, error) {
+	switch s {
+	case StandardResultEquivalenceIdt:
+		return []byte(s), nil
+	case StandardResultEquivalenceMod:
+		return []byte(s), nil
+	case StandardResultEquivalenceNeq:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *StandardResultEquivalence) UnmarshalText(data []byte) error {
+	switch StandardResultEquivalence(data) {
+	case StandardResultEquivalenceIdt:
+		*s = StandardResultEquivalenceIdt
+		return nil
+	case StandardResultEquivalenceMod:
+		*s = StandardResultEquivalenceMod
+		return nil
+	case StandardResultEquivalenceNeq:
+		*s = StandardResultEquivalenceNeq
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Ref: #/components/schemas/StandardStatus
+type StandardStatus struct {
+	// A dated designation: an edition, or an amendment or corrigendum.
+	Designation string `json:"designation"`
+	// Current: in force. upcoming: published, not yet in force. withdrawn: withdrawn or replaced.
+	Status StandardStatusStatus `json:"status"`
+	// The designation that replaces a withdrawn standard.
+	ReplacedBy OptString `json:"replaced_by"`
+}
+
+// GetDesignation returns the value of Designation.
+func (s *StandardStatus) GetDesignation() string {
+	return s.Designation
+}
+
+// GetStatus returns the value of Status.
+func (s *StandardStatus) GetStatus() StandardStatusStatus {
+	return s.Status
+}
+
+// GetReplacedBy returns the value of ReplacedBy.
+func (s *StandardStatus) GetReplacedBy() OptString {
+	return s.ReplacedBy
+}
+
+// SetDesignation sets the value of Designation.
+func (s *StandardStatus) SetDesignation(val string) {
+	s.Designation = val
+}
+
+// SetStatus sets the value of Status.
+func (s *StandardStatus) SetStatus(val StandardStatusStatus) {
+	s.Status = val
+}
+
+// SetReplacedBy sets the value of ReplacedBy.
+func (s *StandardStatus) SetReplacedBy(val OptString) {
+	s.ReplacedBy = val
+}
+
+// Current: in force. upcoming: published, not yet in force. withdrawn: withdrawn or replaced.
+type StandardStatusStatus string
+
+const (
+	StandardStatusStatusCurrent   StandardStatusStatus = "current"
+	StandardStatusStatusUpcoming  StandardStatusStatus = "upcoming"
+	StandardStatusStatusWithdrawn StandardStatusStatus = "withdrawn"
+)
+
+// AllValues returns all StandardStatusStatus values.
+func (StandardStatusStatus) AllValues() []StandardStatusStatus {
+	return []StandardStatusStatus{
+		StandardStatusStatusCurrent,
+		StandardStatusStatusUpcoming,
+		StandardStatusStatusWithdrawn,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s StandardStatusStatus) MarshalText() ([]byte, error) {
+	switch s {
+	case StandardStatusStatusCurrent:
+		return []byte(s), nil
+	case StandardStatusStatusUpcoming:
+		return []byte(s), nil
+	case StandardStatusStatusWithdrawn:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *StandardStatusStatus) UnmarshalText(data []byte) error {
+	switch StandardStatusStatus(data) {
+	case StandardStatusStatusCurrent:
+		*s = StandardStatusStatusCurrent
+		return nil
+	case StandardStatusStatusUpcoming:
+		*s = StandardStatusStatusUpcoming
+		return nil
+	case StandardStatusStatusWithdrawn:
+		*s = StandardStatusStatusWithdrawn
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Ref: #/components/schemas/StandardSupplement
+type StandardSupplement struct {
+	// CN amendment sheets (修改单) and UNE modifications (1M) are amendments; erratum: UNE.
+	Type string `json:"type"`
+	// Absent when the body does not number them (EN corrigenda).
+	Number OptInt `json:"number"`
+	// Absent when not given (CN 第1号修改单).
+	Year OptInt `json:"year"`
+	// Written with + : the edition with the supplement merged in.
+	Consolidated bool `json:"consolidated"`
+}
+
+// GetType returns the value of Type.
+func (s *StandardSupplement) GetType() string {
+	return s.Type
+}
+
+// GetNumber returns the value of Number.
+func (s *StandardSupplement) GetNumber() OptInt {
+	return s.Number
+}
+
+// GetYear returns the value of Year.
+func (s *StandardSupplement) GetYear() OptInt {
+	return s.Year
+}
+
+// GetConsolidated returns the value of Consolidated.
+func (s *StandardSupplement) GetConsolidated() bool {
+	return s.Consolidated
+}
+
+// SetType sets the value of Type.
+func (s *StandardSupplement) SetType(val string) {
+	s.Type = val
+}
+
+// SetNumber sets the value of Number.
+func (s *StandardSupplement) SetNumber(val OptInt) {
+	s.Number = val
+}
+
+// SetYear sets the value of Year.
+func (s *StandardSupplement) SetYear(val OptInt) {
+	s.Year = val
+}
+
+// SetConsolidated sets the value of Consolidated.
+func (s *StandardSupplement) SetConsolidated(val bool) {
+	s.Consolidated = val
 }
 
 // Ref: #/components/schemas/TravelDocumentResult

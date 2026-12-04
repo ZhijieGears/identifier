@@ -111,6 +111,30 @@ type Invoker interface {
 	//
 	// POST /plate/check
 	CheckPlate(ctx context.Context, request *CountryCheckRequest) (*CheckPlateOK, error)
+	// CheckStandard invokes checkStandard operation.
+	//
+	// International: ISO, IEC and their joint publications (ISO/IEC, with IEEE, ASTM and others as
+	// co-publishers), TS, TR, PAS, Guide and IWA; amendments and corrigenda in ISO style (/Amd 1:2017,
+	// /Cor 1:2009) and IEC style (/AMD1:2011, /COR1:2020, +AMD1:2012 ... CSV) (ISO/IEC Directives Part 2,
+	// 10.4 and 10.5). European: EN, EN ISO, EN IEC, EN ISO/IEC, HD, CEN/TS, CEN/TR, CLC/TS, CLC/TR, CEN
+	// ISO/TS, CLC IEC/TS, CWA; amendments /A1:2011, consolidated +A1:2011, corrigenda /AC:2010
+	// (CEN-CENELEC Internal Regulations Part 2). CN: national (GB, GB/T, GB/Z), industry (a two-letter
+	// code, with or without /T; the code is not checked against the published list), local (DB and the
+	// first two or four digits of the division code) and group standards (T/ and the organisation's code);
+	// amendment sheets as /XG1-2026 or 第1号修改单; identical adoption written as a double number
+	// (GB/T 19001-2016/ISO 9001:2015) or the adoption in parentheses (GB/T 1234-2020 (ISO 5678:2019,
+	// MOD)). ES: UNE and its adoptions (UNE-EN, UNE-EN ISO, UNE-ISO, UNE-CEN/TS, UNE-HD, ...), UNE
+	// amendments /1M:2022 and errata /ERRATUM:2011, and the suffixes IN (report) and EX (experimental).
+	// Drafts (DIS, prEN, PNE) and the designations of other national bodies are not covered. Letters may
+	// be in any case, full-width characters and dashes are read as their ASCII forms, and spaces around
+	// separators are ignored. Currency: the Gear holds no list of standards. When the request carries
+	// statuses, each valid value is looked up in them: a dated value by its designation (an amendment or
+	// corrigendum not listed takes the status of its edition); an undated value takes the status of its
+	// editions (current when one is current, naming it). A value with no matching status is judged by its
+	// form alone, and has no status.
+	//
+	// POST /standard/check
+	CheckStandard(ctx context.Context, request *StandardCheckRequest) (*CheckStandardOK, error)
 	// CheckTravelDocument invokes checkTravelDocument operation.
 	//
 	// Only the format of the number; whether it was issued is not checked. CN (National Immigration
@@ -1114,6 +1138,107 @@ func (c *Client) sendCheckPlate(ctx context.Context, request *CountryCheckReques
 
 	stage = "DecodeResponse"
 	result, err := decodeCheckPlateResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// CheckStandard invokes checkStandard operation.
+//
+// International: ISO, IEC and their joint publications (ISO/IEC, with IEEE, ASTM and others as
+// co-publishers), TS, TR, PAS, Guide and IWA; amendments and corrigenda in ISO style (/Amd 1:2017,
+// /Cor 1:2009) and IEC style (/AMD1:2011, /COR1:2020, +AMD1:2012 ... CSV) (ISO/IEC Directives Part 2,
+// 10.4 and 10.5). European: EN, EN ISO, EN IEC, EN ISO/IEC, HD, CEN/TS, CEN/TR, CLC/TS, CLC/TR, CEN
+// ISO/TS, CLC IEC/TS, CWA; amendments /A1:2011, consolidated +A1:2011, corrigenda /AC:2010
+// (CEN-CENELEC Internal Regulations Part 2). CN: national (GB, GB/T, GB/Z), industry (a two-letter
+// code, with or without /T; the code is not checked against the published list), local (DB and the
+// first two or four digits of the division code) and group standards (T/ and the organisation's code);
+// amendment sheets as /XG1-2026 or 第1号修改单; identical adoption written as a double number
+// (GB/T 19001-2016/ISO 9001:2015) or the adoption in parentheses (GB/T 1234-2020 (ISO 5678:2019,
+// MOD)). ES: UNE and its adoptions (UNE-EN, UNE-EN ISO, UNE-ISO, UNE-CEN/TS, UNE-HD, ...), UNE
+// amendments /1M:2022 and errata /ERRATUM:2011, and the suffixes IN (report) and EX (experimental).
+// Drafts (DIS, prEN, PNE) and the designations of other national bodies are not covered. Letters may
+// be in any case, full-width characters and dashes are read as their ASCII forms, and spaces around
+// separators are ignored. Currency: the Gear holds no list of standards. When the request carries
+// statuses, each valid value is looked up in them: a dated value by its designation (an amendment or
+// corrigendum not listed takes the status of its edition); an undated value takes the status of its
+// editions (current when one is current, naming it). A value with no matching status is judged by its
+// form alone, and has no status.
+//
+// POST /standard/check
+func (c *Client) CheckStandard(ctx context.Context, request *StandardCheckRequest) (*CheckStandardOK, error) {
+	res, err := c.sendCheckStandard(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendCheckStandard(ctx context.Context, request *StandardCheckRequest) (res *CheckStandardOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("checkStandard"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/standard/check"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, CheckStandardOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/standard/check"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeCheckStandardRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeCheckStandardResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}

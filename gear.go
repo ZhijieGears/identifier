@@ -101,6 +101,14 @@ func (g *Gear) CheckContainer(_ context.Context, req *gen.CheckRequest) (*gen.Ch
 	return &gen.CheckContainerOK{Results: each(req.Values, ops.Container)}, nil
 }
 
+func (g *Gear) CheckStandard(_ context.Context, req *gen.StandardCheckRequest) (*gen.CheckStandardOK, error) {
+	today := g.now()
+	statuses := ops.NewStandardIndex(req.Statuses, today)
+	return &gen.CheckStandardOK{Results: each(req.Values, func(v string) gen.StandardResult {
+		return ops.Standard(v, today, statuses)
+	})}, nil
+}
+
 func (g *Gear) NewError(ctx context.Context, err error) *gen.ProblemStatusCode {
 	p := gearkit.ProblemFor(ctx, err)
 	return &gen.ProblemStatusCode{StatusCode: p.Status, Response: gen.Problem{

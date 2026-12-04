@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: identifier
-  version: 3.0.0
+  version: 3.1.0
   description: |
     Validates and parses identifiers and codes. Every operation takes a batch of
     values and returns one result per value, in the same order. A value that is
@@ -378,6 +378,48 @@ paths:
                     type: array
                     items: {$ref: '#/components/schemas/ContainerResult'}
         default: {$ref: '#/components/responses/Problem'}
+  /standard/check:
+    post:
+      operationId: checkStandard
+      summary: Standard designations, parsed and normalised, and checked against the currency the caller passes
+      description: |
+        International: ISO, IEC and their joint publications (ISO/IEC, with IEEE, ASTM and others as co-publishers),
+        TS, TR, PAS, Guide and IWA; amendments and corrigenda in ISO style (/Amd 1:2017, /Cor 1:2009) and IEC style
+        (/AMD1:2011, /COR1:2020, +AMD1:2012 ... CSV) (ISO/IEC Directives Part 2, 10.4 and 10.5).
+        European: EN, EN ISO, EN IEC, EN ISO/IEC, HD, CEN/TS, CEN/TR, CLC/TS, CLC/TR, CEN ISO/TS, CLC IEC/TS, CWA;
+        amendments /A1:2011, consolidated +A1:2011, corrigenda /AC:2010 (CEN-CENELEC Internal Regulations Part 2).
+        CN: national (GB, GB/T, GB/Z), industry (a two-letter code, with or without /T; the code is not checked
+        against the published list), local (DB and the first two or four digits of the division code) and group
+        standards (T/ and the organisation's code); amendment sheets as /XG1-2026 or 第1号修改单; identical adoption
+        written as a double number (GB/T 19001-2016/ISO 9001:2015) or the adoption in parentheses
+        (GB/T 1234-2020 (ISO 5678:2019, MOD)).
+        ES: UNE and its adoptions (UNE-EN, UNE-EN ISO, UNE-ISO, UNE-CEN/TS, UNE-HD, ...), UNE amendments /1M:2022 and
+        errata /ERRATUM:2011, and the suffixes IN (report) and EX (experimental).
+        Drafts (DIS, prEN, PNE) and the designations of other national bodies are not covered.
+        Letters may be in any case, full-width characters and dashes are read as their ASCII forms, and spaces
+        around separators are ignored.
+        Currency: the Gear holds no list of standards. When the request carries statuses, each valid value is looked
+        up in them: a dated value by its designation (an amendment or corrigendum not listed takes the status of its
+        edition); an undated value takes the status of its editions (current when one is current, naming it). A value
+        with no matching status is judged by its form alone, and has no status.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/StandardCheckRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/StandardResult'}
+        default: {$ref: '#/components/responses/Problem'}
 components:
   responses:
     Problem:
@@ -440,7 +482,13 @@ components:
         A problem found in a value. The set grows as numbers are added: clients treat a value they do not know as
         "the value is not valid for another reason".
         date: a date in the value is not a calendar date.
-      x-extensible-enum: [empty, length, charset, checksum, org_checksum, birth_date, region_code, category, country, date]
+        body: the designation does not start with a standards body the Gear covers.
+        format: the designation does not follow its body's rules.
+        year: a year lies in the future, before 1900, or before the edition it amends.
+        withdrawn: the caller's statuses say the standard is withdrawn.
+        not_in_force: the caller's statuses say the standard is published but not yet in force.
+      x-extensible-enum: [empty, length, charset, checksum, org_checksum, birth_date, region_code, category, country, date,
+        body, format, year, withdrawn, not_in_force]
     SimpleResult:
       type: object
       required: [value, valid, problems]
@@ -705,3 +753,91 @@ components:
         owner_code: {type: string}
         category: {type: string, description: U freight container, J detachable equipment, Z trailer or chassis}
         serial: {type: string}
+    StandardCheckRequest:
+      type: object
+      required: [values]
+      properties:
+        values:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items: {type: string, maxLength: 128}
+        statuses:
+          type: array
+          maxItems: 10000
+          description: |
+            What the caller knows about the currency of standards, for example the entries of its own status data that
+            share a number with the values. Entries whose designation the Gear does not recognise match no value; when
+            two entries have the same designation, the first is used.
+          items: {$ref: '#/components/schemas/StandardStatus'}
+    StandardStatus:
+      type: object
+      required: [designation, status]
+      properties:
+        designation: {type: string, maxLength: 128, description: "A dated designation: an edition, or an amendment or corrigendum"}
+        status:
+          type: string
+          enum: [current, upcoming, withdrawn]
+          description: "current: in force. upcoming: published, not yet in force. withdrawn: withdrawn or replaced"
+        replaced_by: {type: string, maxLength: 128, description: The designation that replaces a withdrawn standard}
+    StandardResult:
+      type: object
+      required: [value, valid, problems]
+      properties:
+        value: {type: string}
+        valid: {type: boolean, description: "The designation is well formed, and when the caller's statuses cover it, in force"}
+        normalized:
+          type: string
+          description: |
+            The body's own way of writing it; present when the designation is well formed. CN uses the ASCII hyphen
+            before the year (GB/T 19001-2016), as the national standards platforms do, and four-digit years.
+        problems:
+          type: array
+          items: {$ref: '#/components/schemas/ValueProblem'}
+        scheme:
+          type: string
+          x-extensible-enum: [international, european, cn_national, cn_industry, cn_local, cn_group, es_une]
+          description: The standards system the document belongs to; more are added with countries
+        prefix: {type: string, description: "Everything before the number, normalised: ISO/IEC, ISO/TS, EN ISO, GB/T, DB11/T, T/CECS, UNE-EN ISO"}
+        kind:
+          type: string
+          x-extensible-enum: [standard, technical_specification, technical_report, publicly_available_specification,
+            guide, workshop_agreement, harmonization_document, guidance_document]
+          description: |
+            The type of deliverable. UNE documents marked IN are technical_report, marked EX technical_specification.
+            guidance_document: CN GB/Z. More are added with bodies
+        mandatory: {type: boolean, description: "CN national, industry and local standards: no /T (or /Z) in the prefix"}
+        number: {type: string}
+        part: {type: string, description: "The part number, as written after the number (1-1 for EN 1993-1-1, 1 for GB/T 1.1)"}
+        year: {type: integer, description: "Year of the edition; absent for an undated reference. A CN two-digit year is read as 19xx"}
+        supplements:
+          type: array
+          description: Amendments and corrigenda the designation names, in order
+          items: {$ref: '#/components/schemas/StandardSupplement'}
+        adopts:
+          type: array
+          description: |
+            The documents this one adopts, outermost first, normalised; undated unless the value dates them (the year of
+            an adoption is the adopting body's year, which may differ from the original's)
+          items: {type: string}
+        equivalence:
+          type: string
+          enum: [idt, mod, neq]
+          description: Degree of correspondence with the adopted document (ISO/IEC Guide 21-1); present with adopts
+        status:
+          type: string
+          x-extensible-enum: [current, upcoming, withdrawn]
+          description: From the caller's statuses; absent when they do not cover the value
+        current_edition: {type: string, description: "Undated value: the current edition named in the caller's statuses"}
+        replaced_by: {type: string, description: "Withdrawn: what replaces it, from the caller's statuses"}
+    StandardSupplement:
+      type: object
+      required: [type, consolidated]
+      properties:
+        type:
+          type: string
+          x-extensible-enum: [amendment, corrigendum, erratum]
+          description: "CN amendment sheets (修改单) and UNE modifications (1M) are amendments; erratum: UNE"
+        number: {type: integer, description: "Absent when the body does not number them (EN corrigenda)"}
+        year: {type: integer, description: "Absent when not given (CN 第1号修改单)"}
+        consolidated: {type: boolean, description: "Written with + : the edition with the supplement merged in"}

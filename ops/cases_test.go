@@ -77,7 +77,20 @@ var run = map[string]func(c map[string]any) marshaler{
 	"waybill.json":   func(c map[string]any) marshaler { r := Waybill(str(c["value"])); return &r },
 	"mrz.json":       func(c map[string]any) marshaler { r := Mrz(str(c["value"]), testToday); return &r },
 	"iban.json":      func(c map[string]any) marshaler { r := Iban(str(c["value"])); return &r },
-	"bic.json":       func(c map[string]any) marshaler { r := Bic(str(c["value"])); return &r },
+	"standard.json": func(c map[string]any) marshaler {
+		var statuses []gen.StandardStatus
+		if p := param(c, "statuses"); p != nil {
+			b, _ := json.Marshal(p)
+			var req gen.StandardCheckRequest
+			if err := req.UnmarshalJSON([]byte(`{"values":["x"],"statuses":` + string(b) + `}`)); err != nil {
+				panic(err)
+			}
+			statuses = req.Statuses
+		}
+		r := Standard(str(c["value"]), testToday, NewStandardIndex(statuses, testToday))
+		return &r
+	},
+	"bic.json": func(c map[string]any) marshaler { r := Bic(str(c["value"])); return &r },
 }
 
 func TestCases(t *testing.T) {

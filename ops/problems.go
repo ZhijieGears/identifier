@@ -14,9 +14,15 @@ const (
 	ProblemCategory    gen.ValueProblem = "category"
 	ProblemCountry     gen.ValueProblem = "country"
 	ProblemDate        gen.ValueProblem = "date"
+	ProblemBody        gen.ValueProblem = "body"
+	ProblemFormat      gen.ValueProblem = "format"
+	ProblemYear        gen.ValueProblem = "year"
+	ProblemWithdrawn   gen.ValueProblem = "withdrawn"
+	ProblemNotInForce  gen.ValueProblem = "not_in_force"
 )
 
 var Problems = []gen.ValueProblem{
 	ProblemEmpty, ProblemLength, ProblemCharset, ProblemChecksum, ProblemOrgChecksum,
 	ProblemBirthDate, ProblemRegionCode, ProblemCategory, ProblemCountry, ProblemDate,
+	ProblemBody, ProblemFormat, ProblemYear, ProblemWithdrawn, ProblemNotInForce,
 }

@@ -8,7 +8,7 @@ import (
 	"testing"
 )
 
-func extensibleEnum(t *testing.T, schema string) []string {
+func extensibleEnum(t *testing.T, schema, property string) []string {
 	t.Helper()
 	b, err := os.ReadFile("../contract/openapi.yaml")
 	if err != nil {
@@ -18,6 +18,13 @@ func extensibleEnum(t *testing.T, schema string) []string {
 	i := strings.Index(s, "\n    "+schema+":\n")
 	if i < 0 {
 		t.Fatalf("contract has no schema %s", schema)
+	}
+	if property != "" {
+		j := strings.Index(s[i:], "\n        "+property+":")
+		if j < 0 {
+			t.Fatalf("schema %s has no property %s", schema, property)
+		}
+		i += j
 	}
 	m := regexp.MustCompile(`x-extensible-enum: \[([^\]]*)\]`).FindStringSubmatch(s[i:])
 	if m == nil {
@@ -35,20 +42,24 @@ func TestProblemsMatchContract(t *testing.T) {
 	for _, p := range Problems {
 		got = append(got, string(p))
 	}
-	if want := extensibleEnum(t, "ValueProblem"); !slices.Equal(got, want) {
+	if want := extensibleEnum(t, "ValueProblem", ""); !slices.Equal(got, want) {
 		t.Errorf("Problems = %v, contract lists %v", got, want)
 	}
 }
 
 func TestSchemesMatchContract(t *testing.T) {
-	for schema, got := range map[string][]string{
-		"PersonalIdResult":     PersonalSchemes,
-		"BusinessIdResult":     BusinessSchemes,
-		"PlateResult":          PlateSchemes,
-		"TravelDocumentResult": TravelSchemes,
+	for field, got := range map[[2]string][]string{
+		{"PersonalIdResult", "scheme"}:     PersonalSchemes,
+		{"BusinessIdResult", "scheme"}:     BusinessSchemes,
+		{"PlateResult", "scheme"}:          PlateSchemes,
+		{"TravelDocumentResult", "scheme"}: TravelSchemes,
+		{"StandardResult", "scheme"}:       StandardSchemes,
+		{"StandardResult", "kind"}:         StandardKinds,
+		{"StandardResult", "status"}:       StandardStatuses,
+		{"StandardSupplement", "type"}:     StandardSupplementTypes,
 	} {
-		if want := extensibleEnum(t, schema); !slices.Equal(got, want) {
-			t.Errorf("%s schemes = %v, contract lists %v", schema, got, want)
+		if want := extensibleEnum(t, field[0], field[1]); !slices.Equal(got, want) {
+			t.Errorf("%s %s = %v, contract lists %v", field[0], field[1], got, want)
 		}
 	}
 }

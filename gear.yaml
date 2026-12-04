@@ -19,6 +19,7 @@ operations:
   checkTravelDocument: {call: request}
   checkVin: {call: request}
   checkContainer: {call: request}
+  checkStandard: {call: request}
 config: {type: object, additionalProperties: false}
 health: /healthz
 models: []

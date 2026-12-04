@@ -130,6 +130,33 @@ func (UnimplementedHandler) CheckPlate(ctx context.Context, req *CountryCheckReq
 	return r, ht.ErrNotImplemented
 }
 
+// CheckStandard implements checkStandard operation.
+//
+// International: ISO, IEC and their joint publications (ISO/IEC, with IEEE, ASTM and others as
+// co-publishers), TS, TR, PAS, Guide and IWA; amendments and corrigenda in ISO style (/Amd 1:2017,
+// /Cor 1:2009) and IEC style (/AMD1:2011, /COR1:2020, +AMD1:2012 ... CSV) (ISO/IEC Directives Part 2,
+// 10.4 and 10.5). European: EN, EN ISO, EN IEC, EN ISO/IEC, HD, CEN/TS, CEN/TR, CLC/TS, CLC/TR, CEN
+// ISO/TS, CLC IEC/TS, CWA; amendments /A1:2011, consolidated +A1:2011, corrigenda /AC:2010
+// (CEN-CENELEC Internal Regulations Part 2). CN: national (GB, GB/T, GB/Z), industry (a two-letter
+// code, with or without /T; the code is not checked against the published list), local (DB and the
+// first two or four digits of the division code) and group standards (T/ and the organisation's code);
+// amendment sheets as /XG1-2026 or 第1号修改单; identical adoption written as a double number
+// (GB/T 19001-2016/ISO 9001:2015) or the adoption in parentheses (GB/T 1234-2020 (ISO 5678:2019,
+// MOD)). ES: UNE and its adoptions (UNE-EN, UNE-EN ISO, UNE-ISO, UNE-CEN/TS, UNE-HD, ...), UNE
+// amendments /1M:2022 and errata /ERRATUM:2011, and the suffixes IN (report) and EX (experimental).
+// Drafts (DIS, prEN, PNE) and the designations of other national bodies are not covered. Letters may
+// be in any case, full-width characters and dashes are read as their ASCII forms, and spaces around
+// separators are ignored. Currency: the Gear holds no list of standards. When the request carries
+// statuses, each valid value is looked up in them: a dated value by its designation (an amendment or
+// corrigendum not listed takes the status of its edition); an undated value takes the status of its
+// editions (current when one is current, naming it). A value with no matching status is judged by its
+// form alone, and has no status.
+//
+// POST /standard/check
+func (UnimplementedHandler) CheckStandard(ctx context.Context, req *StandardCheckRequest) (r *CheckStandardOK, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
 // CheckTravelDocument implements checkTravelDocument operation.
 //
 // Only the format of the number; whether it was issued is not checked. CN (National Immigration
