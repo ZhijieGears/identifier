@@ -19,7 +19,7 @@
 
 - IBAN 用 `jbub/banking`：三个候选都对，它快 8–9 倍、不分配内存，常驻内存也最少。
 - 中国身份证号、统一社会信用代码、银行卡号用自己的代码：现成的库在一部分用例上判错（不查出生日期与地区、不查其中的组织机构代码、接受空值）；唯一全对的 `guanguans/id-validator` 每次调用都重新加载区划表，慢约 500 倍。
-- 西班牙 DNI、NIE 与 NIF 用自己的代码：`criptalia/spanish_dni_validator` 的 DNI 与 NIE 全对，但用正则匹配，慢约 3 倍；NIF 上它对 K、L、M 号码用法人号码的算法，与参照 python-stdnum 不同。各来源对“A、B、E、H 开头能不能用校验字母”说法不一，用例不覆盖，实现与 python-stdnum 一样两种都收。
+- 西班牙 DNI、NIE 与 NIF 用自己的代码：`criptalia/spanish_dni_validator` 的 DNI 与 NIE 全对，但用正则匹配，慢约 3 倍；NIF 上它对 K、L、M 号码用法人号码的算法，与参照 python-stdnum 不同。法规（Orden EHA/451/2008、RD 1065/2007）只规定号码的组成：K、L、M 号码以一个字母作校验字符，法人号码以“一个校验字符”结尾，都不给算法，也不规定法人号码用数字还是字母；所以 K、L、M 照 python-stdnum 按 DNI 的模 23 算，法人号码的数字与字母两种写法都收，用例不覆盖有争议的写法。
 - SWIFT BIC 自己查结构，国家代码表用 `mavolin/standards`：两个库各有判错。
 - 港澳台居民居住证、组织机构代码、VIN、集装箱号没有 Go 库，自己写。
 
