@@ -17,7 +17,6 @@ import (
 	gearkit "github.com/ZhijieGears/gearkit/go"
 )
 
-// A fixed date keeps the birth-date cases independent of the day the tests run.
 func testServer(t *testing.T) *httptest.Server {
 	t.Helper()
 	g := New()
@@ -67,7 +66,6 @@ func TestCasesOverHTTP(t *testing.T) {
 		if err := json.Unmarshal(raw, &f); err != nil {
 			t.Fatal(err)
 		}
-		// Cases with their own request options go in their own batch.
 		batches := map[bool][]map[string]any{}
 		for _, c := range f.Cases {
 			_, own := c["require_check_digit"]

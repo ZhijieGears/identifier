@@ -1,5 +1,3 @@
-// Every candidate gets the value already normalised (trimmed, upper case,
-// separators removed), so only each library's own judgement is compared.
 package compare
 
 import (
@@ -53,7 +51,7 @@ type operation struct {
 var operations = []operation{
 	{"cn-resident-id.json", upper, []candidate{
 		{"std", func(v string) bool { return ops.CnResidentID(v, today).Valid }},
-		// IsValid writes into its argument, so it gets its own copy.
+		// issue9/webfilter v0.9.0 IsValid writes into its argument, so it gets its own copy.
 		{"issue9/webfilter gb11643", func(v string) bool { return webgb11643.IsValid([]byte(v)) }},
 		{"guanguans/id-validator", func(v string) bool { return idvalidator.IsValid(v, false) }},
 		{"sleagon/chinaid", func(v string) bool { return chinaid.IDCard(v).Valid() }},
@@ -98,7 +96,6 @@ func load(tb testing.TB, name string) []map[string]any {
 	return f.Cases
 }
 
-// TestCorrectness only reports disagreements; it does not fail.
 func TestCorrectness(t *testing.T) {
 	for _, op := range operations {
 		cases := load(t, op.file)
@@ -115,7 +112,6 @@ func TestCorrectness(t *testing.T) {
 	}
 }
 
-// safe treats a panic as "not valid", so one crashing library does not stop the comparison.
 func safe(f func(string) bool, v string) (ok bool) {
 	defer func() {
 		if recover() != nil {

@@ -31,7 +31,7 @@ func Iban(value string) gen.IbanResult {
 		ps.add(gen.ValueProblemCountry)
 	case errors.Is(err, iban.ErrInvalidCheckDigit), errors.Is(err, iban.ErrInvalidIbanModulo):
 		ps.add(gen.ValueProblemChecksum)
-	default: // the BBAN does not have the country's structure
+	default: // jbub/banking v0.8.0: ErrInvalidBbanPart, the BBAN breaks the country's structure
 		ps.add(gen.ValueProblemCharset)
 	}
 	if len(ps) > 0 {

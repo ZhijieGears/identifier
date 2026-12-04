@@ -6,7 +6,6 @@ import (
 	"github.com/ZhijieGears/identifier/gen"
 )
 
-// compact upper-cases v and drops the separators a check ignores.
 func compact(v string, drop string) string {
 	v = strings.ToUpper(strings.TrimSpace(v))
 	if drop == "" {

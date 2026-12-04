@@ -1,6 +1,4 @@
 #!/usr/bin/env bash
-# Times the candidates in performance power mode, restoring the previous mode on exit.
-# Usage: bench/run.sh <output-file>   (run from the repository root)
 set -euo pipefail
 out=${1:?output file}
 mkdir -p "$(dirname "$out")"
