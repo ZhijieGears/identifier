@@ -2,7 +2,6 @@ package ops
 
 import "github.com/ZhijieGears/identifier/gen"
 
-// luhnValid reports whether a string of digits passes the Luhn check.
 func luhnValid(d string) bool {
 	sum := 0
 	double := false
@@ -20,8 +19,6 @@ func luhnValid(d string) bool {
 	return sum%10 == 0
 }
 
-// BankCard checks a payment card number: 12 to 19 digits with the Luhn check
-// digit. Spaces and hyphens are ignored.
 func BankCard(value string) gen.SimpleResult {
 	r := gen.SimpleResult{Value: value, Problems: []gen.ValueProblem{}}
 	v := compact(value, " -")

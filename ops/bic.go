@@ -6,10 +6,8 @@ import (
 	"github.com/ZhijieGears/identifier/gen"
 )
 
-// bicCountry reports whether c may be the country of a BIC: an officially
-// assigned ISO 3166 code, or XK, which SWIFT uses for Kosovo. The table is
-// github.com/mavolin/standards, chosen by comparison (README); its own BIC
-// parser also accepts user-assigned codes such as XX, which no BIC uses.
+// SWIFT uses XK for Kosovo. mavolin's own BIC parser is not used: it also
+// accepts user-assigned codes such as XX.
 func bicCountry(c string) bool {
 	if c == "XK" {
 		return true
@@ -18,9 +16,6 @@ func bicCountry(c string) bool {
 	return err == nil && code.Status == iso3166.OfficiallyAssigned
 }
 
-// Bic checks a SWIFT BIC (ISO 9362, 2014 and later): four letters or digits
-// for the institution, the country, two letters or digits for the location
-// and an optional three-character branch.
 func Bic(value string) gen.BicResult {
 	r := gen.BicResult{Value: value, Problems: []gen.ValueProblem{}}
 	v := compact(value, " ")

@@ -1,6 +1,3 @@
-// Command gear-identifier serves the identifier Gear on its own:
-//
-//	gear-identifier serve --socket PATH | --port N
 package main
 
 import (

@@ -27,8 +27,6 @@ var vinValues = func() [256]int {
 
 var vinWeights = [17]int{8, 7, 6, 5, 4, 3, 2, 10, 0, 9, 8, 7, 6, 5, 4, 3, 2}
 
-// Vin checks a vehicle identification number. With requireCheckDigit the
-// ninth character must be the ISO 3779 check digit.
 func Vin(value string, requireCheckDigit bool) gen.VinResult {
 	r := gen.VinResult{Value: value, Problems: []gen.ValueProblem{}}
 	v := compact(value, "")

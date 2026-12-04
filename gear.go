@@ -1,7 +1,3 @@
-// Package identifier is the identifier Gear: it validates and parses
-// identifiers and codes. New returns the implementation of the generated
-// interface, which launchpad calls in process; cmd/gear-identifier serves the
-// same implementation on its own.
 package identifier
 
 import (
@@ -15,19 +11,15 @@ import (
 	"github.com/ZhijieGears/identifier/ops"
 )
 
-// Manifest is gear.yaml, served at /manifest.
-//
 //go:embed gear.yaml
 var Manifest []byte
 
-// Gear implements gen.Handler.
 type Gear struct {
 	now func() time.Time
 }
 
 var _ gen.Handler = (*Gear)(nil)
 
-// New returns the Gear.
 func New() *Gear { return &Gear{now: time.Now} }
 
 func each[R any](values []string, check func(string) R) []R {
@@ -76,7 +68,6 @@ func (g *Gear) CheckContainer(_ context.Context, req *gen.CheckRequest) (*gen.Ch
 	return &gen.CheckContainerOK{Results: each(req.Values, ops.Container)}, nil
 }
 
-// NewError turns an error from an operation into a problem response.
 func (g *Gear) NewError(ctx context.Context, err error) *gen.ProblemStatusCode {
 	p := gearkit.ProblemFor(ctx, err)
 	return &gen.ProblemStatusCode{StatusCode: p.Status, Response: gen.Problem{
@@ -85,8 +76,6 @@ func (g *Gear) NewError(ctx context.Context, err error) *gen.ProblemStatusCode {
 	}}
 }
 
-// Server returns the HTTP handler of the contract's operations, with the
-// shared problem responses for requests the contract rejects.
 func Server(g *Gear) (*gen.Server, error) {
 	return gen.NewServer(g,
 		gen.WithErrorHandler(gearkit.ErrorHandler),

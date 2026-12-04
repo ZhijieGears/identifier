@@ -17,8 +17,7 @@ import (
 	gearkit "github.com/ZhijieGears/gearkit/go"
 )
 
-// testServer serves the Gear as the standalone executable does, with a fixed
-// date so the birth-date cases do not depend on the day the tests run.
+// A fixed date keeps the birth-date cases independent of the day the tests run.
 func testServer(t *testing.T) *httptest.Server {
 	t.Helper()
 	g := New()
@@ -53,8 +52,6 @@ func post(t *testing.T, url string, body any) (int, string, []byte) {
 	return resp.StatusCode, resp.Header.Get("Content-Type"), out
 }
 
-// TestCasesOverHTTP sends every shared case through the served contract: each
-// case file as one batch, so order and batching are covered too.
 func TestCasesOverHTTP(t *testing.T) {
 	s := testServer(t)
 	files, _ := filepath.Glob(filepath.Join("tests", "cases", "*.json"))

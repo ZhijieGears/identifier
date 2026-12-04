@@ -13,8 +13,6 @@ var usccWeights = [17]int{1, 3, 9, 27, 19, 26, 16, 17, 20, 29, 25, 13, 8, 24, 10
 
 var orgWeights = [8]int{3, 7, 9, 10, 5, 8, 4, 2}
 
-// orgCheckChar computes the GB 11714 check character of eight characters
-// (digits and upper-case letters).
 func orgCheckChar(body string) byte {
 	sum := 0
 	for i := 0; i < 8; i++ {
@@ -35,8 +33,6 @@ func orgCheckChar(body string) byte {
 	}
 }
 
-// Uscc checks a unified social credit code (GB 32100): its own check
-// character and the organization code (GB 11714) in characters 9 to 17.
 func Uscc(value string) gen.UsccResult {
 	r := gen.UsccResult{Value: value, Problems: []gen.ValueProblem{}}
 	v := compact(value, "")
@@ -76,8 +72,6 @@ func Uscc(value string) gen.UsccResult {
 	return r
 }
 
-// OrgCode checks an organization code (GB 11714): eight digits or upper-case
-// letters and a check character, optionally with a hyphen before it.
 func OrgCode(value string) gen.SimpleResult {
 	r := gen.SimpleResult{Value: value, Problems: []gen.ValueProblem{}}
 	v := compact(value, "")

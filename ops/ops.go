@@ -1,6 +1,3 @@
-// Package ops holds the checks behind each operation of the contract. Each
-// check takes one value and returns its result; a value that is not valid is a
-// normal result with the problems found, never an error.
 package ops
 
 import (

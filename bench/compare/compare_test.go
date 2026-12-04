@@ -1,11 +1,5 @@
-// Package compare runs the candidate libraries for each operation against the
-// shared cases in tests/cases (correctness) and times them on the same inputs.
-// Every candidate gets the value already normalised the way the contract says
-// (trimmed, upper case, separators removed), so only the library's own
-// judgement is compared.
-//
-//	cd bench && go test ./compare -run Correctness -v
-//	bench/run.sh bench/results/<name>.txt   (from the repository root; timed in performance power mode)
+// Every candidate gets the value already normalised (trimmed, upper case,
+// separators removed), so only each library's own judgement is compared.
 package compare
 
 import (
@@ -16,6 +10,7 @@ import (
 	"testing"
 	"time"
 
+	idvalidator "github.com/guanguans/id-validator"
 	webgb11643 "github.com/issue9/webfilter/gb11643"
 	webgb32100 "github.com/issue9/webfilter/gb32100"
 	webluhn "github.com/issue9/webfilter/luhn"
@@ -23,7 +18,6 @@ import (
 	bankswift "github.com/jbub/banking/swift"
 	mavbic "github.com/mavolin/standards/bic"
 	maviban "github.com/mavolin/standards/iban"
-	idvalidator "github.com/guanguans/id-validator"
 	"github.com/sleagon/chinaid"
 	"github.com/vdlbk/mimir"
 
@@ -104,8 +98,7 @@ func load(tb testing.TB, name string) []map[string]any {
 	return f.Cases
 }
 
-// TestCorrectness logs, for each candidate, the cases where its verdict
-// differs from the expected one. It reports; it does not fail.
+// TestCorrectness only reports disagreements; it does not fail.
 func TestCorrectness(t *testing.T) {
 	for _, op := range operations {
 		cases := load(t, op.file)

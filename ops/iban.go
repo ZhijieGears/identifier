@@ -8,9 +8,6 @@ import (
 	"github.com/ZhijieGears/identifier/gen"
 )
 
-// Iban checks an IBAN (ISO 13616) with github.com/jbub/banking, chosen by
-// comparison (README): it knows each country's length and structure and does
-// the mod-97 check. Spaces are ignored.
 func Iban(value string) gen.IbanResult {
 	r := gen.IbanResult{Value: value, Problems: []gen.ValueProblem{}}
 	v := compact(value, " ")

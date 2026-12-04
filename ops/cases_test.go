@@ -9,8 +9,6 @@ import (
 	"time"
 )
 
-// The cases in tests/cases are shared by every implementation of this Gear,
-// whatever its language: each case gives the value and the whole expected result.
 type caseFile struct {
 	Operation string           `json:"operation"`
 	Cases     []map[string]any `json:"cases"`
@@ -33,7 +31,6 @@ type marshaler interface{ MarshalJSON() ([]byte, error) }
 
 var testToday = time.Date(2026, 12, 4, 0, 0, 0, 0, time.UTC)
 
-// run maps each case file to the check it exercises.
 var run = map[string]func(c map[string]any) marshaler{
 	"cn-resident-id.json": func(c map[string]any) marshaler {
 		r := CnResidentID(c["value"].(string), testToday)

@@ -16,8 +16,6 @@ var containerLetters = func() [26]int {
 	return t
 }()
 
-// Container checks a freight container number (ISO 6346): owner code, category
-// (U, J or Z), six-digit serial number and check digit. Spaces are ignored.
 func Container(value string) gen.ContainerResult {
 	r := gen.ContainerResult{Value: value, Problems: []gen.ValueProblem{}}
 	v := compact(value, " ")

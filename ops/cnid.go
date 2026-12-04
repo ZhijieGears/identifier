@@ -30,11 +30,8 @@ func idCheckChar(body string) byte {
 	return idCheckChars[sum%11]
 }
 
-// earliestBirth is the earliest birth date accepted.
 var earliestBirth = time.Date(1800, 1, 1, 0, 0, 0, 0, time.UTC)
 
-// CnResidentID checks a mainland resident ID number (GB 11643), 18 characters
-// or the older 15 digits, which is converted to 18. today bounds the birth date.
 func CnResidentID(value string, today time.Time) gen.CnResidentIdResult {
 	r := gen.CnResidentIdResult{Value: value, Problems: []gen.ValueProblem{}}
 	v := compact(value, "")
