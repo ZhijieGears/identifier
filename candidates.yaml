@@ -193,7 +193,7 @@ functions:
         - {title: BOE 每月批准为西班牙标准的欧洲标准（2026 年 5 月）, url: https://boe.es/boe/dias/2026/06/10/pdfs/BOE-A-2026-12593.pdf}
         - {title: BOE 每月公布的 UNE 标准（2026 年 10 月）, url: https://www.boe.es/boe/dias/2026/11/12/pdfs/BOE-A-2026-23732.pdf}
       candidates:
-        - {own: true, lang: go, cases: 54/54, chosen: true, note: 读数待测}
+        - {own: true, lang: go, cases: 54/54, ns: [730, 734], cpu: [796, 803], alloc: [160, 160], mem: [107736, 101920], chosen: true, note: 读数待测}
         - {name: "@pubid/pubid", project: https://github.com/pubid/pubid-ts, version: 0.1.75, lang: typescript, license: MIT, why: 要在 Node 里跑，launchpad 在 Go 进程里调这个 Gear，只能另起进程，每次调用多 60–120 µs（README 的“语言与调用方式”）；没有 UNE；它的 gb 语法认不认地方、团体与行业标准没有查；没有跑用例（运行下载的包被本机的权限设置拦下）}
         - {name: pubid（Ruby）, project: https://github.com/pubid/pubid, version: 2.0.62, lang: ruby, license: BSD-2-Clause, why: 与 @pubid/pubid 同一套语法的参照实现，要 Ruby 运行时、另起进程；没有 UNE；没有跑用例}
         - {name: pubid-rs, project: https://github.com/pubid/pubid-rs, version: main（未发布到 crates.io）, lang: rust, license: MIT, why: 已移植的语法里没有 ISO 与 IEC，也没有 UNE，用例过不了；没有发布版本}
