@@ -84,6 +84,12 @@ func (g *Gear) CheckPlate(_ context.Context, req *gen.CountryCheckRequest) (*gen
 	return &gen.CheckPlateOK{Results: each(req.Values, func(v string) gen.PlateResult { return ops.Plate(req.Country, v) })}, nil
 }
 
+func (g *Gear) CheckTravelDocument(_ context.Context, req *gen.CountryCheckRequest) (*gen.CheckTravelDocumentOK, error) {
+	return &gen.CheckTravelDocumentOK{Results: each(req.Values, func(v string) gen.TravelDocumentResult {
+		return ops.TravelDocument(req.Country, v)
+	})}, nil
+}
+
 func (g *Gear) CheckVin(_ context.Context, req *gen.VinCheckRequest) (*gen.CheckVinOK, error) {
 	require := req.RequireCheckDigit.Or(true)
 	return &gen.CheckVinOK{Results: each(req.Values, func(v string) gen.VinResult {

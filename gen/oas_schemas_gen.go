@@ -113,8 +113,8 @@ type BusinessIdResult struct {
 	// Upper case, without spaces and separators.
 	Normalized OptString      `json:"normalized"`
 	Problems   []ValueProblem `json:"problems"`
-	// Which kind of number it is; present when valid.
-	Scheme OptBusinessIdResultScheme `json:"scheme"`
+	// Which kind of number it is; present when valid. More are added with countries.
+	Scheme OptString `json:"scheme"`
 	// Cn_uscc: first character, the registration management department code.
 	RegistrationAuthority OptString `json:"registration_authority"`
 	// Cn_uscc: second character, the entity category code. es_nif_entity: first letter, the legal form (A
@@ -147,7 +147,7 @@ func (s *BusinessIdResult) GetProblems() []ValueProblem {
 }
 
 // GetScheme returns the value of Scheme.
-func (s *BusinessIdResult) GetScheme() OptBusinessIdResultScheme {
+func (s *BusinessIdResult) GetScheme() OptString {
 	return s.Scheme
 }
 
@@ -192,7 +192,7 @@ func (s *BusinessIdResult) SetProblems(val []ValueProblem) {
 }
 
 // SetScheme sets the value of Scheme.
-func (s *BusinessIdResult) SetScheme(val OptBusinessIdResultScheme) {
+func (s *BusinessIdResult) SetScheme(val OptString) {
 	s.Scheme = val
 }
 
@@ -214,62 +214,6 @@ func (s *BusinessIdResult) SetRegionCode(val OptString) {
 // SetOrgCode sets the value of OrgCode.
 func (s *BusinessIdResult) SetOrgCode(val OptString) {
 	s.OrgCode = val
-}
-
-// Which kind of number it is; present when valid.
-type BusinessIdResultScheme string
-
-const (
-	BusinessIdResultSchemeCnUscc      BusinessIdResultScheme = "cn_uscc"
-	BusinessIdResultSchemeCnOrgCode   BusinessIdResultScheme = "cn_org_code"
-	BusinessIdResultSchemeEsNifEntity BusinessIdResultScheme = "es_nif_entity"
-	BusinessIdResultSchemeEsNifPerson BusinessIdResultScheme = "es_nif_person"
-)
-
-// AllValues returns all BusinessIdResultScheme values.
-func (BusinessIdResultScheme) AllValues() []BusinessIdResultScheme {
-	return []BusinessIdResultScheme{
-		BusinessIdResultSchemeCnUscc,
-		BusinessIdResultSchemeCnOrgCode,
-		BusinessIdResultSchemeEsNifEntity,
-		BusinessIdResultSchemeEsNifPerson,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s BusinessIdResultScheme) MarshalText() ([]byte, error) {
-	switch s {
-	case BusinessIdResultSchemeCnUscc:
-		return []byte(s), nil
-	case BusinessIdResultSchemeCnOrgCode:
-		return []byte(s), nil
-	case BusinessIdResultSchemeEsNifEntity:
-		return []byte(s), nil
-	case BusinessIdResultSchemeEsNifPerson:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *BusinessIdResultScheme) UnmarshalText(data []byte) error {
-	switch BusinessIdResultScheme(data) {
-	case BusinessIdResultSchemeCnUscc:
-		*s = BusinessIdResultSchemeCnUscc
-		return nil
-	case BusinessIdResultSchemeCnOrgCode:
-		*s = BusinessIdResultSchemeCnOrgCode
-		return nil
-	case BusinessIdResultSchemeEsNifEntity:
-		*s = BusinessIdResultSchemeEsNifEntity
-		return nil
-	case BusinessIdResultSchemeEsNifPerson:
-		*s = BusinessIdResultSchemeEsNifPerson
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
 }
 
 type CheckBankCardOK struct {
@@ -439,6 +383,20 @@ func (s *CheckRequest) GetValues() []string {
 // SetValues sets the value of Values.
 func (s *CheckRequest) SetValues(val []string) {
 	s.Values = val
+}
+
+type CheckTravelDocumentOK struct {
+	Results []TravelDocumentResult `json:"results"`
+}
+
+// GetResults returns the value of Results.
+func (s *CheckTravelDocumentOK) GetResults() []TravelDocumentResult {
+	return s.Results
+}
+
+// SetResults sets the value of Results.
+func (s *CheckTravelDocumentOK) SetResults(val []TravelDocumentResult) {
+	s.Results = val
 }
 
 type CheckVinOK struct {
@@ -1497,52 +1455,6 @@ func (o OptBool) Or(d bool) bool {
 	return d
 }
 
-// NewOptBusinessIdResultScheme returns new OptBusinessIdResultScheme with value set to v.
-func NewOptBusinessIdResultScheme(v BusinessIdResultScheme) OptBusinessIdResultScheme {
-	return OptBusinessIdResultScheme{
-		Value: v,
-		Set:   true,
-	}
-}
-
-// OptBusinessIdResultScheme is optional BusinessIdResultScheme.
-type OptBusinessIdResultScheme struct {
-	Value BusinessIdResultScheme
-	Set   bool
-}
-
-// IsSet returns true if OptBusinessIdResultScheme was set.
-func (o OptBusinessIdResultScheme) IsSet() bool { return o.Set }
-
-// Reset unsets value.
-func (o *OptBusinessIdResultScheme) Reset() {
-	var v BusinessIdResultScheme
-	o.Value = v
-	o.Set = false
-}
-
-// SetTo sets value to v.
-func (o *OptBusinessIdResultScheme) SetTo(v BusinessIdResultScheme) {
-	o.Set = true
-	o.Value = v
-}
-
-// Get returns value and boolean that denotes whether value was set.
-func (o OptBusinessIdResultScheme) Get() (v BusinessIdResultScheme, ok bool) {
-	if !o.Set {
-		return v, false
-	}
-	return o.Value, true
-}
-
-// Or returns value if set, or given parameter if does not.
-func (o OptBusinessIdResultScheme) Or(d BusinessIdResultScheme) BusinessIdResultScheme {
-	if v, ok := o.Get(); ok {
-		return v
-	}
-	return d
-}
-
 // NewOptDate returns new OptDate with value set to v.
 func NewOptDate(v time.Time) OptDate {
 	return OptDate{
@@ -1629,6 +1541,52 @@ func (o OptImeiResultScheme) Get() (v ImeiResultScheme, ok bool) {
 
 // Or returns value if set, or given parameter if does not.
 func (o OptImeiResultScheme) Or(d ImeiResultScheme) ImeiResultScheme {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptInt returns new OptInt with value set to v.
+func NewOptInt(v int) OptInt {
+	return OptInt{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptInt is optional int.
+type OptInt struct {
+	Value int
+	Set   bool
+}
+
+// IsSet returns true if OptInt was set.
+func (o OptInt) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptInt) Reset() {
+	var v int
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptInt) SetTo(v int) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptInt) Get() (v int, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptInt) Or(d int) int {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -1819,52 +1777,6 @@ func (o OptPersonalIdResultGender) Or(d PersonalIdResultGender) PersonalIdResult
 	return d
 }
 
-// NewOptPersonalIdResultScheme returns new OptPersonalIdResultScheme with value set to v.
-func NewOptPersonalIdResultScheme(v PersonalIdResultScheme) OptPersonalIdResultScheme {
-	return OptPersonalIdResultScheme{
-		Value: v,
-		Set:   true,
-	}
-}
-
-// OptPersonalIdResultScheme is optional PersonalIdResultScheme.
-type OptPersonalIdResultScheme struct {
-	Value PersonalIdResultScheme
-	Set   bool
-}
-
-// IsSet returns true if OptPersonalIdResultScheme was set.
-func (o OptPersonalIdResultScheme) IsSet() bool { return o.Set }
-
-// Reset unsets value.
-func (o *OptPersonalIdResultScheme) Reset() {
-	var v PersonalIdResultScheme
-	o.Value = v
-	o.Set = false
-}
-
-// SetTo sets value to v.
-func (o *OptPersonalIdResultScheme) SetTo(v PersonalIdResultScheme) {
-	o.Set = true
-	o.Value = v
-}
-
-// Get returns value and boolean that denotes whether value was set.
-func (o OptPersonalIdResultScheme) Get() (v PersonalIdResultScheme, ok bool) {
-	if !o.Set {
-		return v, false
-	}
-	return o.Value, true
-}
-
-// Or returns value if set, or given parameter if does not.
-func (o OptPersonalIdResultScheme) Or(d PersonalIdResultScheme) PersonalIdResultScheme {
-	if v, ok := o.Get(); ok {
-		return v
-	}
-	return d
-}
-
 // NewOptPlateResultEnergy returns new OptPlateResultEnergy with value set to v.
 func NewOptPlateResultEnergy(v PlateResultEnergy) OptPlateResultEnergy {
 	return OptPlateResultEnergy{
@@ -2024,13 +1936,18 @@ type PersonalIdResult struct {
 	// CN: 18 characters, upper-case X, a valid 15-digit number converted. ES: 9 characters, upper case.
 	Normalized OptString      `json:"normalized"`
 	Problems   []ValueProblem `json:"problems"`
-	// Which kind of number it is; present when valid.
-	Scheme OptPersonalIdResultScheme `json:"scheme"`
-	// CN: six-digit administrative division code as written in the number (GB/T 2260).
+	// Which kind of number it is; present when valid. More are added with countries and documents.
+	Scheme OptString `json:"scheme"`
+	// CN resident ID and residence permit: six-digit administrative division code as written in the number
+	// (GB/T 2260). Foreign permanent resident ID: the province where it was applied for, two digits (four
+	// on the 15-character card).
 	RegionCode OptString `json:"region_code"`
-	// CN only; Spanish numbers do not carry it.
+	// CN foreign permanent resident ID: ISO 3166-1 alpha-3 code.
+	Nationality OptString `json:"nationality"`
+	// CN, except the 15-character permanent resident number, whose year has no century; Spanish numbers do
+	// not carry it.
 	BirthDate OptDate `json:"birth_date"`
-	// CN only.
+	// CN resident ID and residence permit.
 	Gender OptPersonalIdResultGender `json:"gender"`
 	// CN: the value was a 15-digit number.
 	From15Digits OptBool `json:"from_15_digits"`
@@ -2057,13 +1974,18 @@ func (s *PersonalIdResult) GetProblems() []ValueProblem {
 }
 
 // GetScheme returns the value of Scheme.
-func (s *PersonalIdResult) GetScheme() OptPersonalIdResultScheme {
+func (s *PersonalIdResult) GetScheme() OptString {
 	return s.Scheme
 }
 
 // GetRegionCode returns the value of RegionCode.
 func (s *PersonalIdResult) GetRegionCode() OptString {
 	return s.RegionCode
+}
+
+// GetNationality returns the value of Nationality.
+func (s *PersonalIdResult) GetNationality() OptString {
+	return s.Nationality
 }
 
 // GetBirthDate returns the value of BirthDate.
@@ -2102,13 +2024,18 @@ func (s *PersonalIdResult) SetProblems(val []ValueProblem) {
 }
 
 // SetScheme sets the value of Scheme.
-func (s *PersonalIdResult) SetScheme(val OptPersonalIdResultScheme) {
+func (s *PersonalIdResult) SetScheme(val OptString) {
 	s.Scheme = val
 }
 
 // SetRegionCode sets the value of RegionCode.
 func (s *PersonalIdResult) SetRegionCode(val OptString) {
 	s.RegionCode = val
+}
+
+// SetNationality sets the value of Nationality.
+func (s *PersonalIdResult) SetNationality(val OptString) {
+	s.Nationality = val
 }
 
 // SetBirthDate sets the value of BirthDate.
@@ -2126,7 +2053,7 @@ func (s *PersonalIdResult) SetFrom15Digits(val OptBool) {
 	s.From15Digits = val
 }
 
-// CN only.
+// CN resident ID and residence permit.
 type PersonalIdResultGender string
 
 const (
@@ -2162,62 +2089,6 @@ func (s *PersonalIdResultGender) UnmarshalText(data []byte) error {
 		return nil
 	case PersonalIdResultGenderFemale:
 		*s = PersonalIdResultGenderFemale
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
-
-// Which kind of number it is; present when valid.
-type PersonalIdResultScheme string
-
-const (
-	PersonalIdResultSchemeCnResidentID      PersonalIdResultScheme = "cn_resident_id"
-	PersonalIdResultSchemeCnResidencePermit PersonalIdResultScheme = "cn_residence_permit"
-	PersonalIdResultSchemeEsDni             PersonalIdResultScheme = "es_dni"
-	PersonalIdResultSchemeEsNie             PersonalIdResultScheme = "es_nie"
-)
-
-// AllValues returns all PersonalIdResultScheme values.
-func (PersonalIdResultScheme) AllValues() []PersonalIdResultScheme {
-	return []PersonalIdResultScheme{
-		PersonalIdResultSchemeCnResidentID,
-		PersonalIdResultSchemeCnResidencePermit,
-		PersonalIdResultSchemeEsDni,
-		PersonalIdResultSchemeEsNie,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s PersonalIdResultScheme) MarshalText() ([]byte, error) {
-	switch s {
-	case PersonalIdResultSchemeCnResidentID:
-		return []byte(s), nil
-	case PersonalIdResultSchemeCnResidencePermit:
-		return []byte(s), nil
-	case PersonalIdResultSchemeEsDni:
-		return []byte(s), nil
-	case PersonalIdResultSchemeEsNie:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *PersonalIdResultScheme) UnmarshalText(data []byte) error {
-	switch PersonalIdResultScheme(data) {
-	case PersonalIdResultSchemeCnResidentID:
-		*s = PersonalIdResultSchemeCnResidentID
-		return nil
-	case PersonalIdResultSchemeCnResidencePermit:
-		*s = PersonalIdResultSchemeCnResidencePermit
-		return nil
-	case PersonalIdResultSchemeEsDni:
-		*s = PersonalIdResultSchemeEsDni
-		return nil
-	case PersonalIdResultSchemeEsNie:
-		*s = PersonalIdResultSchemeEsNie
 		return nil
 	default:
 		return errors.Errorf("invalid value: %q", data)
@@ -2510,6 +2381,92 @@ func (s *SimpleResult) SetNormalized(val OptString) {
 // SetProblems sets the value of Problems.
 func (s *SimpleResult) SetProblems(val []ValueProblem) {
 	s.Problems = val
+}
+
+// Ref: #/components/schemas/TravelDocumentResult
+type TravelDocumentResult struct {
+	Value string `json:"value"`
+	Valid bool   `json:"valid"`
+	// Upper case, without spaces and hyphens, and without a renewal or issue count.
+	Normalized OptString      `json:"normalized"`
+	Problems   []ValueProblem `json:"problems"`
+	// Which kind of document; more are added with countries.
+	Scheme OptString `json:"scheme"`
+	// Cn_home_return_permit and cn_home_return_permit_foreign: HK or MO, where it was first applied for.
+	Region OptString `json:"region"`
+	// Cn_home_return_permit and cn_taiwan_resident_permit: the two-digit renewal or issue count, when the
+	// value carries it.
+	IssueCount OptInt `json:"issue_count"`
+}
+
+// GetValue returns the value of Value.
+func (s *TravelDocumentResult) GetValue() string {
+	return s.Value
+}
+
+// GetValid returns the value of Valid.
+func (s *TravelDocumentResult) GetValid() bool {
+	return s.Valid
+}
+
+// GetNormalized returns the value of Normalized.
+func (s *TravelDocumentResult) GetNormalized() OptString {
+	return s.Normalized
+}
+
+// GetProblems returns the value of Problems.
+func (s *TravelDocumentResult) GetProblems() []ValueProblem {
+	return s.Problems
+}
+
+// GetScheme returns the value of Scheme.
+func (s *TravelDocumentResult) GetScheme() OptString {
+	return s.Scheme
+}
+
+// GetRegion returns the value of Region.
+func (s *TravelDocumentResult) GetRegion() OptString {
+	return s.Region
+}
+
+// GetIssueCount returns the value of IssueCount.
+func (s *TravelDocumentResult) GetIssueCount() OptInt {
+	return s.IssueCount
+}
+
+// SetValue sets the value of Value.
+func (s *TravelDocumentResult) SetValue(val string) {
+	s.Value = val
+}
+
+// SetValid sets the value of Valid.
+func (s *TravelDocumentResult) SetValid(val bool) {
+	s.Valid = val
+}
+
+// SetNormalized sets the value of Normalized.
+func (s *TravelDocumentResult) SetNormalized(val OptString) {
+	s.Normalized = val
+}
+
+// SetProblems sets the value of Problems.
+func (s *TravelDocumentResult) SetProblems(val []ValueProblem) {
+	s.Problems = val
+}
+
+// SetScheme sets the value of Scheme.
+func (s *TravelDocumentResult) SetScheme(val OptString) {
+	s.Scheme = val
+}
+
+// SetRegion sets the value of Region.
+func (s *TravelDocumentResult) SetRegion(val OptString) {
+	s.Region = val
+}
+
+// SetIssueCount sets the value of IssueCount.
+func (s *TravelDocumentResult) SetIssueCount(val OptInt) {
+	s.IssueCount = val
 }
 
 type ValueProblem string

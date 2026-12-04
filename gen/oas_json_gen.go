@@ -481,50 +481,6 @@ func (s *BusinessIdResult) UnmarshalJSON(data []byte) error {
 	return s.Decode(d)
 }
 
-// Encode encodes BusinessIdResultScheme as json.
-func (s BusinessIdResultScheme) Encode(e *jx.Encoder) {
-	e.Str(string(s))
-}
-
-// Decode decodes BusinessIdResultScheme from json.
-func (s *BusinessIdResultScheme) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode BusinessIdResultScheme to nil")
-	}
-	v, err := d.StrBytes()
-	if err != nil {
-		return err
-	}
-	// Try to use constant string.
-	switch BusinessIdResultScheme(v) {
-	case BusinessIdResultSchemeCnUscc:
-		*s = BusinessIdResultSchemeCnUscc
-	case BusinessIdResultSchemeCnOrgCode:
-		*s = BusinessIdResultSchemeCnOrgCode
-	case BusinessIdResultSchemeEsNifEntity:
-		*s = BusinessIdResultSchemeEsNifEntity
-	case BusinessIdResultSchemeEsNifPerson:
-		*s = BusinessIdResultSchemeEsNifPerson
-	default:
-		*s = BusinessIdResultScheme(v)
-	}
-
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s BusinessIdResultScheme) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *BusinessIdResultScheme) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
 // Encode implements json.Marshaler.
 func (s *CheckBankCardOK) Encode(e *jx.Encoder) {
 	e.ObjStart()
@@ -1795,6 +1751,112 @@ func (s *CheckRequest) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *CheckRequest) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *CheckTravelDocumentOK) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *CheckTravelDocumentOK) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("results")
+		e.ArrStart()
+		for _, elem := range s.Results {
+			elem.Encode(e)
+		}
+		e.ArrEnd()
+	}
+}
+
+var jsonFieldsNameOfCheckTravelDocumentOK = [1]string{
+	0: "results",
+}
+
+// Decode decodes CheckTravelDocumentOK from json.
+func (s *CheckTravelDocumentOK) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode CheckTravelDocumentOK to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "results":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				s.Results = make([]TravelDocumentResult, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem TravelDocumentResult
+					if err := elem.Decode(d); err != nil {
+						return err
+					}
+					s.Results = append(s.Results, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"results\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode CheckTravelDocumentOK")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfCheckTravelDocumentOK) {
+					name = jsonFieldsNameOfCheckTravelDocumentOK[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *CheckTravelDocumentOK) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *CheckTravelDocumentOK) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -4210,46 +4272,6 @@ func (s *OptBool) UnmarshalJSON(data []byte) error {
 	return s.Decode(d)
 }
 
-// Encode encodes BusinessIdResultScheme as json.
-func (o OptBusinessIdResultScheme) Encode(e *jx.Encoder) {
-	if !o.Set {
-		return
-	}
-	e.Str(string(o.Value))
-}
-
-// Decode decodes BusinessIdResultScheme from json.
-func (o *OptBusinessIdResultScheme) Decode(d *jx.Decoder) error {
-	if o == nil {
-		return errors.New("invalid: unable to decode OptBusinessIdResultScheme to nil")
-	}
-	o.Set = true
-	if err := o.Value.Decode(d); err != nil {
-		return err
-	}
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s OptBusinessIdResultScheme) MarshalJSON() ([]byte, error) {
-	if !s.Set {
-		return []byte("null"), nil
-	}
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *OptBusinessIdResultScheme) UnmarshalJSON(data []byte) error {
-	if string(data) == "null" {
-		*s = OptBusinessIdResultScheme{}
-		return nil
-	}
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
 // Encode encodes time.Time as json.
 func (o OptDate) Encode(e *jx.Encoder, format func(*jx.Encoder, time.Time)) {
 	if !o.Set {
@@ -4326,6 +4348,48 @@ func (s OptImeiResultScheme) MarshalJSON() ([]byte, error) {
 func (s *OptImeiResultScheme) UnmarshalJSON(data []byte) error {
 	if string(data) == "null" {
 		*s = OptImeiResultScheme{}
+		return nil
+	}
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes int as json.
+func (o OptInt) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	e.Int(int(o.Value))
+}
+
+// Decode decodes int from json.
+func (o *OptInt) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptInt to nil")
+	}
+	o.Set = true
+	v, err := d.Int()
+	if err != nil {
+		return err
+	}
+	o.Value = int(v)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptInt) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptInt) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptInt{}
 		return nil
 	}
 	d := jx.DecodeBytes(data)
@@ -4486,46 +4550,6 @@ func (s OptPersonalIdResultGender) MarshalJSON() ([]byte, error) {
 func (s *OptPersonalIdResultGender) UnmarshalJSON(data []byte) error {
 	if string(data) == "null" {
 		*s = OptPersonalIdResultGender{}
-		return nil
-	}
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode encodes PersonalIdResultScheme as json.
-func (o OptPersonalIdResultScheme) Encode(e *jx.Encoder) {
-	if !o.Set {
-		return
-	}
-	e.Str(string(o.Value))
-}
-
-// Decode decodes PersonalIdResultScheme from json.
-func (o *OptPersonalIdResultScheme) Decode(d *jx.Decoder) error {
-	if o == nil {
-		return errors.New("invalid: unable to decode OptPersonalIdResultScheme to nil")
-	}
-	o.Set = true
-	if err := o.Value.Decode(d); err != nil {
-		return err
-	}
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s OptPersonalIdResultScheme) MarshalJSON() ([]byte, error) {
-	if !s.Set {
-		return []byte("null"), nil
-	}
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *OptPersonalIdResultScheme) UnmarshalJSON(data []byte) error {
-	if string(data) == "null" {
-		*s = OptPersonalIdResultScheme{}
 		return nil
 	}
 	d := jx.DecodeBytes(data)
@@ -4804,6 +4828,12 @@ func (s *PersonalIdResult) encodeFields(e *jx.Encoder) {
 		}
 	}
 	{
+		if s.Nationality.Set {
+			e.FieldStart("nationality")
+			s.Nationality.Encode(e)
+		}
+	}
+	{
 		if s.BirthDate.Set {
 			e.FieldStart("birth_date")
 			s.BirthDate.Encode(e, json.EncodeDate)
@@ -4823,16 +4853,17 @@ func (s *PersonalIdResult) encodeFields(e *jx.Encoder) {
 	}
 }
 
-var jsonFieldsNameOfPersonalIdResult = [9]string{
+var jsonFieldsNameOfPersonalIdResult = [10]string{
 	0: "value",
 	1: "valid",
 	2: "normalized",
 	3: "problems",
 	4: "scheme",
 	5: "region_code",
-	6: "birth_date",
-	7: "gender",
-	8: "from_15_digits",
+	6: "nationality",
+	7: "birth_date",
+	8: "gender",
+	9: "from_15_digits",
 }
 
 // Decode decodes PersonalIdResult from json.
@@ -4915,6 +4946,16 @@ func (s *PersonalIdResult) Decode(d *jx.Decoder) error {
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"region_code\"")
+			}
+		case "nationality":
+			if err := func() error {
+				s.Nationality.Reset()
+				if err := s.Nationality.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"nationality\"")
 			}
 		case "birth_date":
 			if err := func() error {
@@ -5039,50 +5080,6 @@ func (s PersonalIdResultGender) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *PersonalIdResultGender) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode encodes PersonalIdResultScheme as json.
-func (s PersonalIdResultScheme) Encode(e *jx.Encoder) {
-	e.Str(string(s))
-}
-
-// Decode decodes PersonalIdResultScheme from json.
-func (s *PersonalIdResultScheme) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode PersonalIdResultScheme to nil")
-	}
-	v, err := d.StrBytes()
-	if err != nil {
-		return err
-	}
-	// Try to use constant string.
-	switch PersonalIdResultScheme(v) {
-	case PersonalIdResultSchemeCnResidentID:
-		*s = PersonalIdResultSchemeCnResidentID
-	case PersonalIdResultSchemeCnResidencePermit:
-		*s = PersonalIdResultSchemeCnResidencePermit
-	case PersonalIdResultSchemeEsDni:
-		*s = PersonalIdResultSchemeEsDni
-	case PersonalIdResultSchemeEsNie:
-		*s = PersonalIdResultSchemeEsNie
-	default:
-		*s = PersonalIdResultScheme(v)
-	}
-
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s PersonalIdResultScheme) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *PersonalIdResultScheme) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -5687,6 +5684,214 @@ func (s *SimpleResult) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *SimpleResult) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *TravelDocumentResult) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *TravelDocumentResult) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("value")
+		e.Str(s.Value)
+	}
+	{
+		e.FieldStart("valid")
+		e.Bool(s.Valid)
+	}
+	{
+		if s.Normalized.Set {
+			e.FieldStart("normalized")
+			s.Normalized.Encode(e)
+		}
+	}
+	{
+		e.FieldStart("problems")
+		e.ArrStart()
+		for _, elem := range s.Problems {
+			elem.Encode(e)
+		}
+		e.ArrEnd()
+	}
+	{
+		if s.Scheme.Set {
+			e.FieldStart("scheme")
+			s.Scheme.Encode(e)
+		}
+	}
+	{
+		if s.Region.Set {
+			e.FieldStart("region")
+			s.Region.Encode(e)
+		}
+	}
+	{
+		if s.IssueCount.Set {
+			e.FieldStart("issue_count")
+			s.IssueCount.Encode(e)
+		}
+	}
+}
+
+var jsonFieldsNameOfTravelDocumentResult = [7]string{
+	0: "value",
+	1: "valid",
+	2: "normalized",
+	3: "problems",
+	4: "scheme",
+	5: "region",
+	6: "issue_count",
+}
+
+// Decode decodes TravelDocumentResult from json.
+func (s *TravelDocumentResult) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode TravelDocumentResult to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "value":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Value = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"value\"")
+			}
+		case "valid":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Bool()
+				s.Valid = bool(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"valid\"")
+			}
+		case "normalized":
+			if err := func() error {
+				s.Normalized.Reset()
+				if err := s.Normalized.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"normalized\"")
+			}
+		case "problems":
+			requiredBitSet[0] |= 1 << 3
+			if err := func() error {
+				s.Problems = make([]ValueProblem, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem ValueProblem
+					if err := elem.Decode(d); err != nil {
+						return err
+					}
+					s.Problems = append(s.Problems, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"problems\"")
+			}
+		case "scheme":
+			if err := func() error {
+				s.Scheme.Reset()
+				if err := s.Scheme.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"scheme\"")
+			}
+		case "region":
+			if err := func() error {
+				s.Region.Reset()
+				if err := s.Region.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"region\"")
+			}
+		case "issue_count":
+			if err := func() error {
+				s.IssueCount.Reset()
+				if err := s.IssueCount.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"issue_count\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode TravelDocumentResult")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00001011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfTravelDocumentResult) {
+					name = jsonFieldsNameOfTravelDocumentResult[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *TravelDocumentResult) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *TravelDocumentResult) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }

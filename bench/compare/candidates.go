@@ -79,6 +79,11 @@ func permit(c map[string]any) bool {
 	return country("CN")(c) && len(v) >= 2 && (v[:2] == "81" || v[:2] == "82" || v[:2] == "83")
 }
 
+func permanent(c map[string]any) bool {
+	v := upper(c["value"].(string))
+	return country("CN")(c) && (len(v) == 18 && v[0] == '9' || len(v) == 15 && v[0] >= 'A' && v[0] <= 'Z')
+}
+
 func both(a, b func(map[string]any) bool) func(map[string]any) bool {
 	return func(c map[string]any) bool { return a(c) && b(c) }
 }
@@ -94,7 +99,7 @@ func long(n int) func(map[string]any) bool {
 const cn, es = gen.CountryCheckRequestCountryCN, gen.CountryCheckRequestCountryES
 
 var Parts = []Part{
-	{"中国居民身份证", "personal-id.json", both(country("CN"), not(permit)), upper, []Candidate{
+	{"中国居民身份证", "personal-id.json", both(country("CN"), both(not(permit), not(permanent))), upper, []Candidate{
 		{Own, func(v string) bool { return ops.PersonalID(cn, v, today).Valid }, "own"},
 		// issue9/webfilter v0.9.0 IsValid writes into its argument, so it gets its own copy.
 		{"issue9/webfilter gb11643", func(v string) bool { return webgb11643.IsValid([]byte(v)) }, "webfilter-gb11643"},
@@ -104,6 +109,13 @@ var Parts = []Part{
 	{"中国港澳台居民居住证", "personal-id.json", permit, upper, []Candidate{
 		{Own, func(v string) bool { return ops.PersonalID(cn, v, today).Valid }, "own"},
 	}},
+	{"中国外国人永久居留身份证", "personal-id.json", permanent, upper, []Candidate{
+		{Own, func(v string) bool { return ops.PersonalID(cn, v, today).Valid }, "own"},
+		{"issue9/webfilter gb11643", func(v string) bool { return webgb11643.IsValid([]byte(v)) }, "webfilter-gb11643"},
+		{"guanguans/id-validator", func(v string) bool { return idvalidator.IsValid(v, false) }, "id-validator"},
+		{"sleagon/chinaid", func(v string) bool { return chinaid.IDCard(v).Valid() }, "chinaid"},
+	}},
+
 	{"西班牙 DNI 与 NIE", "personal-id.json", country("ES"), drop(" -."), []Candidate{
 		{Own, func(v string) bool { return ops.PersonalID(es, v, today).Valid }, "own"},
 		{"criptalia/spanish_dni_validator", func(v string) bool { return esnif.IsValidDni(v) || esnif.IsValidNie(v) }, "spanish-dni-validator"},
@@ -178,6 +190,12 @@ var Parts = []Part{
 	}},
 	{"西班牙车牌号", "plate.json", country("ES"), func(v string) string { return v }, []Candidate{
 		{Own, func(v string) bool { return ops.Plate(es, v).Valid }, "own"},
+	}},
+	{"中国证件号码", "travel-document.json", country("CN"), drop(" -"), []Candidate{
+		{Own, func(v string) bool { return ops.TravelDocument(cn, v).Valid }, "own"},
+	}},
+	{"西班牙护照号码", "travel-document.json", country("ES"), drop(" -"), []Candidate{
+		{Own, func(v string) bool { return ops.TravelDocument(es, v).Valid }, "own"},
 	}},
 	{"机读区（MRZ）", "mrz.json", all, mrzConcat, []Candidate{
 		{Own, func(v string) bool { return ops.Mrz(v, today).Valid }, "own"},

@@ -102,8 +102,12 @@ func (UnimplementedHandler) CheckLei(ctx context.Context, req *CheckRequest) (r 
 //
 // CN: resident ID number (GB 11643; 18 characters, a 15-digit number is converted), and residence
 // permits for Hong Kong, Macao and Taiwan residents (the same structure with region codes 810000,
-// 820000, 830000). ES: DNI (8 digits and a check letter) and NIE (X, Y or Z, 7 digits and a check
-// letter).
+// 820000, 830000), and foreign permanent resident ID cards: the 18-digit number since December 2023
+// (9, the province where it was applied for, the ISO 3166-1 numeric nationality code, the birth date,
+// a sequence number and the GB 11643 check character) and the earlier 15-character number (ISO 3166-1
+// alpha-3 nationality, a four-digit area code, the birth date as YYMMDD, a sequence digit and a check
+// digit; its algorithm is not published, so it is not checked). ES: DNI (8 digits and a check letter)
+// and NIE (X, Y or Z, 7 digits and a check letter).
 //
 // POST /personal-id/check
 func (UnimplementedHandler) CheckPersonalId(ctx context.Context, req *CountryCheckRequest) (r *CheckPersonalIdOK, _ error) {
@@ -123,6 +127,24 @@ func (UnimplementedHandler) CheckPersonalId(ctx context.Context, req *CountryChe
 //
 // POST /plate/check
 func (UnimplementedHandler) CheckPlate(ctx context.Context, req *CountryCheckRequest) (r *CheckPlateOK, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// CheckTravelDocument implements checkTravelDocument operation.
+//
+// Only the format of the number; whether it was issued is not checked. CN (National Immigration
+// Administration, 出入境证件简明手册): ordinary passports (E and 8 digits; from April 2017 E,
+// a letter other than I or O and 7 digits; the earlier G and 8 digits), permits for travelling to and
+// from Hong Kong and Macao (C and 8 digits; from December 2018 C, a letter other than I or O and 7
+// digits) and Taiwan (L and 8 digits; the booklet T and 8 digits), mainland travel permits for Hong
+// Kong and Macao residents (H or M and 8 digits, the lifelong number, optionally followed by the
+// two-digit renewal count; HA or MA and 7 digits for non-Chinese permanent residents) and for Taiwan
+// residents (8 digits, optionally followed by the two-digit issue count). Service and diplomatic
+// passports are not covered. ES (PRADO ESP-AO-04001): passports issued since June 2009, three letters
+// and six digits. Spaces and hyphens are ignored.
+//
+// POST /travel-document/check
+func (UnimplementedHandler) CheckTravelDocument(ctx context.Context, req *CountryCheckRequest) (r *CheckTravelDocumentOK, _ error) {
 	return r, ht.ErrNotImplemented
 }
 

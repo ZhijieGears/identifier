@@ -89,8 +89,12 @@ type Invoker interface {
 	//
 	// CN: resident ID number (GB 11643; 18 characters, a 15-digit number is converted), and residence
 	// permits for Hong Kong, Macao and Taiwan residents (the same structure with region codes 810000,
-	// 820000, 830000). ES: DNI (8 digits and a check letter) and NIE (X, Y or Z, 7 digits and a check
-	// letter).
+	// 820000, 830000), and foreign permanent resident ID cards: the 18-digit number since December 2023
+	// (9, the province where it was applied for, the ISO 3166-1 numeric nationality code, the birth date,
+	// a sequence number and the GB 11643 check character) and the earlier 15-character number (ISO 3166-1
+	// alpha-3 nationality, a four-digit area code, the birth date as YYMMDD, a sequence digit and a check
+	// digit; its algorithm is not published, so it is not checked). ES: DNI (8 digits and a check letter)
+	// and NIE (X, Y or Z, 7 digits and a check letter).
 	//
 	// POST /personal-id/check
 	CheckPersonalId(ctx context.Context, request *CountryCheckRequest) (*CheckPersonalIdOK, error)
@@ -107,6 +111,21 @@ type Invoker interface {
 	//
 	// POST /plate/check
 	CheckPlate(ctx context.Context, request *CountryCheckRequest) (*CheckPlateOK, error)
+	// CheckTravelDocument invokes checkTravelDocument operation.
+	//
+	// Only the format of the number; whether it was issued is not checked. CN (National Immigration
+	// Administration, 出入境证件简明手册): ordinary passports (E and 8 digits; from April 2017 E,
+	// a letter other than I or O and 7 digits; the earlier G and 8 digits), permits for travelling to and
+	// from Hong Kong and Macao (C and 8 digits; from December 2018 C, a letter other than I or O and 7
+	// digits) and Taiwan (L and 8 digits; the booklet T and 8 digits), mainland travel permits for Hong
+	// Kong and Macao residents (H or M and 8 digits, the lifelong number, optionally followed by the
+	// two-digit renewal count; HA or MA and 7 digits for non-Chinese permanent residents) and for Taiwan
+	// residents (8 digits, optionally followed by the two-digit issue count). Service and diplomatic
+	// passports are not covered. ES (PRADO ESP-AO-04001): passports issued since June 2009, three letters
+	// and six digits. Spaces and hyphens are ignored.
+	//
+	// POST /travel-document/check
+	CheckTravelDocument(ctx context.Context, request *CountryCheckRequest) (*CheckTravelDocumentOK, error)
 	// CheckVin invokes checkVin operation.
 	//
 	// Vehicle identification number (ISO 3779; check digit as in GB 16735 and FMVSS 565).
@@ -926,8 +945,12 @@ func (c *Client) sendCheckLei(ctx context.Context, request *CheckRequest) (res *
 //
 // CN: resident ID number (GB 11643; 18 characters, a 15-digit number is converted), and residence
 // permits for Hong Kong, Macao and Taiwan residents (the same structure with region codes 810000,
-// 820000, 830000). ES: DNI (8 digits and a check letter) and NIE (X, Y or Z, 7 digits and a check
-// letter).
+// 820000, 830000), and foreign permanent resident ID cards: the 18-digit number since December 2023
+// (9, the province where it was applied for, the ISO 3166-1 numeric nationality code, the birth date,
+// a sequence number and the GB 11643 check character) and the earlier 15-character number (ISO 3166-1
+// alpha-3 nationality, a four-digit area code, the birth date as YYMMDD, a sequence digit and a check
+// digit; its algorithm is not published, so it is not checked). ES: DNI (8 digits and a check letter)
+// and NIE (X, Y or Z, 7 digits and a check letter).
 //
 // POST /personal-id/check
 func (c *Client) CheckPersonalId(ctx context.Context, request *CountryCheckRequest) (*CheckPersonalIdOK, error) {
@@ -1091,6 +1114,98 @@ func (c *Client) sendCheckPlate(ctx context.Context, request *CountryCheckReques
 
 	stage = "DecodeResponse"
 	result, err := decodeCheckPlateResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// CheckTravelDocument invokes checkTravelDocument operation.
+//
+// Only the format of the number; whether it was issued is not checked. CN (National Immigration
+// Administration, 出入境证件简明手册): ordinary passports (E and 8 digits; from April 2017 E,
+// a letter other than I or O and 7 digits; the earlier G and 8 digits), permits for travelling to and
+// from Hong Kong and Macao (C and 8 digits; from December 2018 C, a letter other than I or O and 7
+// digits) and Taiwan (L and 8 digits; the booklet T and 8 digits), mainland travel permits for Hong
+// Kong and Macao residents (H or M and 8 digits, the lifelong number, optionally followed by the
+// two-digit renewal count; HA or MA and 7 digits for non-Chinese permanent residents) and for Taiwan
+// residents (8 digits, optionally followed by the two-digit issue count). Service and diplomatic
+// passports are not covered. ES (PRADO ESP-AO-04001): passports issued since June 2009, three letters
+// and six digits. Spaces and hyphens are ignored.
+//
+// POST /travel-document/check
+func (c *Client) CheckTravelDocument(ctx context.Context, request *CountryCheckRequest) (*CheckTravelDocumentOK, error) {
+	res, err := c.sendCheckTravelDocument(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendCheckTravelDocument(ctx context.Context, request *CountryCheckRequest) (res *CheckTravelDocumentOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("checkTravelDocument"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/travel-document/check"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, CheckTravelDocumentOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/travel-document/check"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeCheckTravelDocumentRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeCheckTravelDocumentResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}

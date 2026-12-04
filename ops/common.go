@@ -84,3 +84,6 @@ type problems []gen.ValueProblem
 func (p *problems) add(v gen.ValueProblem) { *p = append(*p, v) }
 
 func digit(c byte) bool { return c >= '0' && c <= '9' }
+
+func isLetter(c byte) bool { return c|0x20 >= 'a' && c|0x20 <= 'z' }
+func isDigit(c byte) bool  { return c >= '0' && c <= '9' }

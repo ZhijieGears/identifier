@@ -80,9 +80,9 @@ func refCnResidentID(value string, today time.Time) gen.PersonalIdResult {
 	r.From15Digits = gen.NewOptBool(from15)
 	switch full[:2] {
 	case "81", "82", "83":
-		r.Scheme = gen.NewOptPersonalIdResultScheme(gen.PersonalIdResultSchemeCnResidencePermit)
+		r.Scheme = gen.NewOptString(PersonalCnResidencePermit)
 	default:
-		r.Scheme = gen.NewOptPersonalIdResultScheme(gen.PersonalIdResultSchemeCnResidentID)
+		r.Scheme = gen.NewOptString(PersonalCnResidentID)
 	}
 	return r
 }

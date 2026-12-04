@@ -1,6 +1,6 @@
 {
  "operation": "checkPersonalId",
- "note": "CN: resident ID numbers (GB 11643) and residence permits (81, 82, 83). ES: DNI and NIE; validity of every ES case agrees with python-stdnum 2.2 (dni, nie). K, L and M numbers are tax numbers, not identity documents.",
+ "note": "CN: resident ID numbers (GB 11643), residence permits (81, 82, 83) and foreign permanent resident ID numbers: 932682198501010017 and KAZ110090123105 are the examples of the National Immigration Administration notice of 2023-10-13 (https://www.nia.gov.cn/20231013/2.pdf); the 15-character number's check digit is not checked because its algorithm is not published. ES: DNI and NIE; validity of every ES case agrees with python-stdnum 2.2 (dni, nie). K, L and M numbers are tax numbers, not identity documents.",
  "cases": [
   {
    "value": "11010519491231002X",
@@ -145,7 +145,7 @@
    }
   },
   {
-   "value": "990105194912310023",
+   "value": "000105194912310024",
    "valid": false,
    "problems": [
     "region_code"
@@ -196,6 +196,135 @@
   },
   {
    "value": "1101051949123100X2",
+   "valid": false,
+   "problems": [
+    "charset"
+   ],
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "932682198501010017",
+   "valid": true,
+   "problems": [],
+   "normalized": "932682198501010017",
+   "scheme": "cn_foreign_permanent_resident",
+   "region_code": "32",
+   "nationality": "SAU",
+   "birth_date": "1985-01-01",
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "932682198501010018",
+   "valid": false,
+   "problems": [
+    "checksum"
+   ],
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "971682198501010013",
+   "valid": false,
+   "problems": [
+    "region_code"
+   ],
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "932999198501010010",
+   "valid": false,
+   "problems": [
+    "country"
+   ],
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "932682198502300016",
+   "valid": false,
+   "problems": [
+    "birth_date"
+   ],
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "KAZ110090123105",
+   "valid": true,
+   "problems": [],
+   "normalized": "KAZ110090123105",
+   "scheme": "cn_foreign_permanent_resident_15",
+   "region_code": "1100",
+   "nationality": "KAZ",
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": " kaz110090123105",
+   "valid": true,
+   "problems": [],
+   "normalized": "KAZ110090123105",
+   "scheme": "cn_foreign_permanent_resident_15",
+   "region_code": "1100",
+   "nationality": "KAZ",
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "KAZ110000022915",
+   "valid": true,
+   "problems": [],
+   "normalized": "KAZ110000022915",
+   "scheme": "cn_foreign_permanent_resident_15",
+   "region_code": "1100",
+   "nationality": "KAZ",
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "KAZ110090022915",
+   "valid": false,
+   "problems": [
+    "birth_date"
+   ],
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "QQQ110090123105",
+   "valid": false,
+   "problems": [
+    "country"
+   ],
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "KAZ810090123105",
+   "valid": false,
+   "problems": [
+    "region_code"
+   ],
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "KA1110090123105",
    "valid": false,
    "problems": [
     "charset"

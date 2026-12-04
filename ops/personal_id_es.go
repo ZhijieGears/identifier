@@ -60,9 +60,9 @@ func EsPersonalID(value string) gen.PersonalIdResult {
 	r.Valid = true
 	r.Normalized = gen.NewOptString(v)
 	if scheme == "dni" {
-		r.Scheme = gen.NewOptPersonalIdResultScheme(gen.PersonalIdResultSchemeEsDni)
+		r.Scheme = gen.NewOptString(PersonalEsDni)
 	} else {
-		r.Scheme = gen.NewOptPersonalIdResultScheme(gen.PersonalIdResultSchemeEsNie)
+		r.Scheme = gen.NewOptString(PersonalEsNie)
 	}
 	return r
 }

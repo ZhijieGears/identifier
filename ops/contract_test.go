@@ -41,7 +41,14 @@ func TestProblemsMatchContract(t *testing.T) {
 }
 
 func TestSchemesMatchContract(t *testing.T) {
-	if want := extensibleEnum(t, "PlateResult"); !slices.Equal(PlateSchemes, want) {
-		t.Errorf("PlateSchemes = %v, contract lists %v", PlateSchemes, want)
+	for schema, got := range map[string][]string{
+		"PersonalIdResult":     PersonalSchemes,
+		"BusinessIdResult":     BusinessSchemes,
+		"PlateResult":          PlateSchemes,
+		"TravelDocumentResult": TravelSchemes,
+	} {
+		if want := extensibleEnum(t, schema); !slices.Equal(got, want) {
+			t.Errorf("%s schemes = %v, contract lists %v", schema, got, want)
+		}
 	}
 }

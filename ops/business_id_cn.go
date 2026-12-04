@@ -65,7 +65,7 @@ func Uscc(value string) gen.BusinessIdResult {
 	}
 	r.Valid = true
 	r.Normalized = gen.NewOptString(v)
-	r.Scheme = gen.NewOptBusinessIdResultScheme(gen.BusinessIdResultSchemeCnUscc)
+	r.Scheme = gen.NewOptString(BusinessCnUscc)
 	r.RegistrationAuthority = gen.NewOptString(v[0:1])
 	r.EntityType = gen.NewOptString(v[1:2])
 	r.RegionCode = gen.NewOptString(v[2:8])
@@ -97,6 +97,6 @@ func OrgCode(value string) gen.BusinessIdResult {
 	}
 	r.Valid = true
 	r.Normalized = gen.NewOptString(v)
-	r.Scheme = gen.NewOptBusinessIdResultScheme(gen.BusinessIdResultSchemeCnOrgCode)
+	r.Scheme = gen.NewOptString(BusinessCnOrgCode)
 	return r
 }

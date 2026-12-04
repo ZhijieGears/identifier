@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: identifier
-  version: 2.1.1
+  version: 3.0.0
   description: |
     Validates and parses identifiers and codes. Every operation takes a batch of
     values and returns one result per value, in the same order. A value that is
@@ -16,7 +16,11 @@ paths:
       summary: Personal identity numbers, by country
       description: |
         CN: resident ID number (GB 11643; 18 characters, a 15-digit number is converted), and residence permits for
-        Hong Kong, Macao and Taiwan residents (the same structure with region codes 810000, 820000, 830000).
+        Hong Kong, Macao and Taiwan residents (the same structure with region codes 810000, 820000, 830000), and
+        foreign permanent resident ID cards: the 18-digit number since December 2023 (9, the province where it was
+        applied for, the ISO 3166-1 numeric nationality code, the birth date, a sequence number and the GB 11643 check
+        character) and the earlier 15-character number (ISO 3166-1 alpha-3 nationality, a four-digit area code, the
+        birth date as YYMMDD, a sequence digit and a check digit; its algorithm is not published, so it is not checked).
         ES: DNI (8 digits and a check letter) and NIE (X, Y or Z, 7 digits and a check letter).
       requestBody:
         required: true
@@ -297,6 +301,39 @@ paths:
                     type: array
                     items: {$ref: '#/components/schemas/PlateResult'}
         default: {$ref: '#/components/responses/Problem'}
+  /travel-document/check:
+    post:
+      operationId: checkTravelDocument
+      summary: Passport and travel permit numbers, by issuing country
+      description: |
+        Only the format of the number; whether it was issued is not checked.
+        CN (National Immigration Administration, 出入境证件简明手册): ordinary passports (E and 8 digits; from April 2017 E,
+        a letter other than I or O and 7 digits; the earlier G and 8 digits), permits for travelling to and from Hong Kong
+        and Macao (C and 8 digits; from December 2018 C, a letter other than I or O and 7 digits) and Taiwan (L and 8
+        digits; the booklet T and 8 digits), mainland travel permits for Hong Kong and Macao residents (H or M and 8
+        digits, the lifelong number, optionally followed by the two-digit renewal count; HA or MA and 7 digits for
+        non-Chinese permanent residents) and for Taiwan residents (8 digits, optionally followed by the two-digit issue
+        count). Service and diplomatic passports are not covered.
+        ES (PRADO ESP-AO-04001): passports issued since June 2009, three letters and six digits.
+        Spaces and hyphens are ignored.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/CountryCheckRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/TravelDocumentResult'}
+        default: {$ref: '#/components/responses/Problem'}
   /vin/check:
     post:
       operationId: checkVin
@@ -426,14 +463,20 @@ components:
           items: {$ref: '#/components/schemas/ValueProblem'}
         scheme:
           type: string
-          enum: [cn_resident_id, cn_residence_permit, es_dni, es_nie]
-          description: Which kind of number it is; present when valid
-        region_code: {type: string, description: "CN: six-digit administrative division code as written in the number (GB/T 2260)"}
-        birth_date: {type: string, format: date, description: "CN only; Spanish numbers do not carry it"}
+          x-extensible-enum: [cn_resident_id, cn_residence_permit, cn_foreign_permanent_resident,
+            cn_foreign_permanent_resident_15, es_dni, es_nie]
+          description: Which kind of number it is; present when valid. More are added with countries and documents
+        region_code:
+          type: string
+          description: |
+            CN resident ID and residence permit: six-digit administrative division code as written in the number (GB/T 2260).
+            Foreign permanent resident ID: the province where it was applied for, two digits (four on the 15-character card)
+        nationality: {type: string, description: "CN foreign permanent resident ID: ISO 3166-1 alpha-3 code"}
+        birth_date: {type: string, format: date, description: "CN, except the 15-character permanent resident number, whose year has no century; Spanish numbers do not carry it"}
         gender:
           type: string
           enum: [male, female]
-          description: "CN only"
+          description: "CN resident ID and residence permit"
         from_15_digits: {type: boolean, description: "CN: the value was a 15-digit number"}
     BusinessIdResult:
       type: object
@@ -447,8 +490,8 @@ components:
           items: {$ref: '#/components/schemas/ValueProblem'}
         scheme:
           type: string
-          enum: [cn_uscc, cn_org_code, es_nif_entity, es_nif_person]
-          description: Which kind of number it is; present when valid
+          x-extensible-enum: [cn_uscc, cn_org_code, es_nif_entity, es_nif_person]
+          description: Which kind of number it is; present when valid. More are added with countries
         registration_authority: {type: string, description: "cn_uscc: first character, the registration management department code"}
         entity_type: {type: string, description: "cn_uscc: second character, the entity category code. es_nif_entity: first letter, the legal form (A public limited company, B limited company, ...)"}
         region_code: {type: string, description: "cn_uscc: characters 3 to 8, the administrative division code"}
@@ -618,6 +661,23 @@ components:
           type: string
           enum: [electric, non_electric]
           description: "CN new energy plates: pure electric or not"
+    TravelDocumentResult:
+      type: object
+      required: [value, valid, problems]
+      properties:
+        value: {type: string}
+        valid: {type: boolean}
+        normalized: {type: string, description: "Upper case, without spaces and hyphens, and without a renewal or issue count"}
+        problems:
+          type: array
+          items: {$ref: '#/components/schemas/ValueProblem'}
+        scheme:
+          type: string
+          x-extensible-enum: [cn_passport, cn_passport_g, cn_hk_macao_permit, cn_taiwan_permit, cn_taiwan_permit_t,
+            cn_home_return_permit, cn_home_return_permit_foreign, cn_taiwan_resident_permit, es_passport]
+          description: Which kind of document; more are added with countries
+        region: {type: string, description: "cn_home_return_permit and cn_home_return_permit_foreign: HK or MO, where it was first applied for"}
+        issue_count: {type: integer, description: "cn_home_return_permit and cn_taiwan_resident_permit: the two-digit renewal or issue count, when the value carries it"}
     VinResult:
       type: object
       required: [value, valid, problems]

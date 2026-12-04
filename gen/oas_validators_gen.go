@@ -49,43 +49,10 @@ func (s *BusinessIdResult) Validate() error {
 			Error: err,
 		})
 	}
-	if err := func() error {
-		if value, ok := s.Scheme.Get(); ok {
-			if err := func() error {
-				if err := value.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return err
-			}
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "scheme",
-			Error: err,
-		})
-	}
 	if len(failures) > 0 {
 		return &validate.Error{Fields: failures}
 	}
 	return nil
-}
-
-func (s BusinessIdResultScheme) Validate() error {
-	switch s {
-	case "cn_uscc":
-		return nil
-	case "cn_org_code":
-		return nil
-	case "es_nif_entity":
-		return nil
-	case "es_nif_person":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
 }
 
 func (s *CheckBankCardOK) Validate() error {
@@ -579,6 +546,46 @@ func (s *CheckRequest) Validate() error {
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
 			Name:  "values",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s *CheckTravelDocumentOK) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if s.Results == nil {
+			return errors.New("nil is invalid value")
+		}
+		var failures []validate.FieldError
+		for i, elem := range s.Results {
+			if err := func() error {
+				if err := elem.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				failures = append(failures, validate.FieldError{
+					Name:  fmt.Sprintf("[%d]", i),
+					Error: err,
+				})
+			}
+		}
+		if len(failures) > 0 {
+			return &validate.Error{Fields: failures}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "results",
 			Error: err,
 		})
 	}
@@ -1124,24 +1131,6 @@ func (s *PersonalIdResult) Validate() error {
 		})
 	}
 	if err := func() error {
-		if value, ok := s.Scheme.Get(); ok {
-			if err := func() error {
-				if err := value.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return err
-			}
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "scheme",
-			Error: err,
-		})
-	}
-	if err := func() error {
 		if value, ok := s.Gender.Get(); ok {
 			if err := func() error {
 				if err := value.Validate(); err != nil {
@@ -1170,21 +1159,6 @@ func (s PersonalIdResultGender) Validate() error {
 	case "male":
 		return nil
 	case "female":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
-}
-
-func (s PersonalIdResultScheme) Validate() error {
-	switch s {
-	case "cn_resident_id":
-		return nil
-	case "cn_residence_permit":
-		return nil
-	case "es_dni":
-		return nil
-	case "es_nie":
 		return nil
 	default:
 		return errors.Errorf("invalid value: %v", s)
@@ -1244,6 +1218,29 @@ func (s PlateResultEnergy) Validate() error {
 }
 
 func (s *SimpleResult) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if s.Problems == nil {
+			return errors.New("nil is invalid value")
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "problems",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s *TravelDocumentResult) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
 	}

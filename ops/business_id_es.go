@@ -49,10 +49,10 @@ func EsNif(value string) gen.BusinessIdResult {
 	r.Valid = true
 	r.Normalized = gen.NewOptString(v)
 	if entity {
-		r.Scheme = gen.NewOptBusinessIdResultScheme(gen.BusinessIdResultSchemeEsNifEntity)
+		r.Scheme = gen.NewOptString(BusinessEsNifEntity)
 		r.EntityType = gen.NewOptString(v[:1])
 	} else {
-		r.Scheme = gen.NewOptBusinessIdResultScheme(gen.BusinessIdResultSchemeEsNifPerson)
+		r.Scheme = gen.NewOptString(BusinessEsNifPerson)
 	}
 	return r
 }

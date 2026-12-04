@@ -16,6 +16,7 @@ operations:
   checkWaybill: {call: request}
   parseMrz: {call: request}
   checkPlate: {call: request}
+  checkTravelDocument: {call: request}
   checkVin: {call: request}
   checkContainer: {call: request}
 config: {type: object, additionalProperties: false}

@@ -1,0 +1,284 @@
+{
+ "operation": "checkTravelDocument",
+ "note": "CN: National Immigration Administration, 出入境证件简明手册 (2019, https://www.nia.gov.cn/n741440/n741547/c1197066/content.html): e-passports E and 8 digits, from April 2017 E, a letter other than I or O and 7 digits; earlier passports G and 8 digits; Hong Kong and Macao permits C and 8 digits, from December 2018 C, a letter other than I or O and 7 digits; Taiwan permits L and 8 digits, the booklet T and 8 digits; mainland travel permits for Hong Kong and Macao residents H or M and 8 digits, followed by the two-digit renewal count on the 1999 card (公安部, 港澳居民来往内地通行证号码规则, http://www.locpg.hk/fuzn/2013-03/05/c_125939266.htm; first issue 00); for Taiwan residents 8 digits with a two-digit issue count. HA and MA and 7 digits for non-Chinese permanent residents (Guangzhou public security, https://gaj.gz.gov.cn/zwfw/ywtd/crjimmigration/crjzx/content/post_9745305.html: 9 characters). ES: PRADO ESP-AO-04001, three letters and six digits since June 2009. The numbers are made up in the published shapes.",
+ "cases": [
+  {
+   "value": "E12345678",
+   "valid": true,
+   "problems": [],
+   "normalized": "E12345678",
+   "scheme": "cn_passport",
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "EA1234567",
+   "valid": true,
+   "problems": [],
+   "normalized": "EA1234567",
+   "scheme": "cn_passport",
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "e 1234 5678",
+   "valid": true,
+   "problems": [],
+   "normalized": "E12345678",
+   "scheme": "cn_passport",
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "EI1234567",
+   "valid": false,
+   "problems": [
+    "charset"
+   ],
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "G12345678",
+   "valid": true,
+   "problems": [],
+   "normalized": "G12345678",
+   "scheme": "cn_passport_g",
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "GA1234567",
+   "valid": false,
+   "problems": [
+    "charset"
+   ],
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "C12345678",
+   "valid": true,
+   "problems": [],
+   "normalized": "C12345678",
+   "scheme": "cn_hk_macao_permit",
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "CB1234567",
+   "valid": true,
+   "problems": [],
+   "normalized": "CB1234567",
+   "scheme": "cn_hk_macao_permit",
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "CO1234567",
+   "valid": false,
+   "problems": [
+    "charset"
+   ],
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "L12345678",
+   "valid": true,
+   "problems": [],
+   "normalized": "L12345678",
+   "scheme": "cn_taiwan_permit",
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "T12345678",
+   "valid": true,
+   "problems": [],
+   "normalized": "T12345678",
+   "scheme": "cn_taiwan_permit_t",
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "H12345678",
+   "valid": true,
+   "problems": [],
+   "normalized": "H12345678",
+   "scheme": "cn_home_return_permit",
+   "region": "HK",
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "M1234567801",
+   "valid": true,
+   "problems": [],
+   "normalized": "M12345678",
+   "scheme": "cn_home_return_permit",
+   "region": "MO",
+   "issue_count": 1,
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "H1234567800",
+   "valid": true,
+   "problems": [],
+   "normalized": "H12345678",
+   "scheme": "cn_home_return_permit",
+   "region": "HK",
+   "issue_count": 0,
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "HA1234567",
+   "valid": true,
+   "problems": [],
+   "normalized": "HA1234567",
+   "scheme": "cn_home_return_permit_foreign",
+   "region": "HK",
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "MA1234567",
+   "valid": true,
+   "problems": [],
+   "normalized": "MA1234567",
+   "scheme": "cn_home_return_permit_foreign",
+   "region": "MO",
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "HB1234567",
+   "valid": false,
+   "problems": [
+    "charset"
+   ],
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "12345678",
+   "valid": true,
+   "problems": [],
+   "normalized": "12345678",
+   "scheme": "cn_taiwan_resident_permit",
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "1234567802",
+   "valid": true,
+   "problems": [],
+   "normalized": "12345678",
+   "scheme": "cn_taiwan_resident_permit",
+   "issue_count": 2,
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "X12345678",
+   "valid": false,
+   "problems": [
+    "charset"
+   ],
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "E1234567",
+   "valid": false,
+   "problems": [
+    "length"
+   ],
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "",
+   "valid": false,
+   "problems": [
+    "empty"
+   ],
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "A1234567801",
+   "valid": false,
+   "problems": [
+    "charset"
+   ],
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "PAA123456",
+   "valid": true,
+   "problems": [],
+   "normalized": "PAA123456",
+   "scheme": "es_passport",
+   "params": {
+    "country": "ES"
+   }
+  },
+  {
+   "value": "paa-123456",
+   "valid": true,
+   "problems": [],
+   "normalized": "PAA123456",
+   "scheme": "es_passport",
+   "params": {
+    "country": "ES"
+   }
+  },
+  {
+   "value": "PA1234567",
+   "valid": false,
+   "problems": [
+    "charset"
+   ],
+   "params": {
+    "country": "ES"
+   }
+  },
+  {
+   "value": "PAA12345",
+   "valid": false,
+   "problems": [
+    "length"
+   ],
+   "params": {
+    "country": "ES"
+   }
+  }
+ ]
+}
