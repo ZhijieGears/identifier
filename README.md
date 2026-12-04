@@ -1,59 +1,33 @@
 # identifier
 
-A Gear that validates and parses identifiers and codes: mainland resident ID numbers, unified social credit codes, organization codes, payment card numbers, IBAN, SWIFT BIC, VIN and freight container numbers. Each operation takes a batch of up to 1000 values and returns one result per value: `valid`, the `problems` found, the `normalized` form and the parts the value encodes. An invalid value is a normal result, not an error.
+校验并解析各类编号与代码。每个操作收一批值（最多 1000 个），按顺序给出每个值的结果：`valid`、发现的问题 `problems`、规范形式 `normalized`，以及值里编码的各部分。值不合法是正常的结果，不是错误；错误只用于整个请求无法处理的情况。
 
-- Contract: [`contract/openapi.yaml`](contract/openapi.yaml). Manifest: [`gear.yaml`](gear.yaml).
-- Cases every implementation must pass, whatever its language: [`tests/cases/`](tests/cases/).
-- Go: `github.com/ZhijieGears/identifier`; `identifier.New()` implements the generated `gen.Handler`, so launchpad calls it in process or, through `gen.Client`, remotely with the same signatures.
-- On its own: `gear-identifier serve --socket PATH` or `--port N`; `/healthz`, `/manifest`, and the `Gear-Timeout` header from [gearkit](https://github.com/ZhijieGears/gearkit).
+- 契约：[`contract/openapi.yaml`](contract/openapi.yaml)；清单：[`gear.yaml`](gear.yaml)。
+- 各语言的实现都要通过的用例：[`tests/cases/`](tests/cases/)。
+- Go：`github.com/ZhijieGears/identifier`；`identifier.New()` 实现生成的 `gen.Handler`，launchpad 在进程内直接调，远程调用用 `gen.Client`，签名相同。
+- 单独运行：`gear-identifier serve --socket PATH` 或 `--port N`；`/healthz`、`/manifest` 与 `Gear-Timeout` 头来自 [gearkit](https://github.com/ZhijieGears/gearkit)。
 
-No models, data packages, services or other Gears are needed. Region codes are checked at province level (the first two digits); full six-digit administrative division tables change every year and belong in a data package if a project needs them.
+不用模型、数据包、基础服务或别的 Gear。身份证的地区只查到省级（前两位）；六位的区划码每年都变，项目需要时做成数据包。
 
-## Candidates and choice
+每个功能做到了哪一步、比过哪些候选、选了哪个：[`candidates.yaml`](candidates.yaml)。
 
-Every candidate was run against the shared cases, then timed on them. Only candidates that agree with every case are eligible; among those, the faster one wins.
+## 候选与选择
 
-| Operation | Chosen | Candidates and why not |
-| --- | --- | --- |
-| Resident ID | own code | `issue9/webfilter` gb11643 v0.9.0 and `sleagon/chinaid` v0.4.2 do not check the birth date or the region (13/17 cases). `guanguans/id-validator` v1.3.0 agrees with all cases but takes about 500 times as long (2.1 MiB and 15 900 allocations per batch of 17: it loads its region table on every call) |
-| USCC | own code | `issue9/webfilter` gb32100 does not check the organization code inside (6/7) |
-| Organization code | own code | no Go library checks GB 11714 on its own |
-| Payment card | own code | `issue9/webfilter` luhn accepts an empty value and 21 digits (6/8); `vdlbk/mimir` v0.10.0 rejects valid cards of issuers it does not know (5/8) |
-| IBAN | `jbub/banking` v0.8.0 | all three agree with every case; jbub is 8–12 times as fast as `mavolin/standards` v1.0.2 and `vdlbk/mimir` and allocates nothing |
-| BIC | own structure check, country table from `mavolin/standards` v1.0.2 | `mavolin/standards` bic accepts the user-assigned country XX (7/8); `jbub/banking` swift rejects valid codes: 8-character codes, digits in the institution code (5/8) |
-| VIN, container | own code | no Go library |
+每个候选先跑共用的用例，只有全部用例都对的才有资格；合格的里面比实测的耗时。
 
-All candidates are MIT; `code.pfad.fr/swift` (EUPL) was not considered.
+- IBAN 用 `jbub/banking`：三个候选都对，它快 8–12 倍且不分配内存。
+- 身份证号、统一社会信用代码、银行卡号用自己的代码：现成的库在一部分用例上判错（不查出生日期与地区、不查其中的组织机构代码、接受空值），唯一全对的 `guanguans/id-validator` 每次调用都重新加载区划表，慢约 500 倍。
+- SWIFT BIC 自己查结构，国家代码表用 `mavolin/standards`：两个库各有判错。
+- 组织机构代码、VIN、集装箱号没有 Go 库，自己写。
 
-## Measurements
+测量：Go 1.27.2，Intel i5-12450H，Linux 7.0，性能电源模式；`bench/run.sh` 每轮 6 次，连跑两轮。同一份代码一轮之内相差 1–16%，两轮之间最多差 22%，相差不到约四分之一的不算证据。自己的代码要构造完整的结果，库只给出对错，所以两者的耗时不能直接比。每批只要几微秒，远小于外面那次 HTTP 调用，不打算重写。原始输出在 [`bench/results/`](bench/results/)，对比程序在 [`bench/compare/`](bench/compare/)（单独的模块，候选库不进这个 Gear 的依赖）。
 
-Go 1.27.2, Intel i5-12450H, Linux 7.0, performance power mode; `bench/run.sh`, 6 runs per round, two rounds one after the other. Time is per batch of all the cases of the file (`ns`). Raw output: [`bench/results/`](bench/results/); the comparison: [`bench/compare/`](bench/compare/), a module of its own so the candidates are not dependencies of the Gear.
+候选库出了新版本或有了新的库时复测。
 
-| Batch | Candidate | Round 1 | Round 2 | Allocations |
-| --- | --- | --- | --- | --- |
-| Resident ID, 17 | own | 2 643 | 3 016 | 400 B, 17 |
-| | issue9/webfilter | 295 | 308 | 0 |
-| | guanguans/id-validator | 1 307 000 | 1 526 000 | 2.1 MiB, 15 900 |
-| | sleagon/chinaid | 381 | 426 | 0 |
-| USCC, 7 | own | 1 025 | 1 135 | 80 B, 5 |
-| | issue9/webfilter | 861 | 922 | 0 |
-| Payment card, 8 | own | 1 012 | 1 071 | 80 B, 5 |
-| | issue9/webfilter | 130 | 134 | 0 |
-| | vdlbk/mimir | 387 | 382 | 136 B, 7 |
-| IBAN, 8 | vdlbk/mimir | 6 017 | 4 676 | 2.1 KiB, 109 |
-| | mavolin/standards | 4 784 | 4 205 | 1.3 KiB, 38 |
-| | jbub/banking | 531 | 491 | 0 |
-| BIC, 8 | mavolin/standards | 320 | 297 | 0 |
-| | jbub/banking | 197 | 174 | 0 |
+## 版本
 
-Within a round the spread is 1–16 %; between the two rounds the same code moved by up to 22 %. Differences smaller than about a quarter are not evidence. The own checks build the whole result (normalized form, parts, problems) while the libraries return only a verdict, so their times are not comparable with the libraries'; the faster libraries are wrong on some cases and were not eligible. A check costs microseconds per batch, far below the cost of the HTTP call around it, so no rewrite is planned.
+发布打 `vX.Y.Z` 标签。契约按语义化版本：契约有破坏性改动就升主版本。
 
-Measure again when a candidate releases a new version or a new library appears.
+## 许可证
 
-## Versions
-
-Releases are tagged `vX.Y.Z`. The contract follows semantic versioning; a breaking change of the contract is a new major version.
-
-## License
-
-Apache-2.0.
+Apache-2.0。
