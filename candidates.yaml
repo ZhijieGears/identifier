@@ -14,7 +14,7 @@ functions:
       note: 与身份证号同一个检查（81、82、83 开头）
       candidates:
         - {own: true, lang: go, cases: 17/17, chosen: true}
-    - {part: 其他国家, status: 未开始, note: 逐国加，每国一部分}
+    - {part: 西班牙 DNI 与 NIE, status: 未开始}
   各国企业与税务登记号：校验与解析（按国家；例如中国统一社会信用代码与组织机构代码、欧盟增值税号、美国 EIN）:
     - part: 中国统一社会信用代码
       status: 已发布
@@ -27,7 +27,7 @@ functions:
       note: 没有单独校验 GB 11714 的 Go 库
       candidates:
         - {own: true, lang: go, cases: 8/8, chosen: true}
-    - {part: 其他国家, status: 未开始, note: 逐国加，每国一部分}
+    - {part: 西班牙 NIF（含 CIF）, status: 未开始}
   银行卡号校验与卡 BIN：发卡行、卡种；各国银行代码（例如美国 ABA、英国 sort code、中国联行号）:
     - part: 卡号校验
       status: 已发布
