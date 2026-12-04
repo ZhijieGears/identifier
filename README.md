@@ -7,20 +7,23 @@
 - Go：`github.com/ZhijieGears/identifier`；`identifier.New()` 实现生成的 `gen.Handler`，launchpad 在进程内直接调，远程调用用 `gen.Client`，签名相同。
 - 单独运行：`gear-identifier serve --socket PATH` 或 `--port N`；`/healthz`、`/manifest` 与 `Gear-Timeout` 头来自 [gearkit](https://github.com/ZhijieGears/gearkit)。
 
-不用模型、数据包、基础服务或别的 Gear。身份证的地区只查到省级（前两位）；六位的区划码每年都变，项目需要时做成数据包。
+按国家的号码（个人身份号码、企业与税务登记号）在请求里带 `country`（ISO 3166-1 两位代码），现在支持中国（CN）与西班牙（ES），别的国家等项目要用时再加。
+
+不用模型、数据包、基础服务或别的 Gear。中国身份证的地区只查到省级（前两位）；六位的区划码每年都变，项目需要时做成数据包。
 
 每个功能做到了哪一步、比过哪些候选、选了哪个：[`candidates.yaml`](candidates.yaml)。
 
 ## 候选与选择
 
-每个候选先跑共用的用例，只有全部用例都对的才有资格；合格的里面比实测的耗时。
+每个候选先跑共用的用例，只有全部用例都对的才有资格；合格的里面比实测的耗时、CPU、分配与常驻内存。各项读数在 [`candidates.yaml`](candidates.yaml)，Gear 页面按它画出对比。
 
-- IBAN 用 `jbub/banking`：三个候选都对，它快 8–12 倍且不分配内存。
-- 身份证号、统一社会信用代码、银行卡号用自己的代码：现成的库在一部分用例上判错（不查出生日期与地区、不查其中的组织机构代码、接受空值），唯一全对的 `guanguans/id-validator` 每次调用都重新加载区划表，慢约 500 倍。
+- IBAN 用 `jbub/banking`：三个候选都对，它快 8–9 倍、不分配内存，常驻内存也最少。
+- 中国身份证号、统一社会信用代码、银行卡号用自己的代码：现成的库在一部分用例上判错（不查出生日期与地区、不查其中的组织机构代码、接受空值）；唯一全对的 `guanguans/id-validator` 每次调用都重新加载区划表，慢约 500 倍。
+- 西班牙 DNI、NIE 与 NIF 用自己的代码：`criptalia/spanish_dni_validator` 的 DNI 与 NIE 全对，但用正则匹配，慢约 3 倍；NIF 上它对 K、L、M 号码用法人号码的算法，与参照 python-stdnum 不同。各来源对“A、B、E、H 开头能不能用校验字母”说法不一，用例不覆盖，实现与 python-stdnum 一样两种都收。
 - SWIFT BIC 自己查结构，国家代码表用 `mavolin/standards`：两个库各有判错。
-- 组织机构代码、VIN、集装箱号没有 Go 库，自己写。
+- 港澳台居民居住证、组织机构代码、VIN、集装箱号没有 Go 库，自己写。
 
-测量：Go 1.27.2，Intel i5-12450H，Linux 7.0，性能电源模式；`bench/run.sh` 每轮 6 次，连跑两轮。同一份代码一轮之内相差 1–16%，两轮之间最多差 22%，相差不到约四分之一的不算证据。自己的代码要构造完整的结果，库只给出对错，所以两者的耗时不能直接比。每批只要几微秒，远小于外面那次 HTTP 调用，不打算重写。原始输出在 [`bench/results/`](bench/results/)，对比程序在 [`bench/compare/`](bench/compare/)（单独的模块，候选库不进这个 Gear 的依赖）。
+测量：Go 1.27.2，Intel i5-12450H，Linux 7.0，性能电源模式；`bench/run.sh` 每轮把每个候选跑 5 次取中位数，连跑两轮，`bench/summary` 汇总。一轮之内同一份代码最多相差 18%，两轮之间最多差 24%，相差不到约四分之一的不算证据。常驻内存由 `bench/footprint/` 里每个候选单独的程序量：跑完全部用例、回收之后比只引入契约类型的基线多占的堆，同一程序两轮相差最多约 6 KiB。自己的代码是一个包，各部分的常驻内存都是整个包的（区划表与国家代码表），并且要构造完整的结果，库只给出对错，所以自己的代码比只算校验位的库慢；每个值都不到 0.2 µs，远小于外面那次 HTTP 调用，不打算重写。这些检查只用 CPU，没有 GPU 的读数。原始输出在 [`bench/results/`](bench/results/)，对比程序在 [`bench/compare/`](bench/compare/)（单独的模块，候选库不进这个 Gear 的依赖）。
 
 候选库出了新版本或有了新的库时复测。
 
