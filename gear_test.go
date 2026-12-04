@@ -32,13 +32,22 @@ func testServer(t *testing.T) *httptest.Server {
 	return s
 }
 
-var paths = map[string]string{
-	"checkPersonalId": "/personal-id/check", "checkBusinessId": "/business-id/check",
-	"checkBankCard": "/bank-card/check",
-	"checkIban":     "/iban/check", "checkBic": "/bic/check",
-	"checkIsbn": "/isbn/check", "checkImei": "/imei/check", "checkLei": "/lei/check",
-	"checkIsin": "/isin/check", "checkWaybill": "/waybill/check", "parseMrz": "/mrz/parse", "checkVin": "/vin/check", "checkContainer": "/container/check",
-	"checkPlate": "/plate/check",
+func paths(t *testing.T) map[string]string {
+	t.Helper()
+	b, err := os.ReadFile(filepath.Join("contract", "openapi.yaml"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	out := map[string]string{}
+	path := ""
+	for _, line := range strings.Split(string(b), "\n") {
+		if strings.HasPrefix(line, "  /") && strings.HasSuffix(line, ":") {
+			path = strings.TrimSuffix(strings.TrimSpace(line), ":")
+		} else if id, ok := strings.CutPrefix(strings.TrimSpace(line), "operationId: "); ok {
+			out[id] = path
+		}
+	}
+	return out
 }
 
 func params(c map[string]any) map[string]any {
@@ -75,6 +84,7 @@ func post(t *testing.T, url string, body any) (int, string, []byte) {
 
 func TestCasesOverHTTP(t *testing.T) {
 	s := testServer(t)
+	paths := paths(t)
 	files, _ := filepath.Glob(filepath.Join("tests", "cases", "*.json"))
 	if len(files) != len(paths) {
 		t.Fatalf("%d case files for %d operations", len(files), len(paths))
@@ -162,7 +172,7 @@ func TestManifest(t *testing.T) {
 	if !bytes.Equal(b, Manifest) || !strings.Contains(string(b), "name: identifier") {
 		t.Fatalf("manifest: %s", b)
 	}
-	for op := range paths {
+	for op := range paths(t) {
 		if !strings.Contains(string(b), op+":") {
 			t.Errorf("manifest does not list %s", op)
 		}
