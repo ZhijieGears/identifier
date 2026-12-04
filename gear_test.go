@@ -37,7 +37,7 @@ var paths = map[string]string{
 	"checkBankCard": "/bank-card/check",
 	"checkIban":     "/iban/check", "checkBic": "/bic/check",
 	"checkIsbn": "/isbn/check", "checkImei": "/imei/check", "checkLei": "/lei/check",
-	"checkIsin": "/isin/check", "checkWaybill": "/waybill/check", "checkVin": "/vin/check", "checkContainer": "/container/check",
+	"checkIsin": "/isin/check", "checkWaybill": "/waybill/check", "parseMrz": "/mrz/parse", "checkVin": "/vin/check", "checkContainer": "/container/check",
 }
 
 // params are the request fields a case sets besides its value; the rest of the case is the expected result.

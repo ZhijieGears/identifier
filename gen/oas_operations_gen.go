@@ -18,4 +18,5 @@ const (
 	CheckPersonalIdOperation OperationName = "CheckPersonalId"
 	CheckVinOperation        OperationName = "CheckVin"
 	CheckWaybillOperation    OperationName = "CheckWaybill"
+	ParseMrzOperation        OperationName = "ParseMrz"
 )

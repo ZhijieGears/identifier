@@ -1,0 +1,281 @@
+{
+ "operation": "parseMrz",
+ "note": "MRZ of travel documents and visas (ICAO 9303, 8th edition 2021). Validity of the cases a reference covers agrees with python mrz 0.6.2; the specimens are the ones printed in ICAO 9303 parts 3, 5, 6 and 7. Dates are read as of 2026-12-04. Cases: 1: specimen TD3, ICAO 9303-3; 2: same, one line, lower case, spaces for fillers; 3: specimen TD1, ICAO 9303-5; 4: specimen TD2, ICAO 9303-6; 5: specimen MRV-A, ICAO 9303-7; 6: specimen MRV-B, ICAO 9303-7; 7: TD1 with a 12-character document number (ICAO 9303-5 note j); python mrz 0.6.2 does not implement it; 8: birth date partly unknown, written with fillers (ICAO 9303-3 4.8); python mrz 0.6.2 rejects it; 9: month 13; 10: issuing state and nationality ZZZ; 11: document number check digit wrong; 12: second line one character short; 13: character outside the MRZ set; 14: empty.",
+ "cases": [
+  {
+   "birth_date": "1974-08-12",
+   "check_digits": {
+    "birth_date": true,
+    "composite": true,
+    "document_number": true,
+    "expiry_date": true,
+    "optional_data": true
+   },
+   "document_code": "P",
+   "document_number": "L898902C3",
+   "expiry_date": "2012-04-15",
+   "format": "td3",
+   "issuing_state": "UTO",
+   "nationality": "UTO",
+   "normalized": "P<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<\nL898902C36UTO7408122F1204159ZE184226B<<<<<10",
+   "optional_data": "ZE184226B",
+   "primary_identifier": "ERIKSSON",
+   "problems": [],
+   "secondary_identifier": "ANNA MARIA",
+   "sex": "female",
+   "valid": true,
+   "value": "P<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<\nL898902C36UTO7408122F1204159ZE184226B<<<<<10"
+  },
+  {
+   "birth_date": "1974-08-12",
+   "check_digits": {
+    "birth_date": true,
+    "composite": true,
+    "document_number": true,
+    "expiry_date": true,
+    "optional_data": true
+   },
+   "document_code": "P",
+   "document_number": "L898902C3",
+   "expiry_date": "2012-04-15",
+   "format": "td3",
+   "issuing_state": "UTO",
+   "nationality": "UTO",
+   "normalized": "P<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<\nL898902C36UTO7408122F1204159ZE184226B<<<<<10",
+   "optional_data": "ZE184226B",
+   "primary_identifier": "ERIKSSON",
+   "problems": [],
+   "secondary_identifier": "ANNA MARIA",
+   "sex": "female",
+   "valid": true,
+   "value": "p utoeriksson  anna maria                   l898902c36uto7408122f1204159ze184226b     10"
+  },
+  {
+   "birth_date": "1974-08-12",
+   "check_digits": {
+    "birth_date": true,
+    "composite": true,
+    "document_number": true,
+    "expiry_date": true
+   },
+   "document_code": "I",
+   "document_number": "D23145890",
+   "expiry_date": "2012-04-15",
+   "format": "td1",
+   "issuing_state": "UTO",
+   "nationality": "UTO",
+   "normalized": "I<UTOD231458907<<<<<<<<<<<<<<<\n7408122F1204159UTO<<<<<<<<<<<6\nERIKSSON<<ANNA<MARIA<<<<<<<<<<",
+   "primary_identifier": "ERIKSSON",
+   "problems": [],
+   "secondary_identifier": "ANNA MARIA",
+   "sex": "female",
+   "valid": true,
+   "value": "I<UTOD231458907<<<<<<<<<<<<<<<\n7408122F1204159UTO<<<<<<<<<<<6\nERIKSSON<<ANNA<MARIA<<<<<<<<<<"
+  },
+  {
+   "birth_date": "1974-08-12",
+   "check_digits": {
+    "birth_date": true,
+    "composite": true,
+    "document_number": true,
+    "expiry_date": true
+   },
+   "document_code": "I",
+   "document_number": "D23145890",
+   "expiry_date": "2012-04-15",
+   "format": "td2",
+   "issuing_state": "UTO",
+   "nationality": "UTO",
+   "normalized": "I<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<\nD231458907UTO7408122F1204159<<<<<<<6",
+   "primary_identifier": "ERIKSSON",
+   "problems": [],
+   "secondary_identifier": "ANNA MARIA",
+   "sex": "female",
+   "valid": true,
+   "value": "I<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<\nD231458907UTO7408122F1204159<<<<<<<6"
+  },
+  {
+   "birth_date": "1974-08-12",
+   "check_digits": {
+    "birth_date": true,
+    "document_number": true,
+    "expiry_date": true
+   },
+   "document_code": "V",
+   "document_number": "L8988901C",
+   "expiry_date": "1996-12-10",
+   "format": "mrv_a",
+   "issuing_state": "UTO",
+   "nationality": "XXX",
+   "normalized": "V<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<\nL8988901C4XXX7408122F96121096ZE184226B<<<<<<",
+   "optional_data": "6ZE184226B",
+   "primary_identifier": "ERIKSSON",
+   "problems": [],
+   "secondary_identifier": "ANNA MARIA",
+   "sex": "female",
+   "valid": true,
+   "value": "V<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<\nL8988901C4XXX7408122F96121096ZE184226B<<<<<<"
+  },
+  {
+   "birth_date": "1974-08-12",
+   "check_digits": {
+    "birth_date": true,
+    "document_number": true,
+    "expiry_date": true
+   },
+   "document_code": "V",
+   "document_number": "L8988901C",
+   "expiry_date": "1996-12-10",
+   "format": "mrv_b",
+   "issuing_state": "UTO",
+   "nationality": "XXX",
+   "normalized": "V<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<\nL8988901C4XXX7408122F9612109<<<<<<<<",
+   "primary_identifier": "ERIKSSON",
+   "problems": [],
+   "secondary_identifier": "ANNA MARIA",
+   "sex": "female",
+   "valid": true,
+   "value": "V<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<\nL8988901C4XXX7408122F9612109<<<<<<<<"
+  },
+  {
+   "birth_date": "1990-01-01",
+   "check_digits": {
+    "birth_date": true,
+    "composite": true,
+    "document_number": true,
+    "expiry_date": true
+   },
+   "document_code": "I",
+   "document_number": "CAA12345678X",
+   "expiry_date": "2031-01-01",
+   "format": "td1",
+   "issuing_state": "ESP",
+   "nationality": "ESP",
+   "normalized": "I<ESPCAA123456<78X5<<<<<<<<<<<\n9001011M3101012ESP<<<<<<<<<<<0\nGARCIA<LOPEZ<<JUAN<<<<<<<<<<<<",
+   "primary_identifier": "GARCIA LOPEZ",
+   "problems": [],
+   "secondary_identifier": "JUAN",
+   "sex": "male",
+   "valid": true,
+   "value": "I<ESPCAA123456<78X5<<<<<<<<<<<\n9001011M3101012ESP<<<<<<<<<<<0\nGARCIA<LOPEZ<<JUAN<<<<<<<<<<<<"
+  },
+  {
+   "check_digits": {
+    "birth_date": true,
+    "composite": true,
+    "document_number": true,
+    "expiry_date": true,
+    "optional_data": true
+   },
+   "document_code": "P",
+   "document_number": "E12345678",
+   "expiry_date": "2030-01-01",
+   "format": "td3",
+   "issuing_state": "CHN",
+   "nationality": "CHN",
+   "normalized": "P<CHNZHANG<<WEI<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\nE123456782CHN80<<<<6<3001019<<<<<<<<<<<<<<04",
+   "primary_identifier": "ZHANG",
+   "problems": [],
+   "secondary_identifier": "WEI",
+   "sex": "unspecified",
+   "valid": true,
+   "value": "P<CHNZHANG<<WEI<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\nE123456782CHN80<<<<6<3001019<<<<<<<<<<<<<<04"
+  },
+  {
+   "check_digits": {
+    "birth_date": true,
+    "composite": true,
+    "document_number": true,
+    "expiry_date": true,
+    "optional_data": true
+   },
+   "document_code": "P",
+   "document_number": "PAB123456",
+   "expiry_date": "2030-01-01",
+   "format": "td3",
+   "issuing_state": "ESP",
+   "nationality": "ESP",
+   "normalized": "P<ESPGARCIA<<ANA<<<<<<<<<<<<<<<<<<<<<<<<<<<<\nPAB1234561ESP9013326F3001019<<<<<<<<<<<<<<02",
+   "primary_identifier": "GARCIA",
+   "problems": [
+    "date"
+   ],
+   "secondary_identifier": "ANA",
+   "sex": "female",
+   "valid": false,
+   "value": "P<ESPGARCIA<<ANA<<<<<<<<<<<<<<<<<<<<<<<<<<<<\nPAB1234561ESP9013326F3001019<<<<<<<<<<<<<<02"
+  },
+  {
+   "birth_date": "1990-01-01",
+   "check_digits": {
+    "birth_date": true,
+    "composite": true,
+    "document_number": true,
+    "expiry_date": true,
+    "optional_data": true
+   },
+   "document_code": "P",
+   "document_number": "PAB123456",
+   "expiry_date": "2030-01-01",
+   "format": "td3",
+   "issuing_state": "ZZZ",
+   "nationality": "ZZZ",
+   "normalized": "P<ZZZGARCIA<<ANA<<<<<<<<<<<<<<<<<<<<<<<<<<<<\nPAB1234561ZZZ9001011F3001019<<<<<<<<<<<<<<04",
+   "primary_identifier": "GARCIA",
+   "problems": [
+    "country"
+   ],
+   "secondary_identifier": "ANA",
+   "sex": "female",
+   "valid": false,
+   "value": "P<ZZZGARCIA<<ANA<<<<<<<<<<<<<<<<<<<<<<<<<<<<\nPAB1234561ZZZ9001011F3001019<<<<<<<<<<<<<<04"
+  },
+  {
+   "birth_date": "1974-08-12",
+   "check_digits": {
+    "birth_date": true,
+    "composite": false,
+    "document_number": false,
+    "expiry_date": true,
+    "optional_data": true
+   },
+   "document_code": "P",
+   "document_number": "L898902C3",
+   "expiry_date": "2012-04-15",
+   "format": "td3",
+   "issuing_state": "UTO",
+   "nationality": "UTO",
+   "normalized": "P<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<\nL898902C35UTO7408122F1204159ZE184226B<<<<<10",
+   "optional_data": "ZE184226B",
+   "primary_identifier": "ERIKSSON",
+   "problems": [
+    "checksum"
+   ],
+   "secondary_identifier": "ANNA MARIA",
+   "sex": "female",
+   "valid": false,
+   "value": "P<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<\nL898902C35UTO7408122F1204159ZE184226B<<<<<10"
+  },
+  {
+   "problems": [
+    "length"
+   ],
+   "valid": false,
+   "value": "P<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<\nL898902C36UTO7408122F1204159ZE184226B<<<<<1"
+  },
+  {
+   "problems": [
+    "charset"
+   ],
+   "valid": false,
+   "value": "P<UTOERIK*SON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<\nL898902C36UTO7408122F1204159ZE184226B<<<<<10"
+  },
+  {
+   "problems": [
+    "empty"
+   ],
+   "valid": false,
+   "value": ""
+  }
+ ]
+}

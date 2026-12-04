@@ -75,6 +75,11 @@ func (g *Gear) CheckWaybill(_ context.Context, req *gen.CheckRequest) (*gen.Chec
 	return &gen.CheckWaybillOK{Results: each(req.Values, ops.Waybill)}, nil
 }
 
+func (g *Gear) ParseMrz(_ context.Context, req *gen.MrzRequest) (*gen.ParseMrzOK, error) {
+	today := g.now()
+	return &gen.ParseMrzOK{Results: each(req.Values, func(v string) gen.MrzResult { return ops.Mrz(v, today) })}, nil
+}
+
 func (g *Gear) CheckVin(_ context.Context, req *gen.VinCheckRequest) (*gen.CheckVinOK, error) {
 	require := req.RequireCheckDigit.Or(true)
 	return &gen.CheckVinOK{Results: each(req.Values, func(v string) gen.VinResult {

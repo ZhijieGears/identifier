@@ -14,9 +14,9 @@ func Iban(value string) gen.IbanResult {
 	var ps problems
 	switch {
 	case v == "":
-		ps.add(gen.ValueProblemEmpty)
+		ps.add(ProblemEmpty)
 	case !isAlnumString(v):
-		ps.add(gen.ValueProblemCharset)
+		ps.add(ProblemCharset)
 	}
 	if len(ps) > 0 {
 		r.Problems = ps
@@ -26,13 +26,13 @@ func Iban(value string) gen.IbanResult {
 	switch {
 	case err == nil:
 	case errors.Is(err, iban.ErrIbanTooShort), errors.Is(err, iban.ErrInvalidBbanLength):
-		ps.add(gen.ValueProblemLength)
+		ps.add(ProblemLength)
 	case errors.Is(err, iban.ErrCountryCodeNotPresent), errors.Is(err, iban.ErrCountryCodeNotAlpha):
-		ps.add(gen.ValueProblemCountry)
+		ps.add(ProblemCountry)
 	case errors.Is(err, iban.ErrInvalidCheckDigit), errors.Is(err, iban.ErrInvalidIbanModulo):
-		ps.add(gen.ValueProblemChecksum)
+		ps.add(ProblemChecksum)
 	default: // jbub/banking v0.8.0: ErrInvalidBbanPart, the BBAN breaks the country's structure
-		ps.add(gen.ValueProblemCharset)
+		ps.add(ProblemCharset)
 	}
 	if len(ps) > 0 {
 		r.Problems = ps

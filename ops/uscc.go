@@ -39,11 +39,11 @@ func Uscc(value string) gen.BusinessIdResult {
 	var ps problems
 	switch {
 	case v == "":
-		ps.add(gen.ValueProblemEmpty)
+		ps.add(ProblemEmpty)
 	case len(v) != 18:
-		ps.add(gen.ValueProblemLength)
+		ps.add(ProblemLength)
 	case strings.IndexFunc(v, func(c rune) bool { return !strings.ContainsRune(usccChars, c) }) >= 0:
-		ps.add(gen.ValueProblemCharset)
+		ps.add(ProblemCharset)
 	}
 	if len(ps) > 0 {
 		r.Problems = ps
@@ -54,10 +54,10 @@ func Uscc(value string) gen.BusinessIdResult {
 		sum += strings.IndexByte(usccChars, v[i]) * usccWeights[i]
 	}
 	if usccChars[(31-sum%31)%31] != v[17] {
-		ps.add(gen.ValueProblemChecksum)
+		ps.add(ProblemChecksum)
 	}
 	if orgCheckChar(v[8:16]) != v[16] {
-		ps.add(gen.ValueProblemOrgChecksum)
+		ps.add(ProblemOrgChecksum)
 	}
 	if len(ps) > 0 {
 		r.Problems = ps
@@ -82,14 +82,14 @@ func OrgCode(value string) gen.BusinessIdResult {
 	var ps problems
 	switch {
 	case v == "":
-		ps.add(gen.ValueProblemEmpty)
+		ps.add(ProblemEmpty)
 	case len(v) != 9:
-		ps.add(gen.ValueProblemLength)
+		ps.add(ProblemLength)
 	case strings.IndexFunc(v[:8], func(c rune) bool { return !isUpperAlnum(byte(c)) || c > 0x7f }) >= 0,
 		!(v[8] >= '0' && v[8] <= '9' || v[8] == 'X'):
-		ps.add(gen.ValueProblemCharset)
+		ps.add(ProblemCharset)
 	case orgCheckChar(v[:8]) != v[8]:
-		ps.add(gen.ValueProblemChecksum)
+		ps.add(ProblemChecksum)
 	}
 	if len(ps) > 0 {
 		r.Problems = ps

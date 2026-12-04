@@ -25,13 +25,13 @@ func BankCard(value string) gen.SimpleResult {
 	var ps problems
 	switch {
 	case v == "":
-		ps.add(gen.ValueProblemEmpty)
+		ps.add(ProblemEmpty)
 	case !allDigits(v):
-		ps.add(gen.ValueProblemCharset)
+		ps.add(ProblemCharset)
 	case len(v) < 12 || len(v) > 19:
-		ps.add(gen.ValueProblemLength)
+		ps.add(ProblemLength)
 	case !luhnValid(v):
-		ps.add(gen.ValueProblemChecksum)
+		ps.add(ProblemChecksum)
 	}
 	if len(ps) > 0 {
 		r.Problems = ps

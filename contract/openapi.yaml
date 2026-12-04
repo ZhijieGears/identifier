@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: identifier
-  version: 1.1.0
+  version: 2.0.0
   description: |
     Validates and parses identifiers and codes. Every operation takes a batch of
     values and returns one result per value, in the same order. A value that is
@@ -239,6 +239,34 @@ paths:
                     type: array
                     items: {$ref: '#/components/schemas/WaybillResult'}
         default: {$ref: '#/components/responses/Problem'}
+  /mrz/parse:
+    post:
+      operationId: parseMrz
+      summary: Machine readable zone of travel documents and visas (ICAO 9303)
+      description: |
+        Each value is one MRZ: its lines separated by line breaks, or concatenated. TD1 (3 lines of 30), TD2 (2 of 36),
+        TD3 (2 of 44) and the visa formats MRV-A (2 of 44) and MRV-B (2 of 36), told apart by length and by the
+        document code (V for visas). Letters are upper-cased; spaces are read as the filler "<".
+        Two-digit years: a birth date is the latest that is not in the future; an expiry date is in this century
+        unless that puts it more than 50 years ahead.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/MrzRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/MrzResult'}
+        default: {$ref: '#/components/responses/Problem'}
   /vin/check:
     post:
       operationId: checkVin
@@ -341,8 +369,11 @@ components:
           description: The ninth character must be a correct check digit. Required in mainland China and North America; turn off for VINs from regions that do not use it.
     ValueProblem:
       type: string
-      description: A problem found in a value
-      enum: [empty, length, charset, checksum, org_checksum, birth_date, region_code, category, country]
+      description: |
+        A problem found in a value. The set grows as numbers are added: clients treat a value they do not know as
+        "the value is not valid for another reason".
+        date: a date in the value is not a calendar date.
+      x-extensible-enum: [empty, length, charset, checksum, org_checksum, birth_date, region_code, category, country, date]
     SimpleResult:
       type: object
       required: [value, valid, problems]
@@ -488,6 +519,52 @@ components:
         country: {type: string, description: "upu_s10: ISO 3166-1 alpha-2 code of the issuing postal operator"}
         airline_prefix: {type: string, description: "iata_awb: three-digit airline prefix"}
         serial: {type: string, description: "upu_s10: eight-digit serial; iata_awb: eight-digit serial including its check digit"}
+    MrzRequest:
+      type: object
+      required: [values]
+      properties:
+        values:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items: {type: string, maxLength: 128}
+    MrzResult:
+      type: object
+      required: [value, valid, problems]
+      properties:
+        value: {type: string}
+        valid: {type: boolean}
+        normalized: {type: string, description: "The lines, upper case, joined by line breaks; present when the layout is recognised"}
+        problems:
+          type: array
+          items: {$ref: '#/components/schemas/ValueProblem'}
+        format:
+          type: string
+          enum: [td1, td2, td3, mrv_a, mrv_b]
+        document_code: {type: string, description: "First one or two characters, e.g. P (passport), I, A or C (identity cards), V (visa)"}
+        issuing_state: {type: string, description: "ICAO 9303 three-letter code (ISO 3166-1 alpha-3, D for Germany, or a code for organisations and special cases)"}
+        primary_identifier: {type: string, description: "Surname, with fillers read as spaces"}
+        secondary_identifier: {type: string, description: "Given names, with fillers read as spaces"}
+        document_number: {type: string, description: "Without fillers; a long TD1 or TD2 number continued in the optional data is joined"}
+        nationality: {type: string}
+        birth_date: {type: string, format: date, description: "Absent when the date is unknown (fillers)"}
+        sex:
+          type: string
+          enum: [male, female, unspecified]
+        expiry_date: {type: string, format: date, description: "Absent when the date is not given (fillers)"}
+        optional_data: {type: string, description: "Without fillers"}
+        optional_data_2: {type: string, description: "td1: the optional data of the second line, without fillers"}
+        check_digits: {$ref: '#/components/schemas/MrzCheckDigits'}
+    MrzCheckDigits:
+      type: object
+      description: Whether each check digit of the layout matches; fields a layout does not have are absent
+      required: [document_number, birth_date, expiry_date]
+      properties:
+        document_number: {type: boolean}
+        birth_date: {type: boolean}
+        expiry_date: {type: boolean}
+        optional_data: {type: boolean, description: "td3 only"}
+        composite: {type: boolean, description: "td1, td2 and td3"}
     VinResult:
       type: object
       required: [value, valid, problems]

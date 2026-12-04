@@ -38,11 +38,11 @@ func CnResidentID(value string, today time.Time) gen.PersonalIdResult {
 	var ps problems
 	switch {
 	case v == "":
-		ps.add(gen.ValueProblemEmpty)
+		ps.add(ProblemEmpty)
 	case len(v) != 18 && len(v) != 15:
-		ps.add(gen.ValueProblemLength)
+		ps.add(ProblemLength)
 	case len(v) == 15 && !allDigits(v), len(v) == 18 && (!allDigits(v[:17]) || !(allDigits(v[17:]) || v[17] == 'X')):
-		ps.add(gen.ValueProblemCharset)
+		ps.add(ProblemCharset)
 	}
 	if len(ps) > 0 {
 		r.Problems = ps
@@ -55,15 +55,15 @@ func CnResidentID(value string, today time.Time) gen.PersonalIdResult {
 		full = body + string(idCheckChar(body))
 	}
 	if !provinces[full[:2]] {
-		ps.add(gen.ValueProblemRegionCode)
+		ps.add(ProblemRegionCode)
 	}
 	birth, err := time.Parse("20060102", full[6:14])
 	todayDate := time.Date(today.Year(), today.Month(), today.Day(), 0, 0, 0, 0, time.UTC)
 	if err != nil || birth.Before(earliestBirth) || birth.After(todayDate) {
-		ps.add(gen.ValueProblemBirthDate)
+		ps.add(ProblemBirthDate)
 	}
 	if !from15 && idCheckChar(full) != full[17] {
-		ps.add(gen.ValueProblemChecksum)
+		ps.add(ProblemChecksum)
 	}
 	if len(ps) > 0 {
 		r.Problems = ps

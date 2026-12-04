@@ -30,13 +30,13 @@ func Container(value string) gen.ContainerResult {
 	}
 	switch {
 	case v == "":
-		ps.add(gen.ValueProblemEmpty)
+		ps.add(ProblemEmpty)
 	case len(v) != 11:
-		ps.add(gen.ValueProblemLength)
+		ps.add(ProblemLength)
 	case !isLetters(v[:4]) || !allDigits(v[4:]):
-		ps.add(gen.ValueProblemCharset)
+		ps.add(ProblemCharset)
 	case v[3] != 'U' && v[3] != 'J' && v[3] != 'Z':
-		ps.add(gen.ValueProblemCategory)
+		ps.add(ProblemCategory)
 	default:
 		sum := 0
 		for i := 0; i < 10; i++ {
@@ -47,7 +47,7 @@ func Container(value string) gen.ContainerResult {
 			sum += n << i
 		}
 		if byte('0'+sum%11%10) != v[10] {
-			ps.add(gen.ValueProblemChecksum)
+			ps.add(ProblemChecksum)
 		}
 	}
 	if len(ps) > 0 {

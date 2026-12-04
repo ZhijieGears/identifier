@@ -1048,6 +1048,395 @@ func (s *LeiResult) SetEntity(val OptString) {
 	s.Entity = val
 }
 
+// Whether each check digit of the layout matches; fields a layout does not have are absent.
+// Ref: #/components/schemas/MrzCheckDigits
+type MrzCheckDigits struct {
+	DocumentNumber bool `json:"document_number"`
+	BirthDate      bool `json:"birth_date"`
+	ExpiryDate     bool `json:"expiry_date"`
+	// Td3 only.
+	OptionalData OptBool `json:"optional_data"`
+	// Td1, td2 and td3.
+	Composite OptBool `json:"composite"`
+}
+
+// GetDocumentNumber returns the value of DocumentNumber.
+func (s *MrzCheckDigits) GetDocumentNumber() bool {
+	return s.DocumentNumber
+}
+
+// GetBirthDate returns the value of BirthDate.
+func (s *MrzCheckDigits) GetBirthDate() bool {
+	return s.BirthDate
+}
+
+// GetExpiryDate returns the value of ExpiryDate.
+func (s *MrzCheckDigits) GetExpiryDate() bool {
+	return s.ExpiryDate
+}
+
+// GetOptionalData returns the value of OptionalData.
+func (s *MrzCheckDigits) GetOptionalData() OptBool {
+	return s.OptionalData
+}
+
+// GetComposite returns the value of Composite.
+func (s *MrzCheckDigits) GetComposite() OptBool {
+	return s.Composite
+}
+
+// SetDocumentNumber sets the value of DocumentNumber.
+func (s *MrzCheckDigits) SetDocumentNumber(val bool) {
+	s.DocumentNumber = val
+}
+
+// SetBirthDate sets the value of BirthDate.
+func (s *MrzCheckDigits) SetBirthDate(val bool) {
+	s.BirthDate = val
+}
+
+// SetExpiryDate sets the value of ExpiryDate.
+func (s *MrzCheckDigits) SetExpiryDate(val bool) {
+	s.ExpiryDate = val
+}
+
+// SetOptionalData sets the value of OptionalData.
+func (s *MrzCheckDigits) SetOptionalData(val OptBool) {
+	s.OptionalData = val
+}
+
+// SetComposite sets the value of Composite.
+func (s *MrzCheckDigits) SetComposite(val OptBool) {
+	s.Composite = val
+}
+
+// Ref: #/components/schemas/MrzRequest
+type MrzRequest struct {
+	Values []string `json:"values"`
+}
+
+// GetValues returns the value of Values.
+func (s *MrzRequest) GetValues() []string {
+	return s.Values
+}
+
+// SetValues sets the value of Values.
+func (s *MrzRequest) SetValues(val []string) {
+	s.Values = val
+}
+
+// Ref: #/components/schemas/MrzResult
+type MrzResult struct {
+	Value string `json:"value"`
+	Valid bool   `json:"valid"`
+	// The lines, upper case, joined by line breaks; present when the layout is recognised.
+	Normalized OptString          `json:"normalized"`
+	Problems   []ValueProblem     `json:"problems"`
+	Format     OptMrzResultFormat `json:"format"`
+	// First one or two characters, e.g. P (passport), I, A or C (identity cards), V (visa).
+	DocumentCode OptString `json:"document_code"`
+	// ICAO 9303 three-letter code (ISO 3166-1 alpha-3, D for Germany, or a code for organisations and
+	// special cases).
+	IssuingState OptString `json:"issuing_state"`
+	// Surname, with fillers read as spaces.
+	PrimaryIdentifier OptString `json:"primary_identifier"`
+	// Given names, with fillers read as spaces.
+	SecondaryIdentifier OptString `json:"secondary_identifier"`
+	// Without fillers; a long TD1 or TD2 number continued in the optional data is joined.
+	DocumentNumber OptString `json:"document_number"`
+	Nationality    OptString `json:"nationality"`
+	// Absent when the date is unknown (fillers).
+	BirthDate OptDate         `json:"birth_date"`
+	Sex       OptMrzResultSex `json:"sex"`
+	// Absent when the date is not given (fillers).
+	ExpiryDate OptDate `json:"expiry_date"`
+	// Without fillers.
+	OptionalData OptString `json:"optional_data"`
+	// Td1: the optional data of the second line, without fillers.
+	OptionalData2 OptString         `json:"optional_data_2"`
+	CheckDigits   OptMrzCheckDigits `json:"check_digits"`
+}
+
+// GetValue returns the value of Value.
+func (s *MrzResult) GetValue() string {
+	return s.Value
+}
+
+// GetValid returns the value of Valid.
+func (s *MrzResult) GetValid() bool {
+	return s.Valid
+}
+
+// GetNormalized returns the value of Normalized.
+func (s *MrzResult) GetNormalized() OptString {
+	return s.Normalized
+}
+
+// GetProblems returns the value of Problems.
+func (s *MrzResult) GetProblems() []ValueProblem {
+	return s.Problems
+}
+
+// GetFormat returns the value of Format.
+func (s *MrzResult) GetFormat() OptMrzResultFormat {
+	return s.Format
+}
+
+// GetDocumentCode returns the value of DocumentCode.
+func (s *MrzResult) GetDocumentCode() OptString {
+	return s.DocumentCode
+}
+
+// GetIssuingState returns the value of IssuingState.
+func (s *MrzResult) GetIssuingState() OptString {
+	return s.IssuingState
+}
+
+// GetPrimaryIdentifier returns the value of PrimaryIdentifier.
+func (s *MrzResult) GetPrimaryIdentifier() OptString {
+	return s.PrimaryIdentifier
+}
+
+// GetSecondaryIdentifier returns the value of SecondaryIdentifier.
+func (s *MrzResult) GetSecondaryIdentifier() OptString {
+	return s.SecondaryIdentifier
+}
+
+// GetDocumentNumber returns the value of DocumentNumber.
+func (s *MrzResult) GetDocumentNumber() OptString {
+	return s.DocumentNumber
+}
+
+// GetNationality returns the value of Nationality.
+func (s *MrzResult) GetNationality() OptString {
+	return s.Nationality
+}
+
+// GetBirthDate returns the value of BirthDate.
+func (s *MrzResult) GetBirthDate() OptDate {
+	return s.BirthDate
+}
+
+// GetSex returns the value of Sex.
+func (s *MrzResult) GetSex() OptMrzResultSex {
+	return s.Sex
+}
+
+// GetExpiryDate returns the value of ExpiryDate.
+func (s *MrzResult) GetExpiryDate() OptDate {
+	return s.ExpiryDate
+}
+
+// GetOptionalData returns the value of OptionalData.
+func (s *MrzResult) GetOptionalData() OptString {
+	return s.OptionalData
+}
+
+// GetOptionalData2 returns the value of OptionalData2.
+func (s *MrzResult) GetOptionalData2() OptString {
+	return s.OptionalData2
+}
+
+// GetCheckDigits returns the value of CheckDigits.
+func (s *MrzResult) GetCheckDigits() OptMrzCheckDigits {
+	return s.CheckDigits
+}
+
+// SetValue sets the value of Value.
+func (s *MrzResult) SetValue(val string) {
+	s.Value = val
+}
+
+// SetValid sets the value of Valid.
+func (s *MrzResult) SetValid(val bool) {
+	s.Valid = val
+}
+
+// SetNormalized sets the value of Normalized.
+func (s *MrzResult) SetNormalized(val OptString) {
+	s.Normalized = val
+}
+
+// SetProblems sets the value of Problems.
+func (s *MrzResult) SetProblems(val []ValueProblem) {
+	s.Problems = val
+}
+
+// SetFormat sets the value of Format.
+func (s *MrzResult) SetFormat(val OptMrzResultFormat) {
+	s.Format = val
+}
+
+// SetDocumentCode sets the value of DocumentCode.
+func (s *MrzResult) SetDocumentCode(val OptString) {
+	s.DocumentCode = val
+}
+
+// SetIssuingState sets the value of IssuingState.
+func (s *MrzResult) SetIssuingState(val OptString) {
+	s.IssuingState = val
+}
+
+// SetPrimaryIdentifier sets the value of PrimaryIdentifier.
+func (s *MrzResult) SetPrimaryIdentifier(val OptString) {
+	s.PrimaryIdentifier = val
+}
+
+// SetSecondaryIdentifier sets the value of SecondaryIdentifier.
+func (s *MrzResult) SetSecondaryIdentifier(val OptString) {
+	s.SecondaryIdentifier = val
+}
+
+// SetDocumentNumber sets the value of DocumentNumber.
+func (s *MrzResult) SetDocumentNumber(val OptString) {
+	s.DocumentNumber = val
+}
+
+// SetNationality sets the value of Nationality.
+func (s *MrzResult) SetNationality(val OptString) {
+	s.Nationality = val
+}
+
+// SetBirthDate sets the value of BirthDate.
+func (s *MrzResult) SetBirthDate(val OptDate) {
+	s.BirthDate = val
+}
+
+// SetSex sets the value of Sex.
+func (s *MrzResult) SetSex(val OptMrzResultSex) {
+	s.Sex = val
+}
+
+// SetExpiryDate sets the value of ExpiryDate.
+func (s *MrzResult) SetExpiryDate(val OptDate) {
+	s.ExpiryDate = val
+}
+
+// SetOptionalData sets the value of OptionalData.
+func (s *MrzResult) SetOptionalData(val OptString) {
+	s.OptionalData = val
+}
+
+// SetOptionalData2 sets the value of OptionalData2.
+func (s *MrzResult) SetOptionalData2(val OptString) {
+	s.OptionalData2 = val
+}
+
+// SetCheckDigits sets the value of CheckDigits.
+func (s *MrzResult) SetCheckDigits(val OptMrzCheckDigits) {
+	s.CheckDigits = val
+}
+
+type MrzResultFormat string
+
+const (
+	MrzResultFormatTd1  MrzResultFormat = "td1"
+	MrzResultFormatTd2  MrzResultFormat = "td2"
+	MrzResultFormatTd3  MrzResultFormat = "td3"
+	MrzResultFormatMrvA MrzResultFormat = "mrv_a"
+	MrzResultFormatMrvB MrzResultFormat = "mrv_b"
+)
+
+// AllValues returns all MrzResultFormat values.
+func (MrzResultFormat) AllValues() []MrzResultFormat {
+	return []MrzResultFormat{
+		MrzResultFormatTd1,
+		MrzResultFormatTd2,
+		MrzResultFormatTd3,
+		MrzResultFormatMrvA,
+		MrzResultFormatMrvB,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s MrzResultFormat) MarshalText() ([]byte, error) {
+	switch s {
+	case MrzResultFormatTd1:
+		return []byte(s), nil
+	case MrzResultFormatTd2:
+		return []byte(s), nil
+	case MrzResultFormatTd3:
+		return []byte(s), nil
+	case MrzResultFormatMrvA:
+		return []byte(s), nil
+	case MrzResultFormatMrvB:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *MrzResultFormat) UnmarshalText(data []byte) error {
+	switch MrzResultFormat(data) {
+	case MrzResultFormatTd1:
+		*s = MrzResultFormatTd1
+		return nil
+	case MrzResultFormatTd2:
+		*s = MrzResultFormatTd2
+		return nil
+	case MrzResultFormatTd3:
+		*s = MrzResultFormatTd3
+		return nil
+	case MrzResultFormatMrvA:
+		*s = MrzResultFormatMrvA
+		return nil
+	case MrzResultFormatMrvB:
+		*s = MrzResultFormatMrvB
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type MrzResultSex string
+
+const (
+	MrzResultSexMale        MrzResultSex = "male"
+	MrzResultSexFemale      MrzResultSex = "female"
+	MrzResultSexUnspecified MrzResultSex = "unspecified"
+)
+
+// AllValues returns all MrzResultSex values.
+func (MrzResultSex) AllValues() []MrzResultSex {
+	return []MrzResultSex{
+		MrzResultSexMale,
+		MrzResultSexFemale,
+		MrzResultSexUnspecified,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s MrzResultSex) MarshalText() ([]byte, error) {
+	switch s {
+	case MrzResultSexMale:
+		return []byte(s), nil
+	case MrzResultSexFemale:
+		return []byte(s), nil
+	case MrzResultSexUnspecified:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *MrzResultSex) UnmarshalText(data []byte) error {
+	switch MrzResultSex(data) {
+	case MrzResultSexMale:
+		*s = MrzResultSexMale
+		return nil
+	case MrzResultSexFemale:
+		*s = MrzResultSexFemale
+		return nil
+	case MrzResultSexUnspecified:
+		*s = MrzResultSexUnspecified
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
 // NewOptBool returns new OptBool with value set to v.
 func NewOptBool(v bool) OptBool {
 	return OptBool{
@@ -1226,6 +1615,144 @@ func (o OptImeiResultScheme) Get() (v ImeiResultScheme, ok bool) {
 
 // Or returns value if set, or given parameter if does not.
 func (o OptImeiResultScheme) Or(d ImeiResultScheme) ImeiResultScheme {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptMrzCheckDigits returns new OptMrzCheckDigits with value set to v.
+func NewOptMrzCheckDigits(v MrzCheckDigits) OptMrzCheckDigits {
+	return OptMrzCheckDigits{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptMrzCheckDigits is optional MrzCheckDigits.
+type OptMrzCheckDigits struct {
+	Value MrzCheckDigits
+	Set   bool
+}
+
+// IsSet returns true if OptMrzCheckDigits was set.
+func (o OptMrzCheckDigits) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptMrzCheckDigits) Reset() {
+	var v MrzCheckDigits
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptMrzCheckDigits) SetTo(v MrzCheckDigits) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptMrzCheckDigits) Get() (v MrzCheckDigits, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptMrzCheckDigits) Or(d MrzCheckDigits) MrzCheckDigits {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptMrzResultFormat returns new OptMrzResultFormat with value set to v.
+func NewOptMrzResultFormat(v MrzResultFormat) OptMrzResultFormat {
+	return OptMrzResultFormat{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptMrzResultFormat is optional MrzResultFormat.
+type OptMrzResultFormat struct {
+	Value MrzResultFormat
+	Set   bool
+}
+
+// IsSet returns true if OptMrzResultFormat was set.
+func (o OptMrzResultFormat) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptMrzResultFormat) Reset() {
+	var v MrzResultFormat
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptMrzResultFormat) SetTo(v MrzResultFormat) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptMrzResultFormat) Get() (v MrzResultFormat, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptMrzResultFormat) Or(d MrzResultFormat) MrzResultFormat {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptMrzResultSex returns new OptMrzResultSex with value set to v.
+func NewOptMrzResultSex(v MrzResultSex) OptMrzResultSex {
+	return OptMrzResultSex{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptMrzResultSex is optional MrzResultSex.
+type OptMrzResultSex struct {
+	Value MrzResultSex
+	Set   bool
+}
+
+// IsSet returns true if OptMrzResultSex was set.
+func (o OptMrzResultSex) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptMrzResultSex) Reset() {
+	var v MrzResultSex
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptMrzResultSex) SetTo(v MrzResultSex) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptMrzResultSex) Get() (v MrzResultSex, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptMrzResultSex) Or(d MrzResultSex) MrzResultSex {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -1414,6 +1941,20 @@ func (o OptWaybillResultScheme) Or(d WaybillResultScheme) WaybillResultScheme {
 		return v
 	}
 	return d
+}
+
+type ParseMrzOK struct {
+	Results []MrzResult `json:"results"`
+}
+
+// GetResults returns the value of Results.
+func (s *ParseMrzOK) GetResults() []MrzResult {
+	return s.Results
+}
+
+// SetResults sets the value of Results.
+func (s *ParseMrzOK) SetResults(val []MrzResult) {
+	s.Results = val
 }
 
 // Ref: #/components/schemas/PersonalIdResult
@@ -1760,97 +2301,7 @@ func (s *SimpleResult) SetProblems(val []ValueProblem) {
 	s.Problems = val
 }
 
-// A problem found in a value.
-// Ref: #/components/schemas/ValueProblem
 type ValueProblem string
-
-const (
-	ValueProblemEmpty       ValueProblem = "empty"
-	ValueProblemLength      ValueProblem = "length"
-	ValueProblemCharset     ValueProblem = "charset"
-	ValueProblemChecksum    ValueProblem = "checksum"
-	ValueProblemOrgChecksum ValueProblem = "org_checksum"
-	ValueProblemBirthDate   ValueProblem = "birth_date"
-	ValueProblemRegionCode  ValueProblem = "region_code"
-	ValueProblemCategory    ValueProblem = "category"
-	ValueProblemCountry     ValueProblem = "country"
-)
-
-// AllValues returns all ValueProblem values.
-func (ValueProblem) AllValues() []ValueProblem {
-	return []ValueProblem{
-		ValueProblemEmpty,
-		ValueProblemLength,
-		ValueProblemCharset,
-		ValueProblemChecksum,
-		ValueProblemOrgChecksum,
-		ValueProblemBirthDate,
-		ValueProblemRegionCode,
-		ValueProblemCategory,
-		ValueProblemCountry,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s ValueProblem) MarshalText() ([]byte, error) {
-	switch s {
-	case ValueProblemEmpty:
-		return []byte(s), nil
-	case ValueProblemLength:
-		return []byte(s), nil
-	case ValueProblemCharset:
-		return []byte(s), nil
-	case ValueProblemChecksum:
-		return []byte(s), nil
-	case ValueProblemOrgChecksum:
-		return []byte(s), nil
-	case ValueProblemBirthDate:
-		return []byte(s), nil
-	case ValueProblemRegionCode:
-		return []byte(s), nil
-	case ValueProblemCategory:
-		return []byte(s), nil
-	case ValueProblemCountry:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *ValueProblem) UnmarshalText(data []byte) error {
-	switch ValueProblem(data) {
-	case ValueProblemEmpty:
-		*s = ValueProblemEmpty
-		return nil
-	case ValueProblemLength:
-		*s = ValueProblemLength
-		return nil
-	case ValueProblemCharset:
-		*s = ValueProblemCharset
-		return nil
-	case ValueProblemChecksum:
-		*s = ValueProblemChecksum
-		return nil
-	case ValueProblemOrgChecksum:
-		*s = ValueProblemOrgChecksum
-		return nil
-	case ValueProblemBirthDate:
-		*s = ValueProblemBirthDate
-		return nil
-	case ValueProblemRegionCode:
-		*s = ValueProblemRegionCode
-		return nil
-	case ValueProblemCategory:
-		*s = ValueProblemCategory
-		return nil
-	case ValueProblemCountry:
-		*s = ValueProblemCountry
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
 
 // Ref: #/components/schemas/VinCheckRequest
 type VinCheckRequest struct {

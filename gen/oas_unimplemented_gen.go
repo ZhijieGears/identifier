@@ -129,6 +129,19 @@ func (UnimplementedHandler) CheckWaybill(ctx context.Context, req *CheckRequest)
 	return r, ht.ErrNotImplemented
 }
 
+// ParseMrz implements parseMrz operation.
+//
+// Each value is one MRZ: its lines separated by line breaks, or concatenated. TD1 (3 lines of 30), TD2
+// (2 of 36), TD3 (2 of 44) and the visa formats MRV-A (2 of 44) and MRV-B (2 of 36), told apart by
+// length and by the document code (V for visas). Letters are upper-cased; spaces are read as the
+// filler "<". Two-digit years: a birth date is the latest that is not in the future; an expiry date is
+// in this century unless that puts it more than 50 years ahead.
+//
+// POST /mrz/parse
+func (UnimplementedHandler) ParseMrz(ctx context.Context, req *MrzRequest) (r *ParseMrzOK, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
 // NewError creates *ProblemStatusCode from error returned by handler.
 //
 // Used for common default response.

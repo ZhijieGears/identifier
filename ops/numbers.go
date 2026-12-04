@@ -50,17 +50,17 @@ func Isbn(value string) gen.IsbnResult {
 	var ps problems
 	switch {
 	case v == "":
-		ps.add(gen.ValueProblemEmpty)
+		ps.add(ProblemEmpty)
 	case len(v) != 10 && len(v) != 13:
-		ps.add(gen.ValueProblemLength)
+		ps.add(ProblemLength)
 	case len(v) == 10 && (!allDigits(v[:9]) || !(v[9] == 'X' || v[9] >= '0' && v[9] <= '9')),
 		len(v) == 13 && !allDigits(v):
-		ps.add(gen.ValueProblemCharset)
+		ps.add(ProblemCharset)
 	case len(v) == 10 && isbn10Check(v[:9]) != v[9],
 		len(v) == 13 && ean13Check(v[:12]) != v[12]:
-		ps.add(gen.ValueProblemChecksum)
+		ps.add(ProblemChecksum)
 	case len(v) == 13 && v[:3] != "978" && v[:3] != "979":
-		ps.add(gen.ValueProblemCategory)
+		ps.add(ProblemCategory)
 	}
 	isbn13 := v
 	if len(ps) == 0 && len(v) == 10 {
@@ -86,13 +86,13 @@ func Imei(value string) gen.ImeiResult {
 	var ps problems
 	switch {
 	case v == "":
-		ps.add(gen.ValueProblemEmpty)
+		ps.add(ProblemEmpty)
 	case !allDigits(v):
-		ps.add(gen.ValueProblemCharset)
+		ps.add(ProblemCharset)
 	case len(v) != 15 && len(v) != 16:
-		ps.add(gen.ValueProblemLength)
+		ps.add(ProblemLength)
 	case len(v) == 15 && !luhnValid(v):
-		ps.add(gen.ValueProblemChecksum)
+		ps.add(ProblemChecksum)
 	}
 	r.Normalized, r.Problems, r.Valid = result(v, ps)
 	if !r.Valid {
@@ -140,13 +140,13 @@ func Lei(value string) gen.LeiResult {
 	var ps problems
 	switch {
 	case v == "":
-		ps.add(gen.ValueProblemEmpty)
+		ps.add(ProblemEmpty)
 	case len(v) != 20:
-		ps.add(gen.ValueProblemLength)
+		ps.add(ProblemLength)
 	case !allUpperAlnum(v) || !allDigits(v[18:]):
-		ps.add(gen.ValueProblemCharset)
+		ps.add(ProblemCharset)
 	case mod97(v) != 1:
-		ps.add(gen.ValueProblemChecksum)
+		ps.add(ProblemChecksum)
 	}
 	r.Normalized, r.Problems, r.Valid = result(v, ps)
 	if r.Valid {
@@ -166,13 +166,13 @@ func Isin(value string) gen.IsinResult {
 	var ps problems
 	switch {
 	case v == "":
-		ps.add(gen.ValueProblemEmpty)
+		ps.add(ProblemEmpty)
 	case len(v) != 12:
-		ps.add(gen.ValueProblemLength)
+		ps.add(ProblemLength)
 	case !(v[0] >= 'A' && v[0] <= 'Z' && v[1] >= 'A' && v[1] <= 'Z') || !allUpperAlnum(v[2:11]) || !allDigits(v[11:]):
-		ps.add(gen.ValueProblemCharset)
+		ps.add(ProblemCharset)
 	case !isinAgencies[v[:2]] && !countryAssigned(v[:2]):
-		ps.add(gen.ValueProblemCountry)
+		ps.add(ProblemCountry)
 	default:
 		digits := make([]byte, 0, 24)
 		for i := 0; i < len(v); i++ {
@@ -184,7 +184,7 @@ func Isin(value string) gen.IsinResult {
 			}
 		}
 		if !luhnValid(string(digits)) {
-			ps.add(gen.ValueProblemChecksum)
+			ps.add(ProblemChecksum)
 		}
 	}
 	r.Normalized, r.Problems, r.Valid = result(v, ps)
@@ -229,17 +229,17 @@ func Waybill(value string) gen.WaybillResult {
 	s10 := v != "" && v[0] >= 'A' && v[0] <= 'Z'
 	switch {
 	case v == "":
-		ps.add(gen.ValueProblemEmpty)
+		ps.add(ProblemEmpty)
 	case s10 && len(v) != 13, !s10 && len(v) != 11:
-		ps.add(gen.ValueProblemLength)
+		ps.add(ProblemLength)
 	case s10 && (!letters(v[:2]) || !allDigits(v[2:11]) || !letters(v[11:])), !s10 && !allDigits(v):
-		ps.add(gen.ValueProblemCharset)
+		ps.add(ProblemCharset)
 	case s10 && s10Check(v[2:10]) != v[10]:
-		ps.add(gen.ValueProblemChecksum)
+		ps.add(ProblemChecksum)
 	case s10 && !countryAssigned(v[11:]):
-		ps.add(gen.ValueProblemCountry)
+		ps.add(ProblemCountry)
 	case !s10 && awbCheck(v[3:10]) != v[10]:
-		ps.add(gen.ValueProblemChecksum)
+		ps.add(ProblemChecksum)
 	}
 	r.Normalized, r.Problems, r.Valid = result(v, ps)
 	if !r.Valid {

@@ -38,6 +38,9 @@ var (
 	rn13AllowedHeaders = map[string]string{
 		"POST": "Content-Type",
 	}
+	rn17AllowedHeaders = map[string]string{
+		"POST": "Content-Type",
+	}
 	rn14AllowedHeaders = map[string]string{
 		"POST": "Content-Type",
 	}
@@ -358,6 +361,31 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 						s.notAllowed(w, r, notAllowedParams{
 							allowedMethods: "POST",
 							allowedHeaders: rn13AllowedHeaders,
+							acceptPost:     "application/json",
+							acceptPatch:    "",
+						})
+					}
+
+					return
+				}
+
+			case 'm': // Prefix: "mrz/parse"
+
+				if l := len("mrz/parse"); len(elem) >= l && elem[0:l] == "mrz/parse" {
+					elem = elem[l:]
+				} else {
+					break
+				}
+
+				if len(elem) == 0 {
+					// Leaf node.
+					switch r.Method {
+					case "POST":
+						s.handleParseMrzRequest([0]string{}, elemIsEscaped, w, r)
+					default:
+						s.notAllowed(w, r, notAllowedParams{
+							allowedMethods: "POST",
+							allowedHeaders: rn17AllowedHeaders,
 							acceptPost:     "application/json",
 							acceptPatch:    "",
 						})
@@ -800,6 +828,31 @@ func (s *Server) FindPath(method string, u *url.URL) (r Route, _ bool) {
 						r.operationID = "checkLei"
 						r.operationGroup = ""
 						r.pathPattern = "/lei/check"
+						r.args = args
+						r.count = 0
+						return r, true
+					default:
+						return
+					}
+				}
+
+			case 'm': // Prefix: "mrz/parse"
+
+				if l := len("mrz/parse"); len(elem) >= l && elem[0:l] == "mrz/parse" {
+					elem = elem[l:]
+				} else {
+					break
+				}
+
+				if len(elem) == 0 {
+					// Leaf node.
+					switch method {
+					case "POST":
+						r.name = ParseMrzOperation
+						r.summary = "Machine readable zone of travel documents and visas (ICAO 9303)"
+						r.operationID = "parseMrz"
+						r.operationGroup = ""
+						r.pathPattern = "/mrz/parse"
 						r.args = args
 						r.count = 0
 						return r, true

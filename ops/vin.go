@@ -33,15 +33,15 @@ func Vin(value string, requireCheckDigit bool) gen.VinResult {
 	var ps problems
 	switch {
 	case v == "":
-		ps.add(gen.ValueProblemEmpty)
+		ps.add(ProblemEmpty)
 	case len(v) != 17:
-		ps.add(gen.ValueProblemLength)
+		ps.add(ProblemLength)
 	default:
 		sum := 0
 		for i := 0; i < 17; i++ {
 			n := vinValues[v[i]]
 			if n < 0 {
-				ps.add(gen.ValueProblemCharset)
+				ps.add(ProblemCharset)
 				break
 			}
 			sum += n * vinWeights[i]
@@ -52,7 +52,7 @@ func Vin(value string, requireCheckDigit bool) gen.VinResult {
 				check = 'X'
 			}
 			if check != v[8] {
-				ps.add(gen.ValueProblemChecksum)
+				ps.add(ProblemChecksum)
 			}
 		}
 	}

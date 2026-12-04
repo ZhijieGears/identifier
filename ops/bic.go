@@ -22,13 +22,13 @@ func Bic(value string) gen.BicResult {
 	var ps problems
 	switch {
 	case v == "":
-		ps.add(gen.ValueProblemEmpty)
+		ps.add(ProblemEmpty)
 	case len(v) != 8 && len(v) != 11:
-		ps.add(gen.ValueProblemLength)
+		ps.add(ProblemLength)
 	case !isAlnumString(v):
-		ps.add(gen.ValueProblemCharset)
+		ps.add(ProblemCharset)
 	case !bicCountry(v[4:6]):
-		ps.add(gen.ValueProblemCountry)
+		ps.add(ProblemCountry)
 	}
 	if len(ps) > 0 {
 		r.Problems = ps

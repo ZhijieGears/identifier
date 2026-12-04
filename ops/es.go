@@ -38,7 +38,7 @@ func nifEntityCheck(digits string) (byte, byte) {
 // esPersonal checks a DNI, a NIE or a K, L or M number and returns which it is.
 func esPersonal(v string) (scheme string, ps problems) {
 	if len(v) != 9 {
-		return "", problems{gen.ValueProblemLength}
+		return "", problems{ProblemLength}
 	}
 	var digits string
 	switch c := v[0]; {
@@ -49,13 +49,13 @@ func esPersonal(v string) (scheme string, ps problems) {
 	case c == 'K' || c == 'L' || c == 'M':
 		scheme, digits = "klm", v[1:8]
 	default:
-		return "", problems{gen.ValueProblemCharset}
+		return "", problems{ProblemCharset}
 	}
 	if !allDigits(v[1:8]) || v[8] < 'A' || v[8] > 'Z' {
-		return "", problems{gen.ValueProblemCharset}
+		return "", problems{ProblemCharset}
 	}
 	if dniLetter(digits) != v[8] {
-		return scheme, problems{gen.ValueProblemChecksum}
+		return scheme, problems{ProblemChecksum}
 	}
 	return scheme, nil
 }
@@ -65,12 +65,12 @@ func EsPersonalID(value string) gen.PersonalIdResult {
 	r := gen.PersonalIdResult{Value: value, Problems: []gen.ValueProblem{}}
 	v := compact(value, " -.")
 	if v == "" {
-		r.Problems = []gen.ValueProblem{gen.ValueProblemEmpty}
+		r.Problems = []gen.ValueProblem{ProblemEmpty}
 		return r
 	}
 	scheme, ps := esPersonal(v)
 	if len(ps) == 0 && scheme == "klm" {
-		ps = problems{gen.ValueProblemCategory}
+		ps = problems{ProblemCategory}
 	}
 	if len(ps) > 0 {
 		r.Problems = ps
@@ -94,14 +94,14 @@ func EsNif(value string) gen.BusinessIdResult {
 	entity := v != "" && strings.IndexByte(nifEntityLetters, v[0]) >= 0
 	switch {
 	case v == "":
-		ps.add(gen.ValueProblemEmpty)
+		ps.add(ProblemEmpty)
 	case len(v) != 9:
-		ps.add(gen.ValueProblemLength)
+		ps.add(ProblemLength)
 	case entity:
 		if !allDigits(v[1:8]) || !(v[8] >= '0' && v[8] <= '9' || v[8] >= 'A' && v[8] <= 'J') {
-			ps.add(gen.ValueProblemCharset)
+			ps.add(ProblemCharset)
 		} else if d, l := nifEntityCheck(v[1:8]); v[8] != d && v[8] != l {
-			ps.add(gen.ValueProblemChecksum)
+			ps.add(ProblemChecksum)
 		}
 	default:
 		_, ps = esPersonal(v)
