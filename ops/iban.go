@@ -1,9 +1,9 @@
 package ops
 
 import (
-	"errors"
-
 	"github.com/jbub/banking/iban"
+
+	"errors"
 
 	"github.com/ZhijieGears/identifier/gen"
 )
@@ -43,13 +43,4 @@ func Iban(value string) gen.IbanResult {
 	r.Country = gen.NewOptString(parsed.CountryCode())
 	r.Bban = gen.NewOptString(parsed.Bban())
 	return r
-}
-
-func isAlnumString(s string) bool {
-	for i := 0; i < len(s); i++ {
-		if !isUpperAlnum(s[i]) {
-			return false
-		}
-	}
-	return true
 }

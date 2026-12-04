@@ -2,23 +2,6 @@ package ops
 
 import "github.com/ZhijieGears/identifier/gen"
 
-func luhnValid(d string) bool {
-	sum := 0
-	double := false
-	for i := len(d) - 1; i >= 0; i-- {
-		n := int(d[i] - '0')
-		if double {
-			n *= 2
-			if n > 9 {
-				n -= 9
-			}
-		}
-		sum += n
-		double = !double
-	}
-	return sum%10 == 0
-}
-
 func BankCard(value string) gen.SimpleResult {
 	r := gen.SimpleResult{Value: value, Problems: []gen.ValueProblem{}}
 	v := compact(value, " -")

@@ -2,12 +2,13 @@ package ops
 
 import (
 	"encoding/json"
-	"github.com/ZhijieGears/identifier/gen"
 	"os"
 	"path/filepath"
 	"reflect"
 	"testing"
 	"time"
+
+	"github.com/ZhijieGears/identifier/gen"
 )
 
 type caseFile struct {

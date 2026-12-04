@@ -4,9 +4,8 @@ import (
 	"strings"
 	"time"
 
-	"golang.org/x/text/language"
-
 	"github.com/ZhijieGears/identifier/gen"
+	"golang.org/x/text/language"
 )
 
 // Three-letter codes ICAO 9303-3 section 5 adds to ISO 3166-1 alpha-3, deprecated ISO codes it keeps for

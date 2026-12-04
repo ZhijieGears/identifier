@@ -1,9 +1,8 @@
 package ops
 
 import (
-	"github.com/mavolin/standards/iso3166"
-
 	"github.com/ZhijieGears/identifier/gen"
+	"github.com/mavolin/standards/iso3166"
 )
 
 // SWIFT uses XK for Kosovo. The BIC parser of mavolin/standards v1.0.2 is not
