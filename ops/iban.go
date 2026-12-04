@@ -1,9 +1,9 @@
 package ops
 
 import (
-	"github.com/jbub/banking/iban"
-
 	"errors"
+
+	"github.com/jbub/banking/iban"
 
 	"github.com/ZhijieGears/identifier/gen"
 )

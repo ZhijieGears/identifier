@@ -1,9 +1,9 @@
 package ops
 
 import (
-	"github.com/mavolin/standards/iso3166"
-
 	"strings"
+
+	"github.com/mavolin/standards/iso3166"
 
 	"github.com/ZhijieGears/identifier/gen"
 )

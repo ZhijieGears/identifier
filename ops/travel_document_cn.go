@@ -36,8 +36,10 @@ func cnTravelDocument(v string) (travelDoc, gen.ValueProblem) {
 		if region == "" || !allDigits(v[1:]) {
 			return travelDoc{}, ProblemCharset
 		}
-		return travelDoc{scheme: TravelCnHomeReturnPermit, number: v[:9], region: region,
-			count: decimal([]byte(v[9:])), hasCount: true}, ""
+		return travelDoc{
+			scheme: TravelCnHomeReturnPermit, number: v[:9], region: region,
+			count: decimal([]byte(v[9:])), hasCount: true,
+		}, ""
 	}
 	eight := allDigits(v[1:])
 	lettered := cnSerialLetter(v[1]) && allDigits(v[2:])
