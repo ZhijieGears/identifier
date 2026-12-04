@@ -4,9 +4,8 @@ language: go
 license: Apache-2.0
 contract: contract/openapi.yaml
 operations:
-  checkCnResidentId: {call: request}
-  checkUscc: {call: request}
-  checkOrgCode: {call: request}
+  checkPersonalId: {call: request}
+  checkBusinessId: {call: request}
   checkBankCard: {call: request}
   checkIban: {call: request}
   checkBic: {call: request}

@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: identifier
-  version: 0.1.0
+  version: 0.2.0
   description: |
     Validates and parses identifiers and codes. Every operation takes a batch of
     values and returns one result per value, in the same order. A value that is
@@ -10,15 +10,19 @@ info:
   license:
     name: Apache-2.0
 paths:
-  /cn-resident-id/check:
+  /personal-id/check:
     post:
-      operationId: checkCnResidentId
-      summary: Mainland resident ID number (GB 11643), also residence permits for Hong Kong, Macao and Taiwan residents
+      operationId: checkPersonalId
+      summary: Personal identity numbers, by country
+      description: |
+        CN: resident ID number (GB 11643; 18 characters, a 15-digit number is converted), and residence permits for
+        Hong Kong, Macao and Taiwan residents (the same structure with region codes 810000, 820000, 830000).
+        ES: DNI (8 digits and a check letter) and NIE (X, Y or Z, 7 digits and a check letter).
       requestBody:
         required: true
         content:
           application/json:
-            schema: {$ref: '#/components/schemas/CheckRequest'}
+            schema: {$ref: '#/components/schemas/CountryCheckRequest'}
       responses:
         '200':
           description: One result per value
@@ -30,17 +34,22 @@ paths:
                 properties:
                   results:
                     type: array
-                    items: {$ref: '#/components/schemas/CnResidentIdResult'}
+                    items: {$ref: '#/components/schemas/PersonalIdResult'}
         default: {$ref: '#/components/responses/Problem'}
-  /uscc/check:
+  /business-id/check:
     post:
-      operationId: checkUscc
-      summary: Unified social credit code (GB 32100), including the organization code inside it
+      operationId: checkBusinessId
+      summary: Business registration and tax identification numbers, by country
+      description: |
+        CN: unified social credit code (GB 32100, 18 characters) and organization code (GB 11714, 9 characters,
+        "XXXXXXXX-X" accepted); the length decides which.
+        ES: NIF, the tax number of legal entities (a letter, 7 digits and a check digit or letter; formerly CIF) and of
+        natural persons (DNI, NIE, and the K, L and M numbers), since self-employed people use their personal NIF.
       requestBody:
         required: true
         content:
           application/json:
-            schema: {$ref: '#/components/schemas/CheckRequest'}
+            schema: {$ref: '#/components/schemas/CountryCheckRequest'}
       responses:
         '200':
           description: One result per value
@@ -52,29 +61,7 @@ paths:
                 properties:
                   results:
                     type: array
-                    items: {$ref: '#/components/schemas/UsccResult'}
-        default: {$ref: '#/components/responses/Problem'}
-  /org-code/check:
-    post:
-      operationId: checkOrgCode
-      summary: Organization code (GB 11714), nine characters, with or without the hyphen before the check character
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema: {$ref: '#/components/schemas/CheckRequest'}
-      responses:
-        '200':
-          description: One result per value
-          content:
-            application/json:
-              schema:
-                type: object
-                required: [results]
-                properties:
-                  results:
-                    type: array
-                    items: {$ref: '#/components/schemas/SimpleResult'}
+                    items: {$ref: '#/components/schemas/BusinessIdResult'}
         default: {$ref: '#/components/responses/Problem'}
   /bank-card/check:
     post:
@@ -216,6 +203,19 @@ components:
           minItems: 1
           maxItems: 1000
           items: {type: string, maxLength: 64}
+    CountryCheckRequest:
+      type: object
+      required: [country, values]
+      properties:
+        country:
+          type: string
+          enum: [CN, ES]
+          description: ISO 3166-1 alpha-2 code of the country whose rules apply; more countries are added as projects need them
+        values:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items: {type: string, maxLength: 64}
     VinCheckRequest:
       type: object
       required: [values]
@@ -243,36 +243,45 @@ components:
         problems:
           type: array
           items: {$ref: '#/components/schemas/ValueProblem'}
-    CnResidentIdResult:
+    PersonalIdResult:
       type: object
       required: [value, valid, problems]
       properties:
         value: {type: string}
         valid: {type: boolean}
-        normalized: {type: string, description: 18 characters, upper-case X; a valid 15-digit number is converted}
+        normalized: {type: string, description: "CN: 18 characters, upper-case X, a valid 15-digit number converted. ES: 9 characters, upper case"}
         problems:
           type: array
           items: {$ref: '#/components/schemas/ValueProblem'}
-        region_code: {type: string, description: Six-digit administrative division code as written in the number (GB/T 2260); 810000, 820000 and 830000 are residence permits}
-        birth_date: {type: string, format: date}
+        scheme:
+          type: string
+          enum: [cn_resident_id, cn_residence_permit, es_dni, es_nie]
+          description: Which kind of number it is; present when valid
+        region_code: {type: string, description: "CN: six-digit administrative division code as written in the number (GB/T 2260)"}
+        birth_date: {type: string, format: date, description: "CN only; Spanish numbers do not carry it"}
         gender:
           type: string
           enum: [male, female]
-        from_15_digits: {type: boolean, description: The value was a 15-digit number}
-    UsccResult:
+          description: "CN only"
+        from_15_digits: {type: boolean, description: "CN: the value was a 15-digit number"}
+    BusinessIdResult:
       type: object
       required: [value, valid, problems]
       properties:
         value: {type: string}
         valid: {type: boolean}
-        normalized: {type: string}
+        normalized: {type: string, description: "Upper case, without spaces and separators"}
         problems:
           type: array
           items: {$ref: '#/components/schemas/ValueProblem'}
-        registration_authority: {type: string, description: First character, the registration management department code}
-        entity_type: {type: string, description: Second character, the entity category code}
-        region_code: {type: string, description: Characters 3 to 8, the administrative division code}
-        org_code: {type: string, description: Characters 9 to 17, the organization code with its check character}
+        scheme:
+          type: string
+          enum: [cn_uscc, cn_org_code, es_nif_entity, es_nif_person]
+          description: Which kind of number it is; present when valid
+        registration_authority: {type: string, description: "cn_uscc: first character, the registration management department code"}
+        entity_type: {type: string, description: "cn_uscc: second character, the entity category code. es_nif_entity: first letter, the legal form (A public limited company, B limited company, ...)"}
+        region_code: {type: string, description: "cn_uscc: characters 3 to 8, the administrative division code"}
+        org_code: {type: string, description: "cn_uscc: characters 9 to 17, the organization code with its check character"}
     IbanResult:
       type: object
       required: [value, valid, problems]

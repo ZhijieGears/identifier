@@ -31,13 +31,15 @@ func (UnimplementedHandler) CheckBic(ctx context.Context, req *CheckRequest) (r 
 	return r, ht.ErrNotImplemented
 }
 
-// CheckCnResidentId implements checkCnResidentId operation.
+// CheckBusinessId implements checkBusinessId operation.
 //
-// Mainland resident ID number (GB 11643), also residence permits for Hong Kong, Macao and Taiwan
-// residents.
+// CN: unified social credit code (GB 32100, 18 characters) and organization code (GB 11714, 9
+// characters, "XXXXXXXX-X" accepted); the length decides which. ES: NIF, the tax number of legal
+// entities (a letter, 7 digits and a check digit or letter; formerly CIF) and of natural persons (DNI,
+// NIE, and the K, L and M numbers), since self-employed people use their personal NIF.
 //
-// POST /cn-resident-id/check
-func (UnimplementedHandler) CheckCnResidentId(ctx context.Context, req *CheckRequest) (r *CheckCnResidentIdOK, _ error) {
+// POST /business-id/check
+func (UnimplementedHandler) CheckBusinessId(ctx context.Context, req *CountryCheckRequest) (r *CheckBusinessIdOK, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -59,21 +61,15 @@ func (UnimplementedHandler) CheckIban(ctx context.Context, req *CheckRequest) (r
 	return r, ht.ErrNotImplemented
 }
 
-// CheckOrgCode implements checkOrgCode operation.
+// CheckPersonalId implements checkPersonalId operation.
 //
-// Organization code (GB 11714), nine characters, with or without the hyphen before the check character.
+// CN: resident ID number (GB 11643; 18 characters, a 15-digit number is converted), and residence
+// permits for Hong Kong, Macao and Taiwan residents (the same structure with region codes 810000,
+// 820000, 830000). ES: DNI (8 digits and a check letter) and NIE (X, Y or Z, 7 digits and a check
+// letter).
 //
-// POST /org-code/check
-func (UnimplementedHandler) CheckOrgCode(ctx context.Context, req *CheckRequest) (r *CheckOrgCodeOK, _ error) {
-	return r, ht.ErrNotImplemented
-}
-
-// CheckUscc implements checkUscc operation.
-//
-// Unified social credit code (GB 32100), including the organization code inside it.
-//
-// POST /uscc/check
-func (UnimplementedHandler) CheckUscc(ctx context.Context, req *CheckRequest) (r *CheckUsccOK, _ error) {
+// POST /personal-id/check
+func (UnimplementedHandler) CheckPersonalId(ctx context.Context, req *CountryCheckRequest) (r *CheckPersonalIdOK, _ error) {
 	return r, ht.ErrNotImplemented
 }
 

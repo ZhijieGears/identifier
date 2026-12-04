@@ -38,7 +38,9 @@
    "vds": "AU2180",
    "vis": "N2183294",
    "model_year_code": "N",
-   "require_check_digit": false
+   "params": {
+    "require_check_digit": false
+   }
   },
   {
    "value": "LSVAU2180N218329",

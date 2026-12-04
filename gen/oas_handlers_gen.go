@@ -351,28 +351,30 @@ func (s *Server) handleCheckBicRequest(args [0]string, argsEscaped bool, w http.
 	}
 }
 
-// handleCheckCnResidentIdRequest handles checkCnResidentId operation.
+// handleCheckBusinessIdRequest handles checkBusinessId operation.
 //
-// Mainland resident ID number (GB 11643), also residence permits for Hong Kong, Macao and Taiwan
-// residents.
+// CN: unified social credit code (GB 32100, 18 characters) and organization code (GB 11714, 9
+// characters, "XXXXXXXX-X" accepted); the length decides which. ES: NIF, the tax number of legal
+// entities (a letter, 7 digits and a check digit or letter; formerly CIF) and of natural persons (DNI,
+// NIE, and the K, L and M numbers), since self-employed people use their personal NIF.
 //
-// POST /cn-resident-id/check
-func (s *Server) handleCheckCnResidentIdRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+// POST /business-id/check
+func (s *Server) handleCheckBusinessIdRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
 	// Set the matched route, so that instrumentation like otelhttp can use it
 	// as http.route.
-	r.Pattern = "/cn-resident-id/check"
+	r.Pattern = "/business-id/check"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
-		otelogen.OperationID("checkCnResidentId"),
+		otelogen.OperationID("checkBusinessId"),
 		semconv.HTTPRequestMethodKey.String("POST"),
-		semconv.HTTPRouteKey.String("/cn-resident-id/check"),
+		semconv.HTTPRouteKey.String("/business-id/check"),
 	}
 	// Add attributes from config.
 	otelAttrs = append(otelAttrs, s.cfg.Attributes...)
 
 	// Start a span for this request.
-	ctx, span := s.cfg.Tracer.Start(r.Context(), CheckCnResidentIdOperation,
+	ctx, span := s.cfg.Tracer.Start(r.Context(), CheckBusinessIdOperation,
 		trace.WithAttributes(otelAttrs...),
 		serverSpanKind,
 	)
@@ -427,13 +429,13 @@ func (s *Server) handleCheckCnResidentIdRequest(args [0]string, argsEscaped bool
 		}
 		err          error
 		opErrContext = ogenerrors.OperationContext{
-			Name: CheckCnResidentIdOperation,
-			ID:   "checkCnResidentId",
+			Name: CheckBusinessIdOperation,
+			ID:   "checkBusinessId",
 		}
 	)
 
 	var rawBody []byte
-	request, rawBody, close, err := s.decodeCheckCnResidentIdRequest(r)
+	request, rawBody, close, err := s.decodeCheckBusinessIdRequest(r)
 	if err != nil {
 		err = &ogenerrors.DecodeRequestError{
 			OperationContext: opErrContext,
@@ -450,13 +452,13 @@ func (s *Server) handleCheckCnResidentIdRequest(args [0]string, argsEscaped bool
 		}
 	}()
 
-	var response *CheckCnResidentIdOK
+	var response *CheckBusinessIdOK
 	if m := s.cfg.Middleware; m != nil {
 		mreq := middleware.Request{
 			Context:          ctx,
-			OperationName:    CheckCnResidentIdOperation,
-			OperationSummary: "Mainland resident ID number (GB 11643), also residence permits for Hong Kong, Macao and Taiwan residents",
-			OperationID:      "checkCnResidentId",
+			OperationName:    CheckBusinessIdOperation,
+			OperationSummary: "Business registration and tax identification numbers, by country",
+			OperationID:      "checkBusinessId",
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
@@ -465,9 +467,9 @@ func (s *Server) handleCheckCnResidentIdRequest(args [0]string, argsEscaped bool
 		}
 
 		type (
-			Request  = *CheckRequest
+			Request  = *CountryCheckRequest
 			Params   = struct{}
-			Response = *CheckCnResidentIdOK
+			Response = *CheckBusinessIdOK
 		)
 		response, err = middleware.HookMiddleware[
 			Request,
@@ -478,12 +480,12 @@ func (s *Server) handleCheckCnResidentIdRequest(args [0]string, argsEscaped bool
 			mreq,
 			nil,
 			func(ctx context.Context, request Request, params Params) (response Response, err error) {
-				response, err = s.h.CheckCnResidentId(ctx, request)
+				response, err = s.h.CheckBusinessId(ctx, request)
 				return response, err
 			},
 		)
 	} else {
-		response, err = s.h.CheckCnResidentId(ctx, request)
+		response, err = s.h.CheckBusinessId(ctx, request)
 	}
 	if err != nil {
 		if errRes, ok := errors.Into[*ProblemStatusCode](err); ok {
@@ -502,7 +504,7 @@ func (s *Server) handleCheckCnResidentIdRequest(args [0]string, argsEscaped bool
 		return
 	}
 
-	if err := encodeCheckCnResidentIdResponse(response, w, span); err != nil {
+	if err := encodeCheckBusinessIdResponse(response, w, span); err != nil {
 		defer recordError("EncodeResponse", err)
 		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
 			s.cfg.ErrorHandler(ctx, w, r, err)
@@ -829,27 +831,30 @@ func (s *Server) handleCheckIbanRequest(args [0]string, argsEscaped bool, w http
 	}
 }
 
-// handleCheckOrgCodeRequest handles checkOrgCode operation.
+// handleCheckPersonalIdRequest handles checkPersonalId operation.
 //
-// Organization code (GB 11714), nine characters, with or without the hyphen before the check character.
+// CN: resident ID number (GB 11643; 18 characters, a 15-digit number is converted), and residence
+// permits for Hong Kong, Macao and Taiwan residents (the same structure with region codes 810000,
+// 820000, 830000). ES: DNI (8 digits and a check letter) and NIE (X, Y or Z, 7 digits and a check
+// letter).
 //
-// POST /org-code/check
-func (s *Server) handleCheckOrgCodeRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+// POST /personal-id/check
+func (s *Server) handleCheckPersonalIdRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
 	// Set the matched route, so that instrumentation like otelhttp can use it
 	// as http.route.
-	r.Pattern = "/org-code/check"
+	r.Pattern = "/personal-id/check"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
-		otelogen.OperationID("checkOrgCode"),
+		otelogen.OperationID("checkPersonalId"),
 		semconv.HTTPRequestMethodKey.String("POST"),
-		semconv.HTTPRouteKey.String("/org-code/check"),
+		semconv.HTTPRouteKey.String("/personal-id/check"),
 	}
 	// Add attributes from config.
 	otelAttrs = append(otelAttrs, s.cfg.Attributes...)
 
 	// Start a span for this request.
-	ctx, span := s.cfg.Tracer.Start(r.Context(), CheckOrgCodeOperation,
+	ctx, span := s.cfg.Tracer.Start(r.Context(), CheckPersonalIdOperation,
 		trace.WithAttributes(otelAttrs...),
 		serverSpanKind,
 	)
@@ -904,13 +909,13 @@ func (s *Server) handleCheckOrgCodeRequest(args [0]string, argsEscaped bool, w h
 		}
 		err          error
 		opErrContext = ogenerrors.OperationContext{
-			Name: CheckOrgCodeOperation,
-			ID:   "checkOrgCode",
+			Name: CheckPersonalIdOperation,
+			ID:   "checkPersonalId",
 		}
 	)
 
 	var rawBody []byte
-	request, rawBody, close, err := s.decodeCheckOrgCodeRequest(r)
+	request, rawBody, close, err := s.decodeCheckPersonalIdRequest(r)
 	if err != nil {
 		err = &ogenerrors.DecodeRequestError{
 			OperationContext: opErrContext,
@@ -927,13 +932,13 @@ func (s *Server) handleCheckOrgCodeRequest(args [0]string, argsEscaped bool, w h
 		}
 	}()
 
-	var response *CheckOrgCodeOK
+	var response *CheckPersonalIdOK
 	if m := s.cfg.Middleware; m != nil {
 		mreq := middleware.Request{
 			Context:          ctx,
-			OperationName:    CheckOrgCodeOperation,
-			OperationSummary: "Organization code (GB 11714), nine characters, with or without the hyphen before the check character",
-			OperationID:      "checkOrgCode",
+			OperationName:    CheckPersonalIdOperation,
+			OperationSummary: "Personal identity numbers, by country",
+			OperationID:      "checkPersonalId",
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
@@ -942,9 +947,9 @@ func (s *Server) handleCheckOrgCodeRequest(args [0]string, argsEscaped bool, w h
 		}
 
 		type (
-			Request  = *CheckRequest
+			Request  = *CountryCheckRequest
 			Params   = struct{}
-			Response = *CheckOrgCodeOK
+			Response = *CheckPersonalIdOK
 		)
 		response, err = middleware.HookMiddleware[
 			Request,
@@ -955,12 +960,12 @@ func (s *Server) handleCheckOrgCodeRequest(args [0]string, argsEscaped bool, w h
 			mreq,
 			nil,
 			func(ctx context.Context, request Request, params Params) (response Response, err error) {
-				response, err = s.h.CheckOrgCode(ctx, request)
+				response, err = s.h.CheckPersonalId(ctx, request)
 				return response, err
 			},
 		)
 	} else {
-		response, err = s.h.CheckOrgCode(ctx, request)
+		response, err = s.h.CheckPersonalId(ctx, request)
 	}
 	if err != nil {
 		if errRes, ok := errors.Into[*ProblemStatusCode](err); ok {
@@ -979,166 +984,7 @@ func (s *Server) handleCheckOrgCodeRequest(args [0]string, argsEscaped bool, w h
 		return
 	}
 
-	if err := encodeCheckOrgCodeResponse(response, w, span); err != nil {
-		defer recordError("EncodeResponse", err)
-		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
-			s.cfg.ErrorHandler(ctx, w, r, err)
-		}
-		return
-	}
-}
-
-// handleCheckUsccRequest handles checkUscc operation.
-//
-// Unified social credit code (GB 32100), including the organization code inside it.
-//
-// POST /uscc/check
-func (s *Server) handleCheckUsccRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
-	// Set the matched route, so that instrumentation like otelhttp can use it
-	// as http.route.
-	r.Pattern = "/uscc/check"
-	statusWriter := &codeRecorder{ResponseWriter: w}
-	w = statusWriter
-	otelAttrs := []attribute.KeyValue{
-		otelogen.OperationID("checkUscc"),
-		semconv.HTTPRequestMethodKey.String("POST"),
-		semconv.HTTPRouteKey.String("/uscc/check"),
-	}
-	// Add attributes from config.
-	otelAttrs = append(otelAttrs, s.cfg.Attributes...)
-
-	// Start a span for this request.
-	ctx, span := s.cfg.Tracer.Start(r.Context(), CheckUsccOperation,
-		trace.WithAttributes(otelAttrs...),
-		serverSpanKind,
-	)
-	defer span.End()
-
-	// Add Labeler to context.
-	labeler := &Labeler{attrs: otelAttrs}
-	ctx = contextWithLabeler(ctx, labeler)
-
-	// Run stopwatch.
-	startTime := time.Now()
-	defer func() {
-		elapsedDuration := time.Since(startTime)
-
-		attrSet := labeler.AttributeSet()
-		attrs := attrSet.ToSlice()
-		code := statusWriter.status
-		if code != 0 {
-			codeAttr := semconv.HTTPResponseStatusCode(code)
-			attrs = append(attrs, codeAttr)
-			span.SetAttributes(attrs...)
-		}
-		attrOpt := metric.WithAttributes(attrs...)
-
-		// Increment request counter.
-		s.requests.Add(ctx, 1, attrOpt)
-
-		// Use floating point division here for higher precision (instead of Millisecond method).
-		s.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), attrOpt)
-	}()
-
-	var (
-		recordError = func(stage string, err error) {
-			span.RecordError(err)
-
-			// https://opentelemetry.io/docs/specs/semconv/http/http-spans/#status
-			// Span Status MUST be left unset if HTTP status code was in the 1xx, 2xx or 3xx ranges,
-			// unless there was another error (e.g., network error receiving the response body; or 3xx codes with
-			// max redirects exceeded), in which case status MUST be set to Error.
-			code := statusWriter.status
-			if code < 100 || code >= 500 {
-				span.SetStatus(codes.Error, stage)
-			}
-
-			attrSet := labeler.AttributeSet()
-			attrs := attrSet.ToSlice()
-			if code != 0 {
-				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
-			}
-
-			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
-		}
-		err          error
-		opErrContext = ogenerrors.OperationContext{
-			Name: CheckUsccOperation,
-			ID:   "checkUscc",
-		}
-	)
-
-	var rawBody []byte
-	request, rawBody, close, err := s.decodeCheckUsccRequest(r)
-	if err != nil {
-		err = &ogenerrors.DecodeRequestError{
-			OperationContext: opErrContext,
-			Err:              err,
-		}
-		if encodeErr := encodeErrorResponse(s.h.NewError(ctx, err), w, span); encodeErr != nil {
-			defer recordError("DecodeRequest", err)
-		}
-		return
-	}
-	defer func() {
-		if err := close(); err != nil {
-			recordError("CloseRequest", err)
-		}
-	}()
-
-	var response *CheckUsccOK
-	if m := s.cfg.Middleware; m != nil {
-		mreq := middleware.Request{
-			Context:          ctx,
-			OperationName:    CheckUsccOperation,
-			OperationSummary: "Unified social credit code (GB 32100), including the organization code inside it",
-			OperationID:      "checkUscc",
-			Body:             request,
-			RawBody:          rawBody,
-			Params:           middleware.Parameters{},
-			ParamsStruct:     nil,
-			Raw:              r,
-		}
-
-		type (
-			Request  = *CheckRequest
-			Params   = struct{}
-			Response = *CheckUsccOK
-		)
-		response, err = middleware.HookMiddleware[
-			Request,
-			Params,
-			Response,
-		](
-			m,
-			mreq,
-			nil,
-			func(ctx context.Context, request Request, params Params) (response Response, err error) {
-				response, err = s.h.CheckUscc(ctx, request)
-				return response, err
-			},
-		)
-	} else {
-		response, err = s.h.CheckUscc(ctx, request)
-	}
-	if err != nil {
-		if errRes, ok := errors.Into[*ProblemStatusCode](err); ok {
-			if err := encodeErrorResponse(errRes, w, span); err != nil {
-				defer recordError("Internal", err)
-			}
-			return
-		}
-		if errors.Is(err, ht.ErrNotImplemented) {
-			s.cfg.ErrorHandler(ctx, w, r, err)
-			return
-		}
-		if err := encodeErrorResponse(s.h.NewError(ctx, err), w, span); err != nil {
-			defer recordError("Internal", err)
-		}
-		return
-	}
-
-	if err := encodeCheckUsccResponse(response, w, span); err != nil {
+	if err := encodeCheckPersonalIdResponse(response, w, span); err != nil {
 		defer recordError("EncodeResponse", err)
 		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
 			s.cfg.ErrorHandler(ctx, w, r, err)

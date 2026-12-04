@@ -38,8 +38,8 @@ func encodeCheckBicRequest(
 	return nil
 }
 
-func encodeCheckCnResidentIdRequest(
-	req *CheckRequest,
+func encodeCheckBusinessIdRequest(
+	req *CountryCheckRequest,
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
@@ -80,22 +80,8 @@ func encodeCheckIbanRequest(
 	return nil
 }
 
-func encodeCheckOrgCodeRequest(
-	req *CheckRequest,
-	r *http.Request,
-) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
-	}
-	encoded := e.Bytes()
-	ht.SetBody(r, bytes.NewReader(encoded), contentType)
-	return nil
-}
-
-func encodeCheckUsccRequest(
-	req *CheckRequest,
+func encodeCheckPersonalIdRequest(
+	req *CountryCheckRequest,
 	r *http.Request,
 ) error {
 	const contentType = "application/json"

@@ -6,12 +6,11 @@ package gen
 type OperationName = string
 
 const (
-	CheckBankCardOperation     OperationName = "CheckBankCard"
-	CheckBicOperation          OperationName = "CheckBic"
-	CheckCnResidentIdOperation OperationName = "CheckCnResidentId"
-	CheckContainerOperation    OperationName = "CheckContainer"
-	CheckIbanOperation         OperationName = "CheckIban"
-	CheckOrgCodeOperation      OperationName = "CheckOrgCode"
-	CheckUsccOperation         OperationName = "CheckUscc"
-	CheckVinOperation          OperationName = "CheckVin"
+	CheckBankCardOperation   OperationName = "CheckBankCard"
+	CheckBicOperation        OperationName = "CheckBic"
+	CheckBusinessIdOperation OperationName = "CheckBusinessId"
+	CheckContainerOperation  OperationName = "CheckContainer"
+	CheckIbanOperation       OperationName = "CheckIban"
+	CheckPersonalIdOperation OperationName = "CheckPersonalId"
+	CheckVinOperation        OperationName = "CheckVin"
 )

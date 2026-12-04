@@ -32,8 +32,8 @@ func idCheckChar(body string) byte {
 
 var earliestBirth = time.Date(1800, 1, 1, 0, 0, 0, 0, time.UTC)
 
-func CnResidentID(value string, today time.Time) gen.CnResidentIdResult {
-	r := gen.CnResidentIdResult{Value: value, Problems: []gen.ValueProblem{}}
+func CnResidentID(value string, today time.Time) gen.PersonalIdResult {
+	r := gen.PersonalIdResult{Value: value, Problems: []gen.ValueProblem{}}
 	v := compact(value, "")
 	var ps problems
 	switch {
@@ -74,10 +74,16 @@ func CnResidentID(value string, today time.Time) gen.CnResidentIdResult {
 	r.RegionCode = gen.NewOptString(full[:6])
 	r.BirthDate = gen.NewOptDate(birth)
 	if (full[16]-'0')%2 == 1 {
-		r.Gender = gen.NewOptCnResidentIdResultGender(gen.CnResidentIdResultGenderMale)
+		r.Gender = gen.NewOptPersonalIdResultGender(gen.PersonalIdResultGenderMale)
 	} else {
-		r.Gender = gen.NewOptCnResidentIdResultGender(gen.CnResidentIdResultGenderFemale)
+		r.Gender = gen.NewOptPersonalIdResultGender(gen.PersonalIdResultGenderFemale)
 	}
 	r.From15Digits = gen.NewOptBool(from15)
+	switch full[:2] {
+	case "81", "82", "83":
+		r.Scheme = gen.NewOptPersonalIdResultScheme(gen.PersonalIdResultSchemeCnResidencePermit)
+	default:
+		r.Scheme = gen.NewOptPersonalIdResultScheme(gen.PersonalIdResultSchemeCnResidentID)
+	}
 	return r
 }

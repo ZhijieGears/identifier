@@ -106,6 +106,172 @@ func (s *BicResult) SetBranch(val OptString) {
 	s.Branch = val
 }
 
+// Ref: #/components/schemas/BusinessIdResult
+type BusinessIdResult struct {
+	Value string `json:"value"`
+	Valid bool   `json:"valid"`
+	// Upper case, without spaces and separators.
+	Normalized OptString      `json:"normalized"`
+	Problems   []ValueProblem `json:"problems"`
+	// Which kind of number it is; present when valid.
+	Scheme OptBusinessIdResultScheme `json:"scheme"`
+	// Cn_uscc: first character, the registration management department code.
+	RegistrationAuthority OptString `json:"registration_authority"`
+	// Cn_uscc: second character, the entity category code. es_nif_entity: first letter, the legal form (A
+	// public limited company, B limited company, ...).
+	EntityType OptString `json:"entity_type"`
+	// Cn_uscc: characters 3 to 8, the administrative division code.
+	RegionCode OptString `json:"region_code"`
+	// Cn_uscc: characters 9 to 17, the organization code with its check character.
+	OrgCode OptString `json:"org_code"`
+}
+
+// GetValue returns the value of Value.
+func (s *BusinessIdResult) GetValue() string {
+	return s.Value
+}
+
+// GetValid returns the value of Valid.
+func (s *BusinessIdResult) GetValid() bool {
+	return s.Valid
+}
+
+// GetNormalized returns the value of Normalized.
+func (s *BusinessIdResult) GetNormalized() OptString {
+	return s.Normalized
+}
+
+// GetProblems returns the value of Problems.
+func (s *BusinessIdResult) GetProblems() []ValueProblem {
+	return s.Problems
+}
+
+// GetScheme returns the value of Scheme.
+func (s *BusinessIdResult) GetScheme() OptBusinessIdResultScheme {
+	return s.Scheme
+}
+
+// GetRegistrationAuthority returns the value of RegistrationAuthority.
+func (s *BusinessIdResult) GetRegistrationAuthority() OptString {
+	return s.RegistrationAuthority
+}
+
+// GetEntityType returns the value of EntityType.
+func (s *BusinessIdResult) GetEntityType() OptString {
+	return s.EntityType
+}
+
+// GetRegionCode returns the value of RegionCode.
+func (s *BusinessIdResult) GetRegionCode() OptString {
+	return s.RegionCode
+}
+
+// GetOrgCode returns the value of OrgCode.
+func (s *BusinessIdResult) GetOrgCode() OptString {
+	return s.OrgCode
+}
+
+// SetValue sets the value of Value.
+func (s *BusinessIdResult) SetValue(val string) {
+	s.Value = val
+}
+
+// SetValid sets the value of Valid.
+func (s *BusinessIdResult) SetValid(val bool) {
+	s.Valid = val
+}
+
+// SetNormalized sets the value of Normalized.
+func (s *BusinessIdResult) SetNormalized(val OptString) {
+	s.Normalized = val
+}
+
+// SetProblems sets the value of Problems.
+func (s *BusinessIdResult) SetProblems(val []ValueProblem) {
+	s.Problems = val
+}
+
+// SetScheme sets the value of Scheme.
+func (s *BusinessIdResult) SetScheme(val OptBusinessIdResultScheme) {
+	s.Scheme = val
+}
+
+// SetRegistrationAuthority sets the value of RegistrationAuthority.
+func (s *BusinessIdResult) SetRegistrationAuthority(val OptString) {
+	s.RegistrationAuthority = val
+}
+
+// SetEntityType sets the value of EntityType.
+func (s *BusinessIdResult) SetEntityType(val OptString) {
+	s.EntityType = val
+}
+
+// SetRegionCode sets the value of RegionCode.
+func (s *BusinessIdResult) SetRegionCode(val OptString) {
+	s.RegionCode = val
+}
+
+// SetOrgCode sets the value of OrgCode.
+func (s *BusinessIdResult) SetOrgCode(val OptString) {
+	s.OrgCode = val
+}
+
+// Which kind of number it is; present when valid.
+type BusinessIdResultScheme string
+
+const (
+	BusinessIdResultSchemeCnUscc      BusinessIdResultScheme = "cn_uscc"
+	BusinessIdResultSchemeCnOrgCode   BusinessIdResultScheme = "cn_org_code"
+	BusinessIdResultSchemeEsNifEntity BusinessIdResultScheme = "es_nif_entity"
+	BusinessIdResultSchemeEsNifPerson BusinessIdResultScheme = "es_nif_person"
+)
+
+// AllValues returns all BusinessIdResultScheme values.
+func (BusinessIdResultScheme) AllValues() []BusinessIdResultScheme {
+	return []BusinessIdResultScheme{
+		BusinessIdResultSchemeCnUscc,
+		BusinessIdResultSchemeCnOrgCode,
+		BusinessIdResultSchemeEsNifEntity,
+		BusinessIdResultSchemeEsNifPerson,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s BusinessIdResultScheme) MarshalText() ([]byte, error) {
+	switch s {
+	case BusinessIdResultSchemeCnUscc:
+		return []byte(s), nil
+	case BusinessIdResultSchemeCnOrgCode:
+		return []byte(s), nil
+	case BusinessIdResultSchemeEsNifEntity:
+		return []byte(s), nil
+	case BusinessIdResultSchemeEsNifPerson:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *BusinessIdResultScheme) UnmarshalText(data []byte) error {
+	switch BusinessIdResultScheme(data) {
+	case BusinessIdResultSchemeCnUscc:
+		*s = BusinessIdResultSchemeCnUscc
+		return nil
+	case BusinessIdResultSchemeCnOrgCode:
+		*s = BusinessIdResultSchemeCnOrgCode
+		return nil
+	case BusinessIdResultSchemeEsNifEntity:
+		*s = BusinessIdResultSchemeEsNifEntity
+		return nil
+	case BusinessIdResultSchemeEsNifPerson:
+		*s = BusinessIdResultSchemeEsNifPerson
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
 type CheckBankCardOK struct {
 	Results []SimpleResult `json:"results"`
 }
@@ -134,17 +300,17 @@ func (s *CheckBicOK) SetResults(val []BicResult) {
 	s.Results = val
 }
 
-type CheckCnResidentIdOK struct {
-	Results []CnResidentIdResult `json:"results"`
+type CheckBusinessIdOK struct {
+	Results []BusinessIdResult `json:"results"`
 }
 
 // GetResults returns the value of Results.
-func (s *CheckCnResidentIdOK) GetResults() []CnResidentIdResult {
+func (s *CheckBusinessIdOK) GetResults() []BusinessIdResult {
 	return s.Results
 }
 
 // SetResults sets the value of Results.
-func (s *CheckCnResidentIdOK) SetResults(val []CnResidentIdResult) {
+func (s *CheckBusinessIdOK) SetResults(val []BusinessIdResult) {
 	s.Results = val
 }
 
@@ -176,17 +342,17 @@ func (s *CheckIbanOK) SetResults(val []IbanResult) {
 	s.Results = val
 }
 
-type CheckOrgCodeOK struct {
-	Results []SimpleResult `json:"results"`
+type CheckPersonalIdOK struct {
+	Results []PersonalIdResult `json:"results"`
 }
 
 // GetResults returns the value of Results.
-func (s *CheckOrgCodeOK) GetResults() []SimpleResult {
+func (s *CheckPersonalIdOK) GetResults() []PersonalIdResult {
 	return s.Results
 }
 
 // SetResults sets the value of Results.
-func (s *CheckOrgCodeOK) SetResults(val []SimpleResult) {
+func (s *CheckPersonalIdOK) SetResults(val []PersonalIdResult) {
 	s.Results = val
 }
 
@@ -205,20 +371,6 @@ func (s *CheckRequest) SetValues(val []string) {
 	s.Values = val
 }
 
-type CheckUsccOK struct {
-	Results []UsccResult `json:"results"`
-}
-
-// GetResults returns the value of Results.
-func (s *CheckUsccOK) GetResults() []UsccResult {
-	return s.Results
-}
-
-// SetResults sets the value of Results.
-func (s *CheckUsccOK) SetResults(val []UsccResult) {
-	s.Results = val
-}
-
 type CheckVinOK struct {
 	Results []VinResult `json:"results"`
 }
@@ -231,142 +383,6 @@ func (s *CheckVinOK) GetResults() []VinResult {
 // SetResults sets the value of Results.
 func (s *CheckVinOK) SetResults(val []VinResult) {
 	s.Results = val
-}
-
-// Ref: #/components/schemas/CnResidentIdResult
-type CnResidentIdResult struct {
-	Value string `json:"value"`
-	Valid bool   `json:"valid"`
-	// 18 characters.
-	Normalized OptString      `json:"normalized"`
-	Problems   []ValueProblem `json:"problems"`
-	// Six-digit administrative division code as written in the number (GB/T 2260); 810000.
-	RegionCode OptString                   `json:"region_code"`
-	BirthDate  OptDate                     `json:"birth_date"`
-	Gender     OptCnResidentIdResultGender `json:"gender"`
-	// The value was a 15-digit number.
-	From15Digits OptBool `json:"from_15_digits"`
-}
-
-// GetValue returns the value of Value.
-func (s *CnResidentIdResult) GetValue() string {
-	return s.Value
-}
-
-// GetValid returns the value of Valid.
-func (s *CnResidentIdResult) GetValid() bool {
-	return s.Valid
-}
-
-// GetNormalized returns the value of Normalized.
-func (s *CnResidentIdResult) GetNormalized() OptString {
-	return s.Normalized
-}
-
-// GetProblems returns the value of Problems.
-func (s *CnResidentIdResult) GetProblems() []ValueProblem {
-	return s.Problems
-}
-
-// GetRegionCode returns the value of RegionCode.
-func (s *CnResidentIdResult) GetRegionCode() OptString {
-	return s.RegionCode
-}
-
-// GetBirthDate returns the value of BirthDate.
-func (s *CnResidentIdResult) GetBirthDate() OptDate {
-	return s.BirthDate
-}
-
-// GetGender returns the value of Gender.
-func (s *CnResidentIdResult) GetGender() OptCnResidentIdResultGender {
-	return s.Gender
-}
-
-// GetFrom15Digits returns the value of From15Digits.
-func (s *CnResidentIdResult) GetFrom15Digits() OptBool {
-	return s.From15Digits
-}
-
-// SetValue sets the value of Value.
-func (s *CnResidentIdResult) SetValue(val string) {
-	s.Value = val
-}
-
-// SetValid sets the value of Valid.
-func (s *CnResidentIdResult) SetValid(val bool) {
-	s.Valid = val
-}
-
-// SetNormalized sets the value of Normalized.
-func (s *CnResidentIdResult) SetNormalized(val OptString) {
-	s.Normalized = val
-}
-
-// SetProblems sets the value of Problems.
-func (s *CnResidentIdResult) SetProblems(val []ValueProblem) {
-	s.Problems = val
-}
-
-// SetRegionCode sets the value of RegionCode.
-func (s *CnResidentIdResult) SetRegionCode(val OptString) {
-	s.RegionCode = val
-}
-
-// SetBirthDate sets the value of BirthDate.
-func (s *CnResidentIdResult) SetBirthDate(val OptDate) {
-	s.BirthDate = val
-}
-
-// SetGender sets the value of Gender.
-func (s *CnResidentIdResult) SetGender(val OptCnResidentIdResultGender) {
-	s.Gender = val
-}
-
-// SetFrom15Digits sets the value of From15Digits.
-func (s *CnResidentIdResult) SetFrom15Digits(val OptBool) {
-	s.From15Digits = val
-}
-
-type CnResidentIdResultGender string
-
-const (
-	CnResidentIdResultGenderMale   CnResidentIdResultGender = "male"
-	CnResidentIdResultGenderFemale CnResidentIdResultGender = "female"
-)
-
-// AllValues returns all CnResidentIdResultGender values.
-func (CnResidentIdResultGender) AllValues() []CnResidentIdResultGender {
-	return []CnResidentIdResultGender{
-		CnResidentIdResultGenderMale,
-		CnResidentIdResultGenderFemale,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s CnResidentIdResultGender) MarshalText() ([]byte, error) {
-	switch s {
-	case CnResidentIdResultGenderMale:
-		return []byte(s), nil
-	case CnResidentIdResultGenderFemale:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *CnResidentIdResultGender) UnmarshalText(data []byte) error {
-	switch CnResidentIdResultGender(data) {
-	case CnResidentIdResultGenderMale:
-		*s = CnResidentIdResultGenderMale
-		return nil
-	case CnResidentIdResultGenderFemale:
-		*s = CnResidentIdResultGenderFemale
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
 }
 
 // Ref: #/components/schemas/ContainerResult
@@ -449,6 +465,77 @@ func (s *ContainerResult) SetCategory(val OptString) {
 // SetSerial sets the value of Serial.
 func (s *ContainerResult) SetSerial(val OptString) {
 	s.Serial = val
+}
+
+// Ref: #/components/schemas/CountryCheckRequest
+type CountryCheckRequest struct {
+	// ISO 3166-1 alpha-2 code of the country whose rules apply; more countries are added as projects need
+	// them.
+	Country CountryCheckRequestCountry `json:"country"`
+	Values  []string                   `json:"values"`
+}
+
+// GetCountry returns the value of Country.
+func (s *CountryCheckRequest) GetCountry() CountryCheckRequestCountry {
+	return s.Country
+}
+
+// GetValues returns the value of Values.
+func (s *CountryCheckRequest) GetValues() []string {
+	return s.Values
+}
+
+// SetCountry sets the value of Country.
+func (s *CountryCheckRequest) SetCountry(val CountryCheckRequestCountry) {
+	s.Country = val
+}
+
+// SetValues sets the value of Values.
+func (s *CountryCheckRequest) SetValues(val []string) {
+	s.Values = val
+}
+
+// ISO 3166-1 alpha-2 code of the country whose rules apply; more countries are added as projects need
+// them.
+type CountryCheckRequestCountry string
+
+const (
+	CountryCheckRequestCountryCN CountryCheckRequestCountry = "CN"
+	CountryCheckRequestCountryES CountryCheckRequestCountry = "ES"
+)
+
+// AllValues returns all CountryCheckRequestCountry values.
+func (CountryCheckRequestCountry) AllValues() []CountryCheckRequestCountry {
+	return []CountryCheckRequestCountry{
+		CountryCheckRequestCountryCN,
+		CountryCheckRequestCountryES,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s CountryCheckRequestCountry) MarshalText() ([]byte, error) {
+	switch s {
+	case CountryCheckRequestCountryCN:
+		return []byte(s), nil
+	case CountryCheckRequestCountryES:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *CountryCheckRequestCountry) UnmarshalText(data []byte) error {
+	switch CountryCheckRequestCountry(data) {
+	case CountryCheckRequestCountryCN:
+		*s = CountryCheckRequestCountryCN
+		return nil
+	case CountryCheckRequestCountryES:
+		*s = CountryCheckRequestCountryES
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
 }
 
 // Ref: #/components/schemas/IbanResult
@@ -568,38 +655,38 @@ func (o OptBool) Or(d bool) bool {
 	return d
 }
 
-// NewOptCnResidentIdResultGender returns new OptCnResidentIdResultGender with value set to v.
-func NewOptCnResidentIdResultGender(v CnResidentIdResultGender) OptCnResidentIdResultGender {
-	return OptCnResidentIdResultGender{
+// NewOptBusinessIdResultScheme returns new OptBusinessIdResultScheme with value set to v.
+func NewOptBusinessIdResultScheme(v BusinessIdResultScheme) OptBusinessIdResultScheme {
+	return OptBusinessIdResultScheme{
 		Value: v,
 		Set:   true,
 	}
 }
 
-// OptCnResidentIdResultGender is optional CnResidentIdResultGender.
-type OptCnResidentIdResultGender struct {
-	Value CnResidentIdResultGender
+// OptBusinessIdResultScheme is optional BusinessIdResultScheme.
+type OptBusinessIdResultScheme struct {
+	Value BusinessIdResultScheme
 	Set   bool
 }
 
-// IsSet returns true if OptCnResidentIdResultGender was set.
-func (o OptCnResidentIdResultGender) IsSet() bool { return o.Set }
+// IsSet returns true if OptBusinessIdResultScheme was set.
+func (o OptBusinessIdResultScheme) IsSet() bool { return o.Set }
 
 // Reset unsets value.
-func (o *OptCnResidentIdResultGender) Reset() {
-	var v CnResidentIdResultGender
+func (o *OptBusinessIdResultScheme) Reset() {
+	var v BusinessIdResultScheme
 	o.Value = v
 	o.Set = false
 }
 
 // SetTo sets value to v.
-func (o *OptCnResidentIdResultGender) SetTo(v CnResidentIdResultGender) {
+func (o *OptBusinessIdResultScheme) SetTo(v BusinessIdResultScheme) {
 	o.Set = true
 	o.Value = v
 }
 
 // Get returns value and boolean that denotes whether value was set.
-func (o OptCnResidentIdResultGender) Get() (v CnResidentIdResultGender, ok bool) {
+func (o OptBusinessIdResultScheme) Get() (v BusinessIdResultScheme, ok bool) {
 	if !o.Set {
 		return v, false
 	}
@@ -607,7 +694,7 @@ func (o OptCnResidentIdResultGender) Get() (v CnResidentIdResultGender, ok bool)
 }
 
 // Or returns value if set, or given parameter if does not.
-func (o OptCnResidentIdResultGender) Or(d CnResidentIdResultGender) CnResidentIdResultGender {
+func (o OptBusinessIdResultScheme) Or(d BusinessIdResultScheme) BusinessIdResultScheme {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -660,6 +747,98 @@ func (o OptDate) Or(d time.Time) time.Time {
 	return d
 }
 
+// NewOptPersonalIdResultGender returns new OptPersonalIdResultGender with value set to v.
+func NewOptPersonalIdResultGender(v PersonalIdResultGender) OptPersonalIdResultGender {
+	return OptPersonalIdResultGender{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptPersonalIdResultGender is optional PersonalIdResultGender.
+type OptPersonalIdResultGender struct {
+	Value PersonalIdResultGender
+	Set   bool
+}
+
+// IsSet returns true if OptPersonalIdResultGender was set.
+func (o OptPersonalIdResultGender) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptPersonalIdResultGender) Reset() {
+	var v PersonalIdResultGender
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptPersonalIdResultGender) SetTo(v PersonalIdResultGender) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptPersonalIdResultGender) Get() (v PersonalIdResultGender, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptPersonalIdResultGender) Or(d PersonalIdResultGender) PersonalIdResultGender {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptPersonalIdResultScheme returns new OptPersonalIdResultScheme with value set to v.
+func NewOptPersonalIdResultScheme(v PersonalIdResultScheme) OptPersonalIdResultScheme {
+	return OptPersonalIdResultScheme{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptPersonalIdResultScheme is optional PersonalIdResultScheme.
+type OptPersonalIdResultScheme struct {
+	Value PersonalIdResultScheme
+	Set   bool
+}
+
+// IsSet returns true if OptPersonalIdResultScheme was set.
+func (o OptPersonalIdResultScheme) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptPersonalIdResultScheme) Reset() {
+	var v PersonalIdResultScheme
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptPersonalIdResultScheme) SetTo(v PersonalIdResultScheme) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptPersonalIdResultScheme) Get() (v PersonalIdResultScheme, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptPersonalIdResultScheme) Or(d PersonalIdResultScheme) PersonalIdResultScheme {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewOptString returns new OptString with value set to v.
 func NewOptString(v string) OptString {
 	return OptString{
@@ -704,6 +883,213 @@ func (o OptString) Or(d string) string {
 		return v
 	}
 	return d
+}
+
+// Ref: #/components/schemas/PersonalIdResult
+type PersonalIdResult struct {
+	Value string `json:"value"`
+	Valid bool   `json:"valid"`
+	// CN: 18 characters, upper-case X, a valid 15-digit number converted. ES: 9 characters, upper case.
+	Normalized OptString      `json:"normalized"`
+	Problems   []ValueProblem `json:"problems"`
+	// Which kind of number it is; present when valid.
+	Scheme OptPersonalIdResultScheme `json:"scheme"`
+	// CN: six-digit administrative division code as written in the number (GB/T 2260).
+	RegionCode OptString `json:"region_code"`
+	// CN only; Spanish numbers do not carry it.
+	BirthDate OptDate `json:"birth_date"`
+	// CN only.
+	Gender OptPersonalIdResultGender `json:"gender"`
+	// CN: the value was a 15-digit number.
+	From15Digits OptBool `json:"from_15_digits"`
+}
+
+// GetValue returns the value of Value.
+func (s *PersonalIdResult) GetValue() string {
+	return s.Value
+}
+
+// GetValid returns the value of Valid.
+func (s *PersonalIdResult) GetValid() bool {
+	return s.Valid
+}
+
+// GetNormalized returns the value of Normalized.
+func (s *PersonalIdResult) GetNormalized() OptString {
+	return s.Normalized
+}
+
+// GetProblems returns the value of Problems.
+func (s *PersonalIdResult) GetProblems() []ValueProblem {
+	return s.Problems
+}
+
+// GetScheme returns the value of Scheme.
+func (s *PersonalIdResult) GetScheme() OptPersonalIdResultScheme {
+	return s.Scheme
+}
+
+// GetRegionCode returns the value of RegionCode.
+func (s *PersonalIdResult) GetRegionCode() OptString {
+	return s.RegionCode
+}
+
+// GetBirthDate returns the value of BirthDate.
+func (s *PersonalIdResult) GetBirthDate() OptDate {
+	return s.BirthDate
+}
+
+// GetGender returns the value of Gender.
+func (s *PersonalIdResult) GetGender() OptPersonalIdResultGender {
+	return s.Gender
+}
+
+// GetFrom15Digits returns the value of From15Digits.
+func (s *PersonalIdResult) GetFrom15Digits() OptBool {
+	return s.From15Digits
+}
+
+// SetValue sets the value of Value.
+func (s *PersonalIdResult) SetValue(val string) {
+	s.Value = val
+}
+
+// SetValid sets the value of Valid.
+func (s *PersonalIdResult) SetValid(val bool) {
+	s.Valid = val
+}
+
+// SetNormalized sets the value of Normalized.
+func (s *PersonalIdResult) SetNormalized(val OptString) {
+	s.Normalized = val
+}
+
+// SetProblems sets the value of Problems.
+func (s *PersonalIdResult) SetProblems(val []ValueProblem) {
+	s.Problems = val
+}
+
+// SetScheme sets the value of Scheme.
+func (s *PersonalIdResult) SetScheme(val OptPersonalIdResultScheme) {
+	s.Scheme = val
+}
+
+// SetRegionCode sets the value of RegionCode.
+func (s *PersonalIdResult) SetRegionCode(val OptString) {
+	s.RegionCode = val
+}
+
+// SetBirthDate sets the value of BirthDate.
+func (s *PersonalIdResult) SetBirthDate(val OptDate) {
+	s.BirthDate = val
+}
+
+// SetGender sets the value of Gender.
+func (s *PersonalIdResult) SetGender(val OptPersonalIdResultGender) {
+	s.Gender = val
+}
+
+// SetFrom15Digits sets the value of From15Digits.
+func (s *PersonalIdResult) SetFrom15Digits(val OptBool) {
+	s.From15Digits = val
+}
+
+// CN only.
+type PersonalIdResultGender string
+
+const (
+	PersonalIdResultGenderMale   PersonalIdResultGender = "male"
+	PersonalIdResultGenderFemale PersonalIdResultGender = "female"
+)
+
+// AllValues returns all PersonalIdResultGender values.
+func (PersonalIdResultGender) AllValues() []PersonalIdResultGender {
+	return []PersonalIdResultGender{
+		PersonalIdResultGenderMale,
+		PersonalIdResultGenderFemale,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s PersonalIdResultGender) MarshalText() ([]byte, error) {
+	switch s {
+	case PersonalIdResultGenderMale:
+		return []byte(s), nil
+	case PersonalIdResultGenderFemale:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *PersonalIdResultGender) UnmarshalText(data []byte) error {
+	switch PersonalIdResultGender(data) {
+	case PersonalIdResultGenderMale:
+		*s = PersonalIdResultGenderMale
+		return nil
+	case PersonalIdResultGenderFemale:
+		*s = PersonalIdResultGenderFemale
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Which kind of number it is; present when valid.
+type PersonalIdResultScheme string
+
+const (
+	PersonalIdResultSchemeCnResidentID      PersonalIdResultScheme = "cn_resident_id"
+	PersonalIdResultSchemeCnResidencePermit PersonalIdResultScheme = "cn_residence_permit"
+	PersonalIdResultSchemeEsDni             PersonalIdResultScheme = "es_dni"
+	PersonalIdResultSchemeEsNie             PersonalIdResultScheme = "es_nie"
+)
+
+// AllValues returns all PersonalIdResultScheme values.
+func (PersonalIdResultScheme) AllValues() []PersonalIdResultScheme {
+	return []PersonalIdResultScheme{
+		PersonalIdResultSchemeCnResidentID,
+		PersonalIdResultSchemeCnResidencePermit,
+		PersonalIdResultSchemeEsDni,
+		PersonalIdResultSchemeEsNie,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s PersonalIdResultScheme) MarshalText() ([]byte, error) {
+	switch s {
+	case PersonalIdResultSchemeCnResidentID:
+		return []byte(s), nil
+	case PersonalIdResultSchemeCnResidencePermit:
+		return []byte(s), nil
+	case PersonalIdResultSchemeEsDni:
+		return []byte(s), nil
+	case PersonalIdResultSchemeEsNie:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *PersonalIdResultScheme) UnmarshalText(data []byte) error {
+	switch PersonalIdResultScheme(data) {
+	case PersonalIdResultSchemeCnResidentID:
+		*s = PersonalIdResultSchemeCnResidentID
+		return nil
+	case PersonalIdResultSchemeCnResidencePermit:
+		*s = PersonalIdResultSchemeCnResidencePermit
+		return nil
+	case PersonalIdResultSchemeEsDni:
+		*s = PersonalIdResultSchemeEsDni
+		return nil
+	case PersonalIdResultSchemeEsNie:
+		*s = PersonalIdResultSchemeEsNie
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
 }
 
 // Ref: #/components/schemas/Problem
@@ -841,102 +1227,6 @@ func (s *SimpleResult) SetNormalized(val OptString) {
 // SetProblems sets the value of Problems.
 func (s *SimpleResult) SetProblems(val []ValueProblem) {
 	s.Problems = val
-}
-
-// Ref: #/components/schemas/UsccResult
-type UsccResult struct {
-	Value      string         `json:"value"`
-	Valid      bool           `json:"valid"`
-	Normalized OptString      `json:"normalized"`
-	Problems   []ValueProblem `json:"problems"`
-	// First character.
-	RegistrationAuthority OptString `json:"registration_authority"`
-	// Second character.
-	EntityType OptString `json:"entity_type"`
-	// Characters 3 to 8.
-	RegionCode OptString `json:"region_code"`
-	// Characters 9 to 17.
-	OrgCode OptString `json:"org_code"`
-}
-
-// GetValue returns the value of Value.
-func (s *UsccResult) GetValue() string {
-	return s.Value
-}
-
-// GetValid returns the value of Valid.
-func (s *UsccResult) GetValid() bool {
-	return s.Valid
-}
-
-// GetNormalized returns the value of Normalized.
-func (s *UsccResult) GetNormalized() OptString {
-	return s.Normalized
-}
-
-// GetProblems returns the value of Problems.
-func (s *UsccResult) GetProblems() []ValueProblem {
-	return s.Problems
-}
-
-// GetRegistrationAuthority returns the value of RegistrationAuthority.
-func (s *UsccResult) GetRegistrationAuthority() OptString {
-	return s.RegistrationAuthority
-}
-
-// GetEntityType returns the value of EntityType.
-func (s *UsccResult) GetEntityType() OptString {
-	return s.EntityType
-}
-
-// GetRegionCode returns the value of RegionCode.
-func (s *UsccResult) GetRegionCode() OptString {
-	return s.RegionCode
-}
-
-// GetOrgCode returns the value of OrgCode.
-func (s *UsccResult) GetOrgCode() OptString {
-	return s.OrgCode
-}
-
-// SetValue sets the value of Value.
-func (s *UsccResult) SetValue(val string) {
-	s.Value = val
-}
-
-// SetValid sets the value of Valid.
-func (s *UsccResult) SetValid(val bool) {
-	s.Valid = val
-}
-
-// SetNormalized sets the value of Normalized.
-func (s *UsccResult) SetNormalized(val OptString) {
-	s.Normalized = val
-}
-
-// SetProblems sets the value of Problems.
-func (s *UsccResult) SetProblems(val []ValueProblem) {
-	s.Problems = val
-}
-
-// SetRegistrationAuthority sets the value of RegistrationAuthority.
-func (s *UsccResult) SetRegistrationAuthority(val OptString) {
-	s.RegistrationAuthority = val
-}
-
-// SetEntityType sets the value of EntityType.
-func (s *UsccResult) SetEntityType(val OptString) {
-	s.EntityType = val
-}
-
-// SetRegionCode sets the value of RegionCode.
-func (s *UsccResult) SetRegionCode(val OptString) {
-	s.RegionCode = val
-}
-
-// SetOrgCode sets the value of OrgCode.
-func (s *UsccResult) SetOrgCode(val OptString) {
-	s.OrgCode = val
 }
 
 // A problem found in a value.

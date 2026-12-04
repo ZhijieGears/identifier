@@ -39,13 +39,15 @@ type Invoker interface {
 	//
 	// POST /bic/check
 	CheckBic(ctx context.Context, request *CheckRequest) (*CheckBicOK, error)
-	// CheckCnResidentId invokes checkCnResidentId operation.
+	// CheckBusinessId invokes checkBusinessId operation.
 	//
-	// Mainland resident ID number (GB 11643), also residence permits for Hong Kong, Macao and Taiwan
-	// residents.
+	// CN: unified social credit code (GB 32100, 18 characters) and organization code (GB 11714, 9
+	// characters, "XXXXXXXX-X" accepted); the length decides which. ES: NIF, the tax number of legal
+	// entities (a letter, 7 digits and a check digit or letter; formerly CIF) and of natural persons (DNI,
+	// NIE, and the K, L and M numbers), since self-employed people use their personal NIF.
 	//
-	// POST /cn-resident-id/check
-	CheckCnResidentId(ctx context.Context, request *CheckRequest) (*CheckCnResidentIdOK, error)
+	// POST /business-id/check
+	CheckBusinessId(ctx context.Context, request *CountryCheckRequest) (*CheckBusinessIdOK, error)
 	// CheckContainer invokes checkContainer operation.
 	//
 	// Freight container number (ISO 6346), owner code, category, serial number and check digit.
@@ -58,18 +60,15 @@ type Invoker interface {
 	//
 	// POST /iban/check
 	CheckIban(ctx context.Context, request *CheckRequest) (*CheckIbanOK, error)
-	// CheckOrgCode invokes checkOrgCode operation.
+	// CheckPersonalId invokes checkPersonalId operation.
 	//
-	// Organization code (GB 11714), nine characters, with or without the hyphen before the check character.
+	// CN: resident ID number (GB 11643; 18 characters, a 15-digit number is converted), and residence
+	// permits for Hong Kong, Macao and Taiwan residents (the same structure with region codes 810000,
+	// 820000, 830000). ES: DNI (8 digits and a check letter) and NIE (X, Y or Z, 7 digits and a check
+	// letter).
 	//
-	// POST /org-code/check
-	CheckOrgCode(ctx context.Context, request *CheckRequest) (*CheckOrgCodeOK, error)
-	// CheckUscc invokes checkUscc operation.
-	//
-	// Unified social credit code (GB 32100), including the organization code inside it.
-	//
-	// POST /uscc/check
-	CheckUscc(ctx context.Context, request *CheckRequest) (*CheckUsccOK, error)
+	// POST /personal-id/check
+	CheckPersonalId(ctx context.Context, request *CountryCheckRequest) (*CheckPersonalIdOK, error)
 	// CheckVin invokes checkVin operation.
 	//
 	// Vehicle identification number (ISO 3779; check digit as in GB 16735 and FMVSS 565).
@@ -283,22 +282,24 @@ func (c *Client) sendCheckBic(ctx context.Context, request *CheckRequest) (res *
 	return result, nil
 }
 
-// CheckCnResidentId invokes checkCnResidentId operation.
+// CheckBusinessId invokes checkBusinessId operation.
 //
-// Mainland resident ID number (GB 11643), also residence permits for Hong Kong, Macao and Taiwan
-// residents.
+// CN: unified social credit code (GB 32100, 18 characters) and organization code (GB 11714, 9
+// characters, "XXXXXXXX-X" accepted); the length decides which. ES: NIF, the tax number of legal
+// entities (a letter, 7 digits and a check digit or letter; formerly CIF) and of natural persons (DNI,
+// NIE, and the K, L and M numbers), since self-employed people use their personal NIF.
 //
-// POST /cn-resident-id/check
-func (c *Client) CheckCnResidentId(ctx context.Context, request *CheckRequest) (*CheckCnResidentIdOK, error) {
-	res, err := c.sendCheckCnResidentId(ctx, request)
+// POST /business-id/check
+func (c *Client) CheckBusinessId(ctx context.Context, request *CountryCheckRequest) (*CheckBusinessIdOK, error) {
+	res, err := c.sendCheckBusinessId(ctx, request)
 	return res, err
 }
 
-func (c *Client) sendCheckCnResidentId(ctx context.Context, request *CheckRequest) (res *CheckCnResidentIdOK, err error) {
+func (c *Client) sendCheckBusinessId(ctx context.Context, request *CountryCheckRequest) (res *CheckBusinessIdOK, err error) {
 	otelAttrs := []attribute.KeyValue{
-		otelogen.OperationID("checkCnResidentId"),
+		otelogen.OperationID("checkBusinessId"),
 		semconv.HTTPRequestMethodKey.String("POST"),
-		semconv.URLTemplateKey.String("/cn-resident-id/check"),
+		semconv.URLTemplateKey.String("/business-id/check"),
 	}
 	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
 
@@ -314,7 +315,7 @@ func (c *Client) sendCheckCnResidentId(ctx context.Context, request *CheckReques
 	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
 
 	// Start a span for this request.
-	ctx, span := c.cfg.Tracer.Start(ctx, CheckCnResidentIdOperation,
+	ctx, span := c.cfg.Tracer.Start(ctx, CheckBusinessIdOperation,
 		trace.WithAttributes(otelAttrs...),
 		clientSpanKind,
 	)
@@ -332,7 +333,7 @@ func (c *Client) sendCheckCnResidentId(ctx context.Context, request *CheckReques
 	stage = "BuildURL"
 	u := uri.Clone(c.requestURL(ctx))
 	var pathParts [1]string
-	pathParts[0] = "/cn-resident-id/check"
+	pathParts[0] = "/business-id/check"
 	uri.AddPathParts(u, pathParts[:]...)
 
 	stage = "EncodeRequest"
@@ -340,7 +341,7 @@ func (c *Client) sendCheckCnResidentId(ctx context.Context, request *CheckReques
 	if err != nil {
 		return res, errors.Wrap(err, "create request")
 	}
-	if err := encodeCheckCnResidentIdRequest(request, r); err != nil {
+	if err := encodeCheckBusinessIdRequest(request, r); err != nil {
 		return res, errors.Wrap(err, "encode request")
 	}
 
@@ -359,7 +360,7 @@ func (c *Client) sendCheckCnResidentId(ctx context.Context, request *CheckReques
 	}()
 
 	stage = "DecodeResponse"
-	result, err := decodeCheckCnResidentIdResponse(resp)
+	result, err := decodeCheckBusinessIdResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}
@@ -533,21 +534,24 @@ func (c *Client) sendCheckIban(ctx context.Context, request *CheckRequest) (res 
 	return result, nil
 }
 
-// CheckOrgCode invokes checkOrgCode operation.
+// CheckPersonalId invokes checkPersonalId operation.
 //
-// Organization code (GB 11714), nine characters, with or without the hyphen before the check character.
+// CN: resident ID number (GB 11643; 18 characters, a 15-digit number is converted), and residence
+// permits for Hong Kong, Macao and Taiwan residents (the same structure with region codes 810000,
+// 820000, 830000). ES: DNI (8 digits and a check letter) and NIE (X, Y or Z, 7 digits and a check
+// letter).
 //
-// POST /org-code/check
-func (c *Client) CheckOrgCode(ctx context.Context, request *CheckRequest) (*CheckOrgCodeOK, error) {
-	res, err := c.sendCheckOrgCode(ctx, request)
+// POST /personal-id/check
+func (c *Client) CheckPersonalId(ctx context.Context, request *CountryCheckRequest) (*CheckPersonalIdOK, error) {
+	res, err := c.sendCheckPersonalId(ctx, request)
 	return res, err
 }
 
-func (c *Client) sendCheckOrgCode(ctx context.Context, request *CheckRequest) (res *CheckOrgCodeOK, err error) {
+func (c *Client) sendCheckPersonalId(ctx context.Context, request *CountryCheckRequest) (res *CheckPersonalIdOK, err error) {
 	otelAttrs := []attribute.KeyValue{
-		otelogen.OperationID("checkOrgCode"),
+		otelogen.OperationID("checkPersonalId"),
 		semconv.HTTPRequestMethodKey.String("POST"),
-		semconv.URLTemplateKey.String("/org-code/check"),
+		semconv.URLTemplateKey.String("/personal-id/check"),
 	}
 	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
 
@@ -563,7 +567,7 @@ func (c *Client) sendCheckOrgCode(ctx context.Context, request *CheckRequest) (r
 	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
 
 	// Start a span for this request.
-	ctx, span := c.cfg.Tracer.Start(ctx, CheckOrgCodeOperation,
+	ctx, span := c.cfg.Tracer.Start(ctx, CheckPersonalIdOperation,
 		trace.WithAttributes(otelAttrs...),
 		clientSpanKind,
 	)
@@ -581,7 +585,7 @@ func (c *Client) sendCheckOrgCode(ctx context.Context, request *CheckRequest) (r
 	stage = "BuildURL"
 	u := uri.Clone(c.requestURL(ctx))
 	var pathParts [1]string
-	pathParts[0] = "/org-code/check"
+	pathParts[0] = "/personal-id/check"
 	uri.AddPathParts(u, pathParts[:]...)
 
 	stage = "EncodeRequest"
@@ -589,7 +593,7 @@ func (c *Client) sendCheckOrgCode(ctx context.Context, request *CheckRequest) (r
 	if err != nil {
 		return res, errors.Wrap(err, "create request")
 	}
-	if err := encodeCheckOrgCodeRequest(request, r); err != nil {
+	if err := encodeCheckPersonalIdRequest(request, r); err != nil {
 		return res, errors.Wrap(err, "encode request")
 	}
 
@@ -608,90 +612,7 @@ func (c *Client) sendCheckOrgCode(ctx context.Context, request *CheckRequest) (r
 	}()
 
 	stage = "DecodeResponse"
-	result, err := decodeCheckOrgCodeResponse(resp)
-	if err != nil {
-		return res, errors.Wrap(err, "decode response")
-	}
-
-	return result, nil
-}
-
-// CheckUscc invokes checkUscc operation.
-//
-// Unified social credit code (GB 32100), including the organization code inside it.
-//
-// POST /uscc/check
-func (c *Client) CheckUscc(ctx context.Context, request *CheckRequest) (*CheckUsccOK, error) {
-	res, err := c.sendCheckUscc(ctx, request)
-	return res, err
-}
-
-func (c *Client) sendCheckUscc(ctx context.Context, request *CheckRequest) (res *CheckUsccOK, err error) {
-	otelAttrs := []attribute.KeyValue{
-		otelogen.OperationID("checkUscc"),
-		semconv.HTTPRequestMethodKey.String("POST"),
-		semconv.URLTemplateKey.String("/uscc/check"),
-	}
-	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
-
-	// Run stopwatch.
-	startTime := time.Now()
-	defer func() {
-		// Use floating point division here for higher precision (instead of Millisecond method).
-		elapsedDuration := time.Since(startTime)
-		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
-	}()
-
-	// Increment request counter.
-	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
-
-	// Start a span for this request.
-	ctx, span := c.cfg.Tracer.Start(ctx, CheckUsccOperation,
-		trace.WithAttributes(otelAttrs...),
-		clientSpanKind,
-	)
-	// Track stage for error reporting.
-	var stage string
-	defer func() {
-		if err != nil {
-			span.RecordError(err)
-			span.SetStatus(codes.Error, stage)
-			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
-		}
-		span.End()
-	}()
-
-	stage = "BuildURL"
-	u := uri.Clone(c.requestURL(ctx))
-	var pathParts [1]string
-	pathParts[0] = "/uscc/check"
-	uri.AddPathParts(u, pathParts[:]...)
-
-	stage = "EncodeRequest"
-	r, err := ht.NewRequest(ctx, "POST", u)
-	if err != nil {
-		return res, errors.Wrap(err, "create request")
-	}
-	if err := encodeCheckUsccRequest(request, r); err != nil {
-		return res, errors.Wrap(err, "encode request")
-	}
-
-	stage = "SendRequest"
-	resp, err := c.cfg.Client.Do(r)
-	if err != nil {
-		return res, errors.Wrap(err, "do request")
-	}
-	body := resp.Body
-	defer func() {
-		// Drain the body to EOF before closing, so the underlying
-		// connection can be reused by the Transport regardless of the
-		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
-		_, _ = io.Copy(io.Discard, body)
-		_ = body.Close()
-	}()
-
-	stage = "DecodeResponse"
-	result, err := decodeCheckUsccResponse(resp)
+	result, err := decodeCheckPersonalIdResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}

@@ -30,19 +30,17 @@ func each[R any](values []string, check func(string) R) []R {
 	return out
 }
 
-func (g *Gear) CheckCnResidentId(_ context.Context, req *gen.CheckRequest) (*gen.CheckCnResidentIdOK, error) {
+func (g *Gear) CheckPersonalId(_ context.Context, req *gen.CountryCheckRequest) (*gen.CheckPersonalIdOK, error) {
 	today := g.now()
-	return &gen.CheckCnResidentIdOK{Results: each(req.Values, func(v string) gen.CnResidentIdResult {
-		return ops.CnResidentID(v, today)
+	return &gen.CheckPersonalIdOK{Results: each(req.Values, func(v string) gen.PersonalIdResult {
+		return ops.PersonalID(req.Country, v, today)
 	})}, nil
 }
 
-func (g *Gear) CheckUscc(_ context.Context, req *gen.CheckRequest) (*gen.CheckUsccOK, error) {
-	return &gen.CheckUsccOK{Results: each(req.Values, ops.Uscc)}, nil
-}
-
-func (g *Gear) CheckOrgCode(_ context.Context, req *gen.CheckRequest) (*gen.CheckOrgCodeOK, error) {
-	return &gen.CheckOrgCodeOK{Results: each(req.Values, ops.OrgCode)}, nil
+func (g *Gear) CheckBusinessId(_ context.Context, req *gen.CountryCheckRequest) (*gen.CheckBusinessIdOK, error) {
+	return &gen.CheckBusinessIdOK{Results: each(req.Values, func(v string) gen.BusinessIdResult {
+		return ops.BusinessID(req.Country, v)
+	})}, nil
 }
 
 func (g *Gear) CheckBankCard(_ context.Context, req *gen.CheckRequest) (*gen.CheckBankCardOK, error) {

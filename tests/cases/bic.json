@@ -8,8 +8,8 @@
    "problems": [],
    "normalized": "BKCHCNBJ",
    "institution": "BKCH",
-   "country": "CN",
-   "location": "BJ"
+   "location": "BJ",
+   "country": "CN"
   },
   {
    "value": "bkchcnbj300",
@@ -17,9 +17,9 @@
    "problems": [],
    "normalized": "BKCHCNBJ300",
    "institution": "BKCH",
-   "country": "CN",
    "location": "BJ",
-   "branch": "300"
+   "branch": "300",
+   "country": "CN"
   },
   {
    "value": "DEUTDEFFXXX",
@@ -27,9 +27,9 @@
    "problems": [],
    "normalized": "DEUTDEFFXXX",
    "institution": "DEUT",
-   "country": "DE",
    "location": "FF",
-   "branch": "XXX"
+   "branch": "XXX",
+   "country": "DE"
   },
   {
    "value": "BKCHXXBJ",
@@ -51,8 +51,8 @@
    "problems": [],
    "normalized": "BK1HCNBJ",
    "institution": "BK1H",
-   "country": "CN",
-   "location": "BJ"
+   "location": "BJ",
+   "country": "CN"
   },
   {
    "value": "BKCH#NBJ",

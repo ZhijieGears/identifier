@@ -7,24 +7,24 @@
    "valid": true,
    "problems": [],
    "normalized": "GB82WEST12345698765432",
-   "country": "GB",
-   "bban": "WEST12345698765432"
+   "bban": "WEST12345698765432",
+   "country": "GB"
   },
   {
    "value": "DE89370400440532013000",
    "valid": true,
    "problems": [],
    "normalized": "DE89370400440532013000",
-   "country": "DE",
-   "bban": "370400440532013000"
+   "bban": "370400440532013000",
+   "country": "DE"
   },
   {
    "value": "fr1420041010050500013m02606",
    "valid": true,
    "problems": [],
    "normalized": "FR1420041010050500013M02606",
-   "country": "FR",
-   "bban": "20041010050500013M02606"
+   "bban": "20041010050500013M02606",
+   "country": "FR"
   },
   {
    "value": "GB82WEST12345698765433",

@@ -1,0 +1,298 @@
+{
+ "operation": "checkBusinessId",
+ "note": "CN: unified social credit codes (GB 32100) and organization codes (GB 11714), told apart by length. ES: NIF of legal entities and natural persons; validity of every ES case agrees with python-stdnum 2.2 (nif).",
+ "cases": [
+  {
+   "value": "91440300MA5F12342Q",
+   "valid": true,
+   "problems": [],
+   "normalized": "91440300MA5F12342Q",
+   "registration_authority": "9",
+   "entity_type": "1",
+   "region_code": "440300",
+   "org_code": "MA5F12342",
+   "scheme": "cn_uscc",
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "12110000123456788t",
+   "valid": true,
+   "problems": [],
+   "normalized": "12110000123456788T",
+   "registration_authority": "1",
+   "entity_type": "2",
+   "region_code": "110000",
+   "org_code": "123456788",
+   "scheme": "cn_uscc",
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "91440300MA5F12342R",
+   "valid": false,
+   "problems": [
+    "checksum"
+   ],
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "91440300MA5F12341M",
+   "valid": false,
+   "problems": [
+    "org_checksum"
+   ],
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "91440300MA5F1234I0",
+   "valid": false,
+   "problems": [
+    "charset"
+   ],
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "9144030",
+   "valid": false,
+   "problems": [
+    "length"
+   ],
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "",
+   "valid": false,
+   "problems": [
+    "empty"
+   ],
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "MA5F12342",
+   "valid": true,
+   "problems": [],
+   "normalized": "MA5F12342",
+   "scheme": "cn_org_code",
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "MA5F1234-2",
+   "valid": true,
+   "problems": [],
+   "normalized": "MA5F12342",
+   "scheme": "cn_org_code",
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "123456788",
+   "valid": true,
+   "problems": [],
+   "normalized": "123456788",
+   "scheme": "cn_org_code",
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "MA5F12341",
+   "valid": false,
+   "problems": [
+    "checksum"
+   ],
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "10000018X",
+   "valid": true,
+   "problems": [],
+   "normalized": "10000018X",
+   "scheme": "cn_org_code",
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "1234567",
+   "valid": false,
+   "problems": [
+    "length"
+   ],
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "1234#6789",
+   "valid": false,
+   "problems": [
+    "charset"
+   ],
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "",
+   "valid": false,
+   "problems": [
+    "empty"
+   ],
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "A28015865",
+   "valid": true,
+   "problems": [],
+   "normalized": "A28015865",
+   "scheme": "es_nif_entity",
+   "entity_type": "A",
+   "params": {
+    "country": "ES"
+   }
+  },
+  {
+   "value": "B12345674",
+   "valid": true,
+   "problems": [],
+   "normalized": "B12345674",
+   "scheme": "es_nif_entity",
+   "entity_type": "B",
+   "params": {
+    "country": "ES"
+   }
+  },
+  {
+   "value": "B-1234567-D",
+   "valid": true,
+   "problems": [],
+   "normalized": "B1234567D",
+   "scheme": "es_nif_entity",
+   "entity_type": "B",
+   "params": {
+    "country": "ES"
+   }
+  },
+  {
+   "value": "Q2826000H",
+   "valid": true,
+   "problems": [],
+   "normalized": "Q2826000H",
+   "scheme": "es_nif_entity",
+   "entity_type": "Q",
+   "params": {
+    "country": "ES"
+   }
+  },
+  {
+   "value": "12345678Z",
+   "valid": true,
+   "problems": [],
+   "normalized": "12345678Z",
+   "scheme": "es_nif_person",
+   "params": {
+    "country": "ES"
+   }
+  },
+  {
+   "value": "X1234567L",
+   "valid": true,
+   "problems": [],
+   "normalized": "X1234567L",
+   "scheme": "es_nif_person",
+   "params": {
+    "country": "ES"
+   }
+  },
+  {
+   "value": "K1234567L",
+   "valid": true,
+   "problems": [],
+   "normalized": "K1234567L",
+   "scheme": "es_nif_person",
+   "params": {
+    "country": "ES"
+   }
+  },
+  {
+   "value": "A28015866",
+   "valid": false,
+   "problems": [
+    "checksum"
+   ],
+   "params": {
+    "country": "ES"
+   }
+  },
+  {
+   "value": "B1234567E",
+   "valid": false,
+   "problems": [
+    "checksum"
+   ],
+   "params": {
+    "country": "ES"
+   }
+  },
+  {
+   "value": "B123456",
+   "valid": false,
+   "problems": [
+    "length"
+   ],
+   "params": {
+    "country": "ES"
+   }
+  },
+  {
+   "value": "B12345K74",
+   "valid": false,
+   "problems": [
+    "charset"
+   ],
+   "params": {
+    "country": "ES"
+   }
+  },
+  {
+   "value": "I12345674",
+   "valid": false,
+   "problems": [
+    "charset"
+   ],
+   "params": {
+    "country": "ES"
+   }
+  },
+  {
+   "value": "",
+   "valid": false,
+   "problems": [
+    "empty"
+   ],
+   "params": {
+    "country": "ES"
+   }
+  }
+ ]
+}

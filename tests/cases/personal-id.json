@@ -1,0 +1,328 @@
+{
+ "operation": "checkPersonalId",
+ "note": "CN: resident ID numbers (GB 11643) and residence permits (81, 82, 83). ES: DNI and NIE; validity of every ES case agrees with python-stdnum 2.2 (dni, nie). K, L and M numbers are tax numbers, not identity documents.",
+ "cases": [
+  {
+   "value": "11010519491231002X",
+   "valid": true,
+   "problems": [],
+   "normalized": "11010519491231002X",
+   "region_code": "110105",
+   "birth_date": "1949-12-31",
+   "gender": "female",
+   "from_15_digits": false,
+   "scheme": "cn_resident_id",
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "440304200102291014",
+   "valid": false,
+   "problems": [
+    "birth_date"
+   ],
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "310115200002291219",
+   "valid": true,
+   "problems": [],
+   "normalized": "310115200002291219",
+   "region_code": "310115",
+   "birth_date": "2000-02-29",
+   "gender": "male",
+   "from_15_digits": false,
+   "scheme": "cn_resident_id",
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "51010419850810006X",
+   "valid": true,
+   "problems": [],
+   "normalized": "51010419850810006X",
+   "region_code": "510104",
+   "birth_date": "1985-08-10",
+   "gender": "female",
+   "from_15_digits": false,
+   "scheme": "cn_resident_id",
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "51010419850810006x",
+   "valid": true,
+   "problems": [],
+   "normalized": "51010419850810006X",
+   "region_code": "510104",
+   "birth_date": "1985-08-10",
+   "gender": "female",
+   "from_15_digits": false,
+   "scheme": "cn_resident_id",
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "110105194912310020",
+   "valid": false,
+   "problems": [
+    "checksum"
+   ],
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": " 11010519491231002X ",
+   "valid": true,
+   "problems": [],
+   "normalized": "11010519491231002X",
+   "region_code": "110105",
+   "birth_date": "1949-12-31",
+   "gender": "female",
+   "from_15_digits": false,
+   "scheme": "cn_resident_id",
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "110105491231002",
+   "valid": true,
+   "problems": [],
+   "normalized": "11010519491231002X",
+   "region_code": "110105",
+   "birth_date": "1949-12-31",
+   "gender": "female",
+   "from_15_digits": true,
+   "scheme": "cn_resident_id",
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "110105491331002",
+   "valid": false,
+   "problems": [
+    "birth_date"
+   ],
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "810000199001011230",
+   "valid": true,
+   "problems": [],
+   "normalized": "810000199001011230",
+   "region_code": "810000",
+   "birth_date": "1990-01-01",
+   "gender": "male",
+   "from_15_digits": false,
+   "scheme": "cn_residence_permit",
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "830000198511112268",
+   "valid": true,
+   "problems": [],
+   "normalized": "830000198511112268",
+   "region_code": "830000",
+   "birth_date": "1985-11-11",
+   "gender": "female",
+   "from_15_digits": false,
+   "scheme": "cn_residence_permit",
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "990105194912310023",
+   "valid": false,
+   "problems": [
+    "region_code"
+   ],
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "110105219912310028",
+   "valid": false,
+   "problems": [
+    "birth_date"
+   ],
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "",
+   "valid": false,
+   "problems": [
+    "empty"
+   ],
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "1101051949123100",
+   "valid": false,
+   "problems": [
+    "length"
+   ],
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "11010519491231002A",
+   "valid": false,
+   "problems": [
+    "charset"
+   ],
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "1101051949123100X2",
+   "valid": false,
+   "problems": [
+    "charset"
+   ],
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "12345678Z",
+   "valid": true,
+   "problems": [],
+   "normalized": "12345678Z",
+   "scheme": "es_dni",
+   "params": {
+    "country": "ES"
+   }
+  },
+  {
+   "value": "12345678-z",
+   "valid": true,
+   "problems": [],
+   "normalized": "12345678Z",
+   "scheme": "es_dni",
+   "params": {
+    "country": "ES"
+   }
+  },
+  {
+   "value": "X1234567L",
+   "valid": true,
+   "problems": [],
+   "normalized": "X1234567L",
+   "scheme": "es_nie",
+   "params": {
+    "country": "ES"
+   }
+  },
+  {
+   "value": "Y1234567X",
+   "valid": true,
+   "problems": [],
+   "normalized": "Y1234567X",
+   "scheme": "es_nie",
+   "params": {
+    "country": "ES"
+   }
+  },
+  {
+   "value": "Z1234567R",
+   "valid": true,
+   "problems": [],
+   "normalized": "Z1234567R",
+   "scheme": "es_nie",
+   "params": {
+    "country": "ES"
+   }
+  },
+  {
+   "value": "12345678A",
+   "valid": false,
+   "problems": [
+    "checksum"
+   ],
+   "params": {
+    "country": "ES"
+   }
+  },
+  {
+   "value": "X1234567A",
+   "valid": false,
+   "problems": [
+    "checksum"
+   ],
+   "params": {
+    "country": "ES"
+   }
+  },
+  {
+   "value": "1234567Z",
+   "valid": false,
+   "problems": [
+    "length"
+   ],
+   "params": {
+    "country": "ES"
+   }
+  },
+  {
+   "value": "K1234567L",
+   "valid": false,
+   "problems": [
+    "category"
+   ],
+   "params": {
+    "country": "ES"
+   }
+  },
+  {
+   "value": "A1234567Z",
+   "valid": false,
+   "problems": [
+    "charset"
+   ],
+   "params": {
+    "country": "ES"
+   }
+  },
+  {
+   "value": "1234567AZ",
+   "valid": false,
+   "problems": [
+    "charset"
+   ],
+   "params": {
+    "country": "ES"
+   }
+  },
+  {
+   "value": "",
+   "valid": false,
+   "problems": [
+    "empty"
+   ],
+   "params": {
+    "country": "ES"
+   }
+  }
+ ]
+}

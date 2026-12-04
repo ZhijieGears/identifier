@@ -33,10 +33,31 @@ func testServer(t *testing.T) *httptest.Server {
 }
 
 var paths = map[string]string{
-	"checkCnResidentId": "/cn-resident-id/check", "checkUscc": "/uscc/check",
-	"checkOrgCode": "/org-code/check", "checkBankCard": "/bank-card/check",
+	"checkPersonalId": "/personal-id/check", "checkBusinessId": "/business-id/check",
+	"checkBankCard": "/bank-card/check",
 	"checkIban": "/iban/check", "checkBic": "/bic/check",
 	"checkVin": "/vin/check", "checkContainer": "/container/check",
+}
+
+// params are the request fields a case sets besides its value; the rest of the case is the expected result.
+func params(c map[string]any) map[string]any {
+	p := map[string]any{}
+	if m, ok := c["params"].(map[string]any); ok {
+		for k, v := range m {
+			p[k] = v
+		}
+	}
+	return p
+}
+
+func results(c map[string]any) map[string]any {
+	r := map[string]any{}
+	for k, v := range c {
+		if k != "params" {
+			r[k] = v
+		}
+	}
+	return r
 }
 
 func post(t *testing.T, url string, body any) (int, string, []byte) {
@@ -66,21 +87,23 @@ func TestCasesOverHTTP(t *testing.T) {
 		if err := json.Unmarshal(raw, &f); err != nil {
 			t.Fatal(err)
 		}
-		batches := map[bool][]map[string]any{}
+		batches := map[string][]map[string]any{}
+		var order []string
 		for _, c := range f.Cases {
-			_, own := c["require_check_digit"]
-			batches[own] = append(batches[own], c)
+			key, _ := json.Marshal(params(c))
+			if _, ok := batches[string(key)]; !ok {
+				order = append(order, string(key))
+			}
+			batches[string(key)] = append(batches[string(key)], c)
 		}
-		for own, cases := range batches {
-			req := map[string]any{"values": []string{}}
+		for _, key := range order {
+			cases := batches[key]
+			req := params(cases[0])
 			values := []string{}
 			for _, c := range cases {
 				values = append(values, c["value"].(string))
 			}
 			req["values"] = values
-			if own {
-				req["require_check_digit"] = cases[0]["require_check_digit"]
-			}
 			code, _, body := post(t, s.URL+paths[f.Operation], req)
 			if code != 200 {
 				t.Fatalf("%s: status %d %s", f.Operation, code, body)
@@ -90,13 +113,7 @@ func TestCasesOverHTTP(t *testing.T) {
 				t.Fatal(err)
 			}
 			for i, c := range cases {
-				want := map[string]any{}
-				for k, v := range c {
-					if k != "require_check_digit" {
-						want[k] = v
-					}
-				}
-				if !reflect.DeepEqual(got.Results[i], want) {
+				if want := results(c); !reflect.DeepEqual(got.Results[i], want) {
 					t.Errorf("%s %q:\n got  %v\n want %v", f.Operation, c["value"], got.Results[i], want)
 				}
 			}
@@ -111,14 +128,16 @@ func TestRejectedRequests(t *testing.T) {
 		name string
 		body any
 	}{
-		{"no values", map[string]any{}},
-		{"empty batch", map[string]any{"values": []string{}}},
-		{"too many", map[string]any{"values": tooMany}},
-		{"too long", map[string]any{"values": []string{strings.Repeat("1", 65)}}},
+		{"no values", map[string]any{"country": "CN"}},
+		{"empty batch", map[string]any{"country": "CN", "values": []string{}}},
+		{"too many", map[string]any{"country": "CN", "values": tooMany}},
+		{"too long", map[string]any{"country": "CN", "values": []string{strings.Repeat("1", 65)}}},
+		{"no country", map[string]any{"values": []string{"x"}}},
+		{"country without rules", map[string]any{"country": "FR", "values": []string{"x"}}},
 		{"not json", "{"},
 	}
 	for _, c := range cases {
-		code, ct, body := post(t, s.URL+"/uscc/check", c.body)
+		code, ct, body := post(t, s.URL+"/business-id/check", c.body)
 		var p map[string]any
 		_ = json.Unmarshal(body, &p)
 		if code != 400 || ct != "application/problem+json" || p["code"] != gearkit.CodeInvalidRequest || p["retryable"] != false {

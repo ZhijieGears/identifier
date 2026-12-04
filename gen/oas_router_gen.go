@@ -17,7 +17,10 @@ var (
 	rn3AllowedHeaders = map[string]string{
 		"POST": "Content-Type",
 	}
-	rn5AllowedHeaders = map[string]string{
+	rn4AllowedHeaders = map[string]string{
+		"POST": "Content-Type",
+	}
+	rn6AllowedHeaders = map[string]string{
 		"POST": "Content-Type",
 	}
 	rn7AllowedHeaders = map[string]string{
@@ -27,12 +30,6 @@ var (
 		"POST": "Content-Type",
 	}
 	rn9AllowedHeaders = map[string]string{
-		"POST": "Content-Type",
-	}
-	rn10AllowedHeaders = map[string]string{
-		"POST": "Content-Type",
-	}
-	rn11AllowedHeaders = map[string]string{
 		"POST": "Content-Type",
 	}
 )
@@ -149,70 +146,56 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 						return
 					}
 
+				case 'u': // Prefix: "usiness-id/check"
+
+					if l := len("usiness-id/check"); len(elem) >= l && elem[0:l] == "usiness-id/check" {
+						elem = elem[l:]
+					} else {
+						break
+					}
+
+					if len(elem) == 0 {
+						// Leaf node.
+						switch r.Method {
+						case "POST":
+							s.handleCheckBusinessIdRequest([0]string{}, elemIsEscaped, w, r)
+						default:
+							s.notAllowed(w, r, notAllowedParams{
+								allowedMethods: "POST",
+								allowedHeaders: rn4AllowedHeaders,
+								acceptPost:     "application/json",
+								acceptPatch:    "",
+							})
+						}
+
+						return
+					}
+
 				}
 
-			case 'c': // Prefix: "c"
+			case 'c': // Prefix: "container/check"
 
-				if l := len("c"); len(elem) >= l && elem[0:l] == "c" {
+				if l := len("container/check"); len(elem) >= l && elem[0:l] == "container/check" {
 					elem = elem[l:]
 				} else {
 					break
 				}
 
 				if len(elem) == 0 {
-					break
-				}
-				switch elem[0] {
-				case 'n': // Prefix: "n-resident-id/check"
-
-					if l := len("n-resident-id/check"); len(elem) >= l && elem[0:l] == "n-resident-id/check" {
-						elem = elem[l:]
-					} else {
-						break
+					// Leaf node.
+					switch r.Method {
+					case "POST":
+						s.handleCheckContainerRequest([0]string{}, elemIsEscaped, w, r)
+					default:
+						s.notAllowed(w, r, notAllowedParams{
+							allowedMethods: "POST",
+							allowedHeaders: rn6AllowedHeaders,
+							acceptPost:     "application/json",
+							acceptPatch:    "",
+						})
 					}
 
-					if len(elem) == 0 {
-						// Leaf node.
-						switch r.Method {
-						case "POST":
-							s.handleCheckCnResidentIdRequest([0]string{}, elemIsEscaped, w, r)
-						default:
-							s.notAllowed(w, r, notAllowedParams{
-								allowedMethods: "POST",
-								allowedHeaders: rn5AllowedHeaders,
-								acceptPost:     "application/json",
-								acceptPatch:    "",
-							})
-						}
-
-						return
-					}
-
-				case 'o': // Prefix: "ontainer/check"
-
-					if l := len("ontainer/check"); len(elem) >= l && elem[0:l] == "ontainer/check" {
-						elem = elem[l:]
-					} else {
-						break
-					}
-
-					if len(elem) == 0 {
-						// Leaf node.
-						switch r.Method {
-						case "POST":
-							s.handleCheckContainerRequest([0]string{}, elemIsEscaped, w, r)
-						default:
-							s.notAllowed(w, r, notAllowedParams{
-								allowedMethods: "POST",
-								allowedHeaders: rn7AllowedHeaders,
-								acceptPost:     "application/json",
-								acceptPatch:    "",
-							})
-						}
-
-						return
-					}
-
+					return
 				}
 
 			case 'i': // Prefix: "iban/check"
@@ -231,57 +214,32 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 					default:
 						s.notAllowed(w, r, notAllowedParams{
 							allowedMethods: "POST",
+							allowedHeaders: rn7AllowedHeaders,
+							acceptPost:     "application/json",
+							acceptPatch:    "",
+						})
+					}
+
+					return
+				}
+
+			case 'p': // Prefix: "personal-id/check"
+
+				if l := len("personal-id/check"); len(elem) >= l && elem[0:l] == "personal-id/check" {
+					elem = elem[l:]
+				} else {
+					break
+				}
+
+				if len(elem) == 0 {
+					// Leaf node.
+					switch r.Method {
+					case "POST":
+						s.handleCheckPersonalIdRequest([0]string{}, elemIsEscaped, w, r)
+					default:
+						s.notAllowed(w, r, notAllowedParams{
+							allowedMethods: "POST",
 							allowedHeaders: rn8AllowedHeaders,
-							acceptPost:     "application/json",
-							acceptPatch:    "",
-						})
-					}
-
-					return
-				}
-
-			case 'o': // Prefix: "org-code/check"
-
-				if l := len("org-code/check"); len(elem) >= l && elem[0:l] == "org-code/check" {
-					elem = elem[l:]
-				} else {
-					break
-				}
-
-				if len(elem) == 0 {
-					// Leaf node.
-					switch r.Method {
-					case "POST":
-						s.handleCheckOrgCodeRequest([0]string{}, elemIsEscaped, w, r)
-					default:
-						s.notAllowed(w, r, notAllowedParams{
-							allowedMethods: "POST",
-							allowedHeaders: rn9AllowedHeaders,
-							acceptPost:     "application/json",
-							acceptPatch:    "",
-						})
-					}
-
-					return
-				}
-
-			case 'u': // Prefix: "uscc/check"
-
-				if l := len("uscc/check"); len(elem) >= l && elem[0:l] == "uscc/check" {
-					elem = elem[l:]
-				} else {
-					break
-				}
-
-				if len(elem) == 0 {
-					// Leaf node.
-					switch r.Method {
-					case "POST":
-						s.handleCheckUsccRequest([0]string{}, elemIsEscaped, w, r)
-					default:
-						s.notAllowed(w, r, notAllowedParams{
-							allowedMethods: "POST",
-							allowedHeaders: rn10AllowedHeaders,
 							acceptPost:     "application/json",
 							acceptPatch:    "",
 						})
@@ -306,7 +264,7 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 					default:
 						s.notAllowed(w, r, notAllowedParams{
 							allowedMethods: "POST",
-							allowedHeaders: rn11AllowedHeaders,
+							allowedHeaders: rn9AllowedHeaders,
 							acceptPost:     "application/json",
 							acceptPatch:    "",
 						})
@@ -477,70 +435,56 @@ func (s *Server) FindPath(method string, u *url.URL) (r Route, _ bool) {
 						}
 					}
 
+				case 'u': // Prefix: "usiness-id/check"
+
+					if l := len("usiness-id/check"); len(elem) >= l && elem[0:l] == "usiness-id/check" {
+						elem = elem[l:]
+					} else {
+						break
+					}
+
+					if len(elem) == 0 {
+						// Leaf node.
+						switch method {
+						case "POST":
+							r.name = CheckBusinessIdOperation
+							r.summary = "Business registration and tax identification numbers, by country"
+							r.operationID = "checkBusinessId"
+							r.operationGroup = ""
+							r.pathPattern = "/business-id/check"
+							r.args = args
+							r.count = 0
+							return r, true
+						default:
+							return
+						}
+					}
+
 				}
 
-			case 'c': // Prefix: "c"
+			case 'c': // Prefix: "container/check"
 
-				if l := len("c"); len(elem) >= l && elem[0:l] == "c" {
+				if l := len("container/check"); len(elem) >= l && elem[0:l] == "container/check" {
 					elem = elem[l:]
 				} else {
 					break
 				}
 
 				if len(elem) == 0 {
-					break
-				}
-				switch elem[0] {
-				case 'n': // Prefix: "n-resident-id/check"
-
-					if l := len("n-resident-id/check"); len(elem) >= l && elem[0:l] == "n-resident-id/check" {
-						elem = elem[l:]
-					} else {
-						break
+					// Leaf node.
+					switch method {
+					case "POST":
+						r.name = CheckContainerOperation
+						r.summary = "Freight container number (ISO 6346), owner code, category, serial number and check digit"
+						r.operationID = "checkContainer"
+						r.operationGroup = ""
+						r.pathPattern = "/container/check"
+						r.args = args
+						r.count = 0
+						return r, true
+					default:
+						return
 					}
-
-					if len(elem) == 0 {
-						// Leaf node.
-						switch method {
-						case "POST":
-							r.name = CheckCnResidentIdOperation
-							r.summary = "Mainland resident ID number (GB 11643), also residence permits for Hong Kong, Macao and Taiwan residents"
-							r.operationID = "checkCnResidentId"
-							r.operationGroup = ""
-							r.pathPattern = "/cn-resident-id/check"
-							r.args = args
-							r.count = 0
-							return r, true
-						default:
-							return
-						}
-					}
-
-				case 'o': // Prefix: "ontainer/check"
-
-					if l := len("ontainer/check"); len(elem) >= l && elem[0:l] == "ontainer/check" {
-						elem = elem[l:]
-					} else {
-						break
-					}
-
-					if len(elem) == 0 {
-						// Leaf node.
-						switch method {
-						case "POST":
-							r.name = CheckContainerOperation
-							r.summary = "Freight container number (ISO 6346), owner code, category, serial number and check digit"
-							r.operationID = "checkContainer"
-							r.operationGroup = ""
-							r.pathPattern = "/container/check"
-							r.args = args
-							r.count = 0
-							return r, true
-						default:
-							return
-						}
-					}
-
 				}
 
 			case 'i': // Prefix: "iban/check"
@@ -568,9 +512,9 @@ func (s *Server) FindPath(method string, u *url.URL) (r Route, _ bool) {
 					}
 				}
 
-			case 'o': // Prefix: "org-code/check"
+			case 'p': // Prefix: "personal-id/check"
 
-				if l := len("org-code/check"); len(elem) >= l && elem[0:l] == "org-code/check" {
+				if l := len("personal-id/check"); len(elem) >= l && elem[0:l] == "personal-id/check" {
 					elem = elem[l:]
 				} else {
 					break
@@ -580,36 +524,11 @@ func (s *Server) FindPath(method string, u *url.URL) (r Route, _ bool) {
 					// Leaf node.
 					switch method {
 					case "POST":
-						r.name = CheckOrgCodeOperation
-						r.summary = "Organization code (GB 11714), nine characters, with or without the hyphen before the check character"
-						r.operationID = "checkOrgCode"
+						r.name = CheckPersonalIdOperation
+						r.summary = "Personal identity numbers, by country"
+						r.operationID = "checkPersonalId"
 						r.operationGroup = ""
-						r.pathPattern = "/org-code/check"
-						r.args = args
-						r.count = 0
-						return r, true
-					default:
-						return
-					}
-				}
-
-			case 'u': // Prefix: "uscc/check"
-
-				if l := len("uscc/check"); len(elem) >= l && elem[0:l] == "uscc/check" {
-					elem = elem[l:]
-				} else {
-					break
-				}
-
-				if len(elem) == 0 {
-					// Leaf node.
-					switch method {
-					case "POST":
-						r.name = CheckUsccOperation
-						r.summary = "Unified social credit code (GB 32100), including the organization code inside it"
-						r.operationID = "checkUscc"
-						r.operationGroup = ""
-						r.pathPattern = "/uscc/check"
+						r.pathPattern = "/personal-id/check"
 						r.args = args
 						r.count = 0
 						return r, true

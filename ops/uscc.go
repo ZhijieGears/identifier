@@ -33,8 +33,8 @@ func orgCheckChar(body string) byte {
 	}
 }
 
-func Uscc(value string) gen.UsccResult {
-	r := gen.UsccResult{Value: value, Problems: []gen.ValueProblem{}}
+func Uscc(value string) gen.BusinessIdResult {
+	r := gen.BusinessIdResult{Value: value, Problems: []gen.ValueProblem{}}
 	v := compact(value, "")
 	var ps problems
 	switch {
@@ -65,6 +65,7 @@ func Uscc(value string) gen.UsccResult {
 	}
 	r.Valid = true
 	r.Normalized = gen.NewOptString(v)
+	r.Scheme = gen.NewOptBusinessIdResultScheme(gen.BusinessIdResultSchemeCnUscc)
 	r.RegistrationAuthority = gen.NewOptString(v[0:1])
 	r.EntityType = gen.NewOptString(v[1:2])
 	r.RegionCode = gen.NewOptString(v[2:8])
@@ -72,8 +73,8 @@ func Uscc(value string) gen.UsccResult {
 	return r
 }
 
-func OrgCode(value string) gen.SimpleResult {
-	r := gen.SimpleResult{Value: value, Problems: []gen.ValueProblem{}}
+func OrgCode(value string) gen.BusinessIdResult {
+	r := gen.BusinessIdResult{Value: value, Problems: []gen.ValueProblem{}}
 	v := compact(value, "")
 	if len(v) == 10 && v[8] == '-' {
 		v = v[:8] + v[9:]
@@ -96,5 +97,6 @@ func OrgCode(value string) gen.SimpleResult {
 	}
 	r.Valid = true
 	r.Normalized = gen.NewOptString(v)
+	r.Scheme = gen.NewOptBusinessIdResultScheme(gen.BusinessIdResultSchemeCnOrgCode)
 	return r
 }

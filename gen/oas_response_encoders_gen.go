@@ -38,7 +38,7 @@ func encodeCheckBicResponse(response *CheckBicOK, w http.ResponseWriter, span tr
 	return nil
 }
 
-func encodeCheckCnResidentIdResponse(response *CheckCnResidentIdOK, w http.ResponseWriter, span trace.Span) error {
+func encodeCheckBusinessIdResponse(response *CheckBusinessIdOK, w http.ResponseWriter, span trace.Span) error {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
@@ -77,20 +77,7 @@ func encodeCheckIbanResponse(response *CheckIbanOK, w http.ResponseWriter, span 
 	return nil
 }
 
-func encodeCheckOrgCodeResponse(response *CheckOrgCodeOK, w http.ResponseWriter, span trace.Span) error {
-	w.Header().Set("Content-Type", "application/json; charset=utf-8")
-	w.WriteHeader(200)
-
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
-	}
-
-	return nil
-}
-
-func encodeCheckUsccResponse(response *CheckUsccOK, w http.ResponseWriter, span trace.Span) error {
+func encodeCheckPersonalIdResponse(response *CheckPersonalIdOK, w http.ResponseWriter, span trace.Span) error {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 

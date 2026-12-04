@@ -2,6 +2,7 @@ package ops
 
 import (
 	"encoding/json"
+	"github.com/ZhijieGears/identifier/gen"
 	"os"
 	"path/filepath"
 	"reflect"
@@ -27,21 +28,28 @@ func loadCases(t testing.TB, name string) caseFile {
 	return f
 }
 
+func param(c map[string]any, k string) any {
+	p, _ := c["params"].(map[string]any)
+	return p[k]
+}
+
 type marshaler interface{ MarshalJSON() ([]byte, error) }
 
 var testToday = time.Date(2026, 12, 4, 0, 0, 0, 0, time.UTC)
 
 var run = map[string]func(c map[string]any) marshaler{
-	"cn-resident-id.json": func(c map[string]any) marshaler {
-		r := CnResidentID(c["value"].(string), testToday)
+	"personal-id.json": func(c map[string]any) marshaler {
+		r := PersonalID(gen.CountryCheckRequestCountry(param(c, "country").(string)), c["value"].(string), testToday)
 		return &r
 	},
-	"uscc.json":      func(c map[string]any) marshaler { r := Uscc(c["value"].(string)); return &r },
-	"org-code.json":  func(c map[string]any) marshaler { r := OrgCode(c["value"].(string)); return &r },
+	"business-id.json": func(c map[string]any) marshaler {
+		r := BusinessID(gen.CountryCheckRequestCountry(param(c, "country").(string)), c["value"].(string))
+		return &r
+	},
 	"bank-card.json": func(c map[string]any) marshaler { r := BankCard(c["value"].(string)); return &r },
 	"vin.json": func(c map[string]any) marshaler {
 		require := true
-		if v, ok := c["require_check_digit"].(bool); ok {
+		if v, ok := param(c, "require_check_digit").(bool); ok {
 			require = v
 		}
 		r := Vin(c["value"].(string), require)
@@ -64,7 +72,7 @@ func TestCases(t *testing.T) {
 		for _, c := range loadCases(t, name).Cases {
 			want := map[string]any{}
 			for k, v := range c {
-				if k != "require_check_digit" {
+				if k != "params" {
 					want[k] = v
 				}
 			}
