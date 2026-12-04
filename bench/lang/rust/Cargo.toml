@@ -1,0 +1,23 @@
+[package]
+name = "identifier-rs"
+version = "0.0.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+description = "The Chinese resident ID check of identifier in Rust, to compare the ways launchpad could call Rust"
+
+[lib]
+name = "identifier_rs"
+crate-type = ["rlib", "staticlib", "cdylib"]
+
+# The server needs a network stack; the library alone also builds for wasm32.
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+axum = { version = "0.8", default-features = false, features = ["http1", "json", "tokio"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "net", "macros"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "abort"

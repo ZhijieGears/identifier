@@ -19,11 +19,13 @@ require (
 	github.com/robfordww/finident v0.2.1
 	github.com/skowalak/isbn v0.0.0-20240205221643-aa3ad5df03ab
 	github.com/sleagon/chinaid v0.4.2
+	github.com/tetratelabs/wazero v1.12.0
 	github.com/trisacrypto/lei v1.0.0
 	github.com/vdlbk/mimir v0.10.0
 )
 
 require (
+	github.com/ZhijieGears/gearkit/go v0.1.1 // indirect
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
 	github.com/dlclark/regexp2/v2 v2.13.3 // indirect
 	github.com/fatih/color v1.19.0 // indirect
