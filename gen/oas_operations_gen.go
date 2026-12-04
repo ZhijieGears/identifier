@@ -11,6 +11,11 @@ const (
 	CheckBusinessIdOperation OperationName = "CheckBusinessId"
 	CheckContainerOperation  OperationName = "CheckContainer"
 	CheckIbanOperation       OperationName = "CheckIban"
+	CheckImeiOperation       OperationName = "CheckImei"
+	CheckIsbnOperation       OperationName = "CheckIsbn"
+	CheckIsinOperation       OperationName = "CheckIsin"
+	CheckLeiOperation        OperationName = "CheckLei"
 	CheckPersonalIdOperation OperationName = "CheckPersonalId"
 	CheckVinOperation        OperationName = "CheckVin"
+	CheckWaybillOperation    OperationName = "CheckWaybill"
 )

@@ -35,8 +35,9 @@ func testServer(t *testing.T) *httptest.Server {
 var paths = map[string]string{
 	"checkPersonalId": "/personal-id/check", "checkBusinessId": "/business-id/check",
 	"checkBankCard": "/bank-card/check",
-	"checkIban": "/iban/check", "checkBic": "/bic/check",
-	"checkVin": "/vin/check", "checkContainer": "/container/check",
+	"checkIban":     "/iban/check", "checkBic": "/bic/check",
+	"checkIsbn": "/isbn/check", "checkImei": "/imei/check", "checkLei": "/lei/check",
+	"checkIsin": "/isin/check", "checkWaybill": "/waybill/check", "checkVin": "/vin/check", "checkContainer": "/container/check",
 }
 
 // params are the request fields a case sets besides its value; the rest of the case is the expected result.

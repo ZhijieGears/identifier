@@ -1,0 +1,62 @@
+{
+ "operation": "checkImei",
+ "note": "IMEI and IMEISV; validity agrees with python-stdnum 2.2 (imei) except 35209900176148: python-stdnum accepts a 14-digit IMEI without its check digit, the contract does not.",
+ "cases": [
+  {
+   "value": "35-209900-176148-1",
+   "valid": true,
+   "problems": [],
+   "normalized": "352099001761481",
+   "scheme": "imei",
+   "tac": "35209900",
+   "serial": "176148"
+  },
+  {
+   "value": "490154203237518",
+   "valid": true,
+   "problems": [],
+   "normalized": "490154203237518",
+   "scheme": "imei",
+   "tac": "49015420",
+   "serial": "323751"
+  },
+  {
+   "value": "3520990017614823",
+   "valid": true,
+   "problems": [],
+   "normalized": "3520990017614823",
+   "scheme": "imeisv",
+   "tac": "35209900",
+   "serial": "176148",
+   "software_version": "23"
+  },
+  {
+   "value": "490154203237517",
+   "valid": false,
+   "problems": [
+    "checksum"
+   ]
+  },
+  {
+   "value": "4901542032375A8",
+   "valid": false,
+   "problems": [
+    "charset"
+   ]
+  },
+  {
+   "value": "",
+   "valid": false,
+   "problems": [
+    "empty"
+   ]
+  },
+  {
+   "value": "35209900176148",
+   "valid": false,
+   "problems": [
+    "length"
+   ]
+  }
+ ]
+}

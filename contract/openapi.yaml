@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: identifier
-  version: 1.0.0
+  version: 1.1.0
   description: |
     Validates and parses identifiers and codes. Every operation takes a batch of
     values and returns one result per value, in the same order. A value that is
@@ -128,6 +128,116 @@ paths:
                   results:
                     type: array
                     items: {$ref: '#/components/schemas/BicResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /isbn/check:
+    post:
+      operationId: checkIsbn
+      summary: ISBN-10 and ISBN-13 (ISO 2108); spaces and hyphens are ignored
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/CheckRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/IsbnResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /imei/check:
+    post:
+      operationId: checkImei
+      summary: IMEI (15 digits, Luhn check digit) and IMEISV (16 digits, no check digit); spaces, hyphens and slashes are ignored
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/CheckRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/ImeiResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /lei/check:
+    post:
+      operationId: checkLei
+      summary: Legal Entity Identifier (ISO 17442), 20 characters with ISO 7064 mod 97-10 check digits
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/CheckRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/LeiResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /isin/check:
+    post:
+      operationId: checkIsin
+      summary: "ISIN (ISO 6166): country or agency prefix, nine-character national code and a Luhn check digit"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/CheckRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/IsinResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /waybill/check:
+    post:
+      operationId: checkWaybill
+      summary: Postal item identifiers (UPU S10, e.g. "RR123456785CN") and air waybill numbers (IATA, 3-digit airline prefix and 8-digit serial with a mod-7 check digit); spaces and hyphens are ignored
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/CheckRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/WaybillResult'}
         default: {$ref: '#/components/responses/Problem'}
   /vin/check:
     post:
@@ -308,6 +418,76 @@ components:
         country: {type: string}
         location: {type: string}
         branch: {type: string, description: Present for 11-character codes; XXX is the primary office}
+    IsbnResult:
+      type: object
+      required: [value, valid, problems]
+      properties:
+        value: {type: string}
+        valid: {type: boolean}
+        normalized: {type: string, description: "ISBN-13 digits, without separators; an ISBN-10 is converted"}
+        problems:
+          type: array
+          items: {$ref: '#/components/schemas/ValueProblem'}
+        isbn10: {type: string, description: "ISBN-10 form, when the ISBN-13 starts with 978"}
+        prefix: {type: string, description: "GS1 prefix, 978 or 979"}
+        from_isbn10: {type: boolean, description: "The value was an ISBN-10"}
+    ImeiResult:
+      type: object
+      required: [value, valid, problems]
+      properties:
+        value: {type: string}
+        valid: {type: boolean}
+        normalized: {type: string, description: "Digits only"}
+        problems:
+          type: array
+          items: {$ref: '#/components/schemas/ValueProblem'}
+        scheme:
+          type: string
+          enum: [imei, imeisv]
+        tac: {type: string, description: "Type Allocation Code, the first eight digits"}
+        serial: {type: string, description: "Serial number, digits 9 to 14"}
+        software_version: {type: string, description: "imeisv: the last two digits"}
+    LeiResult:
+      type: object
+      required: [value, valid, problems]
+      properties:
+        value: {type: string}
+        valid: {type: boolean}
+        normalized: {type: string, description: "Upper case, without spaces"}
+        problems:
+          type: array
+          items: {$ref: '#/components/schemas/ValueProblem'}
+        lou: {type: string, description: "Prefix of the issuing Local Operating Unit, the first four characters"}
+        entity: {type: string, description: "Entity-specific part, characters 5 to 18"}
+    IsinResult:
+      type: object
+      required: [value, valid, problems]
+      properties:
+        value: {type: string}
+        valid: {type: boolean}
+        normalized: {type: string, description: "Upper case, without spaces"}
+        problems:
+          type: array
+          items: {$ref: '#/components/schemas/ValueProblem'}
+        country: {type: string, description: "ISO 3166-1 alpha-2 code, or a code assigned for international or substitute numbering (EU, XS, XA to XD, ...)"}
+        nsin: {type: string, description: "National Securities Identifying Number, characters 3 to 11"}
+    WaybillResult:
+      type: object
+      required: [value, valid, problems]
+      properties:
+        value: {type: string}
+        valid: {type: boolean}
+        normalized: {type: string, description: "Upper case, without spaces and hyphens"}
+        problems:
+          type: array
+          items: {$ref: '#/components/schemas/ValueProblem'}
+        scheme:
+          type: string
+          enum: [upu_s10, iata_awb]
+        service_indicator: {type: string, description: "upu_s10: the two leading letters"}
+        country: {type: string, description: "upu_s10: ISO 3166-1 alpha-2 code of the issuing postal operator"}
+        airline_prefix: {type: string, description: "iata_awb: three-digit airline prefix"}
+        serial: {type: string, description: "upu_s10: eight-digit serial; iata_awb: eight-digit serial including its check digit"}
     VinResult:
       type: object
       required: [value, valid, problems]

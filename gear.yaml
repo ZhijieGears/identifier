@@ -9,6 +9,11 @@ operations:
   checkBankCard: {call: request}
   checkIban: {call: request}
   checkBic: {call: request}
+  checkIsbn: {call: request}
+  checkImei: {call: request}
+  checkLei: {call: request}
+  checkIsin: {call: request}
+  checkWaybill: {call: request}
   checkVin: {call: request}
   checkContainer: {call: request}
 config: {type: object, additionalProperties: false}

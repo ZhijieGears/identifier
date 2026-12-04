@@ -41,6 +41,31 @@ type Handler interface {
 	//
 	// POST /iban/check
 	CheckIban(ctx context.Context, req *CheckRequest) (*CheckIbanOK, error)
+	// CheckImei implements checkImei operation.
+	//
+	// IMEI (15 digits, Luhn check digit) and IMEISV (16 digits, no check digit); spaces, hyphens and
+	// slashes are ignored.
+	//
+	// POST /imei/check
+	CheckImei(ctx context.Context, req *CheckRequest) (*CheckImeiOK, error)
+	// CheckIsbn implements checkIsbn operation.
+	//
+	// ISBN-10 and ISBN-13 (ISO 2108); spaces and hyphens are ignored.
+	//
+	// POST /isbn/check
+	CheckIsbn(ctx context.Context, req *CheckRequest) (*CheckIsbnOK, error)
+	// CheckIsin implements checkIsin operation.
+	//
+	// ISIN (ISO 6166): country or agency prefix, nine-character national code and a Luhn check digit.
+	//
+	// POST /isin/check
+	CheckIsin(ctx context.Context, req *CheckRequest) (*CheckIsinOK, error)
+	// CheckLei implements checkLei operation.
+	//
+	// Legal Entity Identifier (ISO 17442), 20 characters with ISO 7064 mod 97-10 check digits.
+	//
+	// POST /lei/check
+	CheckLei(ctx context.Context, req *CheckRequest) (*CheckLeiOK, error)
 	// CheckPersonalId implements checkPersonalId operation.
 	//
 	// CN: resident ID number (GB 11643; 18 characters, a 15-digit number is converted), and residence
@@ -56,6 +81,13 @@ type Handler interface {
 	//
 	// POST /vin/check
 	CheckVin(ctx context.Context, req *VinCheckRequest) (*CheckVinOK, error)
+	// CheckWaybill implements checkWaybill operation.
+	//
+	// Postal item identifiers (UPU S10, e.g. "RR123456785CN") and air waybill numbers (IATA, 3-digit
+	// airline prefix and 8-digit serial with a mod-7 check digit); spaces and hyphens are ignored.
+	//
+	// POST /waybill/check
+	CheckWaybill(ctx context.Context, req *CheckRequest) (*CheckWaybillOK, error)
 	// NewError creates *ProblemStatusCode from error returned by handler.
 	//
 	// Used for common default response.

@@ -1,0 +1,58 @@
+{
+ "operation": "checkLei",
+ "note": "LEI; validity agrees with python-stdnum 2.2 (lei). HWUPKR0MPOU8FGXBT394 (characters 5 and 6 not 00) is the LEI of Apple Inc.",
+ "cases": [
+  {
+   "value": "HWUPKR0MPOU8FGXBT394",
+   "valid": true,
+   "problems": [],
+   "normalized": "HWUPKR0MPOU8FGXBT394",
+   "lou": "HWUP",
+   "entity": "KR0MPOU8FGXBT3"
+  },
+  {
+   "value": "5493001kjtiigc8y1r12",
+   "valid": true,
+   "problems": [],
+   "normalized": "5493001KJTIIGC8Y1R12",
+   "lou": "5493",
+   "entity": "001KJTIIGC8Y1R"
+  },
+  {
+   "value": "7LTW FZYI CNSX 8D62 1K86",
+   "valid": true,
+   "problems": [],
+   "normalized": "7LTWFZYICNSX8D621K86",
+   "lou": "7LTW",
+   "entity": "FZYICNSX8D621K"
+  },
+  {
+   "value": "5493001KJTIIGC8Y1R13",
+   "valid": false,
+   "problems": [
+    "checksum"
+   ]
+  },
+  {
+   "value": "5493001KJTIIGC8Y1R1",
+   "valid": false,
+   "problems": [
+    "length"
+   ]
+  },
+  {
+   "value": "5493001KJTIIGC8Y1R1A",
+   "valid": false,
+   "problems": [
+    "charset"
+   ]
+  },
+  {
+   "value": "",
+   "valid": false,
+   "problems": [
+    "empty"
+   ]
+  }
+ ]
+}

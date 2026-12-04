@@ -1,0 +1,65 @@
+{
+ "operation": "checkIsin",
+ "note": "ISIN; validity agrees with python-stdnum 2.2 (isin).",
+ "cases": [
+  {
+   "value": "US0378331005",
+   "valid": true,
+   "problems": [],
+   "normalized": "US0378331005",
+   "country": "US",
+   "nsin": "037833100"
+  },
+  {
+   "value": "es0144580y14",
+   "valid": true,
+   "problems": [],
+   "normalized": "ES0144580Y14",
+   "country": "ES",
+   "nsin": "0144580Y1"
+  },
+  {
+   "value": "CNE100000296",
+   "valid": true,
+   "problems": [],
+   "normalized": "CNE100000296",
+   "country": "CN",
+   "nsin": "E10000029"
+  },
+  {
+   "value": "US0378331006",
+   "valid": false,
+   "problems": [
+    "checksum"
+   ]
+  },
+  {
+   "value": "ZZ0378331005",
+   "valid": false,
+   "problems": [
+    "country"
+   ]
+  },
+  {
+   "value": "1S0378331005",
+   "valid": false,
+   "problems": [
+    "charset"
+   ]
+  },
+  {
+   "value": "US037833100",
+   "valid": false,
+   "problems": [
+    "length"
+   ]
+  },
+  {
+   "value": "",
+   "valid": false,
+   "problems": [
+    "empty"
+   ]
+  }
+ ]
+}

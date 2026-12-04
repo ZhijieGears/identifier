@@ -1,0 +1,77 @@
+{
+ "operation": "checkWaybill",
+ "note": "UPU S10 item identifiers and IATA air waybill numbers; validity agrees with a separate reference written from UPU S10-12 and the IATA mod-7 rule (ZZ is not an assigned country code).",
+ "cases": [
+  {
+   "value": "RR 123456785 CN",
+   "valid": true,
+   "problems": [],
+   "normalized": "RR123456785CN",
+   "scheme": "upu_s10",
+   "service_indicator": "RR",
+   "serial": "12345678",
+   "country": "CN"
+  },
+  {
+   "value": "ee876543216es",
+   "valid": true,
+   "problems": [],
+   "normalized": "EE876543216ES",
+   "scheme": "upu_s10",
+   "service_indicator": "EE",
+   "serial": "87654321",
+   "country": "ES"
+  },
+  {
+   "value": "176-12345675",
+   "valid": true,
+   "problems": [],
+   "normalized": "17612345675",
+   "scheme": "iata_awb",
+   "airline_prefix": "176",
+   "serial": "12345675"
+  },
+  {
+   "value": "RR123456784CN",
+   "valid": false,
+   "problems": [
+    "checksum"
+   ]
+  },
+  {
+   "value": "RR123456785ZZ",
+   "valid": false,
+   "problems": [
+    "country"
+   ]
+  },
+  {
+   "value": "176-12345674",
+   "valid": false,
+   "problems": [
+    "checksum"
+   ]
+  },
+  {
+   "value": "RR12345678CN",
+   "valid": false,
+   "problems": [
+    "length"
+   ]
+  },
+  {
+   "value": "R1123456785CN",
+   "valid": false,
+   "problems": [
+    "charset"
+   ]
+  },
+  {
+   "value": "",
+   "valid": false,
+   "problems": [
+    "empty"
+   ]
+  }
+ ]
+}

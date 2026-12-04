@@ -1,0 +1,83 @@
+{
+ "operation": "checkIsbn",
+ "note": "ISBN-10 and ISBN-13; validity agrees with python-stdnum 2.2 (isbn). 4006381333931 is a valid EAN-13 outside the book prefixes.",
+ "cases": [
+  {
+   "value": "978-0-306-40615-7",
+   "valid": true,
+   "problems": [],
+   "normalized": "9780306406157",
+   "isbn10": "0306406152",
+   "prefix": "978",
+   "from_isbn10": false
+  },
+  {
+   "value": "0-306-40615-2",
+   "valid": true,
+   "problems": [],
+   "normalized": "9780306406157",
+   "isbn10": "0306406152",
+   "prefix": "978",
+   "from_isbn10": true
+  },
+  {
+   "value": "0-8044-2957-x",
+   "valid": true,
+   "problems": [],
+   "normalized": "9780804429573",
+   "isbn10": "080442957X",
+   "prefix": "978",
+   "from_isbn10": true
+  },
+  {
+   "value": "979-10-90636-07-1",
+   "valid": true,
+   "problems": [],
+   "normalized": "9791090636071",
+   "prefix": "979",
+   "from_isbn10": false
+  },
+  {
+   "value": "978-0-306-40615-8",
+   "valid": false,
+   "problems": [
+    "checksum"
+   ]
+  },
+  {
+   "value": "0-306-40615-3",
+   "valid": false,
+   "problems": [
+    "checksum"
+   ]
+  },
+  {
+   "value": "4006381333931",
+   "valid": false,
+   "problems": [
+    "category"
+   ]
+  },
+  {
+   "value": "0-306-4061A-2",
+   "valid": false,
+   "problems": [
+    "charset"
+   ]
+  },
+  {
+   "value": "97803064061",
+   "valid": false,
+   "problems": [
+    "length"
+   ]
+  },
+  {
+   "value": "",
+   "valid": false,
+   "problems": [
+    "empty"
+   ]
+  }
+ ]
+}

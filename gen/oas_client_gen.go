@@ -60,6 +60,31 @@ type Invoker interface {
 	//
 	// POST /iban/check
 	CheckIban(ctx context.Context, request *CheckRequest) (*CheckIbanOK, error)
+	// CheckImei invokes checkImei operation.
+	//
+	// IMEI (15 digits, Luhn check digit) and IMEISV (16 digits, no check digit); spaces, hyphens and
+	// slashes are ignored.
+	//
+	// POST /imei/check
+	CheckImei(ctx context.Context, request *CheckRequest) (*CheckImeiOK, error)
+	// CheckIsbn invokes checkIsbn operation.
+	//
+	// ISBN-10 and ISBN-13 (ISO 2108); spaces and hyphens are ignored.
+	//
+	// POST /isbn/check
+	CheckIsbn(ctx context.Context, request *CheckRequest) (*CheckIsbnOK, error)
+	// CheckIsin invokes checkIsin operation.
+	//
+	// ISIN (ISO 6166): country or agency prefix, nine-character national code and a Luhn check digit.
+	//
+	// POST /isin/check
+	CheckIsin(ctx context.Context, request *CheckRequest) (*CheckIsinOK, error)
+	// CheckLei invokes checkLei operation.
+	//
+	// Legal Entity Identifier (ISO 17442), 20 characters with ISO 7064 mod 97-10 check digits.
+	//
+	// POST /lei/check
+	CheckLei(ctx context.Context, request *CheckRequest) (*CheckLeiOK, error)
 	// CheckPersonalId invokes checkPersonalId operation.
 	//
 	// CN: resident ID number (GB 11643; 18 characters, a 15-digit number is converted), and residence
@@ -75,6 +100,13 @@ type Invoker interface {
 	//
 	// POST /vin/check
 	CheckVin(ctx context.Context, request *VinCheckRequest) (*CheckVinOK, error)
+	// CheckWaybill invokes checkWaybill operation.
+	//
+	// Postal item identifiers (UPU S10, e.g. "RR123456785CN") and air waybill numbers (IATA, 3-digit
+	// airline prefix and 8-digit serial with a mod-7 check digit); spaces and hyphens are ignored.
+	//
+	// POST /waybill/check
+	CheckWaybill(ctx context.Context, request *CheckRequest) (*CheckWaybillOK, error)
 }
 
 // Client implements OAS client.
@@ -534,6 +566,339 @@ func (c *Client) sendCheckIban(ctx context.Context, request *CheckRequest) (res 
 	return result, nil
 }
 
+// CheckImei invokes checkImei operation.
+//
+// IMEI (15 digits, Luhn check digit) and IMEISV (16 digits, no check digit); spaces, hyphens and
+// slashes are ignored.
+//
+// POST /imei/check
+func (c *Client) CheckImei(ctx context.Context, request *CheckRequest) (*CheckImeiOK, error) {
+	res, err := c.sendCheckImei(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendCheckImei(ctx context.Context, request *CheckRequest) (res *CheckImeiOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("checkImei"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/imei/check"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, CheckImeiOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/imei/check"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeCheckImeiRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeCheckImeiResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// CheckIsbn invokes checkIsbn operation.
+//
+// ISBN-10 and ISBN-13 (ISO 2108); spaces and hyphens are ignored.
+//
+// POST /isbn/check
+func (c *Client) CheckIsbn(ctx context.Context, request *CheckRequest) (*CheckIsbnOK, error) {
+	res, err := c.sendCheckIsbn(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendCheckIsbn(ctx context.Context, request *CheckRequest) (res *CheckIsbnOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("checkIsbn"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/isbn/check"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, CheckIsbnOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/isbn/check"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeCheckIsbnRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeCheckIsbnResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// CheckIsin invokes checkIsin operation.
+//
+// ISIN (ISO 6166): country or agency prefix, nine-character national code and a Luhn check digit.
+//
+// POST /isin/check
+func (c *Client) CheckIsin(ctx context.Context, request *CheckRequest) (*CheckIsinOK, error) {
+	res, err := c.sendCheckIsin(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendCheckIsin(ctx context.Context, request *CheckRequest) (res *CheckIsinOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("checkIsin"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/isin/check"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, CheckIsinOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/isin/check"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeCheckIsinRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeCheckIsinResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// CheckLei invokes checkLei operation.
+//
+// Legal Entity Identifier (ISO 17442), 20 characters with ISO 7064 mod 97-10 check digits.
+//
+// POST /lei/check
+func (c *Client) CheckLei(ctx context.Context, request *CheckRequest) (*CheckLeiOK, error) {
+	res, err := c.sendCheckLei(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendCheckLei(ctx context.Context, request *CheckRequest) (res *CheckLeiOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("checkLei"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/lei/check"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, CheckLeiOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/lei/check"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeCheckLeiRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeCheckLeiResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
 // CheckPersonalId invokes checkPersonalId operation.
 //
 // CN: resident ID number (GB 11643; 18 characters, a 15-digit number is converted), and residence
@@ -696,6 +1061,90 @@ func (c *Client) sendCheckVin(ctx context.Context, request *VinCheckRequest) (re
 
 	stage = "DecodeResponse"
 	result, err := decodeCheckVinResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// CheckWaybill invokes checkWaybill operation.
+//
+// Postal item identifiers (UPU S10, e.g. "RR123456785CN") and air waybill numbers (IATA, 3-digit
+// airline prefix and 8-digit serial with a mod-7 check digit); spaces and hyphens are ignored.
+//
+// POST /waybill/check
+func (c *Client) CheckWaybill(ctx context.Context, request *CheckRequest) (*CheckWaybillOK, error) {
+	res, err := c.sendCheckWaybill(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendCheckWaybill(ctx context.Context, request *CheckRequest) (res *CheckWaybillOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("checkWaybill"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/waybill/check"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, CheckWaybillOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/waybill/check"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeCheckWaybillRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeCheckWaybillResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}

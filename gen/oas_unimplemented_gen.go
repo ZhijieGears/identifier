@@ -61,6 +61,43 @@ func (UnimplementedHandler) CheckIban(ctx context.Context, req *CheckRequest) (r
 	return r, ht.ErrNotImplemented
 }
 
+// CheckImei implements checkImei operation.
+//
+// IMEI (15 digits, Luhn check digit) and IMEISV (16 digits, no check digit); spaces, hyphens and
+// slashes are ignored.
+//
+// POST /imei/check
+func (UnimplementedHandler) CheckImei(ctx context.Context, req *CheckRequest) (r *CheckImeiOK, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// CheckIsbn implements checkIsbn operation.
+//
+// ISBN-10 and ISBN-13 (ISO 2108); spaces and hyphens are ignored.
+//
+// POST /isbn/check
+func (UnimplementedHandler) CheckIsbn(ctx context.Context, req *CheckRequest) (r *CheckIsbnOK, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// CheckIsin implements checkIsin operation.
+//
+// ISIN (ISO 6166): country or agency prefix, nine-character national code and a Luhn check digit.
+//
+// POST /isin/check
+func (UnimplementedHandler) CheckIsin(ctx context.Context, req *CheckRequest) (r *CheckIsinOK, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// CheckLei implements checkLei operation.
+//
+// Legal Entity Identifier (ISO 17442), 20 characters with ISO 7064 mod 97-10 check digits.
+//
+// POST /lei/check
+func (UnimplementedHandler) CheckLei(ctx context.Context, req *CheckRequest) (r *CheckLeiOK, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
 // CheckPersonalId implements checkPersonalId operation.
 //
 // CN: resident ID number (GB 11643; 18 characters, a 15-digit number is converted), and residence
@@ -79,6 +116,16 @@ func (UnimplementedHandler) CheckPersonalId(ctx context.Context, req *CountryChe
 //
 // POST /vin/check
 func (UnimplementedHandler) CheckVin(ctx context.Context, req *VinCheckRequest) (r *CheckVinOK, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// CheckWaybill implements checkWaybill operation.
+//
+// Postal item identifiers (UPU S10, e.g. "RR123456785CN") and air waybill numbers (IATA, 3-digit
+// airline prefix and 8-digit serial with a mod-7 check digit); spaces and hyphens are ignored.
+//
+// POST /waybill/check
+func (UnimplementedHandler) CheckWaybill(ctx context.Context, req *CheckRequest) (r *CheckWaybillOK, _ error) {
 	return r, ht.ErrNotImplemented
 }
 

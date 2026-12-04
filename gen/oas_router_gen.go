@@ -26,10 +26,25 @@ var (
 	rn7AllowedHeaders = map[string]string{
 		"POST": "Content-Type",
 	}
-	rn8AllowedHeaders = map[string]string{
+	rn9AllowedHeaders = map[string]string{
 		"POST": "Content-Type",
 	}
-	rn9AllowedHeaders = map[string]string{
+	rn10AllowedHeaders = map[string]string{
+		"POST": "Content-Type",
+	}
+	rn12AllowedHeaders = map[string]string{
+		"POST": "Content-Type",
+	}
+	rn13AllowedHeaders = map[string]string{
+		"POST": "Content-Type",
+	}
+	rn14AllowedHeaders = map[string]string{
+		"POST": "Content-Type",
+	}
+	rn15AllowedHeaders = map[string]string{
+		"POST": "Content-Type",
+	}
+	rn16AllowedHeaders = map[string]string{
 		"POST": "Content-Type",
 	}
 )
@@ -198,9 +213,137 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 					return
 				}
 
-			case 'i': // Prefix: "iban/check"
+			case 'i': // Prefix: "i"
 
-				if l := len("iban/check"); len(elem) >= l && elem[0:l] == "iban/check" {
+				if l := len("i"); len(elem) >= l && elem[0:l] == "i" {
+					elem = elem[l:]
+				} else {
+					break
+				}
+
+				if len(elem) == 0 {
+					break
+				}
+				switch elem[0] {
+				case 'b': // Prefix: "ban/check"
+
+					if l := len("ban/check"); len(elem) >= l && elem[0:l] == "ban/check" {
+						elem = elem[l:]
+					} else {
+						break
+					}
+
+					if len(elem) == 0 {
+						// Leaf node.
+						switch r.Method {
+						case "POST":
+							s.handleCheckIbanRequest([0]string{}, elemIsEscaped, w, r)
+						default:
+							s.notAllowed(w, r, notAllowedParams{
+								allowedMethods: "POST",
+								allowedHeaders: rn7AllowedHeaders,
+								acceptPost:     "application/json",
+								acceptPatch:    "",
+							})
+						}
+
+						return
+					}
+
+				case 'm': // Prefix: "mei/check"
+
+					if l := len("mei/check"); len(elem) >= l && elem[0:l] == "mei/check" {
+						elem = elem[l:]
+					} else {
+						break
+					}
+
+					if len(elem) == 0 {
+						// Leaf node.
+						switch r.Method {
+						case "POST":
+							s.handleCheckImeiRequest([0]string{}, elemIsEscaped, w, r)
+						default:
+							s.notAllowed(w, r, notAllowedParams{
+								allowedMethods: "POST",
+								allowedHeaders: rn9AllowedHeaders,
+								acceptPost:     "application/json",
+								acceptPatch:    "",
+							})
+						}
+
+						return
+					}
+
+				case 's': // Prefix: "s"
+
+					if l := len("s"); len(elem) >= l && elem[0:l] == "s" {
+						elem = elem[l:]
+					} else {
+						break
+					}
+
+					if len(elem) == 0 {
+						break
+					}
+					switch elem[0] {
+					case 'b': // Prefix: "bn/check"
+
+						if l := len("bn/check"); len(elem) >= l && elem[0:l] == "bn/check" {
+							elem = elem[l:]
+						} else {
+							break
+						}
+
+						if len(elem) == 0 {
+							// Leaf node.
+							switch r.Method {
+							case "POST":
+								s.handleCheckIsbnRequest([0]string{}, elemIsEscaped, w, r)
+							default:
+								s.notAllowed(w, r, notAllowedParams{
+									allowedMethods: "POST",
+									allowedHeaders: rn10AllowedHeaders,
+									acceptPost:     "application/json",
+									acceptPatch:    "",
+								})
+							}
+
+							return
+						}
+
+					case 'i': // Prefix: "in/check"
+
+						if l := len("in/check"); len(elem) >= l && elem[0:l] == "in/check" {
+							elem = elem[l:]
+						} else {
+							break
+						}
+
+						if len(elem) == 0 {
+							// Leaf node.
+							switch r.Method {
+							case "POST":
+								s.handleCheckIsinRequest([0]string{}, elemIsEscaped, w, r)
+							default:
+								s.notAllowed(w, r, notAllowedParams{
+									allowedMethods: "POST",
+									allowedHeaders: rn12AllowedHeaders,
+									acceptPost:     "application/json",
+									acceptPatch:    "",
+								})
+							}
+
+							return
+						}
+
+					}
+
+				}
+
+			case 'l': // Prefix: "lei/check"
+
+				if l := len("lei/check"); len(elem) >= l && elem[0:l] == "lei/check" {
 					elem = elem[l:]
 				} else {
 					break
@@ -210,11 +353,11 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 					// Leaf node.
 					switch r.Method {
 					case "POST":
-						s.handleCheckIbanRequest([0]string{}, elemIsEscaped, w, r)
+						s.handleCheckLeiRequest([0]string{}, elemIsEscaped, w, r)
 					default:
 						s.notAllowed(w, r, notAllowedParams{
 							allowedMethods: "POST",
-							allowedHeaders: rn7AllowedHeaders,
+							allowedHeaders: rn13AllowedHeaders,
 							acceptPost:     "application/json",
 							acceptPatch:    "",
 						})
@@ -239,7 +382,7 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 					default:
 						s.notAllowed(w, r, notAllowedParams{
 							allowedMethods: "POST",
-							allowedHeaders: rn8AllowedHeaders,
+							allowedHeaders: rn14AllowedHeaders,
 							acceptPost:     "application/json",
 							acceptPatch:    "",
 						})
@@ -264,7 +407,32 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 					default:
 						s.notAllowed(w, r, notAllowedParams{
 							allowedMethods: "POST",
-							allowedHeaders: rn9AllowedHeaders,
+							allowedHeaders: rn15AllowedHeaders,
+							acceptPost:     "application/json",
+							acceptPatch:    "",
+						})
+					}
+
+					return
+				}
+
+			case 'w': // Prefix: "waybill/check"
+
+				if l := len("waybill/check"); len(elem) >= l && elem[0:l] == "waybill/check" {
+					elem = elem[l:]
+				} else {
+					break
+				}
+
+				if len(elem) == 0 {
+					// Leaf node.
+					switch r.Method {
+					case "POST":
+						s.handleCheckWaybillRequest([0]string{}, elemIsEscaped, w, r)
+					default:
+						s.notAllowed(w, r, notAllowedParams{
+							allowedMethods: "POST",
+							allowedHeaders: rn16AllowedHeaders,
 							acceptPost:     "application/json",
 							acceptPatch:    "",
 						})
@@ -487,9 +655,137 @@ func (s *Server) FindPath(method string, u *url.URL) (r Route, _ bool) {
 					}
 				}
 
-			case 'i': // Prefix: "iban/check"
+			case 'i': // Prefix: "i"
 
-				if l := len("iban/check"); len(elem) >= l && elem[0:l] == "iban/check" {
+				if l := len("i"); len(elem) >= l && elem[0:l] == "i" {
+					elem = elem[l:]
+				} else {
+					break
+				}
+
+				if len(elem) == 0 {
+					break
+				}
+				switch elem[0] {
+				case 'b': // Prefix: "ban/check"
+
+					if l := len("ban/check"); len(elem) >= l && elem[0:l] == "ban/check" {
+						elem = elem[l:]
+					} else {
+						break
+					}
+
+					if len(elem) == 0 {
+						// Leaf node.
+						switch method {
+						case "POST":
+							r.name = CheckIbanOperation
+							r.summary = "IBAN (ISO 13616), country length and mod-97 check; spaces are ignored"
+							r.operationID = "checkIban"
+							r.operationGroup = ""
+							r.pathPattern = "/iban/check"
+							r.args = args
+							r.count = 0
+							return r, true
+						default:
+							return
+						}
+					}
+
+				case 'm': // Prefix: "mei/check"
+
+					if l := len("mei/check"); len(elem) >= l && elem[0:l] == "mei/check" {
+						elem = elem[l:]
+					} else {
+						break
+					}
+
+					if len(elem) == 0 {
+						// Leaf node.
+						switch method {
+						case "POST":
+							r.name = CheckImeiOperation
+							r.summary = "IMEI (15 digits, Luhn check digit) and IMEISV (16 digits, no check digit); spaces, hyphens and slashes are ignored"
+							r.operationID = "checkImei"
+							r.operationGroup = ""
+							r.pathPattern = "/imei/check"
+							r.args = args
+							r.count = 0
+							return r, true
+						default:
+							return
+						}
+					}
+
+				case 's': // Prefix: "s"
+
+					if l := len("s"); len(elem) >= l && elem[0:l] == "s" {
+						elem = elem[l:]
+					} else {
+						break
+					}
+
+					if len(elem) == 0 {
+						break
+					}
+					switch elem[0] {
+					case 'b': // Prefix: "bn/check"
+
+						if l := len("bn/check"); len(elem) >= l && elem[0:l] == "bn/check" {
+							elem = elem[l:]
+						} else {
+							break
+						}
+
+						if len(elem) == 0 {
+							// Leaf node.
+							switch method {
+							case "POST":
+								r.name = CheckIsbnOperation
+								r.summary = "ISBN-10 and ISBN-13 (ISO 2108); spaces and hyphens are ignored"
+								r.operationID = "checkIsbn"
+								r.operationGroup = ""
+								r.pathPattern = "/isbn/check"
+								r.args = args
+								r.count = 0
+								return r, true
+							default:
+								return
+							}
+						}
+
+					case 'i': // Prefix: "in/check"
+
+						if l := len("in/check"); len(elem) >= l && elem[0:l] == "in/check" {
+							elem = elem[l:]
+						} else {
+							break
+						}
+
+						if len(elem) == 0 {
+							// Leaf node.
+							switch method {
+							case "POST":
+								r.name = CheckIsinOperation
+								r.summary = "ISIN (ISO 6166): country or agency prefix, nine-character national code and a Luhn check digit"
+								r.operationID = "checkIsin"
+								r.operationGroup = ""
+								r.pathPattern = "/isin/check"
+								r.args = args
+								r.count = 0
+								return r, true
+							default:
+								return
+							}
+						}
+
+					}
+
+				}
+
+			case 'l': // Prefix: "lei/check"
+
+				if l := len("lei/check"); len(elem) >= l && elem[0:l] == "lei/check" {
 					elem = elem[l:]
 				} else {
 					break
@@ -499,11 +795,11 @@ func (s *Server) FindPath(method string, u *url.URL) (r Route, _ bool) {
 					// Leaf node.
 					switch method {
 					case "POST":
-						r.name = CheckIbanOperation
-						r.summary = "IBAN (ISO 13616), country length and mod-97 check; spaces are ignored"
-						r.operationID = "checkIban"
+						r.name = CheckLeiOperation
+						r.summary = "Legal Entity Identifier (ISO 17442), 20 characters with ISO 7064 mod 97-10 check digits"
+						r.operationID = "checkLei"
 						r.operationGroup = ""
-						r.pathPattern = "/iban/check"
+						r.pathPattern = "/lei/check"
 						r.args = args
 						r.count = 0
 						return r, true
@@ -554,6 +850,31 @@ func (s *Server) FindPath(method string, u *url.URL) (r Route, _ bool) {
 						r.operationID = "checkVin"
 						r.operationGroup = ""
 						r.pathPattern = "/vin/check"
+						r.args = args
+						r.count = 0
+						return r, true
+					default:
+						return
+					}
+				}
+
+			case 'w': // Prefix: "waybill/check"
+
+				if l := len("waybill/check"); len(elem) >= l && elem[0:l] == "waybill/check" {
+					elem = elem[l:]
+				} else {
+					break
+				}
+
+				if len(elem) == 0 {
+					// Leaf node.
+					switch method {
+					case "POST":
+						r.name = CheckWaybillOperation
+						r.summary = "Postal item identifiers (UPU S10, e.g. \"RR123456785CN\") and air waybill numbers (IATA, 3-digit airline prefix and 8-digit serial with a mod-7 check digit); spaces and hyphens are ignored"
+						r.operationID = "checkWaybill"
+						r.operationGroup = ""
+						r.pathPattern = "/waybill/check"
 						r.args = args
 						r.count = 0
 						return r, true

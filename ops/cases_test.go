@@ -56,6 +56,11 @@ var run = map[string]func(c map[string]any) marshaler{
 		return &r
 	},
 	"container.json": func(c map[string]any) marshaler { r := Container(c["value"].(string)); return &r },
+	"isbn.json":      func(c map[string]any) marshaler { r := Isbn(c["value"].(string)); return &r },
+	"imei.json":      func(c map[string]any) marshaler { r := Imei(c["value"].(string)); return &r },
+	"lei.json":       func(c map[string]any) marshaler { r := Lei(c["value"].(string)); return &r },
+	"isin.json":      func(c map[string]any) marshaler { r := Isin(c["value"].(string)); return &r },
+	"waybill.json":   func(c map[string]any) marshaler { r := Waybill(c["value"].(string)); return &r },
 	"iban.json":      func(c map[string]any) marshaler { r := Iban(c["value"].(string)); return &r },
 	"bic.json":       func(c map[string]any) marshaler { r := Bic(c["value"].(string)); return &r },
 }

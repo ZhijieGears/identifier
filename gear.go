@@ -55,6 +55,26 @@ func (g *Gear) CheckBic(_ context.Context, req *gen.CheckRequest) (*gen.CheckBic
 	return &gen.CheckBicOK{Results: each(req.Values, ops.Bic)}, nil
 }
 
+func (g *Gear) CheckIsbn(_ context.Context, req *gen.CheckRequest) (*gen.CheckIsbnOK, error) {
+	return &gen.CheckIsbnOK{Results: each(req.Values, ops.Isbn)}, nil
+}
+
+func (g *Gear) CheckImei(_ context.Context, req *gen.CheckRequest) (*gen.CheckImeiOK, error) {
+	return &gen.CheckImeiOK{Results: each(req.Values, ops.Imei)}, nil
+}
+
+func (g *Gear) CheckLei(_ context.Context, req *gen.CheckRequest) (*gen.CheckLeiOK, error) {
+	return &gen.CheckLeiOK{Results: each(req.Values, ops.Lei)}, nil
+}
+
+func (g *Gear) CheckIsin(_ context.Context, req *gen.CheckRequest) (*gen.CheckIsinOK, error) {
+	return &gen.CheckIsinOK{Results: each(req.Values, ops.Isin)}, nil
+}
+
+func (g *Gear) CheckWaybill(_ context.Context, req *gen.CheckRequest) (*gen.CheckWaybillOK, error) {
+	return &gen.CheckWaybillOK{Results: each(req.Values, ops.Waybill)}, nil
+}
+
 func (g *Gear) CheckVin(_ context.Context, req *gen.VinCheckRequest) (*gen.CheckVinOK, error) {
 	require := req.RequireCheckDigit.Or(true)
 	return &gen.CheckVinOK{Results: each(req.Values, func(v string) gen.VinResult {

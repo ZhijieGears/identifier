@@ -342,6 +342,62 @@ func (s *CheckIbanOK) SetResults(val []IbanResult) {
 	s.Results = val
 }
 
+type CheckImeiOK struct {
+	Results []ImeiResult `json:"results"`
+}
+
+// GetResults returns the value of Results.
+func (s *CheckImeiOK) GetResults() []ImeiResult {
+	return s.Results
+}
+
+// SetResults sets the value of Results.
+func (s *CheckImeiOK) SetResults(val []ImeiResult) {
+	s.Results = val
+}
+
+type CheckIsbnOK struct {
+	Results []IsbnResult `json:"results"`
+}
+
+// GetResults returns the value of Results.
+func (s *CheckIsbnOK) GetResults() []IsbnResult {
+	return s.Results
+}
+
+// SetResults sets the value of Results.
+func (s *CheckIsbnOK) SetResults(val []IsbnResult) {
+	s.Results = val
+}
+
+type CheckIsinOK struct {
+	Results []IsinResult `json:"results"`
+}
+
+// GetResults returns the value of Results.
+func (s *CheckIsinOK) GetResults() []IsinResult {
+	return s.Results
+}
+
+// SetResults sets the value of Results.
+func (s *CheckIsinOK) SetResults(val []IsinResult) {
+	s.Results = val
+}
+
+type CheckLeiOK struct {
+	Results []LeiResult `json:"results"`
+}
+
+// GetResults returns the value of Results.
+func (s *CheckLeiOK) GetResults() []LeiResult {
+	return s.Results
+}
+
+// SetResults sets the value of Results.
+func (s *CheckLeiOK) SetResults(val []LeiResult) {
+	s.Results = val
+}
+
 type CheckPersonalIdOK struct {
 	Results []PersonalIdResult `json:"results"`
 }
@@ -382,6 +438,20 @@ func (s *CheckVinOK) GetResults() []VinResult {
 
 // SetResults sets the value of Results.
 func (s *CheckVinOK) SetResults(val []VinResult) {
+	s.Results = val
+}
+
+type CheckWaybillOK struct {
+	Results []WaybillResult `json:"results"`
+}
+
+// GetResults returns the value of Results.
+func (s *CheckWaybillOK) GetResults() []WaybillResult {
+	return s.Results
+}
+
+// SetResults sets the value of Results.
+func (s *CheckWaybillOK) SetResults(val []WaybillResult) {
 	s.Results = val
 }
 
@@ -609,6 +679,375 @@ func (s *IbanResult) SetBban(val OptString) {
 	s.Bban = val
 }
 
+// Ref: #/components/schemas/ImeiResult
+type ImeiResult struct {
+	Value string `json:"value"`
+	Valid bool   `json:"valid"`
+	// Digits only.
+	Normalized OptString           `json:"normalized"`
+	Problems   []ValueProblem      `json:"problems"`
+	Scheme     OptImeiResultScheme `json:"scheme"`
+	// Type Allocation Code, the first eight digits.
+	Tac OptString `json:"tac"`
+	// Serial number, digits 9 to 14.
+	Serial OptString `json:"serial"`
+	// Imeisv: the last two digits.
+	SoftwareVersion OptString `json:"software_version"`
+}
+
+// GetValue returns the value of Value.
+func (s *ImeiResult) GetValue() string {
+	return s.Value
+}
+
+// GetValid returns the value of Valid.
+func (s *ImeiResult) GetValid() bool {
+	return s.Valid
+}
+
+// GetNormalized returns the value of Normalized.
+func (s *ImeiResult) GetNormalized() OptString {
+	return s.Normalized
+}
+
+// GetProblems returns the value of Problems.
+func (s *ImeiResult) GetProblems() []ValueProblem {
+	return s.Problems
+}
+
+// GetScheme returns the value of Scheme.
+func (s *ImeiResult) GetScheme() OptImeiResultScheme {
+	return s.Scheme
+}
+
+// GetTac returns the value of Tac.
+func (s *ImeiResult) GetTac() OptString {
+	return s.Tac
+}
+
+// GetSerial returns the value of Serial.
+func (s *ImeiResult) GetSerial() OptString {
+	return s.Serial
+}
+
+// GetSoftwareVersion returns the value of SoftwareVersion.
+func (s *ImeiResult) GetSoftwareVersion() OptString {
+	return s.SoftwareVersion
+}
+
+// SetValue sets the value of Value.
+func (s *ImeiResult) SetValue(val string) {
+	s.Value = val
+}
+
+// SetValid sets the value of Valid.
+func (s *ImeiResult) SetValid(val bool) {
+	s.Valid = val
+}
+
+// SetNormalized sets the value of Normalized.
+func (s *ImeiResult) SetNormalized(val OptString) {
+	s.Normalized = val
+}
+
+// SetProblems sets the value of Problems.
+func (s *ImeiResult) SetProblems(val []ValueProblem) {
+	s.Problems = val
+}
+
+// SetScheme sets the value of Scheme.
+func (s *ImeiResult) SetScheme(val OptImeiResultScheme) {
+	s.Scheme = val
+}
+
+// SetTac sets the value of Tac.
+func (s *ImeiResult) SetTac(val OptString) {
+	s.Tac = val
+}
+
+// SetSerial sets the value of Serial.
+func (s *ImeiResult) SetSerial(val OptString) {
+	s.Serial = val
+}
+
+// SetSoftwareVersion sets the value of SoftwareVersion.
+func (s *ImeiResult) SetSoftwareVersion(val OptString) {
+	s.SoftwareVersion = val
+}
+
+type ImeiResultScheme string
+
+const (
+	ImeiResultSchemeImei   ImeiResultScheme = "imei"
+	ImeiResultSchemeImeisv ImeiResultScheme = "imeisv"
+)
+
+// AllValues returns all ImeiResultScheme values.
+func (ImeiResultScheme) AllValues() []ImeiResultScheme {
+	return []ImeiResultScheme{
+		ImeiResultSchemeImei,
+		ImeiResultSchemeImeisv,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s ImeiResultScheme) MarshalText() ([]byte, error) {
+	switch s {
+	case ImeiResultSchemeImei:
+		return []byte(s), nil
+	case ImeiResultSchemeImeisv:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *ImeiResultScheme) UnmarshalText(data []byte) error {
+	switch ImeiResultScheme(data) {
+	case ImeiResultSchemeImei:
+		*s = ImeiResultSchemeImei
+		return nil
+	case ImeiResultSchemeImeisv:
+		*s = ImeiResultSchemeImeisv
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Ref: #/components/schemas/IsbnResult
+type IsbnResult struct {
+	Value string `json:"value"`
+	Valid bool   `json:"valid"`
+	// ISBN-13 digits, without separators; an ISBN-10 is converted.
+	Normalized OptString      `json:"normalized"`
+	Problems   []ValueProblem `json:"problems"`
+	// ISBN-10 form, when the ISBN-13 starts with 978.
+	Isbn10 OptString `json:"isbn10"`
+	// GS1 prefix, 978 or 979.
+	Prefix OptString `json:"prefix"`
+	// The value was an ISBN-10.
+	FromIsbn10 OptBool `json:"from_isbn10"`
+}
+
+// GetValue returns the value of Value.
+func (s *IsbnResult) GetValue() string {
+	return s.Value
+}
+
+// GetValid returns the value of Valid.
+func (s *IsbnResult) GetValid() bool {
+	return s.Valid
+}
+
+// GetNormalized returns the value of Normalized.
+func (s *IsbnResult) GetNormalized() OptString {
+	return s.Normalized
+}
+
+// GetProblems returns the value of Problems.
+func (s *IsbnResult) GetProblems() []ValueProblem {
+	return s.Problems
+}
+
+// GetIsbn10 returns the value of Isbn10.
+func (s *IsbnResult) GetIsbn10() OptString {
+	return s.Isbn10
+}
+
+// GetPrefix returns the value of Prefix.
+func (s *IsbnResult) GetPrefix() OptString {
+	return s.Prefix
+}
+
+// GetFromIsbn10 returns the value of FromIsbn10.
+func (s *IsbnResult) GetFromIsbn10() OptBool {
+	return s.FromIsbn10
+}
+
+// SetValue sets the value of Value.
+func (s *IsbnResult) SetValue(val string) {
+	s.Value = val
+}
+
+// SetValid sets the value of Valid.
+func (s *IsbnResult) SetValid(val bool) {
+	s.Valid = val
+}
+
+// SetNormalized sets the value of Normalized.
+func (s *IsbnResult) SetNormalized(val OptString) {
+	s.Normalized = val
+}
+
+// SetProblems sets the value of Problems.
+func (s *IsbnResult) SetProblems(val []ValueProblem) {
+	s.Problems = val
+}
+
+// SetIsbn10 sets the value of Isbn10.
+func (s *IsbnResult) SetIsbn10(val OptString) {
+	s.Isbn10 = val
+}
+
+// SetPrefix sets the value of Prefix.
+func (s *IsbnResult) SetPrefix(val OptString) {
+	s.Prefix = val
+}
+
+// SetFromIsbn10 sets the value of FromIsbn10.
+func (s *IsbnResult) SetFromIsbn10(val OptBool) {
+	s.FromIsbn10 = val
+}
+
+// Ref: #/components/schemas/IsinResult
+type IsinResult struct {
+	Value string `json:"value"`
+	Valid bool   `json:"valid"`
+	// Upper case, without spaces.
+	Normalized OptString      `json:"normalized"`
+	Problems   []ValueProblem `json:"problems"`
+	// ISO 3166-1 alpha-2 code, or a code assigned for international or substitute numbering (EU, XS, XA to
+	// XD, ...).
+	Country OptString `json:"country"`
+	// National Securities Identifying Number, characters 3 to 11.
+	Nsin OptString `json:"nsin"`
+}
+
+// GetValue returns the value of Value.
+func (s *IsinResult) GetValue() string {
+	return s.Value
+}
+
+// GetValid returns the value of Valid.
+func (s *IsinResult) GetValid() bool {
+	return s.Valid
+}
+
+// GetNormalized returns the value of Normalized.
+func (s *IsinResult) GetNormalized() OptString {
+	return s.Normalized
+}
+
+// GetProblems returns the value of Problems.
+func (s *IsinResult) GetProblems() []ValueProblem {
+	return s.Problems
+}
+
+// GetCountry returns the value of Country.
+func (s *IsinResult) GetCountry() OptString {
+	return s.Country
+}
+
+// GetNsin returns the value of Nsin.
+func (s *IsinResult) GetNsin() OptString {
+	return s.Nsin
+}
+
+// SetValue sets the value of Value.
+func (s *IsinResult) SetValue(val string) {
+	s.Value = val
+}
+
+// SetValid sets the value of Valid.
+func (s *IsinResult) SetValid(val bool) {
+	s.Valid = val
+}
+
+// SetNormalized sets the value of Normalized.
+func (s *IsinResult) SetNormalized(val OptString) {
+	s.Normalized = val
+}
+
+// SetProblems sets the value of Problems.
+func (s *IsinResult) SetProblems(val []ValueProblem) {
+	s.Problems = val
+}
+
+// SetCountry sets the value of Country.
+func (s *IsinResult) SetCountry(val OptString) {
+	s.Country = val
+}
+
+// SetNsin sets the value of Nsin.
+func (s *IsinResult) SetNsin(val OptString) {
+	s.Nsin = val
+}
+
+// Ref: #/components/schemas/LeiResult
+type LeiResult struct {
+	Value string `json:"value"`
+	Valid bool   `json:"valid"`
+	// Upper case, without spaces.
+	Normalized OptString      `json:"normalized"`
+	Problems   []ValueProblem `json:"problems"`
+	// Prefix of the issuing Local Operating Unit, the first four characters.
+	Lou OptString `json:"lou"`
+	// Entity-specific part, characters 5 to 18.
+	Entity OptString `json:"entity"`
+}
+
+// GetValue returns the value of Value.
+func (s *LeiResult) GetValue() string {
+	return s.Value
+}
+
+// GetValid returns the value of Valid.
+func (s *LeiResult) GetValid() bool {
+	return s.Valid
+}
+
+// GetNormalized returns the value of Normalized.
+func (s *LeiResult) GetNormalized() OptString {
+	return s.Normalized
+}
+
+// GetProblems returns the value of Problems.
+func (s *LeiResult) GetProblems() []ValueProblem {
+	return s.Problems
+}
+
+// GetLou returns the value of Lou.
+func (s *LeiResult) GetLou() OptString {
+	return s.Lou
+}
+
+// GetEntity returns the value of Entity.
+func (s *LeiResult) GetEntity() OptString {
+	return s.Entity
+}
+
+// SetValue sets the value of Value.
+func (s *LeiResult) SetValue(val string) {
+	s.Value = val
+}
+
+// SetValid sets the value of Valid.
+func (s *LeiResult) SetValid(val bool) {
+	s.Valid = val
+}
+
+// SetNormalized sets the value of Normalized.
+func (s *LeiResult) SetNormalized(val OptString) {
+	s.Normalized = val
+}
+
+// SetProblems sets the value of Problems.
+func (s *LeiResult) SetProblems(val []ValueProblem) {
+	s.Problems = val
+}
+
+// SetLou sets the value of Lou.
+func (s *LeiResult) SetLou(val OptString) {
+	s.Lou = val
+}
+
+// SetEntity sets the value of Entity.
+func (s *LeiResult) SetEntity(val OptString) {
+	s.Entity = val
+}
+
 // NewOptBool returns new OptBool with value set to v.
 func NewOptBool(v bool) OptBool {
 	return OptBool{
@@ -747,6 +1186,52 @@ func (o OptDate) Or(d time.Time) time.Time {
 	return d
 }
 
+// NewOptImeiResultScheme returns new OptImeiResultScheme with value set to v.
+func NewOptImeiResultScheme(v ImeiResultScheme) OptImeiResultScheme {
+	return OptImeiResultScheme{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptImeiResultScheme is optional ImeiResultScheme.
+type OptImeiResultScheme struct {
+	Value ImeiResultScheme
+	Set   bool
+}
+
+// IsSet returns true if OptImeiResultScheme was set.
+func (o OptImeiResultScheme) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptImeiResultScheme) Reset() {
+	var v ImeiResultScheme
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptImeiResultScheme) SetTo(v ImeiResultScheme) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptImeiResultScheme) Get() (v ImeiResultScheme, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptImeiResultScheme) Or(d ImeiResultScheme) ImeiResultScheme {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewOptPersonalIdResultGender returns new OptPersonalIdResultGender with value set to v.
 func NewOptPersonalIdResultGender(v PersonalIdResultGender) OptPersonalIdResultGender {
 	return OptPersonalIdResultGender{
@@ -879,6 +1364,52 @@ func (o OptString) Get() (v string, ok bool) {
 
 // Or returns value if set, or given parameter if does not.
 func (o OptString) Or(d string) string {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptWaybillResultScheme returns new OptWaybillResultScheme with value set to v.
+func NewOptWaybillResultScheme(v WaybillResultScheme) OptWaybillResultScheme {
+	return OptWaybillResultScheme{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptWaybillResultScheme is optional WaybillResultScheme.
+type OptWaybillResultScheme struct {
+	Value WaybillResultScheme
+	Set   bool
+}
+
+// IsSet returns true if OptWaybillResultScheme was set.
+func (o OptWaybillResultScheme) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptWaybillResultScheme) Reset() {
+	var v WaybillResultScheme
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptWaybillResultScheme) SetTo(v WaybillResultScheme) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptWaybillResultScheme) Get() (v WaybillResultScheme, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptWaybillResultScheme) Or(d WaybillResultScheme) WaybillResultScheme {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -1443,4 +1974,153 @@ func (s *VinResult) SetVis(val OptString) {
 // SetModelYearCode sets the value of ModelYearCode.
 func (s *VinResult) SetModelYearCode(val OptString) {
 	s.ModelYearCode = val
+}
+
+// Ref: #/components/schemas/WaybillResult
+type WaybillResult struct {
+	Value string `json:"value"`
+	Valid bool   `json:"valid"`
+	// Upper case, without spaces and hyphens.
+	Normalized OptString              `json:"normalized"`
+	Problems   []ValueProblem         `json:"problems"`
+	Scheme     OptWaybillResultScheme `json:"scheme"`
+	// Upu_s10: the two leading letters.
+	ServiceIndicator OptString `json:"service_indicator"`
+	// Upu_s10: ISO 3166-1 alpha-2 code of the issuing postal operator.
+	Country OptString `json:"country"`
+	// Iata_awb: three-digit airline prefix.
+	AirlinePrefix OptString `json:"airline_prefix"`
+	// Upu_s10: eight-digit serial; iata_awb: eight-digit serial including its check digit.
+	Serial OptString `json:"serial"`
+}
+
+// GetValue returns the value of Value.
+func (s *WaybillResult) GetValue() string {
+	return s.Value
+}
+
+// GetValid returns the value of Valid.
+func (s *WaybillResult) GetValid() bool {
+	return s.Valid
+}
+
+// GetNormalized returns the value of Normalized.
+func (s *WaybillResult) GetNormalized() OptString {
+	return s.Normalized
+}
+
+// GetProblems returns the value of Problems.
+func (s *WaybillResult) GetProblems() []ValueProblem {
+	return s.Problems
+}
+
+// GetScheme returns the value of Scheme.
+func (s *WaybillResult) GetScheme() OptWaybillResultScheme {
+	return s.Scheme
+}
+
+// GetServiceIndicator returns the value of ServiceIndicator.
+func (s *WaybillResult) GetServiceIndicator() OptString {
+	return s.ServiceIndicator
+}
+
+// GetCountry returns the value of Country.
+func (s *WaybillResult) GetCountry() OptString {
+	return s.Country
+}
+
+// GetAirlinePrefix returns the value of AirlinePrefix.
+func (s *WaybillResult) GetAirlinePrefix() OptString {
+	return s.AirlinePrefix
+}
+
+// GetSerial returns the value of Serial.
+func (s *WaybillResult) GetSerial() OptString {
+	return s.Serial
+}
+
+// SetValue sets the value of Value.
+func (s *WaybillResult) SetValue(val string) {
+	s.Value = val
+}
+
+// SetValid sets the value of Valid.
+func (s *WaybillResult) SetValid(val bool) {
+	s.Valid = val
+}
+
+// SetNormalized sets the value of Normalized.
+func (s *WaybillResult) SetNormalized(val OptString) {
+	s.Normalized = val
+}
+
+// SetProblems sets the value of Problems.
+func (s *WaybillResult) SetProblems(val []ValueProblem) {
+	s.Problems = val
+}
+
+// SetScheme sets the value of Scheme.
+func (s *WaybillResult) SetScheme(val OptWaybillResultScheme) {
+	s.Scheme = val
+}
+
+// SetServiceIndicator sets the value of ServiceIndicator.
+func (s *WaybillResult) SetServiceIndicator(val OptString) {
+	s.ServiceIndicator = val
+}
+
+// SetCountry sets the value of Country.
+func (s *WaybillResult) SetCountry(val OptString) {
+	s.Country = val
+}
+
+// SetAirlinePrefix sets the value of AirlinePrefix.
+func (s *WaybillResult) SetAirlinePrefix(val OptString) {
+	s.AirlinePrefix = val
+}
+
+// SetSerial sets the value of Serial.
+func (s *WaybillResult) SetSerial(val OptString) {
+	s.Serial = val
+}
+
+type WaybillResultScheme string
+
+const (
+	WaybillResultSchemeUpuS10  WaybillResultScheme = "upu_s10"
+	WaybillResultSchemeIataAwb WaybillResultScheme = "iata_awb"
+)
+
+// AllValues returns all WaybillResultScheme values.
+func (WaybillResultScheme) AllValues() []WaybillResultScheme {
+	return []WaybillResultScheme{
+		WaybillResultSchemeUpuS10,
+		WaybillResultSchemeIataAwb,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s WaybillResultScheme) MarshalText() ([]byte, error) {
+	switch s {
+	case WaybillResultSchemeUpuS10:
+		return []byte(s), nil
+	case WaybillResultSchemeIataAwb:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *WaybillResultScheme) UnmarshalText(data []byte) error {
+	switch WaybillResultScheme(data) {
+	case WaybillResultSchemeUpuS10:
+		*s = WaybillResultSchemeUpuS10
+		return nil
+	case WaybillResultSchemeIataAwb:
+		*s = WaybillResultSchemeIataAwb
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
 }
