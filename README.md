@@ -9,7 +9,7 @@ A Gear that validates and parses identifiers and codes: mainland resident ID num
 
 No models, data packages, services or other Gears are needed. Region codes are checked at province level (the first two digits); full six-digit administrative division tables change every year and belong in a data package if a project needs them.
 
-## How each check is done
+## Candidates and choice
 
 Every candidate was run against the shared cases, then timed on them. Only candidates that agree with every case are eligible; among those, the faster one wins.
 
