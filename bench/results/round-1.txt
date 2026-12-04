@@ -1,0 +1,93 @@
+# power profile: performance (was balanced)
+# go version go1.27.2 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit 818ecf7; 2026-12-04T15:55:47Z
+goos: linux
+goarch: amd64
+pkg: github.com/ZhijieGears/identifier/bench/compare
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkCheck/cn-resident-id/std-12         	  441564	      2675 ns/op	     400 B/op	      17 allocs/op
+BenchmarkCheck/cn-resident-id/std-12         	  421672	      2612 ns/op	     400 B/op	      17 allocs/op
+BenchmarkCheck/cn-resident-id/std-12         	  478632	      2620 ns/op	     400 B/op	      17 allocs/op
+BenchmarkCheck/cn-resident-id/std-12         	  448704	      2665 ns/op	     400 B/op	      17 allocs/op
+BenchmarkCheck/cn-resident-id/std-12         	  406755	      2683 ns/op	     400 B/op	      17 allocs/op
+BenchmarkCheck/cn-resident-id/std-12         	  492406	      2569 ns/op	     400 B/op	      17 allocs/op
+BenchmarkCheck/cn-resident-id/issue9/webfilter_gb11643-12         	 4042636	       293.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheck/cn-resident-id/issue9/webfilter_gb11643-12         	 4114513	       286.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheck/cn-resident-id/issue9/webfilter_gb11643-12         	 4160863	       293.7 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheck/cn-resident-id/issue9/webfilter_gb11643-12         	 4128712	       300.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheck/cn-resident-id/issue9/webfilter_gb11643-12         	 3973352	       305.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheck/cn-resident-id/issue9/webfilter_gb11643-12         	 4029182	       295.7 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheck/cn-resident-id/guanguans/id-validator-12           	     897	   1262022 ns/op	 2245250 B/op	   15902 allocs/op
+BenchmarkCheck/cn-resident-id/guanguans/id-validator-12           	     943	   1278652 ns/op	 2244476 B/op	   15902 allocs/op
+BenchmarkCheck/cn-resident-id/guanguans/id-validator-12           	     918	   1348960 ns/op	 2241796 B/op	   15902 allocs/op
+BenchmarkCheck/cn-resident-id/guanguans/id-validator-12           	     932	   1311807 ns/op	 2243864 B/op	   15902 allocs/op
+BenchmarkCheck/cn-resident-id/guanguans/id-validator-12           	     934	   1302873 ns/op	 2242924 B/op	   15902 allocs/op
+BenchmarkCheck/cn-resident-id/guanguans/id-validator-12           	     849	   1378972 ns/op	 2243757 B/op	   15902 allocs/op
+BenchmarkCheck/cn-resident-id/sleagon/chinaid-12                  	 3118011	       377.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheck/cn-resident-id/sleagon/chinaid-12                  	 3007585	       380.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheck/cn-resident-id/sleagon/chinaid-12                  	 3290287	       360.4 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheck/cn-resident-id/sleagon/chinaid-12                  	 2984404	       381.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheck/cn-resident-id/sleagon/chinaid-12                  	 3001552	       384.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheck/cn-resident-id/sleagon/chinaid-12                  	 3022123	       402.4 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheck/uscc/std-12                                        	 1000000	      1032 ns/op	      80 B/op	       5 allocs/op
+BenchmarkCheck/uscc/std-12                                        	 1000000	      1018 ns/op	      80 B/op	       5 allocs/op
+BenchmarkCheck/uscc/std-12                                        	 1000000	      1034 ns/op	      80 B/op	       5 allocs/op
+BenchmarkCheck/uscc/std-12                                        	 1000000	      1022 ns/op	      80 B/op	       5 allocs/op
+BenchmarkCheck/uscc/std-12                                        	 1156693	      1025 ns/op	      80 B/op	       5 allocs/op
+BenchmarkCheck/uscc/std-12                                        	 1000000	      1025 ns/op	      80 B/op	       5 allocs/op
+BenchmarkCheck/uscc/issue9/webfilter_gb32100-12                   	 1352890	       879.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheck/uscc/issue9/webfilter_gb32100-12                   	 1384092	       867.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheck/uscc/issue9/webfilter_gb32100-12                   	 1377840	       868.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheck/uscc/issue9/webfilter_gb32100-12                   	 1410696	       849.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheck/uscc/issue9/webfilter_gb32100-12                   	 1411900	       847.7 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheck/uscc/issue9/webfilter_gb32100-12                   	 1406324	       854.7 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheck/bank-card/std-12                                   	 1189935	      1010 ns/op	      80 B/op	       5 allocs/op
+BenchmarkCheck/bank-card/std-12                                   	 1000000	      1003 ns/op	      80 B/op	       5 allocs/op
+BenchmarkCheck/bank-card/std-12                                   	 1218486	       988.1 ns/op	      80 B/op	       5 allocs/op
+BenchmarkCheck/bank-card/std-12                                   	 1000000	      1055 ns/op	      80 B/op	       5 allocs/op
+BenchmarkCheck/bank-card/std-12                                   	 1000000	      1033 ns/op	      80 B/op	       5 allocs/op
+BenchmarkCheck/bank-card/std-12                                   	 1211475	      1014 ns/op	      80 B/op	       5 allocs/op
+BenchmarkCheck/bank-card/issue9/webfilter_luhn-12                 	 8407020	       133.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheck/bank-card/issue9/webfilter_luhn-12                 	 9139009	       129.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheck/bank-card/issue9/webfilter_luhn-12                 	 9282674	       131.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheck/bank-card/issue9/webfilter_luhn-12                 	 7617794	       131.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheck/bank-card/issue9/webfilter_luhn-12                 	 9361364	       126.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheck/bank-card/issue9/webfilter_luhn-12                 	 9206469	       129.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheck/bank-card/vdlbk/mimir-12                           	 3142652	       389.3 ns/op	     136 B/op	       7 allocs/op
+BenchmarkCheck/bank-card/vdlbk/mimir-12                           	 3083629	       383.8 ns/op	     136 B/op	       7 allocs/op
+BenchmarkCheck/bank-card/vdlbk/mimir-12                           	 3597876	       334.4 ns/op	     136 B/op	       7 allocs/op
+BenchmarkCheck/bank-card/vdlbk/mimir-12                           	 3585298	       336.9 ns/op	     136 B/op	       7 allocs/op
+BenchmarkCheck/bank-card/vdlbk/mimir-12                           	 2988909	       432.3 ns/op	     136 B/op	       7 allocs/op
+BenchmarkCheck/bank-card/vdlbk/mimir-12                           	 3003700	       446.8 ns/op	     136 B/op	       7 allocs/op
+BenchmarkCheck/iban/vdlbk/mimir-12                                	  186361	      5569 ns/op	    2200 B/op	     109 allocs/op
+BenchmarkCheck/iban/vdlbk/mimir-12                                	  211711	      6050 ns/op	    2200 B/op	     109 allocs/op
+BenchmarkCheck/iban/vdlbk/mimir-12                                	  226275	      6151 ns/op	    2200 B/op	     109 allocs/op
+BenchmarkCheck/iban/vdlbk/mimir-12                                	  214826	      6167 ns/op	    2200 B/op	     109 allocs/op
+BenchmarkCheck/iban/vdlbk/mimir-12                                	  203760	      5984 ns/op	    2200 B/op	     109 allocs/op
+BenchmarkCheck/iban/vdlbk/mimir-12                                	  193959	      5963 ns/op	    2200 B/op	     109 allocs/op
+BenchmarkCheck/iban/mavolin/standards_iban-12                     	  230605	      5120 ns/op	    1294 B/op	      38 allocs/op
+BenchmarkCheck/iban/mavolin/standards_iban-12                     	  223611	      4767 ns/op	    1293 B/op	      38 allocs/op
+BenchmarkCheck/iban/mavolin/standards_iban-12                     	  254701	      4582 ns/op	    1295 B/op	      38 allocs/op
+BenchmarkCheck/iban/mavolin/standards_iban-12                     	  253238	      4733 ns/op	    1294 B/op	      38 allocs/op
+BenchmarkCheck/iban/mavolin/standards_iban-12                     	  253936	      4831 ns/op	    1295 B/op	      38 allocs/op
+BenchmarkCheck/iban/mavolin/standards_iban-12                     	  283635	      4800 ns/op	    1294 B/op	      38 allocs/op
+BenchmarkCheck/iban/jbub/banking_iban-12                          	 2271896	       537.7 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheck/iban/jbub/banking_iban-12                          	 2253788	       524.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheck/iban/jbub/banking_iban-12                          	 2119760	       538.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheck/iban/jbub/banking_iban-12                          	 2390998	       515.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheck/iban/jbub/banking_iban-12                          	 2350297	       516.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheck/iban/jbub/banking_iban-12                          	 2102468	       537.6 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheck/bic/mavolin/standards_bic-12                       	 3891228	       303.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheck/bic/mavolin/standards_bic-12                       	 3808398	       324.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheck/bic/mavolin/standards_bic-12                       	 3717373	       317.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheck/bic/mavolin/standards_bic-12                       	 3877069	       313.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheck/bic/mavolin/standards_bic-12                       	 3888517	       323.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheck/bic/mavolin/standards_bic-12                       	 3637251	       329.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheck/bic/jbub/banking_swift-12                          	 5846360	       199.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheck/bic/jbub/banking_swift-12                          	 5262061	       198.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheck/bic/jbub/banking_swift-12                          	 6078742	       197.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheck/bic/jbub/banking_swift-12                          	 5504575	       196.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheck/bic/jbub/banking_swift-12                          	 6200898	       185.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheck/bic/jbub/banking_swift-12                          	 6203966	       186.4 ns/op	       0 B/op	       0 allocs/op
+PASS
+ok  	github.com/ZhijieGears/identifier/bench/compare	98.969s

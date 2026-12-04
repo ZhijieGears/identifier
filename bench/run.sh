@@ -3,6 +3,7 @@
 # Usage: bench/run.sh <output-file>   (run from the repository root)
 set -euo pipefail
 out=${1:?output file}
+mkdir -p "$(dirname "$out")"
 prev=$(powerprofilesctl get 2>/dev/null || echo none)
 restore() { [ "$prev" != none ] && powerprofilesctl set "$prev"; }
 trap restore EXIT
