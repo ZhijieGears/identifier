@@ -1,4 +1,4 @@
-// Package initialisation runs before main, so full sampling is turned on from outside:
+// Go 1.27: package initialisation runs before main, so full sampling is turned on from outside:
 // GODEBUG=memprofilerate=1.
 package main
 
