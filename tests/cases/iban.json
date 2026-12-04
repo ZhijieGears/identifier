@@ -1,0 +1,65 @@
+{
+ "operation": "checkIban",
+ "note": "Valid examples are the published examples of the SWIFT IBAN registry. Spaces are ignored; lower case is accepted and normalised.",
+ "cases": [
+  {
+   "value": "GB82 WEST 1234 5698 7654 32",
+   "valid": true,
+   "problems": [],
+   "normalized": "GB82WEST12345698765432",
+   "country": "GB",
+   "bban": "WEST12345698765432"
+  },
+  {
+   "value": "DE89370400440532013000",
+   "valid": true,
+   "problems": [],
+   "normalized": "DE89370400440532013000",
+   "country": "DE",
+   "bban": "370400440532013000"
+  },
+  {
+   "value": "fr1420041010050500013m02606",
+   "valid": true,
+   "problems": [],
+   "normalized": "FR1420041010050500013M02606",
+   "country": "FR",
+   "bban": "20041010050500013M02606"
+  },
+  {
+   "value": "GB82WEST12345698765433",
+   "valid": false,
+   "problems": [
+    "checksum"
+   ]
+  },
+  {
+   "value": "DE8937040044053201300",
+   "valid": false,
+   "problems": [
+    "length"
+   ]
+  },
+  {
+   "value": "XX82WEST12345698765432",
+   "valid": false,
+   "problems": [
+    "country"
+   ]
+  },
+  {
+   "value": "GB82-WEST-1234",
+   "valid": false,
+   "problems": [
+    "charset"
+   ]
+  },
+  {
+   "value": "",
+   "valid": false,
+   "problems": [
+    "empty"
+   ]
+  }
+ ]
+}

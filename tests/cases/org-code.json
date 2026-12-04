@@ -1,0 +1,58 @@
+{
+ "operation": "checkOrgCode",
+ "note": "GB 11714: eight characters and a check character (0-9 or X); a hyphen before the check character is accepted.",
+ "cases": [
+  {
+   "value": "MA5F12342",
+   "valid": true,
+   "problems": [],
+   "normalized": "MA5F12342"
+  },
+  {
+   "value": "MA5F1234-2",
+   "valid": true,
+   "problems": [],
+   "normalized": "MA5F12342"
+  },
+  {
+   "value": "123456788",
+   "valid": true,
+   "problems": [],
+   "normalized": "123456788"
+  },
+  {
+   "value": "MA5F12341",
+   "valid": false,
+   "problems": [
+    "checksum"
+   ]
+  },
+  {
+   "value": "10000018X",
+   "valid": true,
+   "problems": [],
+   "normalized": "10000018X"
+  },
+  {
+   "value": "1234567",
+   "valid": false,
+   "problems": [
+    "length"
+   ]
+  },
+  {
+   "value": "1234#6789",
+   "valid": false,
+   "problems": [
+    "charset"
+   ]
+  },
+  {
+   "value": "",
+   "valid": false,
+   "problems": [
+    "empty"
+   ]
+  }
+ ]
+}

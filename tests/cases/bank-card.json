@@ -1,0 +1,59 @@
+{
+ "operation": "checkBankCard",
+ "note": "12 to 19 digits with the Luhn check digit; spaces and hyphens are ignored.",
+ "cases": [
+  {
+   "value": "6228480042001234568",
+   "valid": true,
+   "problems": [],
+   "normalized": "6228480042001234568"
+  },
+  {
+   "value": "4111 1111 1111 1111",
+   "valid": true,
+   "problems": [],
+   "normalized": "4111111111111111"
+  },
+  {
+   "value": "6228480042001234569",
+   "valid": false,
+   "problems": [
+    "checksum"
+   ]
+  },
+  {
+   "value": "622123456783",
+   "valid": true,
+   "problems": [],
+   "normalized": "622123456783"
+  },
+  {
+   "value": "6222123456",
+   "valid": false,
+   "problems": [
+    "length"
+   ]
+  },
+  {
+   "value": "622212345678901234563",
+   "valid": false,
+   "problems": [
+    "length"
+   ]
+  },
+  {
+   "value": "6222-1234-5678-ABCD",
+   "valid": false,
+   "problems": [
+    "charset"
+   ]
+  },
+  {
+   "value": "",
+   "valid": false,
+   "problems": [
+    "empty"
+   ]
+  }
+ ]
+}

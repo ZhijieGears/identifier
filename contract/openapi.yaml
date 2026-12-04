@@ -1,0 +1,328 @@
+openapi: 3.0.3
+info:
+  title: identifier
+  version: 0.1.0
+  description: |
+    Validates and parses identifiers and codes. Every operation takes a batch of
+    values and returns one result per value, in the same order. A value that is
+    not valid is a normal result (valid: false with the problems found), not an
+    error; errors are only for requests that cannot be processed at all.
+  license:
+    name: Apache-2.0
+paths:
+  /cn-resident-id/check:
+    post:
+      operationId: checkCnResidentId
+      summary: Mainland resident ID number (GB 11643), also residence permits for Hong Kong, Macao and Taiwan residents
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/CheckRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/CnResidentIdResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /uscc/check:
+    post:
+      operationId: checkUscc
+      summary: Unified social credit code (GB 32100), including the organization code inside it
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/CheckRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/UsccResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /org-code/check:
+    post:
+      operationId: checkOrgCode
+      summary: Organization code (GB 11714), nine characters, with or without the hyphen before the check character
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/CheckRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/SimpleResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /bank-card/check:
+    post:
+      operationId: checkBankCard
+      summary: Payment card number, 12 to 19 digits with the Luhn check digit; spaces and hyphens are ignored
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/CheckRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/SimpleResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /iban/check:
+    post:
+      operationId: checkIban
+      summary: IBAN (ISO 13616), country length and mod-97 check; spaces are ignored
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/CheckRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/IbanResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /bic/check:
+    post:
+      operationId: checkBic
+      summary: SWIFT BIC (ISO 9362), 8 or 11 characters
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/CheckRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/BicResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /vin/check:
+    post:
+      operationId: checkVin
+      summary: Vehicle identification number (ISO 3779; check digit as in GB 16735 and FMVSS 565)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/VinCheckRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/VinResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /container/check:
+    post:
+      operationId: checkContainer
+      summary: Freight container number (ISO 6346), owner code, category, serial number and check digit
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/CheckRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/ContainerResult'}
+        default: {$ref: '#/components/responses/Problem'}
+components:
+  responses:
+    Problem:
+      description: The request could not be processed (RFC 9457)
+      content:
+        application/problem+json:
+          schema: {$ref: '#/components/schemas/Problem'}
+  schemas:
+    Problem:
+      type: object
+      required: [type, status, code, retryable]
+      properties:
+        type: {type: string}
+        status: {type: integer}
+        code:
+          type: string
+          description: Reason code, for example gear.invalid_request
+        retryable:
+          type: boolean
+          description: True when the same request may succeed later (unavailable, timed out); false when it never will
+        detail: {type: string}
+    CheckRequest:
+      type: object
+      required: [values]
+      properties:
+        values:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items: {type: string, maxLength: 64}
+    VinCheckRequest:
+      type: object
+      required: [values]
+      properties:
+        values:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items: {type: string, maxLength: 64}
+        require_check_digit:
+          type: boolean
+          default: true
+          description: The ninth character must be a correct check digit. Required in mainland China and North America; turn off for VINs from regions that do not use it.
+    ValueProblem:
+      type: string
+      description: A problem found in a value
+      enum: [empty, length, charset, checksum, org_checksum, birth_date, region_code, category, country]
+    SimpleResult:
+      type: object
+      required: [value, valid, problems]
+      properties:
+        value: {type: string, description: The value as given}
+        valid: {type: boolean}
+        normalized: {type: string, description: Canonical form; present when valid}
+        problems:
+          type: array
+          items: {$ref: '#/components/schemas/ValueProblem'}
+    CnResidentIdResult:
+      type: object
+      required: [value, valid, problems]
+      properties:
+        value: {type: string}
+        valid: {type: boolean}
+        normalized: {type: string, description: 18 characters, upper-case X; a valid 15-digit number is converted}
+        problems:
+          type: array
+          items: {$ref: '#/components/schemas/ValueProblem'}
+        region_code: {type: string, description: Six-digit administrative division code as written in the number (GB/T 2260); 810000, 820000 and 830000 are residence permits}
+        birth_date: {type: string, format: date}
+        gender:
+          type: string
+          enum: [male, female]
+        from_15_digits: {type: boolean, description: The value was a 15-digit number}
+    UsccResult:
+      type: object
+      required: [value, valid, problems]
+      properties:
+        value: {type: string}
+        valid: {type: boolean}
+        normalized: {type: string}
+        problems:
+          type: array
+          items: {$ref: '#/components/schemas/ValueProblem'}
+        registration_authority: {type: string, description: First character, the registration management department code}
+        entity_type: {type: string, description: Second character, the entity category code}
+        region_code: {type: string, description: Characters 3 to 8, the administrative division code}
+        org_code: {type: string, description: Characters 9 to 17, the organization code with its check character}
+    IbanResult:
+      type: object
+      required: [value, valid, problems]
+      properties:
+        value: {type: string}
+        valid: {type: boolean}
+        normalized: {type: string, description: Electronic format, upper case, no spaces}
+        problems:
+          type: array
+          items: {$ref: '#/components/schemas/ValueProblem'}
+        country: {type: string}
+        bban: {type: string}
+    BicResult:
+      type: object
+      required: [value, valid, problems]
+      properties:
+        value: {type: string}
+        valid: {type: boolean}
+        normalized: {type: string}
+        problems:
+          type: array
+          items: {$ref: '#/components/schemas/ValueProblem'}
+        institution: {type: string}
+        country: {type: string}
+        location: {type: string}
+        branch: {type: string, description: Present for 11-character codes; XXX is the primary office}
+    VinResult:
+      type: object
+      required: [value, valid, problems]
+      properties:
+        value: {type: string}
+        valid: {type: boolean}
+        normalized: {type: string}
+        problems:
+          type: array
+          items: {$ref: '#/components/schemas/ValueProblem'}
+        wmi: {type: string, description: World manufacturer identifier, characters 1 to 3}
+        vds: {type: string, description: Vehicle descriptor section, characters 4 to 9}
+        vis: {type: string, description: Vehicle identifier section, characters 10 to 17}
+        model_year_code: {type: string, description: Character 10}
+    ContainerResult:
+      type: object
+      required: [value, valid, problems]
+      properties:
+        value: {type: string}
+        valid: {type: boolean}
+        normalized: {type: string}
+        problems:
+          type: array
+          items: {$ref: '#/components/schemas/ValueProblem'}
+        owner_code: {type: string}
+        category: {type: string, description: U freight container, J detachable equipment, Z trailer or chassis}
+        serial: {type: string}

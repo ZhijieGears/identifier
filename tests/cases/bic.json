@@ -1,0 +1,63 @@
+{
+ "operation": "checkBic",
+ "note": "ISO 9362: four letters, an ISO 3166 country code, two characters of location and an optional three-character branch.",
+ "cases": [
+  {
+   "value": "BKCHCNBJ",
+   "valid": true,
+   "problems": [],
+   "normalized": "BKCHCNBJ",
+   "institution": "BKCH",
+   "country": "CN",
+   "location": "BJ"
+  },
+  {
+   "value": "bkchcnbj300",
+   "valid": true,
+   "problems": [],
+   "normalized": "BKCHCNBJ300",
+   "institution": "BKCH",
+   "country": "CN",
+   "location": "BJ",
+   "branch": "300"
+  },
+  {
+   "value": "DEUTDEFFXXX",
+   "valid": true,
+   "problems": [],
+   "normalized": "DEUTDEFFXXX",
+   "institution": "DEUT",
+   "country": "DE",
+   "location": "FF",
+   "branch": "XXX"
+  },
+  {
+   "value": "BKCHXXBJ",
+   "valid": false,
+   "problems": [
+    "country"
+   ]
+  },
+  {
+   "value": "BKCHCNB",
+   "valid": false,
+   "problems": [
+    "length"
+   ]
+  },
+  {
+   "value": "BK1HCNBJ",
+   "valid": false,
+   "problems": [
+    "charset"
+   ]
+  },
+  {
+   "value": "",
+   "valid": false,
+   "problems": [
+    "empty"
+   ]
+  }
+ ]
+}

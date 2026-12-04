@@ -1,0 +1,65 @@
+{
+ "operation": "checkVin",
+ "note": "Check digit per ISO 3779 transliteration and weights (FMVSS 565, GB 16735). I, O and Q are not allowed. Cases with require_check_digit false skip only the check digit.",
+ "cases": [
+  {
+   "value": "1M8GDM9AXKP042788",
+   "valid": true,
+   "problems": [],
+   "normalized": "1M8GDM9AXKP042788",
+   "wmi": "1M8",
+   "vds": "GDM9AX",
+   "vis": "KP042788",
+   "model_year_code": "K"
+  },
+  {
+   "value": "lsvau218xn2183294",
+   "valid": true,
+   "problems": [],
+   "normalized": "LSVAU218XN2183294",
+   "wmi": "LSV",
+   "vds": "AU218X",
+   "vis": "N2183294",
+   "model_year_code": "N"
+  },
+  {
+   "value": "LSVAU2180N2183294",
+   "valid": false,
+   "problems": [
+    "checksum"
+   ]
+  },
+  {
+   "value": "LSVAU2180N2183294",
+   "valid": true,
+   "problems": [],
+   "normalized": "LSVAU2180N2183294",
+   "wmi": "LSV",
+   "vds": "AU2180",
+   "vis": "N2183294",
+   "model_year_code": "N",
+   "require_check_digit": false
+  },
+  {
+   "value": "LSVAU2180N218329",
+   "valid": false,
+   "problems": [
+    "length"
+   ]
+  },
+  {
+   "value": "LSVAU2I80N2183294",
+   "valid": false,
+   "problems": [
+    "charset"
+   ]
+  },
+  {
+   "value": "",
+   "valid": false,
+   "problems": [
+    "empty"
+   ]
+  }
+ ]
+}

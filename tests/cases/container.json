@@ -1,0 +1,68 @@
+{
+ "operation": "checkContainer",
+ "note": "ISO 6346: three-letter owner code, category U, J or Z, six digits and a check digit (letter values skip multiples of 11, weights 2^i, sum mod 11 mod 10). Spaces are ignored.",
+ "cases": [
+  {
+   "value": "CSQU3054383",
+   "valid": true,
+   "problems": [],
+   "normalized": "CSQU3054383",
+   "owner_code": "CSQ",
+   "category": "U",
+   "serial": "305438"
+  },
+  {
+   "value": "msku9070323",
+   "valid": true,
+   "problems": [],
+   "normalized": "MSKU9070323",
+   "owner_code": "MSK",
+   "category": "U",
+   "serial": "907032"
+  },
+  {
+   "value": "CSQU 305438 3",
+   "valid": true,
+   "problems": [],
+   "normalized": "CSQU3054383",
+   "owner_code": "CSQ",
+   "category": "U",
+   "serial": "305438"
+  },
+  {
+   "value": "CSQU3054384",
+   "valid": false,
+   "problems": [
+    "checksum"
+   ]
+  },
+  {
+   "value": "CSQX3054383",
+   "valid": false,
+   "problems": [
+    "category"
+   ]
+  },
+  {
+   "value": "CSQU305438",
+   "valid": false,
+   "problems": [
+    "length"
+   ]
+  },
+  {
+   "value": "C5QU3054383",
+   "valid": false,
+   "problems": [
+    "charset"
+   ]
+  },
+  {
+   "value": "",
+   "valid": false,
+   "problems": [
+    "empty"
+   ]
+  }
+ ]
+}
