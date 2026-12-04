@@ -1,11 +1,11 @@
 module github.com/ZhijieGears/identifier
 
-go 1.27.2
+go 1.27.4
 
 tool github.com/ogen-go/ogen/cmd/ogen
 
 require (
-	github.com/ZhijieGears/gearkit/go v0.1.1
+	github.com/ZhijieGears/gearkit/go v0.1.2
 	github.com/go-faster/errors v0.8.0
 	github.com/go-faster/jx v1.2.0
 	github.com/jbub/banking v0.8.0

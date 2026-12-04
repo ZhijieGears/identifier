@@ -146,24 +146,23 @@ func Mrz(value string, today time.Time) gen.MrzResult {
 	var name, composite string
 	var compositeCheck byte
 	l1, l2 := lines[0], lines[1]
-	if format == gen.MrzResultFormatTd1 {
+	twoLine := mrzFields{l2[0:9], l2[9:10], l2[13:19], l2[19:20], l2[20:21], l2[21:27], l2[27:28], l2[10:13], l2[28:]}
+	switch format {
+	case gen.MrzResultFormatTd1:
 		f = mrzFields{l1[5:14], l1[14:15], l2[0:6], l2[6:7], l2[7:8], l2[8:14], l2[14:15], l2[15:18], l1[15:30]}
 		name = lines[2]
 		composite, compositeCheck = l1[5:30]+l2[0:7]+l2[8:15]+l2[18:29], l2[29]
 		r.OptionalData2 = optText(l2[18:29])
-	} else {
-		f = mrzFields{l2[0:9], l2[9:10], l2[13:19], l2[19:20], l2[20:21], l2[21:27], l2[27:28], l2[10:13], ""}
-		name = l1[5:]
-		switch format {
-		case gen.MrzResultFormatTd2:
-			f.optional = l2[28:35]
-			composite, compositeCheck = l2[0:10]+l2[13:20]+l2[21:35], l2[35]
-		case gen.MrzResultFormatTd3:
-			f.optional = l2[28:42]
-			composite, compositeCheck = l2[0:10]+l2[13:20]+l2[21:43], l2[43]
-		default:
-			f.optional = l2[28:]
-		}
+	case gen.MrzResultFormatTd2:
+		f, name = twoLine, l1[5:]
+		f.optional = l2[28:35]
+		composite, compositeCheck = l2[0:10]+l2[13:20]+l2[21:35], l2[35]
+	case gen.MrzResultFormatTd3:
+		f, name = twoLine, l1[5:]
+		f.optional = l2[28:42]
+		composite, compositeCheck = l2[0:10]+l2[13:20]+l2[21:43], l2[43]
+	case gen.MrzResultFormatMrvA, gen.MrzResultFormatMrvB:
+		f, name = twoLine, l1[5:]
 	}
 	// ICAO 9303-5 and -6: a TD1 or TD2 number longer than nine characters continues in the optional
 	// data, followed by its check digit and a filler.

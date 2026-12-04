@@ -1,6 +1,6 @@
 module github.com/ZhijieGears/identifier/bench
 
-go 1.27.2
+go 1.27.4
 
 replace github.com/ZhijieGears/identifier => ../
 
