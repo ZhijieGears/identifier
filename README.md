@@ -1,6 +1,6 @@
 # identifier
 
-校验并解析各类编号与代码。每个操作收一批值（最多 1000 个），按顺序给出每个值的结果：`valid`、发现的问题 `problems`、规范形式 `normalized`，以及值里编码的各部分。值不合法是正常的结果，不是错误；错误只用于整个请求无法处理的情况。
+校验并解析各类编号与代码。每个操作收一批值（最多 1000 个），按顺序给出每个值的结果：`valid`、发现的问题 `problems`、规范形式 `normalized`，以及值里编码的各部分。值不合法是正常的结果，不是错误；错误只用于整个请求无法处理的情况。`problems` 的取值随号码的种类增多，调用方遇到不认识的值，按“因别的原因不合法”处理。
 
 - 契约：[`contract/openapi.yaml`](contract/openapi.yaml)；清单：[`gear.yaml`](gear.yaml)。
 - 各语言的实现都要通过的用例：[`tests/cases/`](tests/cases/)。
@@ -11,7 +11,7 @@
 
 不用模型、数据包、基础服务或别的 Gear。中国身份证的地区只查到省级（前两位）；六位的区划码每年都变，项目需要时做成数据包。
 
-每个功能做到了哪一步、比过哪些候选、选了哪个：[`candidates.yaml`](candidates.yaml)。
+每个功能做到了哪一步、依据哪些标准与法规、比过哪些候选、选了哪个：[`candidates.yaml`](candidates.yaml)。
 
 ## 候选与选择
 
@@ -20,14 +20,15 @@
 - IBAN 用 `jbub/banking`：三个候选都对，它快约 3 倍，常驻内存也最少。
 - 中国身份证号、统一社会信用代码、银行卡号用自己的代码：现成的库在一部分用例上判错（不查出生日期与地区、不查其中的组织机构代码、接受空值）；唯一全对的 `guanguans/id-validator` 每次调用都重新加载区划表，慢约 500 倍。
 - 西班牙 DNI、NIE 与 NIF 用自己的代码：`criptalia/spanish_dni_validator` 的 DNI 与 NIE 全对，但用正则匹配，慢约 4 倍；NIF 上它对 K、L、M 号码用法人号码的算法，与参照 python-stdnum 不同。法规（Orden EHA/451/2008、RD 1065/2007）只规定号码的组成：K、L、M 号码以一个字母作校验字符，法人号码以“一个校验字符”结尾，都不给算法，也不规定法人号码用数字还是字母；所以 K、L、M 照 python-stdnum 按 DNI 的模 23 算，法人号码的数字与字母两种写法都收，用例不覆盖有争议的写法。
-- ISBN 用自己的代码：另一个全对的 `skowalak/isbn` 慢约 2.2 倍；其余的把别的 EAN-13 当作 ISBN，或不认 979 开头的 ISBN。
-- ISIN 用自己的代码：`robfordww/finident` 耗时相当但不查国家代码，`cmdscale.com/corfin` 慢约 2.6 倍。
+- ISBN 用自己的代码：另一个全对的 `skowalak/isbn` 慢约 2 倍；其余的把别的 EAN-13 当作 ISBN，或不认 979 开头的 ISBN。
+- ISIN 用自己的代码：`robfordww/finident` 不查国家代码、慢约 1.5 倍，`cmdscale.com/corfin` 慢约 2.8 倍。
+- 机读区（MRZ）用自己的代码：`gmrtd/gmrtd` 的 mrz 把签证当成 TD2、TD3 判错，不查日期、国家代码与字符，慢约 4 倍，每个值分配约 7 KiB。ICAO 9303 允许的长证件号（TD1、TD2 接在可选数据里）与部分未知的出生日期（用 `<` 填）照原文处理；参照的 Python 库 mrz 0.6.2 不支持这两种，用例说明里写明。
 - LEI 用自己的代码：`trisacrypto/lei` 也全对，耗时相当，用它要多一个依赖；`robfordww/finident` 还要求第 5、6 位是 00，ISO 17442-1:2020 已经取消了这一条。
 - IMEI 自己写，用卡号校验的 Luhn；`osamingo/checkdigit` 只有 Luhn，不认 IMEISV。
 - SWIFT BIC 自己查结构，国家代码表用 `mavolin/standards`：两个库各有判错。
 - 港澳台居民居住证、组织机构代码、VIN、集装箱号、运单号没有可用的 Go 库，自己写；`unicod3/kargo` 是 GPL-3.0，不能用在 Apache-2.0 的 Gear 里。
 
-测量：Go 1.27.2，Intel i5-12450H，Linux 7.0，性能电源模式；`bench/run.sh` 每轮把每个候选跑 5 次取中位数，连跑两轮，`bench/summary` 汇总。一轮之内同一份代码最多相差 32%，两轮之间也最多差 32%，相差不到约三分之一的不算证据。常驻内存由 `bench/footprint/` 里每个候选单独的程序量：跑完全部用例、回收之后比只引入契约类型的基线多占的堆，同一程序两轮相差最多约 6 KiB。自己的代码是一个包，各部分的常驻内存都是整个包的（区划表与国家代码表），并且要构造完整的结果，库只给出对错，所以自己的代码比只算校验位的库慢；每个值都不到 0.25 µs，远小于外面那次 HTTP 调用，不打算重写。这些检查只用 CPU，没有 GPU 的读数。原始输出在 [`bench/results/`](bench/results/)，对比程序在 [`bench/compare/`](bench/compare/)（单独的模块，候选库不进这个 Gear 的依赖）。
+测量：Go 1.27.2，Intel i5-12450H，Linux 7.0，性能电源模式；`bench/run.sh` 每轮把每个候选跑 5 次取中位数，连跑两轮，`bench/summary` 汇总。一轮之内同一份代码最多相差 22%，两轮之间最多差 17%，相差不到约四分之一的不算证据。常驻内存由 `bench/footprint/` 里每个候选单独的程序量：跑完全部用例、回收之后比只引入契约类型的基线多占的堆，同一程序两轮相差最多约 6 KiB。自己的代码是一个包，各部分的常驻内存都是整个包的（区划表与国家代码表），并且要构造完整的结果，库只给出对错，所以自己的代码比只算校验位的库慢；每个值都不到 0.25 µs（机读区不到 1 µs），远小于外面那次 HTTP 调用，不打算重写。这些检查只用 CPU，没有 GPU 的读数。原始输出在 [`bench/results/`](bench/results/)，对比程序在 [`bench/compare/`](bench/compare/)（单独的模块，候选库不进这个 Gear 的依赖）。
 
 候选库出了新版本或有了新的库时复测。
 
