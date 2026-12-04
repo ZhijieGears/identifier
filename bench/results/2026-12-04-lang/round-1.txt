@@ -1,0 +1,144 @@
+# power profile: performance (was balanced)
+# go version go1.27.2 linux/amd64; rustc 1.99.1 (58cf8f9c3 2026-10-13); 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit 8bbf5bf; 2026-12-04T19:37:35Z
+# 17 Chinese cases agree on all 13 paths
+lang go-in-process batch 1 ns/value 218.9 caller-cpu-ns/value 320.7 server-cpu-ns/value 0.0
+lang go-in-process batch 1 ns/value 216.8 caller-cpu-ns/value 318.2 server-cpu-ns/value 0.0
+lang go-in-process batch 1 ns/value 218.5 caller-cpu-ns/value 321.2 server-cpu-ns/value 0.0
+lang go-in-process batch 1 ns/value 216.6 caller-cpu-ns/value 318.6 server-cpu-ns/value 0.0
+lang go-in-process batch 1 ns/value 216.9 caller-cpu-ns/value 318.1 server-cpu-ns/value 0.0
+lang go-port batch 1 ns/value 197.2 caller-cpu-ns/value 289.1 server-cpu-ns/value 0.0
+lang go-port batch 1 ns/value 197.3 caller-cpu-ns/value 291.3 server-cpu-ns/value 0.0
+lang go-port batch 1 ns/value 201.1 caller-cpu-ns/value 299.2 server-cpu-ns/value 0.0
+lang go-port batch 1 ns/value 196.3 caller-cpu-ns/value 291.2 server-cpu-ns/value 0.0
+lang go-port batch 1 ns/value 199.0 caller-cpu-ns/value 291.8 server-cpu-ns/value 0.0
+lang rust-cgo batch 1 ns/value 254.3 caller-cpu-ns/value 370.2 server-cpu-ns/value 0.0
+lang rust-cgo batch 1 ns/value 261.0 caller-cpu-ns/value 381.1 server-cpu-ns/value 0.0
+lang rust-cgo batch 1 ns/value 255.5 caller-cpu-ns/value 374.7 server-cpu-ns/value 0.0
+lang rust-cgo batch 1 ns/value 252.5 caller-cpu-ns/value 366.1 server-cpu-ns/value 0.0
+lang rust-cgo batch 1 ns/value 252.1 caller-cpu-ns/value 368.0 server-cpu-ns/value 0.0
+lang rust-wasm batch 1 ns/value 279.9 caller-cpu-ns/value 385.4 server-cpu-ns/value 0.0
+lang rust-wasm batch 1 ns/value 280.3 caller-cpu-ns/value 383.9 server-cpu-ns/value 0.0
+lang rust-wasm batch 1 ns/value 280.0 caller-cpu-ns/value 383.3 server-cpu-ns/value 0.0
+lang rust-wasm batch 1 ns/value 280.8 caller-cpu-ns/value 383.5 server-cpu-ns/value 0.0
+lang rust-wasm batch 1 ns/value 287.2 caller-cpu-ns/value 389.4 server-cpu-ns/value 0.0
+lang go-gear-http-unix batch 1 ns/value 81974.4 caller-cpu-ns/value 71050.4 server-cpu-ns/value 63695.8
+lang go-gear-http-unix batch 1 ns/value 83472.1 caller-cpu-ns/value 72743.8 server-cpu-ns/value 65264.8
+lang go-gear-http-unix batch 1 ns/value 80573.7 caller-cpu-ns/value 70468.5 server-cpu-ns/value 63270.6
+lang go-gear-http-unix batch 1 ns/value 81204.9 caller-cpu-ns/value 70915.6 server-cpu-ns/value 64528.2
+lang go-gear-http-unix batch 1 ns/value 80055.9 caller-cpu-ns/value 70397.5 server-cpu-ns/value 63715.8
+lang go-http-unix batch 1 ns/value 58946.9 caller-cpu-ns/value 58180.9 server-cpu-ns/value 43736.6
+lang go-http-unix batch 1 ns/value 61287.8 caller-cpu-ns/value 60844.0 server-cpu-ns/value 45408.0
+lang go-http-unix batch 1 ns/value 61287.0 caller-cpu-ns/value 60573.8 server-cpu-ns/value 44997.8
+lang go-http-unix batch 1 ns/value 61233.9 caller-cpu-ns/value 60528.9 server-cpu-ns/value 45597.2
+lang go-http-unix batch 1 ns/value 67129.2 caller-cpu-ns/value 65701.7 server-cpu-ns/value 48883.5
+lang rust-http-unix batch 1 ns/value 64433.5 caller-cpu-ns/value 75643.4 server-cpu-ns/value 26767.0
+lang rust-http-unix batch 1 ns/value 68765.4 caller-cpu-ns/value 76139.0 server-cpu-ns/value 27630.5
+lang rust-http-unix batch 1 ns/value 60326.1 caller-cpu-ns/value 68862.9 server-cpu-ns/value 24674.9
+lang rust-http-unix batch 1 ns/value 62286.4 caller-cpu-ns/value 72823.6 server-cpu-ns/value 25910.7
+lang rust-http-unix batch 1 ns/value 62869.7 caller-cpu-ns/value 72264.9 server-cpu-ns/value 26053.5
+lang go-grpc-unix batch 1 ns/value 89468.6 caller-cpu-ns/value 100810.1 server-cpu-ns/value 104743.7
+lang go-grpc-unix batch 1 ns/value 91237.1 caller-cpu-ns/value 100936.0 server-cpu-ns/value 105040.5
+lang go-grpc-unix batch 1 ns/value 86050.4 caller-cpu-ns/value 97872.9 server-cpu-ns/value 101631.2
+lang go-grpc-unix batch 1 ns/value 88749.8 caller-cpu-ns/value 99305.4 server-cpu-ns/value 103585.3
+lang go-grpc-unix batch 1 ns/value 88038.3 caller-cpu-ns/value 101606.2 server-cpu-ns/value 105198.1
+lang rust-grpc-unix batch 1 ns/value 72380.2 caller-cpu-ns/value 93066.8 server-cpu-ns/value 41196.3
+lang rust-grpc-unix batch 1 ns/value 72197.7 caller-cpu-ns/value 94861.9 server-cpu-ns/value 41954.4
+lang rust-grpc-unix batch 1 ns/value 66753.9 caller-cpu-ns/value 87257.3 server-cpu-ns/value 38757.1
+lang rust-grpc-unix batch 1 ns/value 68130.0 caller-cpu-ns/value 88247.4 server-cpu-ns/value 39547.6
+lang rust-grpc-unix batch 1 ns/value 65516.3 caller-cpu-ns/value 86034.3 server-cpu-ns/value 37828.9
+lang go-http-tcp batch 1 ns/value 103176.3 caller-cpu-ns/value 92603.9 server-cpu-ns/value 68439.4
+lang go-http-tcp batch 1 ns/value 102111.3 caller-cpu-ns/value 92179.7 server-cpu-ns/value 67506.6
+lang go-http-tcp batch 1 ns/value 105404.0 caller-cpu-ns/value 94285.3 server-cpu-ns/value 69597.8
+lang go-http-tcp batch 1 ns/value 99869.4 caller-cpu-ns/value 89356.5 server-cpu-ns/value 66362.9
+lang go-http-tcp batch 1 ns/value 101205.9 caller-cpu-ns/value 90990.5 server-cpu-ns/value 66492.9
+lang rust-http-tcp batch 1 ns/value 78657.5 caller-cpu-ns/value 83956.2 server-cpu-ns/value 30418.6
+lang rust-http-tcp batch 1 ns/value 85419.5 caller-cpu-ns/value 90536.6 server-cpu-ns/value 33131.6
+lang rust-http-tcp batch 1 ns/value 82294.0 caller-cpu-ns/value 85941.9 server-cpu-ns/value 32047.8
+lang rust-http-tcp batch 1 ns/value 82351.1 caller-cpu-ns/value 85655.9 server-cpu-ns/value 32102.7
+lang rust-http-tcp batch 1 ns/value 80380.0 caller-cpu-ns/value 84085.5 server-cpu-ns/value 31490.4
+lang go-grpc-tcp batch 1 ns/value 125079.9 caller-cpu-ns/value 133868.8 server-cpu-ns/value 139153.6
+lang go-grpc-tcp batch 1 ns/value 118726.2 caller-cpu-ns/value 128397.2 server-cpu-ns/value 132389.8
+lang go-grpc-tcp batch 1 ns/value 118724.0 caller-cpu-ns/value 130840.6 server-cpu-ns/value 134272.1
+lang go-grpc-tcp batch 1 ns/value 115462.3 caller-cpu-ns/value 125207.9 server-cpu-ns/value 129493.5
+lang go-grpc-tcp batch 1 ns/value 118150.1 caller-cpu-ns/value 128569.2 server-cpu-ns/value 132872.8
+lang rust-grpc-tcp batch 1 ns/value 86401.4 caller-cpu-ns/value 105913.4 server-cpu-ns/value 47921.5
+lang rust-grpc-tcp batch 1 ns/value 87710.1 caller-cpu-ns/value 107677.7 server-cpu-ns/value 49220.2
+lang rust-grpc-tcp batch 1 ns/value 90037.2 caller-cpu-ns/value 109721.5 server-cpu-ns/value 50259.9
+lang rust-grpc-tcp batch 1 ns/value 89196.3 caller-cpu-ns/value 108326.1 server-cpu-ns/value 49603.2
+lang rust-grpc-tcp batch 1 ns/value 89154.6 caller-cpu-ns/value 110208.6 server-cpu-ns/value 50128.5
+lang go-in-process batch 1000 ns/value 154.9 caller-cpu-ns/value 259.3 server-cpu-ns/value 0.0
+lang go-in-process batch 1000 ns/value 145.5 caller-cpu-ns/value 247.2 server-cpu-ns/value 0.0
+lang go-in-process batch 1000 ns/value 154.4 caller-cpu-ns/value 259.1 server-cpu-ns/value 0.0
+lang go-in-process batch 1000 ns/value 147.1 caller-cpu-ns/value 248.5 server-cpu-ns/value 0.0
+lang go-in-process batch 1000 ns/value 155.8 caller-cpu-ns/value 262.7 server-cpu-ns/value 0.0
+lang go-port batch 1000 ns/value 144.3 caller-cpu-ns/value 254.0 server-cpu-ns/value 0.0
+lang go-port batch 1000 ns/value 137.2 caller-cpu-ns/value 244.4 server-cpu-ns/value 0.0
+lang go-port batch 1000 ns/value 141.6 caller-cpu-ns/value 254.6 server-cpu-ns/value 0.0
+lang go-port batch 1000 ns/value 148.5 caller-cpu-ns/value 260.6 server-cpu-ns/value 0.0
+lang go-port batch 1000 ns/value 147.5 caller-cpu-ns/value 257.3 server-cpu-ns/value 0.0
+lang rust-cgo batch 1000 ns/value 151.6 caller-cpu-ns/value 293.8 server-cpu-ns/value 0.0
+lang rust-cgo batch 1000 ns/value 149.6 caller-cpu-ns/value 289.8 server-cpu-ns/value 0.0
+lang rust-cgo batch 1000 ns/value 148.3 caller-cpu-ns/value 286.3 server-cpu-ns/value 0.0
+lang rust-cgo batch 1000 ns/value 145.9 caller-cpu-ns/value 282.3 server-cpu-ns/value 0.0
+lang rust-cgo batch 1000 ns/value 148.6 caller-cpu-ns/value 290.3 server-cpu-ns/value 0.0
+lang rust-wasm batch 1000 ns/value 168.2 caller-cpu-ns/value 293.7 server-cpu-ns/value 0.0
+lang rust-wasm batch 1000 ns/value 174.6 caller-cpu-ns/value 302.8 server-cpu-ns/value 0.0
+lang rust-wasm batch 1000 ns/value 161.5 caller-cpu-ns/value 284.9 server-cpu-ns/value 0.0
+lang rust-wasm batch 1000 ns/value 159.3 caller-cpu-ns/value 281.3 server-cpu-ns/value 0.0
+lang rust-wasm batch 1000 ns/value 163.2 caller-cpu-ns/value 282.3 server-cpu-ns/value 0.0
+lang go-gear-http-unix batch 1000 ns/value 2044.8 caller-cpu-ns/value 2069.8 server-cpu-ns/value 1617.3
+lang go-gear-http-unix batch 1000 ns/value 1969.6 caller-cpu-ns/value 2000.5 server-cpu-ns/value 1600.8
+lang go-gear-http-unix batch 1000 ns/value 1940.3 caller-cpu-ns/value 1990.3 server-cpu-ns/value 1567.0
+lang go-gear-http-unix batch 1000 ns/value 2152.3 caller-cpu-ns/value 2125.2 server-cpu-ns/value 1736.2
+lang go-gear-http-unix batch 1000 ns/value 1977.5 caller-cpu-ns/value 1996.8 server-cpu-ns/value 1615.3
+lang go-http-unix batch 1000 ns/value 1969.2 caller-cpu-ns/value 1970.5 server-cpu-ns/value 1720.8
+lang go-http-unix batch 1000 ns/value 1993.0 caller-cpu-ns/value 1967.4 server-cpu-ns/value 1797.0
+lang go-http-unix batch 1000 ns/value 2162.4 caller-cpu-ns/value 2084.3 server-cpu-ns/value 1931.6
+lang go-http-unix batch 1000 ns/value 1938.7 caller-cpu-ns/value 1915.1 server-cpu-ns/value 1774.0
+lang go-http-unix batch 1000 ns/value 1946.1 caller-cpu-ns/value 1936.9 server-cpu-ns/value 1799.9
+lang rust-http-unix batch 1000 ns/value 1610.4 caller-cpu-ns/value 1919.9 server-cpu-ns/value 670.9
+lang rust-http-unix batch 1000 ns/value 1778.3 caller-cpu-ns/value 2129.0 server-cpu-ns/value 720.9
+lang rust-http-unix batch 1000 ns/value 1776.5 caller-cpu-ns/value 2103.7 server-cpu-ns/value 709.1
+lang rust-http-unix batch 1000 ns/value 1621.2 caller-cpu-ns/value 1993.2 server-cpu-ns/value 620.5
+lang rust-http-unix batch 1000 ns/value 1647.6 caller-cpu-ns/value 2005.0 server-cpu-ns/value 645.5
+lang go-grpc-unix batch 1000 ns/value 1805.8 caller-cpu-ns/value 1237.6 server-cpu-ns/value 1708.1
+lang go-grpc-unix batch 1000 ns/value 1920.9 caller-cpu-ns/value 1294.6 server-cpu-ns/value 1785.7
+lang go-grpc-unix batch 1000 ns/value 1862.3 caller-cpu-ns/value 1270.6 server-cpu-ns/value 1719.1
+lang go-grpc-unix batch 1000 ns/value 1780.0 caller-cpu-ns/value 1238.9 server-cpu-ns/value 1628.1
+lang go-grpc-unix batch 1000 ns/value 1823.5 caller-cpu-ns/value 1253.0 server-cpu-ns/value 1732.9
+lang rust-grpc-unix batch 1000 ns/value 1293.5 caller-cpu-ns/value 1110.1 server-cpu-ns/value 598.6
+lang rust-grpc-unix batch 1000 ns/value 1286.4 caller-cpu-ns/value 1115.2 server-cpu-ns/value 607.8
+lang rust-grpc-unix batch 1000 ns/value 1380.7 caller-cpu-ns/value 1166.4 server-cpu-ns/value 653.7
+lang rust-grpc-unix batch 1000 ns/value 1407.9 caller-cpu-ns/value 1201.9 server-cpu-ns/value 660.8
+lang rust-grpc-unix batch 1000 ns/value 1408.6 caller-cpu-ns/value 1216.0 server-cpu-ns/value 664.2
+lang go-http-tcp batch 1000 ns/value 2170.0 caller-cpu-ns/value 2097.3 server-cpu-ns/value 1873.6
+lang go-http-tcp batch 1000 ns/value 2182.8 caller-cpu-ns/value 2141.4 server-cpu-ns/value 1815.5
+lang go-http-tcp batch 1000 ns/value 2085.9 caller-cpu-ns/value 2082.1 server-cpu-ns/value 1812.1
+lang go-http-tcp batch 1000 ns/value 2049.9 caller-cpu-ns/value 2038.5 server-cpu-ns/value 1801.7
+lang go-http-tcp batch 1000 ns/value 2058.4 caller-cpu-ns/value 2035.9 server-cpu-ns/value 1798.2
+lang rust-http-tcp batch 1000 ns/value 1766.2 caller-cpu-ns/value 2079.9 server-cpu-ns/value 733.6
+lang rust-http-tcp batch 1000 ns/value 1809.3 caller-cpu-ns/value 2143.8 server-cpu-ns/value 738.0
+lang rust-http-tcp batch 1000 ns/value 1772.3 caller-cpu-ns/value 2130.0 server-cpu-ns/value 727.5
+lang rust-http-tcp batch 1000 ns/value 1764.3 caller-cpu-ns/value 2099.1 server-cpu-ns/value 734.5
+lang rust-http-tcp batch 1000 ns/value 1812.9 caller-cpu-ns/value 2132.8 server-cpu-ns/value 747.3
+lang go-grpc-tcp batch 1000 ns/value 1874.0 caller-cpu-ns/value 1324.5 server-cpu-ns/value 1738.0
+lang go-grpc-tcp batch 1000 ns/value 1769.3 caller-cpu-ns/value 1224.4 server-cpu-ns/value 1689.8
+lang go-grpc-tcp batch 1000 ns/value 1463.0 caller-cpu-ns/value 1049.8 server-cpu-ns/value 1354.7
+lang go-grpc-tcp batch 1000 ns/value 1385.6 caller-cpu-ns/value 987.0 server-cpu-ns/value 1292.0
+lang go-grpc-tcp batch 1000 ns/value 1403.0 caller-cpu-ns/value 987.0 server-cpu-ns/value 1330.8
+lang rust-grpc-tcp batch 1000 ns/value 1046.2 caller-cpu-ns/value 916.8 server-cpu-ns/value 492.6
+lang rust-grpc-tcp batch 1000 ns/value 1066.0 caller-cpu-ns/value 940.5 server-cpu-ns/value 507.5
+lang rust-grpc-tcp batch 1000 ns/value 1043.7 caller-cpu-ns/value 918.4 server-cpu-ns/value 494.6
+lang rust-grpc-tcp batch 1000 ns/value 1016.3 caller-cpu-ns/value 932.6 server-cpu-ns/value 455.4
+lang rust-grpc-tcp batch 1000 ns/value 961.3 caller-cpu-ns/value 894.9 server-cpu-ns/value 416.1
+rss caller 41144 kB
+rss go-gear-http-unix 18088 kB
+rss go-http-unix 25300 kB
+rss rust-http-unix 5716 kB
+rss go-grpc-unix 30120 kB
+rss rust-grpc-unix 4664 kB
+rss go-http-tcp 25508 kB
+rss rust-http-tcp 5340 kB
+rss go-grpc-tcp 31016 kB
+rss rust-grpc-tcp 4964 kB
