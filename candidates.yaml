@@ -2,6 +2,7 @@ lang: go
 functions:
   各国个人身份号码：校验与解析（按国家；例如中国居民身份证与港澳台居民居住证、美国 SSN、英国 NINO）:
     - part: 中国居民身份证
+      country: CN
       status: 已发布
       refs: [{title: GB 11643-1999 公民身份号码}, {title: GB/T 2260 中华人民共和国行政区划代码}]
       candidates:
@@ -12,12 +13,14 @@ functions:
         - {name: 同一算法的 Rust 版本（WASM）, project: https://github.com/ZhijieGears/identifier/tree/main/bench/lang/rust, version: 本仓库 bench/lang/rust, lang: rust, license: Apache-2.0, cases: 15/15, ns: [276, 269], cpu: [375, 368], alloc: [257, 257], mem: [46792, 46936], why: "wazero 运行，一次一个值慢约 4 倍，运行时与模块常驻约 46 KiB；一次 1000 个值时只比 Go 多约 10%（README 的“语言与调用方式”）"}
         - {name: sleagon/chinaid, project: https://github.com/sleagon/chinaid, version: v0.4.2, lang: go, license: MIT, cases: 11/15, ns: [48, 46], cpu: [49, 47], alloc: [2, 2], mem: [0, 0], why: 不查出生日期与地区}
     - part: 中国港澳台居民居住证
+      country: CN
       status: 已发布
       note: 与身份证号同一个检查（81、82、83 开头）；没有单独的库
       refs: [{title: 港澳台居民居住证申领发放办法}, {title: GB 11643-1999 公民身份号码}]
       candidates:
         - {own: true, lang: go, cases: 2/2, ns: [108, 97], cpu: [119, 108], alloc: [24, 24], mem: [101520, 95624], chosen: true}
     - part: 西班牙 DNI 与 NIE
+      country: ES
       status: 已发布
       refs: [{title: Real Decreto 1065/2007（NIF 的组成）, url: https://www.boe.es/buscar/act.php?id=BOE-A-2007-15984}, {title: python-stdnum 2.2（参照实现）, url: https://pypi.org/project/python-stdnum/}]
       candidates:
@@ -25,18 +28,21 @@ functions:
         - {name: criptalia/spanish_dni_validator, project: https://github.com/criptalia/spanish_dni_validator, version: v0.0.0-20230502125532-3278e5ffc050, lang: go, license: MIT, cases: 12/12, ns: [528, 525], cpu: [656, 657], alloc: [270, 270], mem: [13528, 13640], why: 用正则匹配，慢约 4 倍，每个值分配 270 B；没有发布版本}
   各国企业与税务登记号：校验与解析（按国家；例如中国统一社会信用代码与组织机构代码、欧盟增值税号、美国 EIN）:
     - part: 中国统一社会信用代码
+      country: CN
       status: 已发布
       refs: [{title: GB 32100-2015 法人和其他组织统一社会信用代码编码规则}, {title: GB 11714-1997 全国组织机构代码编制规则}]
       candidates:
         - {own: true, lang: go, cases: 9/9, ns: [178, 214], cpu: [187, 222], alloc: [18, 18], mem: [97840, 97728], chosen: true}
         - {name: issue9/webfilter gb32100, project: https://github.com/issue9/webfilter, version: v0.9.0, lang: go, license: MIT, cases: 8/9, ns: [143, 138], cpu: [145, 140], alloc: [3, 3], mem: [13896, 13672], why: 不查其中的组织机构代码}
     - part: 中国组织机构代码
+      country: CN
       status: 已发布
       note: 没有单独校验 GB 11714 的 Go 库
       refs: [{title: GB 11714-1997 全国组织机构代码编制规则}]
       candidates:
         - {own: true, lang: go, cases: 6/6, ns: [80, 94], cpu: [84, 98], alloc: [8, 8], mem: [97840, 97728], chosen: true}
     - part: 西班牙 NIF（含 CIF）
+      country: ES
       status: 已发布
       note: marcelmiguel/aeatnif 要调税务局的网络服务核对，Gear 不联网，没有比
       refs: [{title: Orden EHA/451/2008（法人 NIF 的组成）, url: https://www.boe.es/buscar/act.php?id=BOE-A-2008-3580}, {title: Real Decreto 1065/2007（NIF 的组成）, url: https://www.boe.es/buscar/act.php?id=BOE-A-2007-15984}, {title: python-stdnum 2.2（参照实现）, url: https://pypi.org/project/python-stdnum/}]
@@ -109,12 +115,14 @@ functions:
     - {part: 电话号码, status: 未开始, note: 各国号段是数据包}
   车牌号格式（按国家与地区）:
     - part: 中国车牌号
+      country: CN
       status: 已发布
       note: 没有 Go 库
       refs: [{title: GA 36-2018 中华人民共和国机动车号牌, url: https://upload.wikimedia.org/wikipedia/commons/0/00/GA_36-2018.pdf}, {title: GA 36-2018 第 2 号修改单（2026-02-28）}]
       candidates:
         - {own: true, lang: go, cases: 20/20, ns: [180, 172], cpu: [185, 177], alloc: [11, 11], mem: [97840, 97728], chosen: true}
     - part: 西班牙车牌号
+      country: ES
       status: 已发布
       note: 没有 Go 库
       refs: [{title: Real Decreto 2822/1998 车辆总条例附件十八, url: https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826}, {title: 西班牙车牌（旧的省份格式）, url: https://es.wikipedia.org/wiki/Matr%C3%ADculas_automovil%C3%ADsticas_de_Espa%C3%B1a}]
