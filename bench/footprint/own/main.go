@@ -26,5 +26,6 @@ func main() {
 		ops.Lei(v)
 		ops.Isin(v)
 		ops.Waybill(v)
+		ops.Mrz(v, time.Now())
 	})
 }

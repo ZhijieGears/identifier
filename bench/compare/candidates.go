@@ -8,6 +8,7 @@ import (
 
 	"cmdscale.com/corfin"
 	esnif "github.com/criptalia/spanish_dni_validator"
+	gmrtdmrz "github.com/gmrtd/gmrtd/mrz"
 	idvalidator "github.com/guanguans/id-validator"
 	webgb11643 "github.com/issue9/webfilter/gb11643"
 	webgb32100 "github.com/issue9/webfilter/gb32100"
@@ -62,6 +63,11 @@ func drop(seps string) func(string) string {
 			return r
 		}, upper(v))
 	}
+}
+
+// mrzConcat gives an MRZ as gmrtd takes it: the lines concatenated, upper case.
+func mrzConcat(v string) string {
+	return strings.ToUpper(strings.NewReplacer("\n", "", "\r", "").Replace(strings.TrimSpace(v)))
 }
 
 func country(want string) func(map[string]any) bool {
@@ -171,6 +177,10 @@ var Parts = []Part{
 	}},
 	{"运单号", "waybill.json", all, drop(" -"), []Candidate{
 		{Own, func(v string) bool { return ops.Waybill(v).Valid }, "own"},
+	}},
+	{"机读区（MRZ）", "mrz.json", all, mrzConcat, []Candidate{
+		{Own, func(v string) bool { return ops.Mrz(v, today).Valid }, "own"},
+		{"gmrtd/gmrtd mrz", func(v string) bool { _, err := gmrtdmrz.MrzDecode(v); return err == nil }, "gmrtd-mrz"},
 	}},
 	{"VIN", "vin.json", not(func(c map[string]any) bool { _, ok := c["params"]; return ok }), upper, []Candidate{
 		{Own, func(v string) bool { return ops.Vin(v, true).Valid }, "own"},
