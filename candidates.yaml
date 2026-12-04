@@ -14,7 +14,7 @@ functions:
       status: 已发布
       note: 与身份证号同一个检查（81、82、83 开头）
       candidates:
-        - {own: true, lang: go, chosen: true}
+        - {own: true, lang: go, cases: 17/17, chosen: true}
     - {part: 港澳台通行证, status: 未开始}
     - {part: 外国人永久居留身份证, status: 未开始}
   统一社会信用代码（GB 32100）、组织机构代码:
@@ -28,7 +28,7 @@ functions:
       status: 已发布
       note: 没有单独校验 GB 11714 的 Go 库
       candidates:
-        - {own: true, lang: go, chosen: true}
+        - {own: true, lang: go, cases: 8/8, chosen: true}
   银行卡号校验与卡 BIN：发卡行、卡种；联行号:
     - part: 卡号校验
       status: 已发布
@@ -51,7 +51,7 @@ functions:
       status: 已发布
       batch: 8
       candidates:
-        - {own: true, lang: go, chosen: true, uses: [mavolin/standards iso3166 v1.0.2], note: 自己查结构，国家代码表用 mavolin/standards}
+        - {own: true, lang: go, cases: 8/8, chosen: true, uses: [mavolin/standards iso3166 v1.0.2], note: 自己查结构，国家代码表用 mavolin/standards}
         - {name: mavolin/standards bic, project: https://github.com/mavolin/standards, version: v1.0.2, lang: go, license: MIT, cases: 7/8, ns: [320, 297], why: 接受用户自定义的国家代码 XX}
         - {name: jbub/banking swift, project: https://github.com/jbub/banking, version: v0.8.0, lang: go, license: MIT, cases: 5/8, ns: [197, 174], why: 拒绝 8 位的代码与机构代码里的数字}
   ISBN、IMEI、LEI、ISIN:
@@ -64,7 +64,7 @@ functions:
       status: 已发布
       note: 没有 Go 库
       candidates:
-        - {own: true, lang: go, chosen: true}
+        - {own: true, lang: go, cases: 7/7, chosen: true}
   手机号与固话：格式、运营商、归属地:
     - {part: 手机号与固话, status: 未开始, note: 运营商与归属地用号段数据包}
   车牌号格式（含新能源）:
@@ -77,7 +77,7 @@ functions:
       status: 已发布
       note: 没有 Go 库
       candidates:
-        - {own: true, lang: go, chosen: true}
+        - {own: true, lang: go, cases: 8/8, chosen: true}
     - {part: 运单号, status: 未开始}
   标准号解析与有效性核对:
     - {part: 标准号, status: 未开始, note: 标准是否现行由 launchpad 传入}
