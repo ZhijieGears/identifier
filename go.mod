@@ -5,8 +5,11 @@ go 1.27.2
 tool github.com/ogen-go/ogen/cmd/ogen
 
 require (
+	github.com/ZhijieGears/gearkit/go v0.1.1
 	github.com/go-faster/errors v0.8.0
 	github.com/go-faster/jx v1.2.0
+	github.com/jbub/banking v0.8.0
+	github.com/mavolin/standards v1.0.2
 	github.com/ogen-go/ogen v1.27.0
 	go.opentelemetry.io/otel v1.47.0
 	go.opentelemetry.io/otel/metric v1.47.0

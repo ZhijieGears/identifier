@@ -1,0 +1,22 @@
+# Manifest of this Gear (launchpad docs/platform/gears.md section 2). Served at /manifest.
+name: identifier
+category: D1
+language: go
+license: Apache-2.0
+contract: contract/openapi.yaml
+operations:
+  checkCnResidentId: {call: request}
+  checkUscc: {call: request}
+  checkOrgCode: {call: request}
+  checkBankCard: {call: request}
+  checkIban: {call: request}
+  checkBic: {call: request}
+  checkVin: {call: request}
+  checkContainer: {call: request}
+config: {type: object, additionalProperties: false}
+health: /healthz
+models: []
+data: []
+provided: []
+services: []
+needs: []
