@@ -6,6 +6,7 @@ import (
 	"strings"
 	"time"
 
+	"cmdscale.com/corfin"
 	esnif "github.com/criptalia/spanish_dni_validator"
 	idvalidator "github.com/guanguans/id-validator"
 	webgb11643 "github.com/issue9/webfilter/gb11643"
@@ -13,9 +14,15 @@ import (
 	webluhn "github.com/issue9/webfilter/luhn"
 	bankiban "github.com/jbub/banking/iban"
 	bankswift "github.com/jbub/banking/swift"
+	lukasisbn "github.com/lukasaron/isbn"
 	mavbic "github.com/mavolin/standards/bic"
 	maviban "github.com/mavolin/standards/iban"
+	moraesisbn "github.com/moraes/isbn"
+	"github.com/osamingo/checkdigit"
+	"github.com/robfordww/finident"
+	skowalakisbn "github.com/skowalak/isbn"
 	"github.com/sleagon/chinaid"
+	trisalei "github.com/trisacrypto/lei"
 	"github.com/vdlbk/mimir"
 
 	"github.com/ZhijieGears/identifier/gen"
@@ -128,6 +135,42 @@ var Parts = []Part{
 		{Own, func(v string) bool { return ops.Bic(v).Valid }, "own"},
 		{"mavolin/standards bic", mavbic.IsValid, "standards-bic"},
 		{"jbub/banking swift", func(v string) bool { return bankswift.Validate(v) == nil }, "banking-swift"},
+	}},
+	{"ISBN", "isbn.json", all, drop(" -"), []Candidate{
+		{Own, func(v string) bool { return ops.Isbn(v).Valid }, "own"},
+		{"moraes/isbn", moraesisbn.Validate, "moraes-isbn"},
+		{"lukasaron/isbn", func(v string) bool { return lukasisbn.NewISBN(v).IsValid() }, "lukasaron-isbn"},
+		{"skowalak/isbn", func(v string) bool {
+			if len(v) == 10 {
+				_, err := skowalakisbn.ISBN10(v)
+				return err == nil
+			}
+			_, err := skowalakisbn.ISBN13(v)
+			return err == nil
+		}, "skowalak-isbn"},
+		{"osamingo/checkdigit", func(v string) bool {
+			if len(v) == 10 {
+				return checkdigit.NewISBN10().Verify(v)
+			}
+			return checkdigit.NewISBN13().Verify(v)
+		}, "checkdigit"},
+	}},
+	{"IMEI", "imei.json", all, drop(" -/"), []Candidate{
+		{Own, func(v string) bool { return ops.Imei(v).Valid }, "own"},
+		{"osamingo/checkdigit", func(v string) bool { return len(v) == 15 && checkdigit.NewLuhn().Verify(v) }, "checkdigit"},
+	}},
+	{"LEI", "lei.json", all, drop(" "), []Candidate{
+		{Own, func(v string) bool { return ops.Lei(v).Valid }, "own"},
+		{"robfordww/finident", func(v string) bool { ok, _ := finident.ValidateLEI(v); return ok }, "finident"},
+		{"trisacrypto/lei", func(v string) bool { _, err := trisalei.Parse(v); return err == nil }, "trisacrypto-lei"},
+	}},
+	{"ISIN", "isin.json", all, drop(" "), []Candidate{
+		{Own, func(v string) bool { return ops.Isin(v).Valid }, "own"},
+		{"robfordww/finident", func(v string) bool { ok, _ := finident.ValidateISIN(v); return ok }, "finident"},
+		{"cmdscale.com/corfin", func(v string) bool { _, err := corfin.NewISIN(v); return err == nil }, "corfin"},
+	}},
+	{"运单号", "waybill.json", all, drop(" -"), []Candidate{
+		{Own, func(v string) bool { return ops.Waybill(v).Valid }, "own"},
 	}},
 	{"VIN", "vin.json", not(func(c map[string]any) bool { _, ok := c["params"]; return ok }), upper, []Candidate{
 		{Own, func(v string) bool { return ops.Vin(v, true).Valid }, "own"},

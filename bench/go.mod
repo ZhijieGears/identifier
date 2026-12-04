@@ -5,13 +5,20 @@ go 1.27.2
 replace github.com/ZhijieGears/identifier => ../
 
 require (
+	cmdscale.com/corfin v0.5.1
 	github.com/ZhijieGears/identifier v0.0.0
 	github.com/criptalia/spanish_dni_validator v0.0.0-20230502125532-3278e5ffc050
 	github.com/guanguans/id-validator v1.3.0
 	github.com/issue9/webfilter v0.9.0
 	github.com/jbub/banking v0.8.0
+	github.com/lukasaron/isbn v1.0.0
 	github.com/mavolin/standards v1.0.2
+	github.com/moraes/isbn v0.0.0-20151007102746-e6388fb1bfd5
+	github.com/osamingo/checkdigit v1.1.0
+	github.com/robfordww/finident v0.2.1
+	github.com/skowalak/isbn v0.0.0-20240205221643-aa3ad5df03ab
 	github.com/sleagon/chinaid v0.4.2
+	github.com/trisacrypto/lei v1.0.0
 	github.com/vdlbk/mimir v0.10.0
 )
 

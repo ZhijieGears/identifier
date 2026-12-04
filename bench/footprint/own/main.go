@@ -21,5 +21,10 @@ func main() {
 		ops.Bic(v)
 		ops.Vin(v, true)
 		ops.Container(v)
+		ops.Isbn(v)
+		ops.Imei(v)
+		ops.Lei(v)
+		ops.Isin(v)
+		ops.Waybill(v)
 	})
 }
