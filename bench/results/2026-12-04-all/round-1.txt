@@ -1,0 +1,236 @@
+# power profile: performance (was balanced)
+# go version go1.27.2 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit 1cff5d8; 2026-12-04T18:53:58Z
+# parts: all
+goos: linux
+goarch: amd64
+pkg: github.com/ZhijieGears/identifier/bench/compare
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkCheck/中国居民身份证/c0-12                    	  391635	        28.27 B/value	         1.200 allocs/value	       217.9 cpu-ns/value	       205.3 ns/value
+BenchmarkCheck/中国居民身份证/c0-12                    	  389259	        28.27 B/value	         1.200 allocs/value	       228.9 cpu-ns/value	       217.3 ns/value
+BenchmarkCheck/中国居民身份证/c0-12                    	  382381	        28.27 B/value	         1.200 allocs/value	       221.2 cpu-ns/value	       208.5 ns/value
+BenchmarkCheck/中国居民身份证/c0-12                    	  377692	        28.27 B/value	         1.200 allocs/value	       222.3 cpu-ns/value	       210.0 ns/value
+BenchmarkCheck/中国居民身份证/c0-12                    	  424372	        28.27 B/value	         1.200 allocs/value	       220.5 cpu-ns/value	       208.4 ns/value
+BenchmarkCheck/中国居民身份证/c1-12                    	 1432399	         1.600 B/value	         0.06667 allocs/value	        55.38 cpu-ns/value	        54.59 ns/value
+BenchmarkCheck/中国居民身份证/c1-12                    	 1598400	         1.600 B/value	         0.06667 allocs/value	        50.87 cpu-ns/value	        50.09 ns/value
+BenchmarkCheck/中国居民身份证/c1-12                    	 1602552	         1.600 B/value	         0.06667 allocs/value	        51.28 cpu-ns/value	        50.55 ns/value
+BenchmarkCheck/中国居民身份证/c1-12                    	 1613264	         1.600 B/value	         0.06667 allocs/value	        51.06 cpu-ns/value	        50.28 ns/value
+BenchmarkCheck/中国居民身份证/c1-12                    	 1586085	         1.600 B/value	         0.06667 allocs/value	        51.08 cpu-ns/value	        50.25 ns/value
+BenchmarkCheck/中国居民身份证/c2-12                    	     716	    148356 B/value	      1048 allocs/value	    182246 cpu-ns/value	    101986 ns/value
+BenchmarkCheck/中国居民身份证/c2-12                    	     774	    148446 B/value	      1048 allocs/value	    187841 cpu-ns/value	    102687 ns/value
+BenchmarkCheck/中国居民身份证/c2-12                    	     799	    148317 B/value	      1048 allocs/value	    190421 cpu-ns/value	    105830 ns/value
+BenchmarkCheck/中国居民身份证/c2-12                    	     686	    148237 B/value	      1048 allocs/value	    195491 cpu-ns/value	    108649 ns/value
+BenchmarkCheck/中国居民身份证/c2-12                    	     762	    148259 B/value	      1048 allocs/value	    194057 cpu-ns/value	    106649 ns/value
+BenchmarkCheck/中国居民身份证/c3-12                    	 1539736	         1.600 B/value	         0.06667 allocs/value	        52.35 cpu-ns/value	        51.57 ns/value
+BenchmarkCheck/中国居民身份证/c3-12                    	 1559240	         1.600 B/value	         0.06667 allocs/value	        52.91 cpu-ns/value	        52.08 ns/value
+BenchmarkCheck/中国居民身份证/c3-12                    	 1591279	         1.600 B/value	         0.06667 allocs/value	        52.17 cpu-ns/value	        51.35 ns/value
+BenchmarkCheck/中国居民身份证/c3-12                    	 1491631	         1.600 B/value	         0.06667 allocs/value	        53.34 cpu-ns/value	        52.52 ns/value
+BenchmarkCheck/中国居民身份证/c3-12                    	 1551301	         1.600 B/value	         0.06667 allocs/value	        51.60 cpu-ns/value	        50.81 ns/value
+BenchmarkCheck/中国港澳台居民居住证/c0-12                          	 3390357	         0 B/value	         0 allocs/value	       186.1 cpu-ns/value	       185.6 ns/value
+BenchmarkCheck/中国港澳台居民居住证/c0-12                          	 3082615	         0 B/value	         0 allocs/value	       189.1 cpu-ns/value	       188.6 ns/value
+BenchmarkCheck/中国港澳台居民居住证/c0-12                          	 3303091	         0 B/value	         0 allocs/value	       192.3 cpu-ns/value	       191.7 ns/value
+BenchmarkCheck/中国港澳台居民居住证/c0-12                          	 3110498	         0 B/value	         0 allocs/value	       193.5 cpu-ns/value	       193.0 ns/value
+BenchmarkCheck/中国港澳台居民居住证/c0-12                          	 3317019	         0 B/value	         0 allocs/value	       184.9 cpu-ns/value	       184.3 ns/value
+BenchmarkCheck/西班牙_DNI_与_NIE/c0-12                       	  651613	        12.00 B/value	         0.7500 allocs/value	       138.7 cpu-ns/value	       132.8 ns/value
+BenchmarkCheck/西班牙_DNI_与_NIE/c0-12                       	  824011	        12.00 B/value	         0.7500 allocs/value	       132.9 cpu-ns/value	       127.0 ns/value
+BenchmarkCheck/西班牙_DNI_与_NIE/c0-12                       	  713673	        12.00 B/value	         0.7500 allocs/value	       144.3 cpu-ns/value	       138.5 ns/value
+BenchmarkCheck/西班牙_DNI_与_NIE/c0-12                       	  960918	        12.00 B/value	         0.7500 allocs/value	       140.9 cpu-ns/value	       135.2 ns/value
+BenchmarkCheck/西班牙_DNI_与_NIE/c0-12                       	  818896	        12.00 B/value	         0.7500 allocs/value	       137.1 cpu-ns/value	       131.0 ns/value
+BenchmarkCheck/西班牙_DNI_与_NIE/c1-12                       	  197628	       269.5 B/value	         2.501 allocs/value	       652.6 cpu-ns/value	       523.5 ns/value
+BenchmarkCheck/西班牙_DNI_与_NIE/c1-12                       	  210548	       269.5 B/value	         2.501 allocs/value	       666.8 cpu-ns/value	       536.9 ns/value
+BenchmarkCheck/西班牙_DNI_与_NIE/c1-12                       	  186212	       269.5 B/value	         2.501 allocs/value	       655.5 cpu-ns/value	       528.4 ns/value
+BenchmarkCheck/西班牙_DNI_与_NIE/c1-12                       	  190480	       269.5 B/value	         2.501 allocs/value	       648.3 cpu-ns/value	       522.6 ns/value
+BenchmarkCheck/西班牙_DNI_与_NIE/c1-12                       	  187026	       269.5 B/value	         2.501 allocs/value	       658.2 cpu-ns/value	       527.6 ns/value
+BenchmarkCheck/中国统一社会信用代码/c0-12                          	  771224	        17.78 B/value	         1.000 allocs/value	       185.7 cpu-ns/value	       177.3 ns/value
+BenchmarkCheck/中国统一社会信用代码/c0-12                          	  790394	        17.78 B/value	         1.000 allocs/value	       197.0 cpu-ns/value	       188.4 ns/value
+BenchmarkCheck/中国统一社会信用代码/c0-12                          	  657090	        17.78 B/value	         1.000 allocs/value	       187.9 cpu-ns/value	       179.5 ns/value
+BenchmarkCheck/中国统一社会信用代码/c0-12                          	  749716	        17.78 B/value	         1.000 allocs/value	       186.9 cpu-ns/value	       178.0 ns/value
+BenchmarkCheck/中国统一社会信用代码/c0-12                          	  726296	        17.78 B/value	         1.000 allocs/value	       186.9 cpu-ns/value	       178.4 ns/value
+BenchmarkCheck/中国统一社会信用代码/c1-12                          	  955939	         2.667 B/value	         0.1111 allocs/value	       141.1 cpu-ns/value	       139.6 ns/value
+BenchmarkCheck/中国统一社会信用代码/c1-12                          	  912122	         2.667 B/value	         0.1111 allocs/value	       141.3 cpu-ns/value	       139.7 ns/value
+BenchmarkCheck/中国统一社会信用代码/c1-12                          	  904573	         2.667 B/value	         0.1111 allocs/value	       144.7 cpu-ns/value	       143.3 ns/value
+BenchmarkCheck/中国统一社会信用代码/c1-12                          	  767312	         2.667 B/value	         0.1111 allocs/value	       149.3 cpu-ns/value	       148.1 ns/value
+BenchmarkCheck/中国统一社会信用代码/c1-12                          	  934020	         2.667 B/value	         0.1111 allocs/value	       145.0 cpu-ns/value	       143.4 ns/value
+BenchmarkCheck/中国组织机构代码/c0-12                            	 2283447	         8.000 B/value	         0.5000 allocs/value	        94.50 cpu-ns/value	        90.62 ns/value
+BenchmarkCheck/中国组织机构代码/c0-12                            	 2545465	         8.000 B/value	         0.5000 allocs/value	        83.59 cpu-ns/value	        80.02 ns/value
+BenchmarkCheck/中国组织机构代码/c0-12                            	 2515725	         8.000 B/value	         0.5000 allocs/value	        83.60 cpu-ns/value	        79.81 ns/value
+BenchmarkCheck/中国组织机构代码/c0-12                            	 2515747	         8.000 B/value	         0.5000 allocs/value	        85.06 cpu-ns/value	        81.49 ns/value
+BenchmarkCheck/中国组织机构代码/c0-12                            	 2552383	         8.000 B/value	         0.5000 allocs/value	        83.70 cpu-ns/value	        79.97 ns/value
+BenchmarkCheck/西班牙_NIF（含_CIF）/c0-12                      	  785751	         9.846 B/value	         0.6154 allocs/value	       130.9 cpu-ns/value	       126.4 ns/value
+BenchmarkCheck/西班牙_NIF（含_CIF）/c0-12                      	  770244	         9.846 B/value	         0.6154 allocs/value	       132.6 cpu-ns/value	       127.9 ns/value
+BenchmarkCheck/西班牙_NIF（含_CIF）/c0-12                      	  619471	         9.846 B/value	         0.6154 allocs/value	       137.8 cpu-ns/value	       133.1 ns/value
+BenchmarkCheck/西班牙_NIF（含_CIF）/c0-12                      	  720391	         9.846 B/value	         0.6154 allocs/value	       132.6 cpu-ns/value	       128.1 ns/value
+BenchmarkCheck/西班牙_NIF（含_CIF）/c0-12                      	  689695	         9.846 B/value	         0.6154 allocs/value	       136.9 cpu-ns/value	       132.6 ns/value
+BenchmarkCheck/西班牙_NIF（含_CIF）/c1-12                      	  132898	       387.4 B/value	         4.539 allocs/value	       841.5 cpu-ns/value	       684.3 ns/value
+BenchmarkCheck/西班牙_NIF（含_CIF）/c1-12                      	  131943	       387.4 B/value	         4.539 allocs/value	       901.2 cpu-ns/value	       729.4 ns/value
+BenchmarkCheck/西班牙_NIF（含_CIF）/c1-12                      	  112180	       387.4 B/value	         4.539 allocs/value	       864.7 cpu-ns/value	       699.9 ns/value
+BenchmarkCheck/西班牙_NIF（含_CIF）/c1-12                      	  131631	       387.4 B/value	         4.539 allocs/value	       845.5 cpu-ns/value	       686.6 ns/value
+BenchmarkCheck/西班牙_NIF（含_CIF）/c1-12                      	  132434	       387.4 B/value	         4.539 allocs/value	       846.8 cpu-ns/value	       685.3 ns/value
+BenchmarkCheck/卡号校验/c0-12                                	  937788	        16.00 B/value	         0.8750 allocs/value	       158.1 cpu-ns/value	       151.1 ns/value
+BenchmarkCheck/卡号校验/c0-12                                	 1000000	        16.00 B/value	         0.8750 allocs/value	       162.6 cpu-ns/value	       155.7 ns/value
+BenchmarkCheck/卡号校验/c0-12                                	  966468	        16.00 B/value	         0.8750 allocs/value	       161.6 cpu-ns/value	       154.2 ns/value
+BenchmarkCheck/卡号校验/c0-12                                	 1000000	        16.00 B/value	         0.8750 allocs/value	       163.3 cpu-ns/value	       156.0 ns/value
+BenchmarkCheck/卡号校验/c0-12                                	 1000000	        16.00 B/value	         0.8750 allocs/value	       157.7 cpu-ns/value	       150.7 ns/value
+BenchmarkCheck/卡号校验/c1-12                                	 1000000	         6.000 B/value	         0.2500 allocs/value	       160.5 cpu-ns/value	       157.4 ns/value
+BenchmarkCheck/卡号校验/c1-12                                	 1000000	         6.000 B/value	         0.2500 allocs/value	       155.4 cpu-ns/value	       152.4 ns/value
+BenchmarkCheck/卡号校验/c1-12                                	  874452	         6.000 B/value	         0.2500 allocs/value	       152.0 cpu-ns/value	       149.0 ns/value
+BenchmarkCheck/卡号校验/c1-12                                	  987332	         6.000 B/value	         0.2500 allocs/value	       156.0 cpu-ns/value	       153.1 ns/value
+BenchmarkCheck/卡号校验/c1-12                                	 1000000	         6.000 B/value	         0.2500 allocs/value	       157.2 cpu-ns/value	       154.2 ns/value
+BenchmarkCheck/卡号校验/c2-12                                	  843800	        23.00 B/value	         1.125 allocs/value	       191.9 cpu-ns/value	       182.2 ns/value
+BenchmarkCheck/卡号校验/c2-12                                	  810234	        23.00 B/value	         1.125 allocs/value	       190.8 cpu-ns/value	       180.5 ns/value
+BenchmarkCheck/卡号校验/c2-12                                	  845360	        23.00 B/value	         1.125 allocs/value	       194.2 cpu-ns/value	       184.1 ns/value
+BenchmarkCheck/卡号校验/c2-12                                	  799268	        23.00 B/value	         1.125 allocs/value	       193.2 cpu-ns/value	       183.4 ns/value
+BenchmarkCheck/卡号校验/c2-12                                	  759046	        23.00 B/value	         1.125 allocs/value	       190.8 cpu-ns/value	       180.7 ns/value
+BenchmarkCheck/IBAN/c0-12                                	  598633	         8.000 B/value	         0.2500 allocs/value	       248.5 cpu-ns/value	       244.4 ns/value
+BenchmarkCheck/IBAN/c0-12                                	  505873	         8.000 B/value	         0.2500 allocs/value	       258.5 cpu-ns/value	       254.9 ns/value
+BenchmarkCheck/IBAN/c0-12                                	  530406	         8.000 B/value	         0.2500 allocs/value	       247.3 cpu-ns/value	       243.1 ns/value
+BenchmarkCheck/IBAN/c0-12                                	  552160	         8.000 B/value	         0.2500 allocs/value	       254.3 cpu-ns/value	       250.6 ns/value
+BenchmarkCheck/IBAN/c0-12                                	  598495	         8.000 B/value	         0.2500 allocs/value	       256.8 cpu-ns/value	       252.6 ns/value
+BenchmarkCheck/IBAN/c1-12                                	  211219	       170.1 B/value	         5.001 allocs/value	       789.3 cpu-ns/value	       715.9 ns/value
+BenchmarkCheck/IBAN/c1-12                                	  194900	       170.2 B/value	         5.001 allocs/value	       770.2 cpu-ns/value	       697.7 ns/value
+BenchmarkCheck/IBAN/c1-12                                	  206028	       169.8 B/value	         5.001 allocs/value	       760.8 cpu-ns/value	       688.6 ns/value
+BenchmarkCheck/IBAN/c1-12                                	  216348	       170.1 B/value	         5.001 allocs/value	       819.8 cpu-ns/value	       743.2 ns/value
+BenchmarkCheck/IBAN/c1-12                                	  224978	       170.5 B/value	         5.001 allocs/value	       785.8 cpu-ns/value	       713.1 ns/value
+BenchmarkCheck/IBAN/c2-12                                	  200104	       283.0 B/value	        13.88 allocs/value	       906.6 cpu-ns/value	       794.9 ns/value
+BenchmarkCheck/IBAN/c2-12                                	  195042	       283.0 B/value	        13.88 allocs/value	       891.4 cpu-ns/value	       779.8 ns/value
+BenchmarkCheck/IBAN/c2-12                                	  201584	       283.0 B/value	        13.88 allocs/value	       916.6 cpu-ns/value	       801.3 ns/value
+BenchmarkCheck/IBAN/c2-12                                	  168270	       283.0 B/value	        13.88 allocs/value	       920.2 cpu-ns/value	       804.3 ns/value
+BenchmarkCheck/IBAN/c2-12                                	  179905	       283.0 B/value	        13.88 allocs/value	       907.1 cpu-ns/value	       794.3 ns/value
+BenchmarkCheck/SWIFT_BIC/c0-12                           	 1553218	        10.00 B/value	         0.6250 allocs/value	       103.2 cpu-ns/value	        99.05 ns/value
+BenchmarkCheck/SWIFT_BIC/c0-12                           	 1524146	        10.00 B/value	         0.6250 allocs/value	       102.4 cpu-ns/value	        98.04 ns/value
+BenchmarkCheck/SWIFT_BIC/c0-12                           	 1480214	        10.00 B/value	         0.6250 allocs/value	       105.8 cpu-ns/value	       101.3 ns/value
+BenchmarkCheck/SWIFT_BIC/c0-12                           	 1000000	        10.00 B/value	         0.6250 allocs/value	       137.2 cpu-ns/value	       136.6 ns/value
+BenchmarkCheck/SWIFT_BIC/c0-12                           	 1262994	        10.00 B/value	         0.6250 allocs/value	       118.5 cpu-ns/value	       113.9 ns/value
+BenchmarkCheck/SWIFT_BIC/c1-12                           	 2237101	         2.000 B/value	         0.1250 allocs/value	        65.48 cpu-ns/value	        64.41 ns/value
+BenchmarkCheck/SWIFT_BIC/c1-12                           	 2313818	         2.000 B/value	         0.1250 allocs/value	        64.11 cpu-ns/value	        62.96 ns/value
+BenchmarkCheck/SWIFT_BIC/c1-12                           	 2184693	         2.000 B/value	         0.1250 allocs/value	        67.41 cpu-ns/value	        66.51 ns/value
+BenchmarkCheck/SWIFT_BIC/c1-12                           	 2018028	         2.000 B/value	         0.1250 allocs/value	        72.95 cpu-ns/value	        72.66 ns/value
+BenchmarkCheck/SWIFT_BIC/c1-12                           	 1993042	         2.000 B/value	         0.1250 allocs/value	        73.40 cpu-ns/value	        72.52 ns/value
+BenchmarkCheck/SWIFT_BIC/c2-12                           	 2864244	         2.000 B/value	         0.1250 allocs/value	        53.01 cpu-ns/value	        51.99 ns/value
+BenchmarkCheck/SWIFT_BIC/c2-12                           	 2796087	         2.000 B/value	         0.1250 allocs/value	        56.42 cpu-ns/value	        55.53 ns/value
+BenchmarkCheck/SWIFT_BIC/c2-12                           	 2899203	         2.000 B/value	         0.1250 allocs/value	        51.75 cpu-ns/value	        50.76 ns/value
+BenchmarkCheck/SWIFT_BIC/c2-12                           	 3664963	         2.000 B/value	         0.1250 allocs/value	        44.78 cpu-ns/value	        43.80 ns/value
+BenchmarkCheck/SWIFT_BIC/c2-12                           	 3201536	         2.000 B/value	         0.1250 allocs/value	        47.29 cpu-ns/value	        46.27 ns/value
+BenchmarkCheck/ISBN/c0-12                                	  490310	        39.20 B/value	         2.300 allocs/value	       231.3 cpu-ns/value	       213.2 ns/value
+BenchmarkCheck/ISBN/c0-12                                	  477710	        39.20 B/value	         2.300 allocs/value	       255.0 cpu-ns/value	       235.7 ns/value
+BenchmarkCheck/ISBN/c0-12                                	  615987	        39.20 B/value	         2.300 allocs/value	       214.5 cpu-ns/value	       197.9 ns/value
+BenchmarkCheck/ISBN/c0-12                                	  592706	        39.20 B/value	         2.300 allocs/value	       210.1 cpu-ns/value	       192.9 ns/value
+BenchmarkCheck/ISBN/c0-12                                	  602467	        39.20 B/value	         2.300 allocs/value	       211.6 cpu-ns/value	       194.7 ns/value
+BenchmarkCheck/ISBN/c1-12                                	  520665	        32.02 B/value	         1.400 allocs/value	       238.9 cpu-ns/value	       224.6 ns/value
+BenchmarkCheck/ISBN/c1-12                                	  490207	        32.02 B/value	         1.400 allocs/value	       259.5 cpu-ns/value	       246.9 ns/value
+BenchmarkCheck/ISBN/c1-12                                	  416794	        32.02 B/value	         1.400 allocs/value	       269.9 cpu-ns/value	       255.4 ns/value
+BenchmarkCheck/ISBN/c1-12                                	  445995	        32.02 B/value	         1.400 allocs/value	       246.6 cpu-ns/value	       231.6 ns/value
+BenchmarkCheck/ISBN/c1-12                                	  505593	        32.02 B/value	         1.400 allocs/value	       240.6 cpu-ns/value	       225.5 ns/value
+BenchmarkCheck/ISBN/c2-12                                	  162673	        83.30 B/value	         3.700 allocs/value	       750.9 cpu-ns/value	       710.4 ns/value
+BenchmarkCheck/ISBN/c2-12                                	  153506	        83.42 B/value	         3.700 allocs/value	       786.6 cpu-ns/value	       747.2 ns/value
+BenchmarkCheck/ISBN/c2-12                                	  156913	        83.23 B/value	         3.700 allocs/value	       758.1 cpu-ns/value	       719.0 ns/value
+BenchmarkCheck/ISBN/c2-12                                	  178496	        83.37 B/value	         3.700 allocs/value	       737.0 cpu-ns/value	       698.5 ns/value
+BenchmarkCheck/ISBN/c2-12                                	  175176	        83.45 B/value	         3.700 allocs/value	       748.5 cpu-ns/value	       706.9 ns/value
+BenchmarkCheck/ISBN/c3-12                                	  304792	       120.9 B/value	         4.900 allocs/value	       471.7 cpu-ns/value	       423.0 ns/value
+BenchmarkCheck/ISBN/c3-12                                	  277130	       120.9 B/value	         4.900 allocs/value	       466.2 cpu-ns/value	       417.6 ns/value
+BenchmarkCheck/ISBN/c3-12                                	  287458	       120.9 B/value	         4.900 allocs/value	       464.5 cpu-ns/value	       415.6 ns/value
+BenchmarkCheck/ISBN/c3-12                                	  268581	       120.9 B/value	         4.900 allocs/value	       493.0 cpu-ns/value	       440.4 ns/value
+BenchmarkCheck/ISBN/c3-12                                	  265119	       120.9 B/value	         4.900 allocs/value	       504.7 cpu-ns/value	       451.9 ns/value
+BenchmarkCheck/ISBN/c4-12                                	  654492	        18.40 B/value	         0.8000 allocs/value	       165.0 cpu-ns/value	       157.2 ns/value
+BenchmarkCheck/ISBN/c4-12                                	  738586	        18.40 B/value	         0.8000 allocs/value	       167.9 cpu-ns/value	       159.4 ns/value
+BenchmarkCheck/ISBN/c4-12                                	  718578	        18.40 B/value	         0.8000 allocs/value	       165.9 cpu-ns/value	       157.5 ns/value
+BenchmarkCheck/ISBN/c4-12                                	  830228	        18.40 B/value	         0.8000 allocs/value	       167.6 cpu-ns/value	       159.2 ns/value
+BenchmarkCheck/ISBN/c4-12                                	  781359	        18.40 B/value	         0.8000 allocs/value	       165.0 cpu-ns/value	       157.1 ns/value
+BenchmarkCheck/IMEI/c0-12                                	 1000000	        12.57 B/value	         0.7143 allocs/value	       148.9 cpu-ns/value	       143.0 ns/value
+BenchmarkCheck/IMEI/c0-12                                	 1215139	        12.57 B/value	         0.7143 allocs/value	       147.4 cpu-ns/value	       141.9 ns/value
+BenchmarkCheck/IMEI/c0-12                                	 1219732	        12.57 B/value	         0.7143 allocs/value	       146.9 cpu-ns/value	       141.2 ns/value
+BenchmarkCheck/IMEI/c0-12                                	 1223474	        12.57 B/value	         0.7143 allocs/value	       145.4 cpu-ns/value	       139.7 ns/value
+BenchmarkCheck/IMEI/c0-12                                	 1228645	        12.57 B/value	         0.7143 allocs/value	       146.7 cpu-ns/value	       140.6 ns/value
+BenchmarkCheck/IMEI/c1-12                                	 1000000	         3.429 B/value	         0.1429 allocs/value	       148.8 cpu-ns/value	       146.7 ns/value
+BenchmarkCheck/IMEI/c1-12                                	 1000000	         3.429 B/value	         0.1429 allocs/value	       149.4 cpu-ns/value	       147.5 ns/value
+BenchmarkCheck/IMEI/c1-12                                	 1000000	         3.429 B/value	         0.1429 allocs/value	       146.3 cpu-ns/value	       144.5 ns/value
+BenchmarkCheck/IMEI/c1-12                                	 1279222	         3.429 B/value	         0.1429 allocs/value	       135.8 cpu-ns/value	       134.0 ns/value
+BenchmarkCheck/IMEI/c1-12                                	 1213216	         3.429 B/value	         0.1429 allocs/value	       144.7 cpu-ns/value	       142.9 ns/value
+BenchmarkCheck/LEI/c0-12                                 	  789362	        17.14 B/value	         0.8571 allocs/value	       215.6 cpu-ns/value	       208.0 ns/value
+BenchmarkCheck/LEI/c0-12                                 	  787567	        17.14 B/value	         0.8571 allocs/value	       224.2 cpu-ns/value	       216.1 ns/value
+BenchmarkCheck/LEI/c0-12                                 	  800946	        17.14 B/value	         0.8571 allocs/value	       219.1 cpu-ns/value	       211.7 ns/value
+BenchmarkCheck/LEI/c0-12                                 	  865072	        17.14 B/value	         0.8571 allocs/value	       215.0 cpu-ns/value	       207.5 ns/value
+BenchmarkCheck/LEI/c0-12                                 	  704980	        17.14 B/value	         0.8571 allocs/value	       218.6 cpu-ns/value	       210.4 ns/value
+BenchmarkCheck/LEI/c1-12                                 	  681624	        35.45 B/value	         1.429 allocs/value	       266.0 cpu-ns/value	       250.2 ns/value
+BenchmarkCheck/LEI/c1-12                                 	  719085	        35.46 B/value	         1.429 allocs/value	       265.7 cpu-ns/value	       250.1 ns/value
+BenchmarkCheck/LEI/c1-12                                 	  709416	        35.46 B/value	         1.429 allocs/value	       256.6 cpu-ns/value	       241.0 ns/value
+BenchmarkCheck/LEI/c1-12                                 	  701833	        35.46 B/value	         1.429 allocs/value	       263.2 cpu-ns/value	       247.5 ns/value
+BenchmarkCheck/LEI/c1-12                                 	  705942	        35.46 B/value	         1.429 allocs/value	       263.0 cpu-ns/value	       246.9 ns/value
+BenchmarkCheck/LEI/c2-12                                 	  652670	        26.31 B/value	         0.8572 allocs/value	       276.1 cpu-ns/value	       264.5 ns/value
+BenchmarkCheck/LEI/c2-12                                 	  633351	        26.30 B/value	         0.8572 allocs/value	       285.9 cpu-ns/value	       274.2 ns/value
+BenchmarkCheck/LEI/c2-12                                 	  502701	        26.31 B/value	         0.8572 allocs/value	       319.3 cpu-ns/value	       306.1 ns/value
+BenchmarkCheck/LEI/c2-12                                 	  699493	        26.30 B/value	         0.8572 allocs/value	       277.0 cpu-ns/value	       264.9 ns/value
+BenchmarkCheck/LEI/c2-12                                 	  633774	        26.30 B/value	         0.8572 allocs/value	       281.2 cpu-ns/value	       269.0 ns/value
+BenchmarkCheck/ISIN/c0-12                                	 1000000	        12.00 B/value	         0.7500 allocs/value	       150.6 cpu-ns/value	       145.1 ns/value
+BenchmarkCheck/ISIN/c0-12                                	  997266	        12.00 B/value	         0.7500 allocs/value	       151.3 cpu-ns/value	       145.8 ns/value
+BenchmarkCheck/ISIN/c0-12                                	 1000000	        12.00 B/value	         0.7500 allocs/value	       150.8 cpu-ns/value	       145.2 ns/value
+BenchmarkCheck/ISIN/c0-12                                	 1042120	        12.00 B/value	         0.7500 allocs/value	       149.6 cpu-ns/value	       144.2 ns/value
+BenchmarkCheck/ISIN/c0-12                                	 1000000	        12.00 B/value	         0.7500 allocs/value	       146.3 cpu-ns/value	       140.9 ns/value
+BenchmarkCheck/ISIN/c1-12                                	  667698	        40.03 B/value	         1.500 allocs/value	       213.9 cpu-ns/value	       196.2 ns/value
+BenchmarkCheck/ISIN/c1-12                                	  736676	        40.03 B/value	         1.500 allocs/value	       222.8 cpu-ns/value	       205.3 ns/value
+BenchmarkCheck/ISIN/c1-12                                	  736143	        40.03 B/value	         1.500 allocs/value	       217.1 cpu-ns/value	       199.5 ns/value
+BenchmarkCheck/ISIN/c1-12                                	  770620	        40.03 B/value	         1.500 allocs/value	       218.2 cpu-ns/value	       201.2 ns/value
+BenchmarkCheck/ISIN/c1-12                                	  818270	        40.03 B/value	         1.500 allocs/value	       219.4 cpu-ns/value	       201.8 ns/value
+BenchmarkCheck/ISIN/c2-12                                	  371930	        52.76 B/value	         3.250 allocs/value	       423.3 cpu-ns/value	       398.1 ns/value
+BenchmarkCheck/ISIN/c2-12                                	  318176	        52.75 B/value	         3.250 allocs/value	       419.3 cpu-ns/value	       395.5 ns/value
+BenchmarkCheck/ISIN/c2-12                                	  369140	        52.85 B/value	         3.250 allocs/value	       415.1 cpu-ns/value	       390.8 ns/value
+BenchmarkCheck/ISIN/c2-12                                	  338428	        52.71 B/value	         3.250 allocs/value	       415.3 cpu-ns/value	       390.0 ns/value
+BenchmarkCheck/ISIN/c2-12                                	  381613	        52.84 B/value	         3.250 allocs/value	       407.8 cpu-ns/value	       384.3 ns/value
+BenchmarkCheck/运单号/c0-12                                 	  807968	        18.67 B/value	         1.111 allocs/value	       162.9 cpu-ns/value	       154.5 ns/value
+BenchmarkCheck/运单号/c0-12                                 	  845181	        18.67 B/value	         1.111 allocs/value	       162.6 cpu-ns/value	       154.4 ns/value
+BenchmarkCheck/运单号/c0-12                                 	  823818	        18.67 B/value	         1.111 allocs/value	       166.8 cpu-ns/value	       158.4 ns/value
+BenchmarkCheck/运单号/c0-12                                 	  826206	        18.67 B/value	         1.111 allocs/value	       167.9 cpu-ns/value	       159.6 ns/value
+BenchmarkCheck/运单号/c0-12                                 	  913448	        18.67 B/value	         1.111 allocs/value	       168.2 cpu-ns/value	       159.7 ns/value
+BenchmarkCheck/中国车牌号/c0-12                               	  359962	        11.40 B/value	         1.350 allocs/value	       178.3 cpu-ns/value	       172.8 ns/value
+BenchmarkCheck/中国车牌号/c0-12                               	  344806	        11.40 B/value	         1.350 allocs/value	       187.5 cpu-ns/value	       182.0 ns/value
+BenchmarkCheck/中国车牌号/c0-12                               	  300010	        11.40 B/value	         1.350 allocs/value	       185.2 cpu-ns/value	       180.0 ns/value
+BenchmarkCheck/中国车牌号/c0-12                               	  338091	        11.40 B/value	         1.350 allocs/value	       189.3 cpu-ns/value	       183.6 ns/value
+BenchmarkCheck/中国车牌号/c0-12                               	  367224	        11.40 B/value	         1.350 allocs/value	       180.0 cpu-ns/value	       174.7 ns/value
+BenchmarkCheck/西班牙车牌号/c0-12                              	  415377	        26.35 B/value	         1.941 allocs/value	       173.6 cpu-ns/value	       162.4 ns/value
+BenchmarkCheck/西班牙车牌号/c0-12                              	  367284	        26.35 B/value	         1.941 allocs/value	       179.1 cpu-ns/value	       167.7 ns/value
+BenchmarkCheck/西班牙车牌号/c0-12                              	  377095	        26.35 B/value	         1.941 allocs/value	       176.6 cpu-ns/value	       164.6 ns/value
+BenchmarkCheck/西班牙车牌号/c0-12                              	  404977	        26.35 B/value	         1.941 allocs/value	       180.6 cpu-ns/value	       167.8 ns/value
+BenchmarkCheck/西班牙车牌号/c0-12                              	  433442	        26.35 B/value	         1.941 allocs/value	       185.8 cpu-ns/value	       172.3 ns/value
+BenchmarkCheck/机读区（MRZ）/c0-12                            	  106845	       198.3 B/value	         4.429 allocs/value	       849.4 cpu-ns/value	       763.4 ns/value
+BenchmarkCheck/机读区（MRZ）/c0-12                            	  114115	       198.3 B/value	         4.429 allocs/value	       843.2 cpu-ns/value	       755.9 ns/value
+BenchmarkCheck/机读区（MRZ）/c0-12                            	  112840	       198.3 B/value	         4.429 allocs/value	       827.0 cpu-ns/value	       742.6 ns/value
+BenchmarkCheck/机读区（MRZ）/c0-12                            	  108531	       198.3 B/value	         4.429 allocs/value	       840.6 cpu-ns/value	       755.6 ns/value
+BenchmarkCheck/机读区（MRZ）/c0-12                            	  112423	       198.3 B/value	         4.429 allocs/value	       820.3 cpu-ns/value	       733.2 ns/value
+BenchmarkCheck/机读区（MRZ）/c1-12                            	   28432	      7189 B/value	        13.31 allocs/value	      5948 cpu-ns/value	      2936 ns/value
+BenchmarkCheck/机读区（MRZ）/c1-12                            	   30622	      7189 B/value	        13.31 allocs/value	      5936 cpu-ns/value	      2903 ns/value
+BenchmarkCheck/机读区（MRZ）/c1-12                            	   28224	      7189 B/value	        13.31 allocs/value	      6192 cpu-ns/value	      3023 ns/value
+BenchmarkCheck/机读区（MRZ）/c1-12                            	   28267	      7190 B/value	        13.31 allocs/value	      6020 cpu-ns/value	      2953 ns/value
+BenchmarkCheck/机读区（MRZ）/c1-12                            	   29763	      7190 B/value	        13.31 allocs/value	      5909 cpu-ns/value	      2904 ns/value
+BenchmarkCheck/VIN/c0-12                                 	 3534801	        14.67 B/value	         0.8333 allocs/value	        62.81 cpu-ns/value	        56.70 ns/value
+BenchmarkCheck/VIN/c0-12                                 	 3473336	        14.67 B/value	         0.8333 allocs/value	        62.62 cpu-ns/value	        56.63 ns/value
+BenchmarkCheck/VIN/c0-12                                 	 3537453	        14.67 B/value	         0.8333 allocs/value	        63.89 cpu-ns/value	        57.58 ns/value
+BenchmarkCheck/VIN/c0-12                                 	 3564031	        14.67 B/value	         0.8333 allocs/value	        63.27 cpu-ns/value	        56.90 ns/value
+BenchmarkCheck/VIN/c0-12                                 	 3625431	        14.67 B/value	         0.8333 allocs/value	        61.42 cpu-ns/value	        55.17 ns/value
+BenchmarkCheck/集装箱号/c0-12                                	 1227499	        15.00 B/value	         0.8750 allocs/value	       128.8 cpu-ns/value	       121.9 ns/value
+BenchmarkCheck/集装箱号/c0-12                                	 1279954	        15.00 B/value	         0.8750 allocs/value	       123.9 cpu-ns/value	       117.0 ns/value
+BenchmarkCheck/集装箱号/c0-12                                	 1304829	        15.00 B/value	         0.8750 allocs/value	       122.2 cpu-ns/value	       115.4 ns/value
+BenchmarkCheck/集装箱号/c0-12                                	 1294018	        15.00 B/value	         0.8750 allocs/value	       123.0 cpu-ns/value	       116.0 ns/value
+BenchmarkCheck/集装箱号/c0-12                                	 1286336	        15.00 B/value	         0.8750 allocs/value	       124.6 cpu-ns/value	       117.7 ns/value
+PASS
+ok  	github.com/ZhijieGears/identifier/bench/compare	243.233s
+footprint baseline heap_bytes 521232
+footprint own heap_bytes 619072
+footprint webfilter-gb11643 heap_bytes 530440
+footprint id-validator heap_bytes 559632
+footprint chinaid heap_bytes 516584
+footprint spanish-dni-validator heap_bytes 534760
+footprint webfilter-gb32100 heap_bytes 535128
+footprint webfilter-luhn heap_bytes 521248
+footprint mimir heap_bytes 559424
+footprint banking-iban heap_bytes 538696
+footprint standards-iban heap_bytes 875264
+footprint standards-bic heap_bytes 586712
+footprint banking-swift heap_bytes 544256
+footprint moraes-isbn heap_bytes 521232
+footprint lukasaron-isbn heap_bytes 518168
+footprint skowalak-isbn heap_bytes 521408
+footprint checkdigit heap_bytes 515496
+footprint finident heap_bytes 515912
+footprint trisacrypto-lei heap_bytes 526656
+footprint corfin heap_bytes 521472
+footprint gmrtd-mrz heap_bytes 521120

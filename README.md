@@ -25,14 +25,14 @@
 - 中国身份证号、统一社会信用代码、银行卡号用自己的代码：现成的库在一部分用例上判错（不查出生日期与地区、不查其中的组织机构代码、接受空值）；唯一全对的 `guanguans/id-validator` 每次调用都重新加载区划表，慢约 500 倍。
 - 西班牙 DNI、NIE 与 NIF 用自己的代码：`criptalia/spanish_dni_validator` 的 DNI 与 NIE 全对，但用正则匹配，慢约 4 倍；NIF 上它对 K、L、M 号码用法人号码的算法，与参照 python-stdnum 不同。法规（Orden EHA/451/2008、RD 1065/2007）只规定号码的组成：K、L、M 号码以一个字母作校验字符，法人号码以“一个校验字符”结尾，都不给算法，也不规定法人号码用数字还是字母；所以 K、L、M 照 python-stdnum 按 DNI 的模 23 算，法人号码的数字与字母两种写法都收，用例不覆盖有争议的写法。
 - ISBN 用自己的代码：另一个全对的 `skowalak/isbn` 慢约 2 倍；其余的把别的 EAN-13 当作 ISBN，或不认 979 开头的 ISBN。
-- ISIN 用自己的代码：`robfordww/finident` 不查国家代码、慢约 1.5 倍，`cmdscale.com/corfin` 慢约 2.8 倍。
+- ISIN 用自己的代码：`robfordww/finident` 不查国家代码、慢约 1.4 倍，`cmdscale.com/corfin` 慢约 2.7 倍。
 - 机读区（MRZ）用自己的代码：`gmrtd/gmrtd` 的 mrz 把签证当成 TD2、TD3 判错，不查日期、国家代码与字符，慢约 4 倍，每个值分配约 7 KiB。ICAO 9303 允许的长证件号（TD1、TD2 接在可选数据里）与部分未知的出生日期（用 `<` 填）照原文处理；参照的 Python 库 mrz 0.6.2 不支持这两种，用例说明里写明。
 - LEI 用自己的代码：`trisacrypto/lei` 也全对，耗时相当，用它要多一个依赖；`robfordww/finident` 还要求第 5、6 位是 00，ISO 17442-1:2020 已经取消了这一条。
 - IMEI 自己写，用卡号校验的 Luhn；`osamingo/checkdigit` 只有 Luhn，不认 IMEISV。
 - SWIFT BIC 自己查结构，国家代码表用 `mavolin/standards`：两个库各有判错。
 - 港澳台居民居住证、组织机构代码、VIN、集装箱号、运单号、车牌号没有可用的 Go 库，自己写；`unicod3/kargo` 是 GPL-3.0，不能用在 Apache-2.0 的 Gear 里。
 
-测量：Go 1.27.2，Intel i5-12450H，Linux 7.0，性能电源模式；`bench/run.sh` 每轮把每个候选跑 5 次取中位数，连跑两轮，`bench/summary` 汇总。一轮之内同一份代码最多相差 22%，两轮之间最多差 17%，相差不到约四分之一的不算证据。常驻内存由 `bench/footprint/` 里每个候选单独的程序量：跑完全部用例、回收之后比只引入契约类型的基线多占的堆，同一程序两轮相差最多约 6 KiB。自己的代码是一个包，各部分的常驻内存都是整个包的（区划表与国家代码表），并且要构造完整的结果，库只给出对错，所以自己的代码比只算校验位的库慢；每个值都不到 0.25 µs（机读区不到 1 µs），远小于外面那次 HTTP 调用，不打算重写。这些检查只用 CPU，没有 GPU 的读数。原始输出在 [`bench/results/`](bench/results/)，对比程序在 [`bench/compare/`](bench/compare/)（单独的模块，候选库不进这个 Gear 的依赖）。
+测量：Go 1.27.2，Intel i5-12450H，Linux 7.0，性能电源模式；`bench/run.sh` 每轮把每个候选跑 5 次取中位数，连跑两轮。只测改动影响到的部分（`bench/run.sh <输出> <部分名>…`），对比程序、Go 或依赖变了才全部重测，照 launchpad 的“只跑受影响的”；每次测量的原始输出在 `bench/results/` 下自己的目录里，`bench/summary bench/results` 对每个部分取最近一次测到它的读数。每个候选取 5 次的中位数，两轮的中位数之间最多差 20%，相差不到约四分之一的不算证据；单次读数在一轮之内最多相差 47%，是测量期间机器上别的程序短暂占用 CPU 时的个别读数，中位数不受它影响。常驻内存由 `bench/footprint/` 里每个候选单独的程序量：跑完全部用例、回收之后比只引入契约类型的基线多占的堆，同一程序两轮相差最多约 6 KiB。自己的代码是一个包，各部分的常驻内存都是整个包的：约 64 KiB 是 `mavolin/standards` 的国家代码表、约 17 KiB 是 `jbub/banking` 的各国 IBAN 规则，都在引入时建好；自己的表（区划、省份、证件国家代码等）合计不到 7 KiB（堆剖析 `bench/heapprof`，输出在 `bench/results/2026-12-04-heap/`），不值得改成用到才建；并且要构造完整的结果，库只给出对错，所以自己的代码比只算校验位的库慢；每个值都不到 0.25 µs（机读区不到 1 µs），远小于外面那次 HTTP 调用，不打算重写。这些检查只用 CPU，没有 GPU 的读数。原始输出在 [`bench/results/`](bench/results/)，对比程序在 [`bench/compare/`](bench/compare/)（单独的模块，候选库不进这个 Gear 的依赖）。
 
 候选库出了新版本或有了新的库时复测。
 
