@@ -19,15 +19,11 @@ require (
 	github.com/robfordww/finident v0.2.1
 	github.com/skowalak/isbn v0.0.0-20240205221643-aa3ad5df03ab
 	github.com/sleagon/chinaid v0.4.2
-	github.com/tetratelabs/wazero v1.12.0
 	github.com/trisacrypto/lei v1.0.0
 	github.com/vdlbk/mimir v0.10.0
-	google.golang.org/grpc v1.85.0
-	google.golang.org/protobuf v1.36.12
 )
 
 require (
-	github.com/ZhijieGears/gearkit/go v0.1.1 // indirect
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
 	github.com/dlclark/regexp2/v2 v2.13.3 // indirect
 	github.com/fatih/color v1.19.0 // indirect
@@ -60,5 +56,4 @@ require (
 	golang.org/x/sync v0.25.0 // indirect
 	golang.org/x/sys v0.50.0 // indirect
 	golang.org/x/text v0.44.0 // indirect
-	google.golang.org/genproto/googleapis/rpc v0.0.0-20260817212433-ac3dfec99bb1 // indirect
 )

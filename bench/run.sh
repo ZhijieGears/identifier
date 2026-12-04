@@ -8,7 +8,6 @@ restore() { if [ "$prev" != none ]; then powerprofilesctl set "$prev"; fi; }
 trap restore EXIT
 if [ "$prev" != none ]; then powerprofilesctl set performance; fi
 cd bench
-rustcall/build.sh
 bin=$(mktemp -d)
 trap 'restore; rm -rf "$bin"' EXIT
 programs=$(go run ./footprints "$@")

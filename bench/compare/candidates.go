@@ -1,11 +1,9 @@
 package compare
 
 import (
-	"context"
 	"fmt"
 	"slices"
 	"strings"
-	"sync"
 	"time"
 
 	"cmdscale.com/corfin"
@@ -28,7 +26,6 @@ import (
 	trisalei "github.com/trisacrypto/lei"
 	"github.com/vdlbk/mimir"
 
-	"github.com/ZhijieGears/identifier/bench/rustcall"
 	"github.com/ZhijieGears/identifier/gen"
 	"github.com/ZhijieGears/identifier/ops"
 )
@@ -37,7 +34,6 @@ type Candidate struct {
 	Name      string
 	Valid     func(v string) bool
 	Footprint string
-	Whole     bool
 }
 
 const Own = "自己写"
@@ -99,54 +95,52 @@ const cn, es = gen.CountryCheckRequestCountryCN, gen.CountryCheckRequestCountryE
 
 var Parts = []Part{
 	{"中国居民身份证", "personal-id.json", both(country("CN"), not(permit)), upper, []Candidate{
-		{Own, func(v string) bool { return ops.PersonalID(cn, v, today).Valid }, "own", true},
+		{Own, func(v string) bool { return ops.PersonalID(cn, v, today).Valid }, "own"},
 		// issue9/webfilter v0.9.0 IsValid writes into its argument, so it gets its own copy.
-		{"issue9/webfilter gb11643", func(v string) bool { return webgb11643.IsValid([]byte(v)) }, "webfilter-gb11643", false},
-		{"guanguans/id-validator", func(v string) bool { return idvalidator.IsValid(v, false) }, "id-validator", false},
-		{"sleagon/chinaid", func(v string) bool { return chinaid.IDCard(v).Valid() }, "chinaid", false},
-		{"Rust 版本（cgo）", func(v string) bool { return rustCheck(rustcall.Cgo, v) }, "rust-cgo", true},
-		{"Rust 版本（WASM）", func(v string) bool { return rustCheck(rustWasm(), v) }, "rust-wasm", true},
+		{"issue9/webfilter gb11643", func(v string) bool { return webgb11643.IsValid([]byte(v)) }, "webfilter-gb11643"},
+		{"guanguans/id-validator", func(v string) bool { return idvalidator.IsValid(v, false) }, "id-validator"},
+		{"sleagon/chinaid", func(v string) bool { return chinaid.IDCard(v).Valid() }, "chinaid"},
 	}},
 	{"中国港澳台居民居住证", "personal-id.json", permit, upper, []Candidate{
-		{Own, func(v string) bool { return ops.PersonalID(cn, v, today).Valid }, "own", true},
+		{Own, func(v string) bool { return ops.PersonalID(cn, v, today).Valid }, "own"},
 	}},
 	{"西班牙 DNI 与 NIE", "personal-id.json", country("ES"), drop(" -."), []Candidate{
-		{Own, func(v string) bool { return ops.PersonalID(es, v, today).Valid }, "own", true},
-		{"criptalia/spanish_dni_validator", func(v string) bool { return esnif.IsValidDni(v) || esnif.IsValidNie(v) }, "spanish-dni-validator", false},
+		{Own, func(v string) bool { return ops.PersonalID(es, v, today).Valid }, "own"},
+		{"criptalia/spanish_dni_validator", func(v string) bool { return esnif.IsValidDni(v) || esnif.IsValidNie(v) }, "spanish-dni-validator"},
 	}},
 	{"中国统一社会信用代码", "business-id.json", both(country("CN"), not(long(9))), upper, []Candidate{
-		{Own, func(v string) bool { return ops.BusinessID(cn, v).Valid }, "own", true},
-		{"issue9/webfilter gb32100", func(v string) bool { return webgb32100.IsValid([]byte(v)) }, "webfilter-gb32100", false},
+		{Own, func(v string) bool { return ops.BusinessID(cn, v).Valid }, "own"},
+		{"issue9/webfilter gb32100", func(v string) bool { return webgb32100.IsValid([]byte(v)) }, "webfilter-gb32100"},
 	}},
 	{"中国组织机构代码", "business-id.json", both(country("CN"), long(9)), upper, []Candidate{
-		{Own, func(v string) bool { return ops.BusinessID(cn, v).Valid }, "own", true},
+		{Own, func(v string) bool { return ops.BusinessID(cn, v).Valid }, "own"},
 	}},
 	{"西班牙 NIF（含 CIF）", "business-id.json", country("ES"), drop(" -."), []Candidate{
-		{Own, func(v string) bool { return ops.BusinessID(es, v).Valid }, "own", true},
-		{"criptalia/spanish_dni_validator", esnif.IsValid, "spanish-dni-validator", false},
+		{Own, func(v string) bool { return ops.BusinessID(es, v).Valid }, "own"},
+		{"criptalia/spanish_dni_validator", esnif.IsValid, "spanish-dni-validator"},
 	}},
 	{"卡号校验", "bank-card.json", all, drop(" -"), []Candidate{
-		{Own, func(v string) bool { return ops.BankCard(v).Valid }, "own", true},
-		{"issue9/webfilter luhn", func(v string) bool { return webluhn.IsValid([]byte(v)) }, "webfilter-luhn", false},
+		{Own, func(v string) bool { return ops.BankCard(v).Valid }, "own"},
+		{"issue9/webfilter luhn", func(v string) bool { return webluhn.IsValid([]byte(v)) }, "webfilter-luhn"},
 		{"vdlbk/mimir", func(v string) bool {
 			want, got, err := mimir.GetPaymentCardCheckDigits(v)
 			return err == nil && want == got
-		}, "mimir", false},
+		}, "mimir"},
 	}},
 	{"IBAN", "iban.json", all, drop(" "), []Candidate{
-		{"jbub/banking iban", func(v string) bool { return bankiban.Validate(v) == nil }, "banking-iban", false},
-		{"mavolin/standards iban", maviban.IsValid, "standards-iban", false},
-		{"vdlbk/mimir", func(v string) bool { return mimir.IsIBANValid(v) == nil }, "mimir", false},
+		{"jbub/banking iban", func(v string) bool { return bankiban.Validate(v) == nil }, "banking-iban"},
+		{"mavolin/standards iban", maviban.IsValid, "standards-iban"},
+		{"vdlbk/mimir", func(v string) bool { return mimir.IsIBANValid(v) == nil }, "mimir"},
 	}},
 	{"SWIFT BIC", "bic.json", all, upper, []Candidate{
-		{Own, func(v string) bool { return ops.Bic(v).Valid }, "own", true},
-		{"mavolin/standards bic", mavbic.IsValid, "standards-bic", false},
-		{"jbub/banking swift", func(v string) bool { return bankswift.Validate(v) == nil }, "banking-swift", false},
+		{Own, func(v string) bool { return ops.Bic(v).Valid }, "own"},
+		{"mavolin/standards bic", mavbic.IsValid, "standards-bic"},
+		{"jbub/banking swift", func(v string) bool { return bankswift.Validate(v) == nil }, "banking-swift"},
 	}},
 	{"ISBN", "isbn.json", all, drop(" -"), []Candidate{
-		{Own, func(v string) bool { return ops.Isbn(v).Valid }, "own", true},
-		{"moraes/isbn", moraesisbn.Validate, "moraes-isbn", false},
-		{"lukasaron/isbn", func(v string) bool { return lukasisbn.NewISBN(v).IsValid() }, "lukasaron-isbn", false},
+		{Own, func(v string) bool { return ops.Isbn(v).Valid }, "own"},
+		{"moraes/isbn", moraesisbn.Validate, "moraes-isbn"},
+		{"lukasaron/isbn", func(v string) bool { return lukasisbn.NewISBN(v).IsValid() }, "lukasaron-isbn"},
 		{"skowalak/isbn", func(v string) bool {
 			if len(v) == 10 {
 				_, err := skowalakisbn.ISBN10(v)
@@ -154,51 +148,51 @@ var Parts = []Part{
 			}
 			_, err := skowalakisbn.ISBN13(v)
 			return err == nil
-		}, "skowalak-isbn", false},
+		}, "skowalak-isbn"},
 		{"osamingo/checkdigit", func(v string) bool {
 			if len(v) == 10 {
 				return checkdigit.NewISBN10().Verify(v)
 			}
 			return checkdigit.NewISBN13().Verify(v)
-		}, "checkdigit", false},
+		}, "checkdigit"},
 	}},
 	{"IMEI", "imei.json", all, drop(" -/"), []Candidate{
-		{Own, func(v string) bool { return ops.Imei(v).Valid }, "own", true},
-		{"osamingo/checkdigit", func(v string) bool { return len(v) == 15 && checkdigit.NewLuhn().Verify(v) }, "checkdigit", false},
+		{Own, func(v string) bool { return ops.Imei(v).Valid }, "own"},
+		{"osamingo/checkdigit", func(v string) bool { return len(v) == 15 && checkdigit.NewLuhn().Verify(v) }, "checkdigit"},
 	}},
 	{"LEI", "lei.json", all, drop(" "), []Candidate{
-		{Own, func(v string) bool { return ops.Lei(v).Valid }, "own", true},
-		{"robfordww/finident", func(v string) bool { ok, _ := finident.ValidateLEI(v); return ok }, "finident", false},
-		{"trisacrypto/lei", func(v string) bool { _, err := trisalei.Parse(v); return err == nil }, "trisacrypto-lei", false},
+		{Own, func(v string) bool { return ops.Lei(v).Valid }, "own"},
+		{"robfordww/finident", func(v string) bool { ok, _ := finident.ValidateLEI(v); return ok }, "finident"},
+		{"trisacrypto/lei", func(v string) bool { _, err := trisalei.Parse(v); return err == nil }, "trisacrypto-lei"},
 	}},
 	{"ISIN", "isin.json", all, drop(" "), []Candidate{
-		{Own, func(v string) bool { return ops.Isin(v).Valid }, "own", true},
-		{"robfordww/finident", func(v string) bool { ok, _ := finident.ValidateISIN(v); return ok }, "finident", false},
-		{"cmdscale.com/corfin", func(v string) bool { _, err := corfin.NewISIN(v); return err == nil }, "corfin", false},
+		{Own, func(v string) bool { return ops.Isin(v).Valid }, "own"},
+		{"robfordww/finident", func(v string) bool { ok, _ := finident.ValidateISIN(v); return ok }, "finident"},
+		{"cmdscale.com/corfin", func(v string) bool { _, err := corfin.NewISIN(v); return err == nil }, "corfin"},
 	}},
 	{"运单号", "waybill.json", all, drop(" -"), []Candidate{
-		{Own, func(v string) bool { return ops.Waybill(v).Valid }, "own", true},
+		{Own, func(v string) bool { return ops.Waybill(v).Valid }, "own"},
 	}},
 	{"中国车牌号", "plate.json", country("CN"), func(v string) string { return v }, []Candidate{
-		{Own, func(v string) bool { return ops.Plate(cn, v).Valid }, "own", true},
+		{Own, func(v string) bool { return ops.Plate(cn, v).Valid }, "own"},
 	}},
 	{"西班牙车牌号", "plate.json", country("ES"), func(v string) string { return v }, []Candidate{
-		{Own, func(v string) bool { return ops.Plate(es, v).Valid }, "own", true},
+		{Own, func(v string) bool { return ops.Plate(es, v).Valid }, "own"},
 	}},
 	{"机读区（MRZ）", "mrz.json", all, mrzConcat, []Candidate{
-		{Own, func(v string) bool { return ops.Mrz(v, today).Valid }, "own", true},
-		{"gmrtd/gmrtd mrz", func(v string) bool { _, err := gmrtdmrz.MrzDecode(v); return err == nil }, "gmrtd-mrz", false},
+		{Own, func(v string) bool { return ops.Mrz(v, today).Valid }, "own"},
+		{"gmrtd/gmrtd mrz", func(v string) bool { _, err := gmrtdmrz.MrzDecode(v); return err == nil }, "gmrtd-mrz"},
 	}},
 	{"VIN", "vin.json", not(func(c map[string]any) bool { _, ok := c["params"]; return ok }), upper, []Candidate{
-		{Own, func(v string) bool { return ops.Vin(v, true).Valid }, "own", true},
+		{Own, func(v string) bool { return ops.Vin(v, true).Valid }, "own"},
 	}},
 	{"集装箱号", "container.json", all, upper, []Candidate{
-		{Own, func(v string) bool { return ops.Container(v).Valid }, "own", true},
+		{Own, func(v string) bool { return ops.Container(v).Valid }, "own"},
 	}},
 }
 
 func (p Part) Input(c Candidate) func(string) bool {
-	if c.Whole {
+	if c.Name == Own {
 		return c.Valid
 	}
 	return func(v string) bool { return c.Valid(p.Normalise(v)) }
@@ -220,18 +214,3 @@ func Find(names []string) ([]Part, error) {
 	}
 	return out, nil
 }
-
-type rustFunc = func(context.Context, []string) ([]gen.PersonalIdResult, error)
-
-func rustCheck(f rustFunc, v string) bool {
-	r, err := f(context.Background(), []string{v})
-	return err == nil && r[0].Valid
-}
-
-var rustWasm = sync.OnceValue(func() rustFunc {
-	f, err := rustcall.Wasm(1, 1024)
-	if err != nil {
-		panic(err)
-	}
-	return f
-})
