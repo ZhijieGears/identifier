@@ -7,9 +7,13 @@
 - Go：`github.com/ZhijieGears/identifier`；`identifier.New()` 实现生成的 `gen.Handler`，launchpad 在进程内直接调，远程调用用 `gen.Client`，签名相同。
 - 单独运行：`gear-identifier serve --socket PATH` 或 `--port N`；`/healthz`、`/manifest` 与 `Gear-Timeout` 头来自 [gearkit](https://github.com/ZhijieGears/gearkit)。
 
-按国家的号码（个人身份号码、企业与税务登记号）在请求里带 `country`（ISO 3166-1 两位代码），现在支持中国（CN）与西班牙（ES），别的国家等项目要用时再加。
+按国家的号码（个人身份号码、企业与税务登记号、车牌号）在请求里带 `country`（ISO 3166-1 两位代码），现在支持中国（CN）与西班牙（ES），别的国家等项目要用时再加。
 
 不用模型、数据包、基础服务或别的 Gear。中国身份证的地区只查到省级（前两位）；六位的区划码每年都变，项目需要时做成数据包。
+
+车牌号只查格式，不查号码是否发过：
+- 中国照 GA 36-2018 与 2026 年的第 2 号修改单（小型新能源号牌加了 P 至 T 与 L 至 N 开头的序号）；发牌机关只查是一个字母，不对照附录 A 的表，各省启用了哪些字母常有变动。使馆、领馆号牌不在内。
+- 西班牙照《车辆总条例》附件十八：现行的全国格式、带类型字母的各类号牌，以及 2000 年以前发的、现在仍在路上的省份号牌；外交与国家机关号牌不在内。
 
 每个功能做到了哪一步、依据哪些标准与法规、比过哪些候选、选了哪个：[`candidates.yaml`](candidates.yaml)。
 
@@ -26,7 +30,7 @@
 - LEI 用自己的代码：`trisacrypto/lei` 也全对，耗时相当，用它要多一个依赖；`robfordww/finident` 还要求第 5、6 位是 00，ISO 17442-1:2020 已经取消了这一条。
 - IMEI 自己写，用卡号校验的 Luhn；`osamingo/checkdigit` 只有 Luhn，不认 IMEISV。
 - SWIFT BIC 自己查结构，国家代码表用 `mavolin/standards`：两个库各有判错。
-- 港澳台居民居住证、组织机构代码、VIN、集装箱号、运单号没有可用的 Go 库，自己写；`unicod3/kargo` 是 GPL-3.0，不能用在 Apache-2.0 的 Gear 里。
+- 港澳台居民居住证、组织机构代码、VIN、集装箱号、运单号、车牌号没有可用的 Go 库，自己写；`unicod3/kargo` 是 GPL-3.0，不能用在 Apache-2.0 的 Gear 里。
 
 测量：Go 1.27.2，Intel i5-12450H，Linux 7.0，性能电源模式；`bench/run.sh` 每轮把每个候选跑 5 次取中位数，连跑两轮，`bench/summary` 汇总。一轮之内同一份代码最多相差 22%，两轮之间最多差 17%，相差不到约四分之一的不算证据。常驻内存由 `bench/footprint/` 里每个候选单独的程序量：跑完全部用例、回收之后比只引入契约类型的基线多占的堆，同一程序两轮相差最多约 6 KiB。自己的代码是一个包，各部分的常驻内存都是整个包的（区划表与国家代码表），并且要构造完整的结果，库只给出对错，所以自己的代码比只算校验位的库慢；每个值都不到 0.25 µs（机读区不到 1 µs），远小于外面那次 HTTP 调用，不打算重写。这些检查只用 CPU，没有 GPU 的读数。原始输出在 [`bench/results/`](bench/results/)，对比程序在 [`bench/compare/`](bench/compare/)（单独的模块，候选库不进这个 Gear 的依赖）。
 

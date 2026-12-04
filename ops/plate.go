@@ -1,7 +1,6 @@
 package ops
 
 import (
-	"regexp"
 	"strings"
 	"unicode/utf8"
 
@@ -146,7 +145,26 @@ var esTypes = map[byte]string{
 	'P': PlateEsTemporaryPrivate, 'S': PlateEsTemporaryCompany, 'V': PlateEsTemporaryCompany,
 }
 
-var esShape = regexp.MustCompile(`^([A-Z]{0,3})([0-9]{1,6})([A-Z]{0,3})$`)
+// esSplit splits a compacted plate into up to three leading letters, one to six digits and up to three
+// trailing letters; ok is false for any other shape.
+func esSplit(v string) (prefix, number, letters string, ok bool) {
+	i := 0
+	for i < len(v) && v[i] >= 'A' && v[i] <= 'Z' {
+		i++
+	}
+	j := i
+	for j < len(v) && digit(v[j]) {
+		j++
+	}
+	k := j
+	for k < len(v) && v[k] >= 'A' && v[k] <= 'Z' {
+		k++
+	}
+	if k != len(v) || i > 3 || j == i || j-i > 6 || k-j > 3 {
+		return "", "", "", false
+	}
+	return v[:i], v[i:j], v[j:], true
+}
 
 // Consonants of the national format: no vowels, Ñ or Q.
 func esConsonants(s string) bool {
@@ -170,11 +188,10 @@ func esProvincialLetters(s string) bool {
 }
 
 func esPlate(v string) (scheme, region, serial string, ps problems) {
-	m := esShape.FindStringSubmatch(v)
-	if m == nil {
+	prefix, number, letters, ok := esSplit(v)
+	if !ok {
 		return "", "", "", problems{ProblemCharset}
 	}
-	prefix, number, letters := m[1], m[2], m[3]
 	switch {
 	case prefix == "" && len(number) == 4 && len(letters) == 3:
 		if !esConsonants(letters) {
