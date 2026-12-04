@@ -1,6 +1,6 @@
 {
  "operation": "checkBic",
- "note": "ISO 9362: four letters, an ISO 3166 country code, two characters of location and an optional three-character branch.",
+ "note": "ISO 9362 (2014 and later): four letters or digits for the institution, an ISO 3166 country code, two letters or digits for the location and an optional three-character branch.",
  "cases": [
   {
    "value": "BKCHCNBJ",
@@ -47,6 +47,15 @@
   },
   {
    "value": "BK1HCNBJ",
+   "valid": true,
+   "problems": [],
+   "normalized": "BK1HCNBJ",
+   "institution": "BK1H",
+   "country": "CN",
+   "location": "BJ"
+  },
+  {
+   "value": "BKCH#NBJ",
    "valid": false,
    "problems": [
     "charset"
