@@ -180,5 +180,14 @@ var Parts = []Part{
 	}},
 }
 
+// Input gives the check as the Gear would run it on a value as written: the own implementation
+// normalises by itself, a library gets the part's normalising first.
+func (p Part) Input(c Candidate) func(string) bool {
+	if c.Name == Own {
+		return c.Valid
+	}
+	return func(v string) bool { return c.Valid(p.Normalise(v)) }
+}
+
 // BenchName names the sub-benchmark of a part's candidate; package summary maps it back.
 func BenchName(part, candidate int) string { return fmt.Sprintf("p%dc%d", part, candidate) }

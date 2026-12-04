@@ -52,7 +52,7 @@ func TestCorrectness(t *testing.T) {
 		for _, c := range p.Candidates {
 			var wrong []string
 			for _, k := range cases {
-				if safe(c.Valid, p.Normalise(k["value"].(string))) != k["valid"].(bool) {
+				if safe(p.Input(c), k["value"].(string)) != k["valid"].(bool) {
 					wrong = append(wrong, k["value"].(string))
 				}
 			}
@@ -67,16 +67,18 @@ func cpuTime() time.Duration {
 	return time.Duration(u.Utime.Nano() + u.Stime.Nano())
 }
 
-// BenchmarkCheck reports, per value: wall time, process CPU time (garbage collection included),
+// BenchmarkCheck starts every candidate from the value as written, so a library's run includes the
+// normalising the Gear would do before calling it. It reports, per value: wall time, process CPU time (garbage collection included),
 // bytes allocated and allocations.
 func BenchmarkCheck(b *testing.B) {
 	for pi, p := range Parts {
 		cases := load(b, p)
 		values := make([]string, len(cases))
 		for i, k := range cases {
-			values[i] = p.Normalise(k["value"].(string))
+			values[i] = k["value"].(string)
 		}
 		for ci, c := range p.Candidates {
+			check := p.Input(c)
 			b.Run(BenchName(pi, ci), func(b *testing.B) {
 				var m0, m1 runtime.MemStats
 				runtime.GC()
@@ -85,7 +87,7 @@ func BenchmarkCheck(b *testing.B) {
 				n := 0
 				for b.Loop() {
 					for _, v := range values {
-						safe(c.Valid, v)
+						safe(check, v)
 					}
 					n += len(values)
 				}
