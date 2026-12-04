@@ -6,19 +6,29 @@ functions:
       status: 已发布
       refs: [{title: GB 11643-1999 公民身份号码}, {title: GB/T 2260 中华人民共和国行政区划代码}]
       candidates:
-        - {own: true, lang: go, cases: 15/15, ns: [68, 67], cpu: [74, 73], alloc: [19, 19], mem: [95992, 90368], chosen: true, note: 多查出生日期与地区，所以比只算校验位的库慢}
-        - {name: issue9/webfilter gb11643, project: https://github.com/issue9/webfilter, version: v0.9.0, lang: go, license: MIT, cases: 11/15, ns: [43, 42], cpu: [44, 43], alloc: [2, 2], mem: [3520, 3632], why: 不查出生日期与地区}
-        - {name: guanguans/id-validator, project: https://github.com/guanguans/id-validator, version: v1.3.0, lang: go, license: MIT, cases: 15/15, ns: [81081, 79823], cpu: [155335, 153573], alloc: [148317, 148309], mem: [33352, 31992], why: 每次调用都重新加载区划表，慢约 1200 倍，每个值分配约 145 KiB}
-        - {name: Rust 版本（cgo）, project: https://github.com/ZhijieGears/identifier/tree/tried/rust/bench/lang/rust, version: 标签 tried/rust, lang: rust, license: Apache-2.0, cases: 15/15, ns: [234, 234], cpu: [333, 333], alloc: [265, 265], mem: [10448, 15976], why: "一次一个值时跨 cgo 边界与转成契约结果的开销比检查本身大，慢约 3.5 倍；一次 1000 个值时与 Go 相当（README 的“语言与调用方式”）。cgo 要 C 工具链与按平台构建，只为一个功能不值得"}
-        - {name: Rust 版本（WASM）, project: https://github.com/ZhijieGears/identifier/tree/tried/rust/bench/lang/rust, version: 标签 tried/rust, lang: rust, license: Apache-2.0, cases: 15/15, ns: [276, 269], cpu: [375, 368], alloc: [257, 257], mem: [46792, 46936], why: "wazero 运行，一次一个值慢约 4 倍，运行时与模块常驻约 46 KiB；一次 1000 个值时只比 Go 多约 10%（README 的“语言与调用方式”）"}
-        - {name: sleagon/chinaid, project: https://github.com/sleagon/chinaid, version: v0.4.2, lang: go, license: MIT, cases: 11/15, ns: [48, 46], cpu: [49, 47], alloc: [2, 2], mem: [0, 0], why: 不查出生日期与地区}
+        - {own: true, lang: go, cases: 15/15, ns: [117, 112], cpu: [126, 120], alloc: [19, 19], mem: [95960, 96072], chosen: true, note: 多查出生日期与地区，所以比只算校验位的库慢}
+        - {name: issue9/webfilter gb11643, project: https://github.com/issue9/webfilter, version: v0.9.0, lang: go, license: MIT, cases: 11/15, ns: [58, 57], cpu: [59, 58], alloc: [2, 2], mem: [9528, 3632], why: 不查出生日期与地区}
+        - {name: guanguans/id-validator, project: https://github.com/guanguans/id-validator, version: v1.3.0, lang: go, license: MIT, cases: 15/15, ns: [123862, 122013], cpu: [212962, 206149], alloc: [148282, 148398], mem: [33192, 32312], why: 每次调用都重新加载区划表，慢约 1000 倍，每个值分配约 145 KiB}
+        - {name: Rust 版本（cgo）, project: https://github.com/ZhijieGears/identifier/tree/tried/rust/bench/lang/rust, version: 标签 tried/rust, lang: rust, license: Apache-2.0, cases: 15/15, ns: [234, 234], cpu: [333, 333], alloc: [265, 265], mem: [10448, 15976], why: "读数来自 2026-12-04-rust 那一轮，与表里其余候选不是同一轮，倍数以那一轮为准：一次一个值时跨 cgo 边界与转成契约结果的开销比检查本身大，慢约 3.5 倍；一次 1000 个值时与 Go 相当（README 的“语言与调用方式”）。cgo 要 C 工具链与按平台构建，只为一个功能不值得"}
+        - {name: Rust 版本（WASM）, project: https://github.com/ZhijieGears/identifier/tree/tried/rust/bench/lang/rust, version: 标签 tried/rust, lang: rust, license: Apache-2.0, cases: 15/15, ns: [276, 269], cpu: [375, 368], alloc: [257, 257], mem: [46792, 46936], why: "读数来自 2026-12-04-rust 那一轮，与表里其余候选不是同一轮，倍数以那一轮为准：wazero 运行，一次一个值慢约 4 倍，运行时与模块常驻约 46 KiB；一次 1000 个值时只比 Go 多约 10%（README 的“语言与调用方式”）"}
+        - {name: sleagon/chinaid, project: https://github.com/sleagon/chinaid, version: v0.4.2, lang: go, license: MIT, cases: 11/15, ns: [57, 55], cpu: [57, 55], alloc: [2, 2], mem: [1248, 0], why: 不查出生日期与地区}
     - part: 中国港澳台居民居住证
       country: CN
       status: 已发布
       note: 与身份证号同一个检查（81、82、83 开头）；没有单独的库
       refs: [{title: 港澳台居民居住证申领发放办法}, {title: GB 11643-1999 公民身份号码}]
       candidates:
-        - {own: true, lang: go, cases: 2/2, ns: [108, 97], cpu: [119, 108], alloc: [24, 24], mem: [101520, 95624], chosen: true}
+        - {own: true, lang: go, cases: 2/2, ns: [134, 134], cpu: [147, 146], alloc: [24, 24], mem: [95960, 96072], chosen: true}
+    - part: 中国外国人永久居留身份证
+      country: CN
+      status: 已发布
+      note: 2023 年 12 月起的 18 位号码（9 开头）与此前的 15 位号码；15 位号码的校验位算法没有公布，不查
+      refs: [{title: 国家移民管理局 新版外国人永久居留身份证适配性改造要点（2023-10-13）, url: https://www.nia.gov.cn/20231013/2.pdf}, {title: GB 11643-1999 公民身份号码（校验码）}]
+      candidates:
+        - {own: true, lang: go, cases: 12/12, ns: [255, 217], cpu: [264, 226], alloc: [17, 17], mem: [95960, 96072], chosen: true, note: 多查受理省份、国籍与出生日期，并认 15 位旧号码}
+        - {name: issue9/webfilter gb11643, project: https://github.com/issue9/webfilter, version: v0.9.0, lang: go, license: MIT, cases: 6/12, ns: [53, 48], cpu: [54, 49], alloc: [1, 1], mem: [9528, 3632], why: 只算 18 位号码的校验码，不查省份、国籍与出生日期，不认 15 位旧号码}
+        - {name: guanguans/id-validator, project: https://github.com/guanguans/id-validator, version: v1.3.0, lang: go, license: MIT, cases: 8/12, ns: [9537, 8983], cpu: [14408, 13370], alloc: [7489, 7496], mem: [33192, 32312], why: 新旧两版永居证都判为不合法}
+        - {name: sleagon/chinaid, project: https://github.com/sleagon/chinaid, version: v0.4.2, lang: go, license: MIT, cases: 6/12, ns: [54, 54], cpu: [55, 55], alloc: [1, 1], mem: [1248, 0], why: 只算 18 位号码的校验码，不查省份、国籍与出生日期，不认 15 位旧号码}
     - part: 西班牙 DNI 与 NIE
       country: ES
       status: 已发布
@@ -129,7 +139,20 @@ functions:
       candidates:
         - {own: true, lang: go, cases: 17/17, ns: [168, 167], cpu: [179, 179], alloc: [26, 26], mem: [97840, 97728], chosen: true}
   旅行与居留证件号码格式（护照、通行证、居留证件，按签发国）；机读区（MRZ，ICAO 9303）解析:
-    - {part: 证件号码格式, status: 未开始}
+    - part: 中国证件号码
+      country: CN
+      status: 已发布
+      note: 普通护照、往来港澳与往来台湾通行证、港澳居民来往内地通行证（含非中国籍）、台湾居民来往大陆通行证，只查格式；公务与外交护照不在内；没有可用的库
+      refs: [{title: 国家移民管理局 出入境证件简明手册（2019）, url: https://www.nia.gov.cn/n741440/n741547/c1197066/content.html}, {title: 公安部 港澳居民来往内地通行证号码规则（2013）}, {title: 广州市公安局 非中国籍港澳居民来往内地通行证, url: https://gaj.gz.gov.cn/zwfw/ywtd/crjimmigration/crjzx/content/post_9745305.html}]
+      candidates:
+        - {own: true, lang: go, cases: 23/23, ns: [118, 118], cpu: [122, 122], alloc: [7, 7], mem: [95960, 96072], chosen: true}
+    - part: 西班牙护照号码
+      country: ES
+      status: 已发布
+      note: 2009 年 6 月起签发的护照，三个字母与六位数字，只查格式；没有可用的库
+      refs: [{title: PRADO ESP-AO-04001（西班牙电子护照）, url: https://www.consilium.europa.eu/prado/es/ESP-AO-04001/index.html}]
+      candidates:
+        - {own: true, lang: go, cases: 4/4, ns: [134, 134], cpu: [142, 142], alloc: [16, 16], mem: [95960, 96072], chosen: true}
     - part: 机读区（MRZ）
       status: 已发布
       refs: [{title: ICAO Doc 9303 第 8 版（2021）第 3 至 7 部分, url: https://www.icao.int/publications/doc-series/doc-9303}, {title: mrz 0.6.2（Python 参照实现）, url: https://pypi.org/project/mrz/}]

@@ -1,0 +1,26 @@
+# Paired rounds of the own resident ID check only (BenchmarkCheck/中国居民身份证/c0, ns/value), main
+# (commit 10d97c9) against this branch (commit b436a0b), alternating, five each, performance profile;
+# script: pair-cn-resident.sh. Run 1: the branch as committed.
+# power: performance (was balanced)
+old 97.06
+new 118.9
+old 102.5
+new 118.1
+old 95.27
+new 116.8
+old 99.80
+new 113.4
+old 100.9
+new 119.6
+# Run 2: the branch with the value trimmed once and passed to the checks (not kept: within the spread).
+# power: performance (was balanced)
+old 93.62
+new 109.8
+old 96.66
+new 106.9
+old 97.46
+new 115.4
+old 102.4
+new 120.2
+old 103.3
+new 114.1

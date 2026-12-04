@@ -1,0 +1,70 @@
+# power profile: performance (was balanced)
+# go version go1.27.2 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit b436a0b; 2026-12-04T20:26:01Z
+# parts: 中国居民身份证 中国港澳台居民居住证 中国外国人永久居留身份证 中国证件号码 西班牙护照号码
+goos: linux
+goarch: amd64
+pkg: github.com/ZhijieGears/identifier/bench/compare
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkCheck/中国居民身份证/c0-12                    	  687544	        19.20 B/value	         1.000 allocs/value	       123.5 cpu-ns/value	       115.4 ns/value
+BenchmarkCheck/中国居民身份证/c0-12                    	  836204	        19.20 B/value	         1.000 allocs/value	       120.0 cpu-ns/value	       111.6 ns/value
+BenchmarkCheck/中国居民身份证/c0-12                    	  913904	        19.20 B/value	         1.000 allocs/value	       120.8 cpu-ns/value	       112.5 ns/value
+BenchmarkCheck/中国居民身份证/c0-12                    	  987877	        19.20 B/value	         1.000 allocs/value	       119.2 cpu-ns/value	       110.9 ns/value
+BenchmarkCheck/中国居民身份证/c0-12                    	  618487	        19.20 B/value	         1.000 allocs/value	       118.2 cpu-ns/value	       110.1 ns/value
+BenchmarkCheck/中国居民身份证/c1-12                    	 1370016	         1.600 B/value	         0.06667 allocs/value	        58.82 cpu-ns/value	        58.10 ns/value
+BenchmarkCheck/中国居民身份证/c1-12                    	 1313043	         1.600 B/value	         0.06667 allocs/value	        60.16 cpu-ns/value	        59.30 ns/value
+BenchmarkCheck/中国居民身份证/c1-12                    	 1498688	         1.600 B/value	         0.06667 allocs/value	        55.17 cpu-ns/value	        54.34 ns/value
+BenchmarkCheck/中国居民身份证/c1-12                    	 1349404	         1.600 B/value	         0.06667 allocs/value	        58.10 cpu-ns/value	        57.32 ns/value
+BenchmarkCheck/中国居民身份证/c1-12                    	 1549328	         1.600 B/value	         0.06667 allocs/value	        52.77 cpu-ns/value	        52.03 ns/value
+BenchmarkCheck/中国居民身份证/c2-12                    	     685	    148548 B/value	      1048 allocs/value	    206149 cpu-ns/value	    122013 ns/value
+BenchmarkCheck/中国居民身份证/c2-12                    	     621	    148287 B/value	      1048 allocs/value	    204435 cpu-ns/value	    117059 ns/value
+BenchmarkCheck/中国居民身份证/c2-12                    	     664	    148389 B/value	      1048 allocs/value	    198028 cpu-ns/value	    113019 ns/value
+BenchmarkCheck/中国居民身份证/c2-12                    	     662	    148474 B/value	      1048 allocs/value	    215651 cpu-ns/value	    124245 ns/value
+BenchmarkCheck/中国居民身份证/c2-12                    	     690	    148398 B/value	      1048 allocs/value	    216283 cpu-ns/value	    123220 ns/value
+BenchmarkCheck/中国居民身份证/c3-12                    	 1331502	         1.600 B/value	         0.06667 allocs/value	        63.16 cpu-ns/value	        62.09 ns/value
+BenchmarkCheck/中国居民身份证/c3-12                    	 1495000	         1.600 B/value	         0.06667 allocs/value	        53.20 cpu-ns/value	        52.45 ns/value
+BenchmarkCheck/中国居民身份证/c3-12                    	 1480272	         1.600 B/value	         0.06667 allocs/value	        56.71 cpu-ns/value	        55.86 ns/value
+BenchmarkCheck/中国居民身份证/c3-12                    	 1464004	         1.600 B/value	         0.06667 allocs/value	        55.33 cpu-ns/value	        54.53 ns/value
+BenchmarkCheck/中国居民身份证/c3-12                    	 1439804	         1.600 B/value	         0.06667 allocs/value	        55.11 cpu-ns/value	        54.24 ns/value
+BenchmarkCheck/中国港澳台居民居住证/c0-12                          	 5036912	        24.00 B/value	         1.000 allocs/value	       137.5 cpu-ns/value	       125.9 ns/value
+BenchmarkCheck/中国港澳台居民居住证/c0-12                          	 4582987	        24.00 B/value	         1.000 allocs/value	       148.3 cpu-ns/value	       136.0 ns/value
+BenchmarkCheck/中国港澳台居民居住证/c0-12                          	 4326651	        24.00 B/value	         1.000 allocs/value	       136.1 cpu-ns/value	       124.4 ns/value
+BenchmarkCheck/中国港澳台居民居住证/c0-12                          	 4702984	        24.00 B/value	         1.000 allocs/value	       146.5 cpu-ns/value	       134.2 ns/value
+BenchmarkCheck/中国港澳台居民居住证/c0-12                          	 4552948	        24.00 B/value	         1.000 allocs/value	       147.1 cpu-ns/value	       134.7 ns/value
+BenchmarkCheck/中国外国人永久居留身份证/c0-12                                 	  471933	        16.67 B/value	         1.667 allocs/value	       233.1 cpu-ns/value	       224.2 ns/value
+BenchmarkCheck/中国外国人永久居留身份证/c0-12                                 	  420535	        16.67 B/value	         1.667 allocs/value	       225.6 cpu-ns/value	       217.3 ns/value
+BenchmarkCheck/中国外国人永久居留身份证/c0-12                                 	  441813	        16.67 B/value	         1.667 allocs/value	       244.9 cpu-ns/value	       235.5 ns/value
+BenchmarkCheck/中国外国人永久居留身份证/c0-12                                 	  436797	        16.67 B/value	         1.667 allocs/value	       223.4 cpu-ns/value	       215.4 ns/value
+BenchmarkCheck/中国外国人永久居留身份证/c0-12                                 	  456416	        16.67 B/value	         1.667 allocs/value	       225.3 cpu-ns/value	       216.5 ns/value
+BenchmarkCheck/中国外国人永久居留身份证/c1-12                                 	 2159176	         1.333 B/value	         0.08333 allocs/value	        48.19 cpu-ns/value	        47.46 ns/value
+BenchmarkCheck/中国外国人永久居留身份证/c1-12                                 	 2137858	         1.333 B/value	         0.08333 allocs/value	        49.24 cpu-ns/value	        48.48 ns/value
+BenchmarkCheck/中国外国人永久居留身份证/c1-12                                 	 2033128	         1.333 B/value	         0.08333 allocs/value	        53.11 cpu-ns/value	        52.25 ns/value
+BenchmarkCheck/中国外国人永久居留身份证/c1-12                                 	 1941008	         1.333 B/value	         0.08333 allocs/value	        49.09 cpu-ns/value	        48.29 ns/value
+BenchmarkCheck/中国外国人永久居留身份证/c1-12                                 	 1863423	         1.333 B/value	         0.08333 allocs/value	        53.82 cpu-ns/value	        53.02 ns/value
+BenchmarkCheck/中国外国人永久居留身份证/c2-12                                 	   10000	      7496 B/value	        69.14 allocs/value	     13087 cpu-ns/value	      8847 ns/value
+BenchmarkCheck/中国外国人永久居留身份证/c2-12                                 	   10000	      7486 B/value	        69.14 allocs/value	     13370 cpu-ns/value	      8983 ns/value
+BenchmarkCheck/中国外国人永久居留身份证/c2-12                                 	   10000	      7489 B/value	        69.14 allocs/value	     13050 cpu-ns/value	      8736 ns/value
+BenchmarkCheck/中国外国人永久居留身份证/c2-12                                 	   10000	      7505 B/value	        69.15 allocs/value	     13656 cpu-ns/value	      9195 ns/value
+BenchmarkCheck/中国外国人永久居留身份证/c2-12                                 	   10000	      7497 B/value	        69.14 allocs/value	     13755 cpu-ns/value	      9341 ns/value
+BenchmarkCheck/中国外国人永久居留身份证/c3-12                                 	 1821087	         1.333 B/value	         0.08333 allocs/value	        54.82 cpu-ns/value	        54.14 ns/value
+BenchmarkCheck/中国外国人永久居留身份证/c3-12                                 	 1869303	         1.333 B/value	         0.08333 allocs/value	        55.34 cpu-ns/value	        54.56 ns/value
+BenchmarkCheck/中国外国人永久居留身份证/c3-12                                 	 1952490	         1.333 B/value	         0.08333 allocs/value	        52.68 cpu-ns/value	        51.90 ns/value
+BenchmarkCheck/中国外国人永久居留身份证/c3-12                                 	 1919413	         1.333 B/value	         0.08333 allocs/value	        51.90 cpu-ns/value	        51.13 ns/value
+BenchmarkCheck/中国外国人永久居留身份证/c3-12                                 	 1777285	         1.333 B/value	         0.08333 allocs/value	        55.07 cpu-ns/value	        54.31 ns/value
+BenchmarkCheck/中国证件号码/c0-12                                       	  451039	         6.957 B/value	         0.4348 allocs/value	       119.9 cpu-ns/value	       116.2 ns/value
+BenchmarkCheck/中国证件号码/c0-12                                       	  427881	         6.957 B/value	         0.4348 allocs/value	       125.3 cpu-ns/value	       121.2 ns/value
+BenchmarkCheck/中国证件号码/c0-12                                       	  529999	         6.957 B/value	         0.4348 allocs/value	       115.5 cpu-ns/value	       111.7 ns/value
+BenchmarkCheck/中国证件号码/c0-12                                       	  396369	         6.957 B/value	         0.4348 allocs/value	       122.8 cpu-ns/value	       119.2 ns/value
+BenchmarkCheck/中国证件号码/c0-12                                       	  507238	         6.957 B/value	         0.4348 allocs/value	       121.7 cpu-ns/value	       117.6 ns/value
+BenchmarkCheck/西班牙护照号码/c0-12                                      	 2435911	        16.00 B/value	         1.000 allocs/value	       136.7 cpu-ns/value	       128.1 ns/value
+BenchmarkCheck/西班牙护照号码/c0-12                                      	 2203350	        16.00 B/value	         1.000 allocs/value	       142.4 cpu-ns/value	       133.9 ns/value
+BenchmarkCheck/西班牙护照号码/c0-12                                      	 2305311	        16.00 B/value	         1.000 allocs/value	       141.8 cpu-ns/value	       133.8 ns/value
+BenchmarkCheck/西班牙护照号码/c0-12                                      	 2310844	        16.00 B/value	         1.000 allocs/value	       137.9 cpu-ns/value	       129.7 ns/value
+BenchmarkCheck/西班牙护照号码/c0-12                                      	 2211813	        16.00 B/value	         1.000 allocs/value	       149.5 cpu-ns/value	       140.7 ns/value
+PASS
+ok  	github.com/ZhijieGears/identifier/bench/compare	66.629s
+footprint baseline heap_bytes 527744
+footprint own heap_bytes 623816
+footprint webfilter-gb11643 heap_bytes 531376
+footprint id-validator heap_bytes 560056
+footprint chinaid heap_bytes 523256
