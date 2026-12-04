@@ -104,8 +104,8 @@ var Parts = []Part{
 		{"issue9/webfilter gb11643", func(v string) bool { return webgb11643.IsValid([]byte(v)) }, "webfilter-gb11643", false},
 		{"guanguans/id-validator", func(v string) bool { return idvalidator.IsValid(v, false) }, "id-validator", false},
 		{"sleagon/chinaid", func(v string) bool { return chinaid.IDCard(v).Valid() }, "chinaid", false},
-		{"Rust（cgo）", func(v string) bool { return rustCheck(rustcall.Cgo, v) }, "rust-cgo", true},
-		{"Rust（WASM）", func(v string) bool { return rustCheck(rustWasm(), v) }, "rust-wasm", true},
+		{"Rust 版本（cgo）", func(v string) bool { return rustCheck(rustcall.Cgo, v) }, "rust-cgo", true},
+		{"Rust 版本（WASM）", func(v string) bool { return rustCheck(rustWasm(), v) }, "rust-wasm", true},
 	}},
 	{"中国港澳台居民居住证", "personal-id.json", permit, upper, []Candidate{
 		{Own, func(v string) bool { return ops.PersonalID(cn, v, today).Valid }, "own", true},
