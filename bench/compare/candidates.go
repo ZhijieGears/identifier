@@ -3,6 +3,7 @@ package compare
 
 import (
 	"fmt"
+	"slices"
 	"strings"
 	"time"
 
@@ -205,5 +206,23 @@ func (p Part) Input(c Candidate) func(string) bool {
 	return func(v string) bool { return c.Valid(p.Normalise(v)) }
 }
 
-// BenchName names the sub-benchmark of a part's candidate; package summary maps it back.
-func BenchName(part, candidate int) string { return fmt.Sprintf("p%dc%d", part, candidate) }
+// BenchPart is a part's sub-benchmark name as go test prints it and as -bench matches it (spaces
+// become underscores); a candidate's is BenchPart(name)/c<index>, so results stay attached to their
+// part when parts are added.
+func BenchPart(name string) string { return strings.ReplaceAll(name, " ", "_") }
+
+// Find returns the parts with the given names; it fails on a name no part has.
+func Find(names []string) ([]Part, error) {
+	if len(names) == 0 {
+		return Parts, nil
+	}
+	var out []Part
+	for _, n := range names {
+		i := slices.IndexFunc(Parts, func(p Part) bool { return p.Name == n })
+		if i < 0 {
+			return nil, fmt.Errorf("no part named %q", n)
+		}
+		out = append(out, Parts[i])
+	}
+	return out, nil
+}
