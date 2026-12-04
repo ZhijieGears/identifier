@@ -178,6 +178,12 @@ var Parts = []Part{
 	{"运单号", "waybill.json", all, drop(" -"), []Candidate{
 		{Own, func(v string) bool { return ops.Waybill(v).Valid }, "own"},
 	}},
+	{"中国车牌号", "plate.json", country("CN"), func(v string) string { return v }, []Candidate{
+		{Own, func(v string) bool { return ops.Plate(cn, v).Valid }, "own"},
+	}},
+	{"西班牙车牌号", "plate.json", country("ES"), func(v string) string { return v }, []Candidate{
+		{Own, func(v string) bool { return ops.Plate(es, v).Valid }, "own"},
+	}},
 	{"机读区（MRZ）", "mrz.json", all, mrzConcat, []Candidate{
 		{Own, func(v string) bool { return ops.Mrz(v, today).Valid }, "own"},
 		{"gmrtd/gmrtd mrz", func(v string) bool { _, err := gmrtdmrz.MrzDecode(v); return err == nil }, "gmrtd-mrz"},

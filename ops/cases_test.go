@@ -46,6 +46,10 @@ var run = map[string]func(c map[string]any) marshaler{
 		r := BusinessID(gen.CountryCheckRequestCountry(param(c, "country").(string)), c["value"].(string))
 		return &r
 	},
+	"plate.json": func(c map[string]any) marshaler {
+		r := Plate(gen.CountryCheckRequestCountry(param(c, "country").(string)), c["value"].(string))
+		return &r
+	},
 	"bank-card.json": func(c map[string]any) marshaler { r := BankCard(c["value"].(string)); return &r },
 	"vin.json": func(c map[string]any) marshaler {
 		require := true

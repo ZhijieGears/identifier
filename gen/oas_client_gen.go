@@ -94,6 +94,19 @@ type Invoker interface {
 	//
 	// POST /personal-id/check
 	CheckPersonalId(ctx context.Context, request *CountryCheckRequest) (*CheckPersonalIdOK, error)
+	// CheckPlate invokes checkPlate operation.
+	//
+	// CN (GA 36-2018 with amendment No. 2): province abbreviation, issuing authority letter and serial:
+	// ordinary plates (4 or 5 characters, at most two letters, no I or O), new energy plates (6
+	// characters), and the special plates ending in 学, 警, 挂, 港, 澳, 试 or 超. Embassy (使) and
+	// consulate (领) plates are not covered. ES (Reglamento General de Vehículos, annex XVIII): the
+	// national format 1234 BCD; the special, trailer, moped, tourist, historic and temporary plates (E, R,
+	// C, T, H, P, S, V before the number); and the provincial plates issued before September 2000
+	// (M-1234-AB, and M-123456 before 1971). Diplomatic and state plates are not covered. Spaces, hyphens
+	// and middle dots are ignored.
+	//
+	// POST /plate/check
+	CheckPlate(ctx context.Context, request *CountryCheckRequest) (*CheckPlateOK, error)
 	// CheckVin invokes checkVin operation.
 	//
 	// Vehicle identification number (ISO 3779; check digit as in GB 16735 and FMVSS 565).
@@ -988,6 +1001,96 @@ func (c *Client) sendCheckPersonalId(ctx context.Context, request *CountryCheckR
 
 	stage = "DecodeResponse"
 	result, err := decodeCheckPersonalIdResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// CheckPlate invokes checkPlate operation.
+//
+// CN (GA 36-2018 with amendment No. 2): province abbreviation, issuing authority letter and serial:
+// ordinary plates (4 or 5 characters, at most two letters, no I or O), new energy plates (6
+// characters), and the special plates ending in 学, 警, 挂, 港, 澳, 试 or 超. Embassy (使) and
+// consulate (领) plates are not covered. ES (Reglamento General de Vehículos, annex XVIII): the
+// national format 1234 BCD; the special, trailer, moped, tourist, historic and temporary plates (E, R,
+// C, T, H, P, S, V before the number); and the provincial plates issued before September 2000
+// (M-1234-AB, and M-123456 before 1971). Diplomatic and state plates are not covered. Spaces, hyphens
+// and middle dots are ignored.
+//
+// POST /plate/check
+func (c *Client) CheckPlate(ctx context.Context, request *CountryCheckRequest) (*CheckPlateOK, error) {
+	res, err := c.sendCheckPlate(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendCheckPlate(ctx context.Context, request *CountryCheckRequest) (res *CheckPlateOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("checkPlate"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/plate/check"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, CheckPlateOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/plate/check"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeCheckPlateRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeCheckPlateResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}

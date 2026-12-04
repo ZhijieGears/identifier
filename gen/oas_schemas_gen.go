@@ -412,6 +412,20 @@ func (s *CheckPersonalIdOK) SetResults(val []PersonalIdResult) {
 	s.Results = val
 }
 
+type CheckPlateOK struct {
+	Results []PlateResult `json:"results"`
+}
+
+// GetResults returns the value of Results.
+func (s *CheckPlateOK) GetResults() []PlateResult {
+	return s.Results
+}
+
+// SetResults sets the value of Results.
+func (s *CheckPlateOK) SetResults(val []PlateResult) {
+	s.Results = val
+}
+
 // Ref: #/components/schemas/CheckRequest
 type CheckRequest struct {
 	Values []string `json:"values"`
@@ -1851,6 +1865,52 @@ func (o OptPersonalIdResultScheme) Or(d PersonalIdResultScheme) PersonalIdResult
 	return d
 }
 
+// NewOptPlateResultEnergy returns new OptPlateResultEnergy with value set to v.
+func NewOptPlateResultEnergy(v PlateResultEnergy) OptPlateResultEnergy {
+	return OptPlateResultEnergy{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptPlateResultEnergy is optional PlateResultEnergy.
+type OptPlateResultEnergy struct {
+	Value PlateResultEnergy
+	Set   bool
+}
+
+// IsSet returns true if OptPlateResultEnergy was set.
+func (o OptPlateResultEnergy) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptPlateResultEnergy) Reset() {
+	var v PlateResultEnergy
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptPlateResultEnergy) SetTo(v PlateResultEnergy) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptPlateResultEnergy) Get() (v PlateResultEnergy, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptPlateResultEnergy) Or(d PlateResultEnergy) PlateResultEnergy {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewOptString returns new OptString with value set to v.
 func NewOptString(v string) OptString {
 	return OptString{
@@ -2158,6 +2218,157 @@ func (s *PersonalIdResultScheme) UnmarshalText(data []byte) error {
 		return nil
 	case PersonalIdResultSchemeEsNie:
 		*s = PersonalIdResultSchemeEsNie
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Ref: #/components/schemas/PlateResult
+type PlateResult struct {
+	Value string `json:"value"`
+	Valid bool   `json:"valid"`
+	// Upper case, without spaces, hyphens and dots.
+	Normalized OptString      `json:"normalized"`
+	Problems   []ValueProblem `json:"problems"`
+	// Which kind of plate; more are added with countries.
+	Scheme OptString `json:"scheme"`
+	// CN: province abbreviation (粤). ES provincial plates: province letters (M).
+	Region OptString `json:"region"`
+	// CN: the letter after the province.
+	IssuingAuthority OptString `json:"issuing_authority"`
+	// The number part, without the province, authority, type letter or suffix.
+	Serial OptString `json:"serial"`
+	// CN new energy plates: pure electric or not.
+	Energy OptPlateResultEnergy `json:"energy"`
+}
+
+// GetValue returns the value of Value.
+func (s *PlateResult) GetValue() string {
+	return s.Value
+}
+
+// GetValid returns the value of Valid.
+func (s *PlateResult) GetValid() bool {
+	return s.Valid
+}
+
+// GetNormalized returns the value of Normalized.
+func (s *PlateResult) GetNormalized() OptString {
+	return s.Normalized
+}
+
+// GetProblems returns the value of Problems.
+func (s *PlateResult) GetProblems() []ValueProblem {
+	return s.Problems
+}
+
+// GetScheme returns the value of Scheme.
+func (s *PlateResult) GetScheme() OptString {
+	return s.Scheme
+}
+
+// GetRegion returns the value of Region.
+func (s *PlateResult) GetRegion() OptString {
+	return s.Region
+}
+
+// GetIssuingAuthority returns the value of IssuingAuthority.
+func (s *PlateResult) GetIssuingAuthority() OptString {
+	return s.IssuingAuthority
+}
+
+// GetSerial returns the value of Serial.
+func (s *PlateResult) GetSerial() OptString {
+	return s.Serial
+}
+
+// GetEnergy returns the value of Energy.
+func (s *PlateResult) GetEnergy() OptPlateResultEnergy {
+	return s.Energy
+}
+
+// SetValue sets the value of Value.
+func (s *PlateResult) SetValue(val string) {
+	s.Value = val
+}
+
+// SetValid sets the value of Valid.
+func (s *PlateResult) SetValid(val bool) {
+	s.Valid = val
+}
+
+// SetNormalized sets the value of Normalized.
+func (s *PlateResult) SetNormalized(val OptString) {
+	s.Normalized = val
+}
+
+// SetProblems sets the value of Problems.
+func (s *PlateResult) SetProblems(val []ValueProblem) {
+	s.Problems = val
+}
+
+// SetScheme sets the value of Scheme.
+func (s *PlateResult) SetScheme(val OptString) {
+	s.Scheme = val
+}
+
+// SetRegion sets the value of Region.
+func (s *PlateResult) SetRegion(val OptString) {
+	s.Region = val
+}
+
+// SetIssuingAuthority sets the value of IssuingAuthority.
+func (s *PlateResult) SetIssuingAuthority(val OptString) {
+	s.IssuingAuthority = val
+}
+
+// SetSerial sets the value of Serial.
+func (s *PlateResult) SetSerial(val OptString) {
+	s.Serial = val
+}
+
+// SetEnergy sets the value of Energy.
+func (s *PlateResult) SetEnergy(val OptPlateResultEnergy) {
+	s.Energy = val
+}
+
+// CN new energy plates: pure electric or not.
+type PlateResultEnergy string
+
+const (
+	PlateResultEnergyElectric    PlateResultEnergy = "electric"
+	PlateResultEnergyNonElectric PlateResultEnergy = "non_electric"
+)
+
+// AllValues returns all PlateResultEnergy values.
+func (PlateResultEnergy) AllValues() []PlateResultEnergy {
+	return []PlateResultEnergy{
+		PlateResultEnergyElectric,
+		PlateResultEnergyNonElectric,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s PlateResultEnergy) MarshalText() ([]byte, error) {
+	switch s {
+	case PlateResultEnergyElectric:
+		return []byte(s), nil
+	case PlateResultEnergyNonElectric:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *PlateResultEnergy) UnmarshalText(data []byte) error {
+	switch PlateResultEnergy(data) {
+	case PlateResultEnergyElectric:
+		*s = PlateResultEnergyElectric
+		return nil
+	case PlateResultEnergyNonElectric:
+		*s = PlateResultEnergyNonElectric
 		return nil
 	default:
 		return errors.Errorf("invalid value: %q", data)

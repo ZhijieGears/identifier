@@ -80,6 +80,10 @@ func (g *Gear) ParseMrz(_ context.Context, req *gen.MrzRequest) (*gen.ParseMrzOK
 	return &gen.ParseMrzOK{Results: each(req.Values, func(v string) gen.MrzResult { return ops.Mrz(v, today) })}, nil
 }
 
+func (g *Gear) CheckPlate(_ context.Context, req *gen.CountryCheckRequest) (*gen.CheckPlateOK, error) {
+	return &gen.CheckPlateOK{Results: each(req.Values, func(v string) gen.PlateResult { return ops.Plate(req.Country, v) })}, nil
+}
+
 func (g *Gear) CheckVin(_ context.Context, req *gen.VinCheckRequest) (*gen.CheckVinOK, error) {
 	require := req.RequireCheckDigit.Or(true)
 	return &gen.CheckVinOK{Results: each(req.Values, func(v string) gen.VinResult {

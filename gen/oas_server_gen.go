@@ -75,6 +75,19 @@ type Handler interface {
 	//
 	// POST /personal-id/check
 	CheckPersonalId(ctx context.Context, req *CountryCheckRequest) (*CheckPersonalIdOK, error)
+	// CheckPlate implements checkPlate operation.
+	//
+	// CN (GA 36-2018 with amendment No. 2): province abbreviation, issuing authority letter and serial:
+	// ordinary plates (4 or 5 characters, at most two letters, no I or O), new energy plates (6
+	// characters), and the special plates ending in 学, 警, 挂, 港, 澳, 试 or 超. Embassy (使) and
+	// consulate (领) plates are not covered. ES (Reglamento General de Vehículos, annex XVIII): the
+	// national format 1234 BCD; the special, trailer, moped, tourist, historic and temporary plates (E, R,
+	// C, T, H, P, S, V before the number); and the provincial plates issued before September 2000
+	// (M-1234-AB, and M-123456 before 1971). Diplomatic and state plates are not covered. Spaces, hyphens
+	// and middle dots are ignored.
+	//
+	// POST /plate/check
+	CheckPlate(ctx context.Context, req *CountryCheckRequest) (*CheckPlateOK, error)
 	// CheckVin implements checkVin operation.
 	//
 	// Vehicle identification number (ISO 3779; check digit as in GB 16735 and FMVSS 565).

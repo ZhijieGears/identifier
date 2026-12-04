@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: identifier
-  version: 2.0.0
+  version: 2.1.0
   description: |
     Validates and parses identifiers and codes. Every operation takes a batch of
     values and returns one result per value, in the same order. A value that is
@@ -266,6 +266,36 @@ paths:
                   results:
                     type: array
                     items: {$ref: '#/components/schemas/MrzResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /plate/check:
+    post:
+      operationId: checkPlate
+      summary: Vehicle registration plate numbers, by country
+      description: |
+        CN (GA 36-2018 with amendment No. 2): province abbreviation, issuing authority letter and serial: ordinary
+        plates (4 or 5 characters, at most two letters, no I or O), new energy plates (6 characters), and the special
+        plates ending in 学, 警, 挂, 港, 澳, 试 or 超. Embassy (使) and consulate (领) plates are not covered.
+        ES (Reglamento General de Vehículos, annex XVIII): the national format 1234 BCD; the special, trailer, moped,
+        tourist, historic and temporary plates (E, R, C, T, H, P, S, V before the number); and the provincial plates
+        issued before September 2000 (M-1234-AB, and M-123456 before 1971). Diplomatic and state plates are not
+        covered. Spaces, hyphens and middle dots are ignored.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/CountryCheckRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/PlateResult'}
         default: {$ref: '#/components/responses/Problem'}
   /vin/check:
     post:
@@ -565,6 +595,29 @@ components:
         expiry_date: {type: boolean}
         optional_data: {type: boolean, description: "td3 only"}
         composite: {type: boolean, description: "td1, td2 and td3"}
+    PlateResult:
+      type: object
+      required: [value, valid, problems]
+      properties:
+        value: {type: string}
+        valid: {type: boolean}
+        normalized: {type: string, description: "Upper case, without spaces, hyphens and dots"}
+        problems:
+          type: array
+          items: {$ref: '#/components/schemas/ValueProblem'}
+        scheme:
+          type: string
+          x-extensible-enum: [cn_ordinary, cn_new_energy_small, cn_new_energy_large, cn_coach, cn_police, cn_trailer,
+            cn_hong_kong, cn_macao, cn_test, cn_oversize, es_ordinary, es_special, es_trailer, es_moped, es_tourist,
+            es_historic, es_temporary_private, es_temporary_company, es_provincial, es_provincial_numeric]
+          description: Which kind of plate; more are added with countries
+        region: {type: string, description: "CN: province abbreviation (粤). ES provincial plates: province letters (M)"}
+        issuing_authority: {type: string, description: "CN: the letter after the province"}
+        serial: {type: string, description: "The number part, without the province, authority, type letter or suffix"}
+        energy:
+          type: string
+          enum: [electric, non_electric]
+          description: "CN new energy plates: pure electric or not"
     VinResult:
       type: object
       required: [value, valid, problems]

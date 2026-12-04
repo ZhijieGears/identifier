@@ -15,6 +15,7 @@ operations:
   checkIsin: {call: request}
   checkWaybill: {call: request}
   parseMrz: {call: request}
+  checkPlate: {call: request}
   checkVin: {call: request}
   checkContainer: {call: request}
 config: {type: object, additionalProperties: false}

@@ -1,0 +1,431 @@
+{
+ "operation": "checkPlate",
+ "note": "CN: GA 36-2018 table 2 (provinces), table 3 (serials; no I or O; ordinary plates 4 or 5 characters with at most two letters), table 5 (large new energy: last letter D A B C E pure electric, F G H J K otherwise) and table 6 as replaced by amendment No. 2 (2026-02-28; small new energy: first letter D A B C E P Q R S T pure electric, F G H J K L M N otherwise, the second a digit or letter), 5.10 (suffixes). Ordinary plates without a suffix have 5 serial characters; 4 characters occur only before a suffix. Amendment No. 2 added 冀X (雄安). ES: Reglamento General de Vehículos annex XVIII (BOE consolidated): national and type-letter plates use four digits and three letters without vowels, Ñ or Q; provincial plates (1971-2000) take the province letters of annex XVIII II.A plus GE, OR, PM that were replaced before 2000, four digits and one or two letters never Ñ, Q or R, the second never A E I O (es.wikipedia, Matrículas automovilísticas de España); the numeric provincial format (before 1971) has up to six digits without a leading zero.",
+ "cases": [
+  {
+   "params": {
+    "country": "CN"
+   },
+   "value": "粤B·12345",
+   "valid": true,
+   "problems": [],
+   "normalized": "粤B12345",
+   "scheme": "cn_ordinary",
+   "serial": "12345",
+   "region": "粤",
+   "issuing_authority": "B"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "value": "京A 1B2C3",
+   "valid": true,
+   "problems": [],
+   "normalized": "京A1B2C3",
+   "scheme": "cn_ordinary",
+   "serial": "1B2C3",
+   "region": "京",
+   "issuing_authority": "A"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "value": "沪AD12345",
+   "valid": true,
+   "problems": [],
+   "normalized": "沪AD12345",
+   "scheme": "cn_new_energy_small",
+   "serial": "D12345",
+   "region": "沪",
+   "issuing_authority": "A",
+   "energy": "electric"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "value": "浙AFA1234",
+   "valid": true,
+   "problems": [],
+   "normalized": "浙AFA1234",
+   "scheme": "cn_new_energy_small",
+   "serial": "FA1234",
+   "region": "浙",
+   "issuing_authority": "A",
+   "energy": "non_electric"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "value": "苏EP12345",
+   "valid": true,
+   "problems": [],
+   "normalized": "苏EP12345",
+   "scheme": "cn_new_energy_small",
+   "serial": "P12345",
+   "region": "苏",
+   "issuing_authority": "E",
+   "energy": "electric"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "value": "鲁AN12345",
+   "valid": true,
+   "problems": [],
+   "normalized": "鲁AN12345",
+   "scheme": "cn_new_energy_small",
+   "serial": "N12345",
+   "region": "鲁",
+   "issuing_authority": "A",
+   "energy": "non_electric"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "value": "川A12345D",
+   "valid": true,
+   "problems": [],
+   "normalized": "川A12345D",
+   "scheme": "cn_new_energy_large",
+   "serial": "12345D",
+   "region": "川",
+   "issuing_authority": "A",
+   "energy": "electric"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "value": "冀X12345K",
+   "valid": true,
+   "problems": [],
+   "normalized": "冀X12345K",
+   "scheme": "cn_new_energy_large",
+   "serial": "12345K",
+   "region": "冀",
+   "issuing_authority": "X",
+   "energy": "non_electric"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "value": "粤Z1234港",
+   "valid": true,
+   "problems": [],
+   "normalized": "粤Z1234港",
+   "scheme": "cn_hong_kong",
+   "serial": "1234",
+   "region": "粤",
+   "issuing_authority": "Z"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "value": "京A1234警",
+   "valid": true,
+   "problems": [],
+   "normalized": "京A1234警",
+   "scheme": "cn_police",
+   "serial": "1234",
+   "region": "京",
+   "issuing_authority": "A"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "value": "湘A1234学",
+   "valid": true,
+   "problems": [],
+   "normalized": "湘A1234学",
+   "scheme": "cn_coach",
+   "serial": "1234",
+   "region": "湘",
+   "issuing_authority": "A"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "value": "豫A1234挂",
+   "valid": true,
+   "problems": [],
+   "normalized": "豫A1234挂",
+   "scheme": "cn_trailer",
+   "serial": "1234",
+   "region": "豫",
+   "issuing_authority": "A"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "value": "",
+   "valid": false,
+   "problems": [
+    "empty"
+   ]
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "value": "台A12345",
+   "valid": false,
+   "problems": [
+    "region_code"
+   ]
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "value": "粤B1234",
+   "valid": false,
+   "problems": [
+    "length"
+   ]
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "value": "粤B12O45",
+   "valid": false,
+   "problems": [
+    "charset"
+   ]
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "value": "粤B1ABC5",
+   "valid": false,
+   "problems": [
+    "charset"
+   ]
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "value": "粤BU12345",
+   "valid": false,
+   "problems": [
+    "charset"
+   ]
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "value": "粤B12345X",
+   "valid": false,
+   "problems": [
+    "charset"
+   ]
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "value": "AB12345",
+   "valid": false,
+   "problems": [
+    "charset"
+   ]
+  },
+  {
+   "params": {
+    "country": "ES"
+   },
+   "value": "1234 BCD",
+   "valid": true,
+   "problems": [],
+   "normalized": "1234BCD",
+   "scheme": "es_ordinary",
+   "serial": "1234BCD"
+  },
+  {
+   "params": {
+    "country": "ES"
+   },
+   "value": "0000-zzz",
+   "valid": true,
+   "problems": [],
+   "normalized": "0000ZZZ",
+   "scheme": "es_ordinary",
+   "serial": "0000ZZZ"
+  },
+  {
+   "params": {
+    "country": "ES"
+   },
+   "value": "E 1234 BCD",
+   "valid": true,
+   "problems": [],
+   "normalized": "E1234BCD",
+   "scheme": "es_special",
+   "serial": "1234BCD"
+  },
+  {
+   "params": {
+    "country": "ES"
+   },
+   "value": "R-1234-BBB",
+   "valid": true,
+   "problems": [],
+   "normalized": "R1234BBB",
+   "scheme": "es_trailer",
+   "serial": "1234BBB"
+  },
+  {
+   "params": {
+    "country": "ES"
+   },
+   "value": "C1234BCD",
+   "valid": true,
+   "problems": [],
+   "normalized": "C1234BCD",
+   "scheme": "es_moped",
+   "serial": "1234BCD"
+  },
+  {
+   "params": {
+    "country": "ES"
+   },
+   "value": "H 1234 BCD",
+   "valid": true,
+   "problems": [],
+   "normalized": "H1234BCD",
+   "scheme": "es_historic",
+   "serial": "1234BCD"
+  },
+  {
+   "params": {
+    "country": "ES"
+   },
+   "value": "V 1234 BCD",
+   "valid": true,
+   "problems": [],
+   "normalized": "V1234BCD",
+   "scheme": "es_temporary_company",
+   "serial": "1234BCD"
+  },
+  {
+   "params": {
+    "country": "ES"
+   },
+   "value": "M-1234-AB",
+   "valid": true,
+   "problems": [],
+   "normalized": "M1234AB",
+   "scheme": "es_provincial",
+   "serial": "1234AB",
+   "region": "M"
+  },
+  {
+   "params": {
+    "country": "ES"
+   },
+   "value": "GE-5678-Z",
+   "valid": true,
+   "problems": [],
+   "normalized": "GE5678Z",
+   "scheme": "es_provincial",
+   "serial": "5678Z",
+   "region": "GE"
+  },
+  {
+   "params": {
+    "country": "ES"
+   },
+   "value": "M-960985",
+   "valid": true,
+   "problems": [],
+   "normalized": "M960985",
+   "scheme": "es_provincial_numeric",
+   "serial": "960985",
+   "region": "M"
+  },
+  {
+   "params": {
+    "country": "ES"
+   },
+   "value": "1234 BAC",
+   "valid": false,
+   "problems": [
+    "charset"
+   ]
+  },
+  {
+   "params": {
+    "country": "ES"
+   },
+   "value": "1234 BCQ",
+   "valid": false,
+   "problems": [
+    "charset"
+   ]
+  },
+  {
+   "params": {
+    "country": "ES"
+   },
+   "value": "XX-1234-AB",
+   "valid": false,
+   "problems": [
+    "region_code"
+   ]
+  },
+  {
+   "params": {
+    "country": "ES"
+   },
+   "value": "M-1234-AA",
+   "valid": false,
+   "problems": [
+    "charset"
+   ]
+  },
+  {
+   "params": {
+    "country": "ES"
+   },
+   "value": "M-1234-R",
+   "valid": false,
+   "problems": [
+    "charset"
+   ]
+  },
+  {
+   "params": {
+    "country": "ES"
+   },
+   "value": "123 BCD",
+   "valid": false,
+   "problems": [
+    "length"
+   ]
+  },
+  {
+   "params": {
+    "country": "ES"
+   },
+   "value": "1234 BCD!",
+   "valid": false,
+   "problems": [
+    "charset"
+   ]
+  }
+ ]
+}

@@ -16,6 +16,7 @@ const (
 	CheckIsinOperation       OperationName = "CheckIsin"
 	CheckLeiOperation        OperationName = "CheckLei"
 	CheckPersonalIdOperation OperationName = "CheckPersonalId"
+	CheckPlateOperation      OperationName = "CheckPlate"
 	CheckVinOperation        OperationName = "CheckVin"
 	CheckWaybillOperation    OperationName = "CheckWaybill"
 	ParseMrzOperation        OperationName = "ParseMrz"
