@@ -4,70 +4,91 @@ functions:
     - part: 中国居民身份证
       status: 已发布
       candidates:
-        - {own: true, lang: go, cases: 15/15, ns: [171, 165], cpu: [180, 175], alloc: [27, 27], mem: [82608, 88184], chosen: true, note: 多查出生日期与地区，所以比只算校验位的库慢}
-        - {name: issue9/webfilter gb11643, project: https://github.com/issue9/webfilter, version: v0.9.0, lang: go, license: MIT, cases: 11/15, ns: [16, 17], cpu: [16, 17], alloc: [0, 0], mem: [9208, 9048], why: 不查出生日期与地区}
-        - {name: guanguans/id-validator, project: https://github.com/guanguans/id-validator, version: v1.3.0, lang: go, license: MIT, cases: 15/15, ns: [77217, 86122], cpu: [143858, 157880], alloc: [148479, 148303], mem: [38288, 38576], why: 每次调用都重新加载区划表，慢约 500 倍，每个值分配约 145 KiB}
-        - {name: sleagon/chinaid, project: https://github.com/sleagon/chinaid, version: v0.4.2, lang: go, license: MIT, cases: 11/15, ns: [20, 21], cpu: [20, 22], alloc: [0, 0], mem: [1200, 928], why: 不查出生日期与地区}
+        - {own: true, lang: go, cases: 15/15, ns: [149, 166], cpu: [158, 178], alloc: [28, 28], mem: [89008, 88848], chosen: true, note: 多查出生日期与地区，所以比只算校验位的库慢}
+        - {name: issue9/webfilter gb11643, project: https://github.com/issue9/webfilter, version: v0.9.0, lang: go, license: MIT, cases: 11/15, ns: [39, 41], cpu: [39, 42], alloc: [2, 2], mem: [9368, 9208], why: 不查出生日期与地区}
+        - {name: guanguans/id-validator, project: https://github.com/guanguans/id-validator, version: v1.3.0, lang: go, license: MIT, cases: 15/15, ns: [77567, 87683], cpu: [147063, 161134], alloc: [148419, 148335], mem: [32024, 31992], why: 每次调用都重新加载区划表，慢约 500 倍，每个值分配约 145 KiB}
+        - {name: sleagon/chinaid, project: https://github.com/sleagon/chinaid, version: v0.4.2, lang: go, license: MIT, cases: 11/15, ns: [41, 45], cpu: [42, 46], alloc: [2, 2], mem: [1248, 928], why: 不查出生日期与地区}
     - part: 中国港澳台居民居住证
       status: 已发布
       note: 与身份证号同一个检查（81、82、83 开头）；没有单独的库
       candidates:
-        - {own: true, lang: go, cases: 2/2, ns: [155, 170], cpu: [156, 170], alloc: [0, 0], mem: [82608, 88184], chosen: true}
+        - {own: true, lang: go, cases: 2/2, ns: [142, 152], cpu: [142, 152], alloc: [0, 0], mem: [89008, 88848], chosen: true}
     - part: 西班牙 DNI 与 NIE
       status: 已发布
       candidates:
-        - {own: true, lang: go, cases: 12/12, ns: [99, 109], cpu: [102, 113], alloc: [9, 9], mem: [82608, 88184], chosen: true}
-        - {name: criptalia/spanish_dni_validator, project: https://github.com/criptalia/spanish_dni_validator, version: v0.0.0-20230502125532-3278e5ffc050, lang: go, license: MIT, cases: 12/12, ns: [310, 353], cpu: [402, 461], alloc: [267, 267], mem: [7792, 13368], why: 用正则匹配，慢约 3 倍，每个值分配 267 B；没有发布版本}
+        - {own: true, lang: go, cases: 12/12, ns: [109, 112], cpu: [114, 118], alloc: [12, 12], mem: [89008, 88848], chosen: true}
+        - {name: criptalia/spanish_dni_validator, project: https://github.com/criptalia/spanish_dni_validator, version: v0.0.0-20230502125532-3278e5ffc050, lang: go, license: MIT, cases: 12/12, ns: [554, 446], cpu: [684, 554], alloc: [270, 270], mem: [13528, 13528], why: 用正则匹配，慢约 4 倍，每个值分配 270 B；没有发布版本}
   各国企业与税务登记号：校验与解析（按国家；例如中国统一社会信用代码与组织机构代码、欧盟增值税号、美国 EIN）:
     - part: 中国统一社会信用代码
       status: 已发布
       candidates:
-        - {own: true, lang: go, cases: 9/9, ns: [142, 156], cpu: [147, 161], alloc: [12, 12], mem: [82608, 88184], chosen: true}
-        - {name: issue9/webfilter gb32100, project: https://github.com/issue9/webfilter, version: v0.9.0, lang: go, license: MIT, cases: 8/9, ns: [99, 97], cpu: [99, 97], alloc: [0, 0], mem: [14056, 13896], why: 不查其中的组织机构代码}
+        - {own: true, lang: go, cases: 9/9, ns: [175, 164], cpu: [184, 171], alloc: [18, 18], mem: [89008, 88848], chosen: true}
+        - {name: issue9/webfilter gb32100, project: https://github.com/issue9/webfilter, version: v0.9.0, lang: go, license: MIT, cases: 8/9, ns: [138, 122], cpu: [139, 123], alloc: [3, 3], mem: [14056, 13736], why: 不查其中的组织机构代码}
     - part: 中国组织机构代码
       status: 已发布
       note: 没有单独校验 GB 11714 的 Go 库
       candidates:
-        - {own: true, lang: go, cases: 6/6, ns: [75, 73], cpu: [78, 76], alloc: [8, 8], mem: [82608, 88184], chosen: true}
+        - {own: true, lang: go, cases: 6/6, ns: [83, 76], cpu: [87, 80], alloc: [8, 8], mem: [89008, 88848], chosen: true}
     - part: 西班牙 NIF（含 CIF）
       status: 已发布
       note: marcelmiguel/aeatnif 要调税务局的网络服务核对，Gear 不联网，没有比
       candidates:
-        - {own: true, lang: go, cases: 13/13, ns: [110, 102], cpu: [114, 105], alloc: [7, 7], mem: [82608, 88184], chosen: true}
-        - {name: criptalia/spanish_dni_validator, project: https://github.com/criptalia/spanish_dni_validator, version: v0.0.0-20230502125532-3278e5ffc050, lang: go, license: MIT, cases: 12/13, ns: [582, 691], cpu: [740, 879], alloc: [385, 385], mem: [7792, 13368], why: K、L、M 号码按法人号码的算法校验，与参照 python-stdnum 不同；慢约 6 倍}
+        - {own: true, lang: go, cases: 13/13, ns: [130, 118], cpu: [135, 123], alloc: [10, 10], mem: [89008, 88848], chosen: true}
+        - {name: criptalia/spanish_dni_validator, project: https://github.com/criptalia/spanish_dni_validator, version: v0.0.0-20230502125532-3278e5ffc050, lang: go, license: MIT, cases: 12/13, ns: [801, 683], cpu: [991, 841], alloc: [387, 387], mem: [13528, 13528], why: K、L、M 号码按法人号码的算法校验，与参照 python-stdnum 不同；慢约 6 倍}
   银行卡号校验与卡 BIN：发卡行、卡种；各国银行代码（例如美国 ABA、英国 sort code、中国联行号）:
     - part: 卡号校验
       status: 已发布
       candidates:
-        - {own: true, lang: go, cases: 8/8, ns: [139, 162], cpu: [144, 168], alloc: [10, 10], mem: [82608, 88184], chosen: true}
-        - {name: issue9/webfilter luhn, project: https://github.com/issue9/webfilter, version: v0.9.0, lang: go, license: MIT, cases: 6/8, ns: [20, 23], cpu: [20, 23], alloc: [0, 0], mem: [0, 0], why: 接受空值与 21 位}
-        - {name: vdlbk/mimir, project: https://github.com/vdlbk/mimir, version: v0.10.0, lang: go, license: MIT, cases: 5/8, ns: [45, 49], cpu: [52, 57], alloc: [17, 17], mem: [38352, 38192], why: 拒绝它不认识的发卡机构的有效卡号}
+        - {own: true, lang: go, cases: 8/8, ns: [163, 139], cpu: [171, 146], alloc: [16, 16], mem: [89008, 88848], chosen: true}
+        - {name: issue9/webfilter luhn, project: https://github.com/issue9/webfilter, version: v0.9.0, lang: go, license: MIT, cases: 6/8, ns: [142, 134], cpu: [146, 137], alloc: [6, 6], mem: [16, 0], why: 接受空值与 21 位}
+        - {name: vdlbk/mimir, project: https://github.com/vdlbk/mimir, version: v0.10.0, lang: go, license: MIT, cases: 5/8, ns: [183, 163], cpu: [194, 173], alloc: [23, 23], mem: [38352, 32616], why: 拒绝它不认识的发卡机构的有效卡号}
     - {part: 卡 BIN, status: 未开始, note: 数据由项目提供}
     - {part: 各国银行代码, status: 未开始, note: 数据由项目提供}
   IBAN、SWIFT BIC:
     - part: IBAN
       status: 已发布
       candidates:
-        - {name: jbub/banking iban, project: https://github.com/jbub/banking, version: v0.8.0, lang: go, license: MIT, cases: 8/8, ns: [67, 69], cpu: [67, 69], alloc: [0, 0], mem: [12048, 17624], chosen: true}
-        - {name: mavolin/standards iban, project: https://github.com/mavolin/standards, version: v1.0.2, lang: go, license: MIT, cases: 8/8, ns: [513, 607], cpu: [585, 687], alloc: [162, 162], mem: [348360, 354032], why: 慢约 8 倍，常驻内存多约 330 KiB}
-        - {name: vdlbk/mimir, project: https://github.com/vdlbk/mimir, version: v0.10.0, lang: go, license: MIT, cases: 8/8, ns: [605, 692], cpu: [718, 820], alloc: [275, 275], mem: [38352, 38192], why: 慢约 9 倍}
+        - {name: jbub/banking iban, project: https://github.com/jbub/banking, version: v0.8.0, lang: go, license: MIT, cases: 8/8, ns: [253, 232], cpu: [257, 236], alloc: [8, 8], mem: [12208, 23040], chosen: true}
+        - {name: mavolin/standards iban, project: https://github.com/mavolin/standards, version: v1.0.2, lang: go, license: MIT, cases: 8/8, ns: [797, 697], cpu: [881, 770], alloc: [170, 170], mem: [354080, 348504], why: 慢约 3 倍，常驻内存多约 330 KiB}
+        - {name: vdlbk/mimir, project: https://github.com/vdlbk/mimir, version: v0.10.0, lang: go, license: MIT, cases: 8/8, ns: [910, 690], cpu: [1045, 784], alloc: [283, 283], mem: [38352, 32616], why: 慢约 3 倍，每个值分配 283 B}
     - part: SWIFT BIC
       status: 已发布
       candidates:
-        - {own: true, lang: go, cases: 8/8, ns: [91, 102], cpu: [94, 106], alloc: [8, 8], mem: [82608, 88184], chosen: true, uses: [mavolin/standards iso3166 v1.0.2], note: 自己查结构，国家代码表用 mavolin/standards}
-        - {name: mavolin/standards bic, project: https://github.com/mavolin/standards, version: v1.0.2, lang: go, license: MIT, cases: 7/8, ns: [37, 37], cpu: [38, 37], alloc: [0, 0], mem: [65640, 71056], why: 接受用户自定义的国家代码 XX}
-        - {name: jbub/banking swift, project: https://github.com/jbub/banking, version: v0.8.0, lang: go, license: MIT, cases: 5/8, ns: [21, 25], cpu: [21, 25], alloc: [0, 0], mem: [23200, 17464], why: 拒绝 8 位的代码与机构代码里的数字}
+        - {own: true, lang: go, cases: 8/8, ns: [106, 86], cpu: [111, 90], alloc: [10, 10], mem: [89008, 88848], chosen: true, uses: [mavolin/standards iso3166 v1.0.2], note: 自己查结构，国家代码表用 mavolin/standards}
+        - {name: mavolin/standards bic, project: https://github.com/mavolin/standards, version: v1.0.2, lang: go, license: MIT, cases: 7/8, ns: [60, 57], cpu: [61, 58], alloc: [2, 2], mem: [66088, 65480], why: 接受用户自定义的国家代码 XX}
+        - {name: jbub/banking swift, project: https://github.com/jbub/banking, version: v0.8.0, lang: go, license: MIT, cases: 5/8, ns: [40, 39], cpu: [41, 40], alloc: [2, 2], mem: [17624, 12208], why: 拒绝 8 位的代码与机构代码里的数字}
   ISBN、IMEI、LEI、ISIN:
-    - {part: ISBN, status: 未开始}
-    - {part: IMEI, status: 未开始}
-    - {part: LEI, status: 未开始}
-    - {part: ISIN, status: 未开始}
+    - part: ISBN
+      status: 已发布
+      candidates:
+        - {own: true, lang: go, cases: 10/10, ns: [183, 181], cpu: [200, 197], alloc: [39, 39], mem: [89008, 88848], chosen: true}
+        - {name: moraes/isbn, project: https://github.com/moraes/isbn, version: v0.0.0-20151007102746-e6388fb1bfd5, lang: go, license: BSD-3-Clause, cases: 9/10, ns: [212, 213], cpu: [228, 229], alloc: [32, 32], mem: [224, 0], why: 把 978、979 以外的 EAN-13 当作 ISBN}
+        - {name: lukasaron/isbn, project: https://github.com/lukasaron/isbn, version: v1.0.0, lang: go, license: BSD-3-Clause, cases: 9/10, ns: [673, 694], cpu: [714, 736], alloc: [83, 83], mem: [2528, 2368], why: 不认 979 开头的 ISBN}
+        - {name: skowalak/isbn, project: https://github.com/skowalak/isbn, version: v0.0.0-20240205221643-aa3ad5df03ab, lang: go, license: MIT, cases: 10/10, ns: [397, 405], cpu: [448, 454], alloc: [121, 121], mem: [336, 16], why: 慢约 2.2 倍，每个值分配 121 B；没有发布版本}
+        - {name: osamingo/checkdigit, project: https://github.com/osamingo/checkdigit, version: v1.1.0, lang: go, license: MIT, cases: 9/10, ns: [133, 131], cpu: [142, 139], alloc: [18, 18], mem: [0, 0], why: 只算校验位，把 978、979 以外的 EAN-13 当作 ISBN}
+    - part: IMEI
+      status: 已发布
+      candidates:
+        - {own: true, lang: go, cases: 7/7, ns: [128, 127], cpu: [134, 133], alloc: [13, 13], mem: [89008, 88848], chosen: true, note: 用卡号校验的 Luhn}
+        - {name: osamingo/checkdigit, project: https://github.com/osamingo/checkdigit, version: v1.1.0, lang: go, license: MIT, cases: 6/7, ns: [117, 118], cpu: [119, 119], alloc: [3, 3], mem: [0, 0], why: 只有 Luhn，不认 16 位的 IMEISV}
+    - part: LEI
+      status: 已发布
+      candidates:
+        - {own: true, lang: go, cases: 7/7, ns: [201, 208], cpu: [209, 216], alloc: [17, 17], mem: [89008, 88848], chosen: true}
+        - {name: robfordww/finident, project: https://github.com/robfordww/finident, version: v0.2.1, lang: go, license: MIT, cases: 5/7, ns: [226, 234], cpu: [243, 250], alloc: [35, 35], mem: [464, 576], why: 要求第 5、6 位是 00，拒绝不是 00 的有效 LEI（ISO 17442-1:2020 已取消这条）}
+        - {name: trisacrypto/lei, project: https://github.com/trisacrypto/lei, version: v1.0.0, lang: go, license: MIT, cases: 7/7, ns: [245, 250], cpu: [258, 261], alloc: [26, 26], mem: [5760, 5600], why: 耗时与自己写的相当（差别在波动之内），多一个依赖，也不给出各部分}
+    - part: ISIN
+      status: 已发布
+      candidates:
+        - {own: true, lang: go, cases: 8/8, ns: [135, 136], cpu: [141, 142], alloc: [12, 12], mem: [89008, 88848], chosen: true}
+        - {name: robfordww/finident, project: https://github.com/robfordww/finident, version: v0.2.1, lang: go, license: MIT, cases: 8/8, ns: [190, 170], cpu: [207, 185], alloc: [40, 40], mem: [464, 576], why: 不查国家代码；耗时与自己写的相当（差别在波动之内）}
+        - {name: cmdscale.com/corfin, project: https://pkg.go.dev/cmdscale.com/corfin, version: v0.5.1, lang: go, license: BSD-3-Clause, cases: 8/8, ns: [374, 349], cpu: [399, 371], alloc: [53, 53], mem: [864, 0], why: 慢约 2.6 倍，每个值分配 53 B}
   VIN 校验与解析:
     - part: VIN
       status: 已发布
       note: 没有 Go 库
       candidates:
-        - {own: true, lang: go, cases: 6/6, ns: [41, 51], cpu: [45, 55], alloc: [11, 11], mem: [82608, 88184], chosen: true}
+        - {own: true, lang: go, cases: 6/6, ns: [53, 49], cpu: [59, 54], alloc: [15, 15], mem: [89008, 88848], chosen: true}
   电话号码：E.164 格式化、号码类型、所属国家与地区、运营商:
     - {part: 电话号码, status: 未开始, note: 各国号段是数据包}
   车牌号格式（按国家与地区）:
@@ -80,7 +101,12 @@ functions:
       status: 已发布
       note: 没有 Go 库
       candidates:
-        - {own: true, lang: go, cases: 8/8, ns: [97, 115], cpu: [102, 121], alloc: [13, 13], mem: [82608, 88184], chosen: true}
-    - {part: 运单号, status: 未开始}
+        - {own: true, lang: go, cases: 8/8, ns: [109, 99], cpu: [116, 105], alloc: [15, 15], mem: [89008, 88848], chosen: true}
+    - part: 运单号
+      status: 已发布
+      note: 没有别的 Go 库校验 UPU S10 与 IATA 运单号
+      candidates:
+        - {own: true, lang: go, cases: 9/9, ns: [145, 133], cpu: [154, 141], alloc: [19, 19], mem: [89008, 88848], chosen: true}
+        - {name: unicod3/kargo, project: https://github.com/unicod3/kargo, version: v1.1.2, lang: go, license: GPL-3.0, why: GPL-3.0 不能用在 Apache-2.0 的 Gear 里；只认 UPS、FedEx、USPS 的号码，没有 IATA 运单号}
   标准号解析与有效性核对（ISO、IEC、EN 与各国标准，例如 GB、ANSI、JIS）:
     - {part: 标准号, status: 未开始, note: 标准是否现行由 launchpad 传入}
