@@ -1,5 +1,4 @@
-// Compiles ../proto with protox, a protobuf compiler in Rust, so no protoc is needed. The wasm32 build
-// has no server and skips it.
+// protox compiles the proto in Rust, so no protoc has to be installed.
 fn main() {
     println!("cargo:rerun-if-changed=../proto/identifier.proto");
     if std::env::var("CARGO_CFG_TARGET_ARCH").as_deref() == Ok("wasm32") {

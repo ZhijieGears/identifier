@@ -1,6 +1,3 @@
-// Package rustcall calls the Rust version of the resident ID check (lang/rust) from Go, the two
-// in-process ways: linked with cgo, and compiled to WebAssembly and run by wazero. build.sh builds the
-// Rust library and copies the module here before anything that imports this package is compiled.
 package rustcall
 
 /*
@@ -24,10 +21,8 @@ import (
 	"github.com/ZhijieGears/identifier/gen"
 )
 
-// OutSize is the size of the Rust Out struct: four bytes and the 18 normalized characters.
 const OutSize = 22
 
-// Problem bits of the Rust library, in the contract's order.
 var problemBits = []struct {
 	bit  byte
 	name gen.ValueProblem
@@ -38,7 +33,6 @@ func Today() uint32 {
 	return uint32(y*10000 + int(m)*100 + d)
 }
 
-// ToResult builds the contract's result from one Out record.
 func ToResult(value string, o []byte) gen.PersonalIdResult {
 	r := gen.PersonalIdResult{Value: value, Problems: []gen.ValueProblem{}}
 	for _, b := range problemBits {
@@ -71,7 +65,6 @@ func ToResult(value string, o []byte) gen.PersonalIdResult {
 	return r
 }
 
-// pack lays a batch out as the Rust function takes it: the values back to back and n+1 offsets.
 func pack(values []string) ([]byte, []uint32) {
 	offsets := make([]uint32, len(values)+1)
 	size := 0
@@ -86,7 +79,6 @@ func pack(values []string) ([]byte, []uint32) {
 	return input, offsets
 }
 
-// Cgo calls the Rust static library linked into this program.
 func Cgo(_ context.Context, values []string) ([]gen.PersonalIdResult, error) {
 	input, offsets := pack(values)
 	if len(input) == 0 {
@@ -105,9 +97,6 @@ func Cgo(_ context.Context, values []string) ([]gen.PersonalIdResult, error) {
 //go:embed identifier_rs.wasm
 var module []byte
 
-// Wasm runs the Rust library compiled to WebAssembly in this process with wazero. Buffers for a batch of
-// up to maxValues values of maxBytes in all are allocated once in the module's memory and reused; one
-// instance runs one call at a time.
 func Wasm(maxValues, maxBytes int) (func(context.Context, []string) ([]gen.PersonalIdResult, error), error) {
 	ctx := context.Background()
 	rt := wazero.NewRuntime(ctx)

@@ -2,7 +2,7 @@ package ops
 
 import "github.com/ZhijieGears/identifier/gen"
 
-// mod97 is ISO 7064 mod 97-10 over upper-case letters and digits, letters counting 10 to 35.
+// ISO 7064 mod 97-10, letters counting 10 to 35.
 func mod97(v string) int {
 	n := 0
 	for i := 0; i < len(v); i++ {
@@ -16,8 +16,7 @@ func mod97(v string) int {
 	return n
 }
 
-// Lei checks a Legal Entity Identifier. Characters 5 and 6 are not required to be 00: ISO 17442-1:2020 dropped
-// that reservation and some LOUs issue other values.
+// ISO 17442-1:2020 dropped the reservation of characters 5 and 6 as 00, and some LOUs issue other values.
 func Lei(value string) gen.LeiResult {
 	r := gen.LeiResult{Value: value}
 	v := compact(value, " ")

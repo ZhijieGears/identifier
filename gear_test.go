@@ -41,7 +41,6 @@ var paths = map[string]string{
 	"checkPlate": "/plate/check",
 }
 
-// params are the request fields a case sets besides its value; the rest of the case is the expected result.
 func params(c map[string]any) map[string]any {
 	p := map[string]any{}
 	if m, ok := c["params"].(map[string]any); ok {

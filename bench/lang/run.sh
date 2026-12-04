@@ -1,7 +1,4 @@
 #!/usr/bin/env bash
-# One round of the language comparison (bench/lang) in the performance power profile. Builds the Rust
-# version (bench/rustcall/build.sh), the Go Gear and the comparison program first.
-# Usage, from the Gear's root: bench/lang/run.sh bench/results/<run>/round-N.txt
 set -euo pipefail
 out=$(realpath -m "${1:?output file}")
 mkdir -p "$(dirname "$out")"

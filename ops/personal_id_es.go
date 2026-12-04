@@ -6,7 +6,8 @@ import (
 	"github.com/ZhijieGears/identifier/gen"
 )
 
-// Check letters of the DNI and of numbers derived from it (NIE, and the K, L and M NIFs): the number modulo 23.
+// Check letters of the DNI and of numbers derived from it (NIE, and the K, L and M NIFs): the number
+// modulo 23 (python-stdnum 2.2; the BOE does not give the algorithm).
 const dniLetters = "TRWAGMYFPDXBNJZSQVHLCKE"
 
 func dniLetter(digits string) byte {
@@ -17,7 +18,6 @@ func dniLetter(digits string) byte {
 	return dniLetters[n]
 }
 
-// esPersonal checks a DNI, a NIE or a K, L or M number and returns which it is.
 func esPersonal(v string) (scheme string, ps problems) {
 	if len(v) != 9 {
 		return "", problems{ProblemLength}
@@ -42,7 +42,6 @@ func esPersonal(v string) (scheme string, ps problems) {
 	return scheme, nil
 }
 
-// EsPersonalID checks a Spanish DNI or NIE.
 func EsPersonalID(value string) gen.PersonalIdResult {
 	r := gen.PersonalIdResult{Value: value, Problems: []gen.ValueProblem{}}
 	v := compact(value, " -.")

@@ -1,5 +1,3 @@
-// Command rust-wasm measures the resident memory of one candidate (package measure): the wazero
-// runtime, the compiled module and its linear memory are all on the Go heap.
 package main
 
 import (

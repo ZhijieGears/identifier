@@ -7,10 +7,9 @@ import (
 	"github.com/ZhijieGears/identifier/gen"
 )
 
-// cnProvince reports whether two digits are a province-level code that can start a resident ID
-// number (GB/T 2260), or 81, 82 and 83, used by residence permits for Hong Kong, Macao and Taiwan
-// residents. A switch, not a map: bench/lang measured the map and time.Parse version at about twice
-// the time per value (0.25 against 0.12 µs in batches of 1000).
+// Province-level codes of GB/T 2260, and 81, 82 and 83 of the residence permits for Hong Kong, Macao
+// and Taiwan residents. A switch and a hand-checked date, not a map and time.Parse: bench/lang measured
+// that version at about twice the time per value (0.25 against 0.12 µs in batches of 1000).
 func cnProvince(a, b byte) bool {
 	switch string([]byte{a, b}) {
 	case "11", "12", "13", "14", "15", "21", "22", "23", "31", "32", "33", "34", "35", "36", "37",
@@ -54,8 +53,6 @@ func daysIn(y, m int) int {
 	return 31
 }
 
-// CnResidentID checks an 18-digit resident ID number or a 15-digit one issued before 1999, which is
-// converted to 18 digits.
 func CnResidentID(value string, today time.Time) gen.PersonalIdResult {
 	r := gen.PersonalIdResult{Value: value, Problems: []gen.ValueProblem{}}
 	v := strings.TrimSpace(value)

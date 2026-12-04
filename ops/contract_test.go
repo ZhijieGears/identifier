@@ -8,7 +8,6 @@ import (
 	"testing"
 )
 
-// extensibleEnum returns the x-extensible-enum values of the first such list after a schema's name in the contract.
 func extensibleEnum(t *testing.T, schema string) []string {
 	t.Helper()
 	b, err := os.ReadFile("../contract/openapi.yaml")

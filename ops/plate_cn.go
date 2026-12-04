@@ -25,7 +25,7 @@ const (
 
 func serialLetter(c byte) bool { return c >= 'A' && c <= 'Z' && c != 'I' && c != 'O' }
 
-// cnSerial checks a 4- or 5-character serial: digits with at most two letters, never I or O (table 3).
+// GA 36-2018 table 3: 4 or 5 characters, at most two letters, never I or O.
 func cnSerial(s string) bool {
 	letters := 0
 	for i := 0; i < len(s); i++ {

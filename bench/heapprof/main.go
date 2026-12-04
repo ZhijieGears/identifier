@@ -1,7 +1,5 @@
-// Command heapprof writes a heap profile of the Gear's own code after every operation has run once,
-// showing which tables hold its resident memory. Package initialisation runs before main, so turn
-// on full sampling from outside: GODEBUG=memprofilerate=1 go run ./heapprof OUT.pb.gz, then
-// go tool pprof -sample_index=inuse_space -top -cum BINARY OUT.pb.gz.
+// Package initialisation runs before main, so full sampling is turned on from outside:
+// GODEBUG=memprofilerate=1.
 package main
 
 import (

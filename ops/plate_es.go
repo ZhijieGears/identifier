@@ -13,7 +13,7 @@ var esProvinces = map[string]bool{
 	"GE": true, "OR": true, "PM": true,
 }
 
-// Province letters used only before 1971.
+// Province letters used only before 1971 (es.wikipedia, Matrículas automovilísticas de España).
 var esProvincesNumeric = map[string]bool{"ALB": true, "CAC": true, "CAS": true, "SEG": true, "TER": true, "PA": true}
 
 // The type letter before the number of the national-format plates other than ordinary ones (annex XVIII).
@@ -22,8 +22,6 @@ var esTypes = map[byte]string{
 	'P': PlateEsTemporaryPrivate, 'S': PlateEsTemporaryCompany, 'V': PlateEsTemporaryCompany,
 }
 
-// esSplit splits a compacted plate into up to three leading letters, one to six digits and up to three
-// trailing letters; ok is false for any other shape.
 func esSplit(v string) (prefix, number, letters string, ok bool) {
 	i := 0
 	for i < len(v) && v[i] >= 'A' && v[i] <= 'Z' {
@@ -43,7 +41,7 @@ func esSplit(v string) (prefix, number, letters string, ok bool) {
 	return v[:i], v[i:j], v[j:], true
 }
 
-// Consonants of the national format: no vowels, Ñ or Q.
+// RGV annex XVIII: the letters of the national format leave out the vowels, Ñ and Q.
 func esConsonants(s string) bool {
 	for i := 0; i < len(s); i++ {
 		if strings.IndexByte("BCDFGHJKLMNPRSTVWXYZ", s[i]) < 0 {
@@ -53,8 +51,8 @@ func esConsonants(s string) bool {
 	return true
 }
 
-// esProvincialLetters: Ñ, Q and R never ended a provincial plate; the second letter was never A, E, I or O;
-// WC was not issued.
+// Ñ, Q and R never ended a provincial plate, the second letter was never A, E, I or O, and WC was not
+// issued (es.wikipedia, Matrículas automovilísticas de España).
 func esProvincialLetters(s string) bool {
 	for i := 0; i < len(s); i++ {
 		if s[i] == 'Q' || s[i] == 'R' || i == 1 && strings.IndexByte("AEIO", s[i]) >= 0 {

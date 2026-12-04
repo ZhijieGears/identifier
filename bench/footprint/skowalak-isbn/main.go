@@ -1,4 +1,3 @@
-// Command skowalak-isbn measures the resident memory of one candidate (package measure).
 package main
 
 import (

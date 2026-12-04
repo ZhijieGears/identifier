@@ -27,8 +27,6 @@ func letters(s string) bool {
 	return true
 }
 
-// Waybill checks a UPU S10 item identifier (13 characters, starting with letters) or an IATA air waybill
-// number (11 digits); the first character tells which.
 func Waybill(value string) gen.WaybillResult {
 	r := gen.WaybillResult{Value: value}
 	v := compact(value, " -")
@@ -65,7 +63,7 @@ func Waybill(value string) gen.WaybillResult {
 	return r
 }
 
-// awbCheck is the air waybill check digit: the first seven serial digits modulo 7.
+// IATA: the air waybill check digit is the first seven serial digits modulo 7.
 func awbCheck(seven string) byte {
 	n := 0
 	for i := 0; i < 7; i++ {

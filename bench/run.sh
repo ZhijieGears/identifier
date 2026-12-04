@@ -1,9 +1,4 @@
 #!/usr/bin/env bash
-# One measurement round in the performance power profile: the comparison benchmark, then the resident
-# memory of each candidate. Only the named parts are measured (all of them without names), as
-# launchpad's docs/quality/testing.md section 4 asks: a change measures the parts it affects, and
-# everything when the measuring code, Go or the dependencies change.
-# Usage, from the Gear's root: bench/run.sh bench/results/<run>/round-N.txt [part ...]
 set -euo pipefail
 out=$(realpath -m "${1:?output file}")
 shift

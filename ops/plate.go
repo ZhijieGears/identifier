@@ -2,7 +2,6 @@ package ops
 
 import "github.com/ZhijieGears/identifier/gen"
 
-// Plate schemes; the contract declares them as an extensible enum, TestSchemesMatchContract keeps them equal.
 const (
 	PlateCnOrdinary          = "cn_ordinary"
 	PlateCnNewEnergySmall    = "cn_new_energy_small"
@@ -26,7 +25,6 @@ const (
 	PlateEsProvincialNumeric = "es_provincial_numeric"
 )
 
-// PlateSchemes lists every scheme in the contract's order.
 var PlateSchemes = []string{
 	PlateCnOrdinary, PlateCnNewEnergySmall, PlateCnNewEnergyLarge, PlateCnCoach, PlateCnPolice, PlateCnTrailer,
 	PlateCnHongKong, PlateCnMacao, PlateCnTest, PlateCnOversize, PlateEsOrdinary, PlateEsSpecial, PlateEsTrailer,
@@ -34,7 +32,6 @@ var PlateSchemes = []string{
 	PlateEsProvincial, PlateEsProvincialNumeric,
 }
 
-// Plate checks a registration plate number of a country.
 func Plate(country gen.CountryCheckRequestCountry, value string) gen.PlateResult {
 	r := gen.PlateResult{Value: value}
 	v := compact(value, " -·•.")

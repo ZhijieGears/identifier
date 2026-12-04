@@ -5,7 +5,7 @@ import "github.com/ZhijieGears/identifier/gen"
 // ISIN prefixes that are not ISO 3166-1 countries: EU, agency and internal codes, and XK for Kosovo.
 var isinAgencies = map[string]bool{"EU": true, "QS": true, "QT": true, "XA": true, "XB": true, "XC": true, "XD": true, "XF": true, "XK": true, "XS": true}
 
-// Isin checks an ISIN: letters become two digits (A = 10), then the Luhn check covers the whole number.
+// ISO 6166: letters become two digits (A = 10), then the Luhn check covers the whole number.
 func Isin(value string) gen.IsinResult {
 	r := gen.IsinResult{Value: value}
 	v := compact(value, " ")

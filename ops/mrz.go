@@ -36,7 +36,7 @@ func mrzValue(c byte) int {
 	return 0
 }
 
-// mrzCheck is the ICAO 9303-3 check digit: weights 7, 3, 1 repeated, letters 10 to 35, the filler 0.
+// ICAO 9303-3 check digit: weights 7, 3, 1 repeated, letters 10 to 35, the filler 0.
 func mrzCheck(s string) byte {
 	weights := [3]int{7, 3, 1}
 	sum := 0
@@ -48,7 +48,6 @@ func mrzCheck(s string) byte {
 
 func mrzCheckOK(data string, digit byte) bool { return mrzCheck(data) == digit }
 
-// mrzLines splits a normalised MRZ into its lines: by line breaks, or by length when concatenated.
 func mrzLines(v string) []string {
 	if strings.Contains(v, "\n") {
 		var lines []string
@@ -71,7 +70,7 @@ func mrzLines(v string) []string {
 	return []string{v}
 }
 
-// mrzDate reads YYMMDD. Unknown parts are fillers: the date is then absent and not a problem.
+// ICAO 9303-3: unknown parts of a date are written as fillers.
 func mrzDate(s string, today time.Time, birth bool) (gen.OptDate, bool) {
 	if strings.Contains(s, "<") {
 		return gen.OptDate{}, allDigits(strings.ReplaceAll(s, "<", "0"))
@@ -98,12 +97,10 @@ func mrzDate(s string, today time.Time, birth bool) (gen.OptDate, bool) {
 
 func mrzText(s string) string { return strings.TrimSpace(strings.ReplaceAll(s, "<", " ")) }
 
-// mrzFields are the positions shared by every layout, taken from the line that holds them.
 type mrzFields struct {
 	docNum, docCheck, birth, birthCheck, sex, expiry, expiryCheck, nationality, optional string
 }
 
-// Mrz parses and checks one machine readable zone (ICAO 9303 parts 3 to 7).
 func Mrz(value string, today time.Time) gen.MrzResult {
 	r := gen.MrzResult{Value: value}
 	v := strings.ToUpper(strings.ReplaceAll(strings.ReplaceAll(strings.TrimSpace(value), "\r", ""), " ", "<"))
@@ -168,8 +165,8 @@ func Mrz(value string, today time.Time) gen.MrzResult {
 			f.optional = l2[28:]
 		}
 	}
-	// A TD1 or TD2 number longer than nine characters continues in the optional data, followed by its
-	// check digit and a filler.
+	// ICAO 9303-5 and -6: a TD1 or TD2 number longer than nine characters continues in the optional
+	// data, followed by its check digit and a filler.
 	docData, docCheck := f.docNum, f.docCheck
 	if f.docCheck == "<" && (format == gen.MrzResultFormatTd1 || format == gen.MrzResultFormatTd2) {
 		if end := strings.IndexByte(f.optional, '<'); end >= 2 {
@@ -186,7 +183,7 @@ func Mrz(value string, today time.Time) gen.MrzResult {
 	}
 	all := checks.DocumentNumber && checks.BirthDate && checks.ExpiryDate
 	if format == gen.MrzResultFormatTd3 {
-		// An unused personal number may have 0 or a filler as its check digit.
+		// ICAO 9303-4: an unused personal number may have 0 or a filler as its check digit.
 		ok := mrzCheckOK(f.optional, l2[42]) || l2[42] == '<' && strings.Trim(f.optional, "<") == ""
 		checks.OptionalData = gen.NewOptBool(ok)
 		all = all && ok

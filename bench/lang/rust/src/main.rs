@@ -1,7 +1,3 @@
-//! The check served the way a compiled Gear could run: HTTP (the contract's JSON) or gRPC
-//! (../proto/identifier.proto), on a Unix socket or a TCP address. Only country CN.
-//! Usage: identifier-rs http|grpc unix:PATH|tcp:HOST:PORT
-
 use axum::{Json, Router, routing::post, serve::ListenerExt};
 use tokio_stream::StreamExt;
 use identifier_rs::{BIRTH_DATE, CHARSET, CHECKSUM, EMPTY, LENGTH, REGION_CODE, check};
@@ -41,7 +37,6 @@ struct PersonalId {
     from_15_digits: Option<bool>,
 }
 
-// Contract order of ValueProblem.
 const NAMES: [(u8, &str); 6] = [
     (EMPTY, "empty"),
     (LENGTH, "length"),
@@ -51,7 +46,7 @@ const NAMES: [(u8, &str); 6] = [
     (REGION_CODE, "region_code"),
 ];
 
-// Today as YYYYMMDD in UTC (days since the epoch to a civil date).
+// Howard Hinnant's civil_from_days.
 fn today() -> u32 {
     let days = (SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_secs() / 86400) as i64;
     let z = days + 719468;

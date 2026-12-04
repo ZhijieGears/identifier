@@ -1,8 +1,3 @@
-// Command summary reads every measurement run under a results directory (one subdirectory per run,
-// holding round-*.txt from run.sh) and prints, per part and candidate, the median of each metric in
-// each round: wall and CPU nanoseconds per value, bytes allocated per value, and resident bytes (Go
-// heap after collection, less the baseline program's). A part's readings come from the latest run
-// that measured it; the run is printed with them.
 package main
 
 import (
@@ -109,7 +104,6 @@ func main() {
 		}
 		runs = append(runs, r)
 	}
-	// Latest first, so the first run holding a part is the one its readings come from.
 	slices.SortFunc(runs, func(a, b run) int { return strings.Compare(b.rounds[0].date, a.rounds[0].date) })
 	fmt.Println("part\tcandidate\tns\tcpu\talloc\tmem\trun")
 	for _, p := range compare.Parts {

@@ -1,6 +1,3 @@
-// Command footprints prints the footprint programs (under footprint/) that measure the candidates of
-// the named parts, one per line, the baseline first; with no names, those of every part. run.sh builds
-// and runs only these.
 package main
 
 import (

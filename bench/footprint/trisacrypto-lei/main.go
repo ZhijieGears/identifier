@@ -1,4 +1,3 @@
-// Command trisacrypto-lei measures the resident memory of one candidate (package measure).
 package main
 
 import (

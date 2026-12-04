@@ -1,4 +1,3 @@
-// Package compare runs every candidate of every part over the Gear's cases and measures it.
 package compare
 
 import (
@@ -34,9 +33,6 @@ import (
 	"github.com/ZhijieGears/identifier/ops"
 )
 
-// Candidate is one implementation of a part; Valid answers whether a value is valid, and Footprint
-// names the program under footprint/ that measures its resident memory. Whole candidates take the value
-// as written and build the contract's whole result, like the Gear; the others take it normalised.
 type Candidate struct {
 	Name      string
 	Valid     func(v string) bool
@@ -44,10 +40,8 @@ type Candidate struct {
 	Whole     bool
 }
 
-// Own is the name candidates.yaml gives the Gear's own implementation.
 const Own = "自己写"
 
-// Part is one part of a catalog function as candidates.yaml names it, with the cases that belong to it.
 type Part struct {
 	Name       string
 	File       string
@@ -71,7 +65,6 @@ func drop(seps string) func(string) string {
 	}
 }
 
-// mrzConcat gives an MRZ as gmrtd takes it: the lines concatenated, upper case.
 func mrzConcat(v string) string {
 	return strings.ToUpper(strings.NewReplacer("\n", "", "\r", "").Replace(strings.TrimSpace(v)))
 }
@@ -204,8 +197,6 @@ var Parts = []Part{
 	}},
 }
 
-// Input gives the check as the Gear would run it on a value as written: a whole candidate normalises
-// by itself, a library gets the part's normalising first.
 func (p Part) Input(c Candidate) func(string) bool {
 	if c.Whole {
 		return c.Valid
@@ -213,12 +204,8 @@ func (p Part) Input(c Candidate) func(string) bool {
 	return func(v string) bool { return c.Valid(p.Normalise(v)) }
 }
 
-// BenchPart is a part's sub-benchmark name as go test prints it and as -bench matches it (spaces
-// become underscores); a candidate's is BenchPart(name)/c<index>, so results stay attached to their
-// part when parts are added.
 func BenchPart(name string) string { return strings.ReplaceAll(name, " ", "_") }
 
-// Find returns the parts with the given names; it fails on a name no part has.
 func Find(names []string) ([]Part, error) {
 	if len(names) == 0 {
 		return Parts, nil
@@ -241,7 +228,6 @@ func rustCheck(f rustFunc, v string) bool {
 	return err == nil && r[0].Valid
 }
 
-// rustWasm instantiates the WebAssembly module once, on first use.
 var rustWasm = sync.OnceValue(func() rustFunc {
 	f, err := rustcall.Wasm(1, 1024)
 	if err != nil {

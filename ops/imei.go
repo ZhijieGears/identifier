@@ -2,7 +2,6 @@ package ops
 
 import "github.com/ZhijieGears/identifier/gen"
 
-// Imei checks a 15-digit IMEI or a 16-digit IMEISV; a 14-digit IMEI without its check digit is a length problem.
 func Imei(value string) gen.ImeiResult {
 	r := gen.ImeiResult{Value: value}
 	v := compact(value, " -/")

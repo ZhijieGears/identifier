@@ -7,8 +7,6 @@ import (
 	"github.com/ZhijieGears/identifier/gen"
 )
 
-// portCheck is lang/rust's check line for line in Go, filling the same Out record, so that go-port
-// against rust-cgo compares the languages on one algorithm rather than two implementations.
 func portCheck(value string, today uint32, o []byte) {
 	clear(o)
 	start, end := 0, len(value)

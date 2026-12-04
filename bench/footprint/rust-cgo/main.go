@@ -1,5 +1,3 @@
-// Command rust-cgo measures the resident memory of one candidate (package measure): the Go heap only;
-// the Rust check itself allocates nothing.
 package main
 
 import (

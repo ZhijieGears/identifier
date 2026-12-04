@@ -9,7 +9,6 @@ import (
 // First letters of a legal entity's NIF (Orden EHA/451/2008).
 const nifEntityLetters = "ABCDEFGHJNPQRSUVW"
 
-// nifEntityCheck returns the check of a legal entity's NIF as a digit and as the letter that stands for it.
 func nifEntityCheck(digits string) (byte, byte) {
 	sum := 0
 	for i := 0; i < 7; i++ {
@@ -24,7 +23,6 @@ func nifEntityCheck(digits string) (byte, byte) {
 	return byte('0' + c), "JABCDEFGHI"[c]
 }
 
-// EsNif checks a Spanish NIF, of a legal entity or of a natural person.
 func EsNif(value string) gen.BusinessIdResult {
 	r := gen.BusinessIdResult{Value: value, Problems: []gen.ValueProblem{}}
 	v := compact(value, " -.")

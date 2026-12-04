@@ -1,7 +1,3 @@
-//! The Chinese resident ID check of identifier (ops/personal_id_cn.go) in Rust, with a C interface that
-//! cgo and WebAssembly hosts call on a whole batch at once. bench/lang compares the ways to call it.
-
-/// Problem bits, in the contract's order of ValueProblem.
 pub const EMPTY: u8 = 1;
 pub const LENGTH: u8 = 2;
 pub const CHARSET: u8 = 4;
@@ -9,14 +5,11 @@ pub const CHECKSUM: u8 = 8;
 pub const BIRTH_DATE: u8 = 16;
 pub const REGION_CODE: u8 = 32;
 
-/// One value's result. The birth date and region code are parts of `normalized`.
 #[repr(C)]
 #[derive(Clone, Copy, Default)]
 pub struct Out {
     pub problems: u8,
-    /// 1 male, 2 female; 0 when invalid.
     pub gender: u8,
-    /// 1 resident ID, 2 residence permit; 0 when invalid.
     pub scheme: u8,
     pub from15: u8,
     pub normalized: [u8; 18],
@@ -62,7 +55,6 @@ fn is_space(c: u8) -> bool {
     matches!(c, b' ' | b'\t' | b'\n' | b'\r' | 0x0b | 0x0c)
 }
 
-/// Checks one value; `today` is the current date as YYYYMMDD.
 pub fn check(value: &[u8], today: u32) -> Out {
     let mut o = Out::default();
     let start = value.iter().position(|&c| !is_space(c)).unwrap_or(value.len());
@@ -114,8 +106,6 @@ pub fn check(value: &[u8], today: u32) -> Out {
     o
 }
 
-/// Checks `n` values: value i is `input[offsets[i]..offsets[i+1]]`; results go to `out[0..n]`.
-///
 /// # Safety
 /// `offsets` has n+1 entries, `input` covers `offsets[n]` bytes and `out` has room for n results.
 #[unsafe(no_mangle)]
@@ -128,7 +118,6 @@ pub unsafe extern "C" fn cn_check_batch(input: *const u8, offsets: *const u32, n
     }
 }
 
-/// Memory for a WebAssembly host to write into; it is never freed, the host reuses it.
 #[cfg(target_arch = "wasm32")]
 #[unsafe(no_mangle)]
 pub extern "C" fn alloc(size: u32) -> *mut u8 {

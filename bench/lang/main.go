@@ -1,23 +1,3 @@
-// Command lang compares the ways launchpad could call the Chinese resident ID check written in Go and
-// in Rust (lang/rust):
-//
-//   - in the caller's process: Go (how a Go Gear runs); the Rust algorithm ported line for line to Go
-//     (to separate language from implementation); Rust linked in with cgo; Rust compiled to
-//     WebAssembly and run by wazero;
-//
-//   - as a server process, Go and Rust each, both without middleware: HTTP with the contract's JSON, and gRPC
-//     (lang/proto/identifier.proto), each on a Unix socket (same machine) and on loopback TCP (the
-//     transport another machine would need).
-//
-//   - the Go Gear as it is served today (gearkit's middleware included), on a Unix socket.
-//
-// It first checks that every path gives the same results on every Chinese case, then times calls of 1
-// and of 1000 values: wall time, CPU of the caller and of the server process, per value, and each
-// server's resident set size.
-//
-// Usage: lang -go GEAR-BINARY -rust RUST-BINARY [-samples 5] [-time 1s], after rustcall/build.sh
-//
-//	lang http-serve|grpc-serve unix:PATH|tcp:HOST:PORT   (the Go servers it starts itself)
 package main
 
 import (
@@ -82,7 +62,6 @@ func cnValues() []string {
 	return out
 }
 
-// freePort returns a loopback TCP port nothing listens on.
 func freePort() int {
 	l, err := net.Listen("tcp", "127.0.0.1:0")
 	if err != nil {
@@ -92,7 +71,6 @@ func freePort() int {
 	return l.Addr().(*net.TCPAddr).Port
 }
 
-// start runs a server and waits until network, address accepts connections.
 func start(name, network, address string, args ...string) *exec.Cmd {
 	cmd := exec.Command(args[0], args[1:]...)
 	cmd.Stderr = os.Stderr
@@ -131,7 +109,6 @@ func httpCall(network, address string) call {
 	}
 }
 
-// grpcCall calls the gRPC service and turns its reply into the contract's results, as launchpad would.
 func grpcCall(target string) call {
 	conn, err := grpc.NewClient(target, grpc.WithTransportCredentials(insecure.NewCredentials()))
 	if err != nil {
@@ -241,8 +218,6 @@ func listen(addr string) net.Listener {
 	return ln
 }
 
-// httpServe serves the generated HTTP handler alone, without gearkit's middleware, like the bare axum
-// server of the Rust version.
 func httpServe(addr string) {
 	srv, err := identifier.Server(identifier.New())
 	if err != nil {
@@ -264,7 +239,7 @@ func selfCPU() time.Duration {
 	return time.Duration(u.Utime.Nano() + u.Stime.Nano())
 }
 
-// procCPU sums the time every thread of a process has spent on a CPU (/proc/PID/task/*/schedstat).
+// /proc/PID/schedstat covers the main thread only.
 func procCPU(pid int) time.Duration {
 	tasks, _ := filepath.Glob(fmt.Sprintf("/proc/%d/task/*/schedstat", pid))
 	var total time.Duration

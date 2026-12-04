@@ -1,7 +1,3 @@
-// Package measure is shared by the footprint programs: each imports one candidate only, runs it
-// over every case value and prints the Go heap that stays after garbage collection. The baseline
-// program imports the generated contract types only, which every implementation needs, so a
-// candidate's resident memory is its heap minus the baseline's.
 package measure
 
 import (
@@ -38,7 +34,6 @@ func values() []string {
 	return out
 }
 
-// Run calls check on every case value 100 times and prints the heap in use after two collections.
 func Run(check func(string)) {
 	vs := values()
 	for range 100 {

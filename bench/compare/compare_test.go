@@ -47,7 +47,6 @@ func safe(f func(string) bool, v string) (ok bool) {
 	return f(v)
 }
 
-// TestCorrectness prints how many cases each candidate gets right; candidates.yaml records it as cases.
 func TestCorrectness(t *testing.T) {
 	for _, p := range Parts {
 		cases := load(t, p)
@@ -69,9 +68,6 @@ func cpuTime() time.Duration {
 	return time.Duration(u.Utime.Nano() + u.Stime.Nano())
 }
 
-// BenchmarkCheck starts every candidate from the value as written, so a library's run includes the
-// normalising the Gear would do before calling it. It reports, per value: wall time, process CPU time (garbage collection included),
-// bytes allocated and allocations. PARTS, one part name per line, limits it to those parts.
 func BenchmarkCheck(b *testing.B) {
 	var names []string
 	for _, n := range strings.Split(os.Getenv("PARTS"), "\n") {

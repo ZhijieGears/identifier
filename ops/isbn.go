@@ -26,8 +26,6 @@ func ean13Check(twelve string) byte {
 	return byte('0' + (10-sum%10)%10)
 }
 
-// Isbn checks an ISBN-10 or ISBN-13. A valid EAN-13 outside the book prefixes 978 and 979 is reported as
-// category: a number, but not an ISBN.
 func Isbn(value string) gen.IsbnResult {
 	r := gen.IsbnResult{Value: value}
 	v := compact(value, " -")
