@@ -1,93 +1,137 @@
 # power profile: performance (was balanced)
 # go version go1.27.2 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
-# commit 818ecf7; 2026-12-04T15:55:47Z
+# commit 8874dc9; 2026-12-04T16:58:06Z
 goos: linux
 goarch: amd64
 pkg: github.com/ZhijieGears/identifier/bench/compare
 cpu: 12th Gen Intel(R) Core(TM) i5-12450H
-BenchmarkCheck/cn-resident-id/std-12         	  441564	      2675 ns/op	     400 B/op	      17 allocs/op
-BenchmarkCheck/cn-resident-id/std-12         	  421672	      2612 ns/op	     400 B/op	      17 allocs/op
-BenchmarkCheck/cn-resident-id/std-12         	  478632	      2620 ns/op	     400 B/op	      17 allocs/op
-BenchmarkCheck/cn-resident-id/std-12         	  448704	      2665 ns/op	     400 B/op	      17 allocs/op
-BenchmarkCheck/cn-resident-id/std-12         	  406755	      2683 ns/op	     400 B/op	      17 allocs/op
-BenchmarkCheck/cn-resident-id/std-12         	  492406	      2569 ns/op	     400 B/op	      17 allocs/op
-BenchmarkCheck/cn-resident-id/issue9/webfilter_gb11643-12         	 4042636	       293.8 ns/op	       0 B/op	       0 allocs/op
-BenchmarkCheck/cn-resident-id/issue9/webfilter_gb11643-12         	 4114513	       286.8 ns/op	       0 B/op	       0 allocs/op
-BenchmarkCheck/cn-resident-id/issue9/webfilter_gb11643-12         	 4160863	       293.7 ns/op	       0 B/op	       0 allocs/op
-BenchmarkCheck/cn-resident-id/issue9/webfilter_gb11643-12         	 4128712	       300.3 ns/op	       0 B/op	       0 allocs/op
-BenchmarkCheck/cn-resident-id/issue9/webfilter_gb11643-12         	 3973352	       305.3 ns/op	       0 B/op	       0 allocs/op
-BenchmarkCheck/cn-resident-id/issue9/webfilter_gb11643-12         	 4029182	       295.7 ns/op	       0 B/op	       0 allocs/op
-BenchmarkCheck/cn-resident-id/guanguans/id-validator-12           	     897	   1262022 ns/op	 2245250 B/op	   15902 allocs/op
-BenchmarkCheck/cn-resident-id/guanguans/id-validator-12           	     943	   1278652 ns/op	 2244476 B/op	   15902 allocs/op
-BenchmarkCheck/cn-resident-id/guanguans/id-validator-12           	     918	   1348960 ns/op	 2241796 B/op	   15902 allocs/op
-BenchmarkCheck/cn-resident-id/guanguans/id-validator-12           	     932	   1311807 ns/op	 2243864 B/op	   15902 allocs/op
-BenchmarkCheck/cn-resident-id/guanguans/id-validator-12           	     934	   1302873 ns/op	 2242924 B/op	   15902 allocs/op
-BenchmarkCheck/cn-resident-id/guanguans/id-validator-12           	     849	   1378972 ns/op	 2243757 B/op	   15902 allocs/op
-BenchmarkCheck/cn-resident-id/sleagon/chinaid-12                  	 3118011	       377.8 ns/op	       0 B/op	       0 allocs/op
-BenchmarkCheck/cn-resident-id/sleagon/chinaid-12                  	 3007585	       380.8 ns/op	       0 B/op	       0 allocs/op
-BenchmarkCheck/cn-resident-id/sleagon/chinaid-12                  	 3290287	       360.4 ns/op	       0 B/op	       0 allocs/op
-BenchmarkCheck/cn-resident-id/sleagon/chinaid-12                  	 2984404	       381.3 ns/op	       0 B/op	       0 allocs/op
-BenchmarkCheck/cn-resident-id/sleagon/chinaid-12                  	 3001552	       384.8 ns/op	       0 B/op	       0 allocs/op
-BenchmarkCheck/cn-resident-id/sleagon/chinaid-12                  	 3022123	       402.4 ns/op	       0 B/op	       0 allocs/op
-BenchmarkCheck/uscc/std-12                                        	 1000000	      1032 ns/op	      80 B/op	       5 allocs/op
-BenchmarkCheck/uscc/std-12                                        	 1000000	      1018 ns/op	      80 B/op	       5 allocs/op
-BenchmarkCheck/uscc/std-12                                        	 1000000	      1034 ns/op	      80 B/op	       5 allocs/op
-BenchmarkCheck/uscc/std-12                                        	 1000000	      1022 ns/op	      80 B/op	       5 allocs/op
-BenchmarkCheck/uscc/std-12                                        	 1156693	      1025 ns/op	      80 B/op	       5 allocs/op
-BenchmarkCheck/uscc/std-12                                        	 1000000	      1025 ns/op	      80 B/op	       5 allocs/op
-BenchmarkCheck/uscc/issue9/webfilter_gb32100-12                   	 1352890	       879.0 ns/op	       0 B/op	       0 allocs/op
-BenchmarkCheck/uscc/issue9/webfilter_gb32100-12                   	 1384092	       867.0 ns/op	       0 B/op	       0 allocs/op
-BenchmarkCheck/uscc/issue9/webfilter_gb32100-12                   	 1377840	       868.8 ns/op	       0 B/op	       0 allocs/op
-BenchmarkCheck/uscc/issue9/webfilter_gb32100-12                   	 1410696	       849.9 ns/op	       0 B/op	       0 allocs/op
-BenchmarkCheck/uscc/issue9/webfilter_gb32100-12                   	 1411900	       847.7 ns/op	       0 B/op	       0 allocs/op
-BenchmarkCheck/uscc/issue9/webfilter_gb32100-12                   	 1406324	       854.7 ns/op	       0 B/op	       0 allocs/op
-BenchmarkCheck/bank-card/std-12                                   	 1189935	      1010 ns/op	      80 B/op	       5 allocs/op
-BenchmarkCheck/bank-card/std-12                                   	 1000000	      1003 ns/op	      80 B/op	       5 allocs/op
-BenchmarkCheck/bank-card/std-12                                   	 1218486	       988.1 ns/op	      80 B/op	       5 allocs/op
-BenchmarkCheck/bank-card/std-12                                   	 1000000	      1055 ns/op	      80 B/op	       5 allocs/op
-BenchmarkCheck/bank-card/std-12                                   	 1000000	      1033 ns/op	      80 B/op	       5 allocs/op
-BenchmarkCheck/bank-card/std-12                                   	 1211475	      1014 ns/op	      80 B/op	       5 allocs/op
-BenchmarkCheck/bank-card/issue9/webfilter_luhn-12                 	 8407020	       133.8 ns/op	       0 B/op	       0 allocs/op
-BenchmarkCheck/bank-card/issue9/webfilter_luhn-12                 	 9139009	       129.8 ns/op	       0 B/op	       0 allocs/op
-BenchmarkCheck/bank-card/issue9/webfilter_luhn-12                 	 9282674	       131.0 ns/op	       0 B/op	       0 allocs/op
-BenchmarkCheck/bank-card/issue9/webfilter_luhn-12                 	 7617794	       131.5 ns/op	       0 B/op	       0 allocs/op
-BenchmarkCheck/bank-card/issue9/webfilter_luhn-12                 	 9361364	       126.0 ns/op	       0 B/op	       0 allocs/op
-BenchmarkCheck/bank-card/issue9/webfilter_luhn-12                 	 9206469	       129.3 ns/op	       0 B/op	       0 allocs/op
-BenchmarkCheck/bank-card/vdlbk/mimir-12                           	 3142652	       389.3 ns/op	     136 B/op	       7 allocs/op
-BenchmarkCheck/bank-card/vdlbk/mimir-12                           	 3083629	       383.8 ns/op	     136 B/op	       7 allocs/op
-BenchmarkCheck/bank-card/vdlbk/mimir-12                           	 3597876	       334.4 ns/op	     136 B/op	       7 allocs/op
-BenchmarkCheck/bank-card/vdlbk/mimir-12                           	 3585298	       336.9 ns/op	     136 B/op	       7 allocs/op
-BenchmarkCheck/bank-card/vdlbk/mimir-12                           	 2988909	       432.3 ns/op	     136 B/op	       7 allocs/op
-BenchmarkCheck/bank-card/vdlbk/mimir-12                           	 3003700	       446.8 ns/op	     136 B/op	       7 allocs/op
-BenchmarkCheck/iban/vdlbk/mimir-12                                	  186361	      5569 ns/op	    2200 B/op	     109 allocs/op
-BenchmarkCheck/iban/vdlbk/mimir-12                                	  211711	      6050 ns/op	    2200 B/op	     109 allocs/op
-BenchmarkCheck/iban/vdlbk/mimir-12                                	  226275	      6151 ns/op	    2200 B/op	     109 allocs/op
-BenchmarkCheck/iban/vdlbk/mimir-12                                	  214826	      6167 ns/op	    2200 B/op	     109 allocs/op
-BenchmarkCheck/iban/vdlbk/mimir-12                                	  203760	      5984 ns/op	    2200 B/op	     109 allocs/op
-BenchmarkCheck/iban/vdlbk/mimir-12                                	  193959	      5963 ns/op	    2200 B/op	     109 allocs/op
-BenchmarkCheck/iban/mavolin/standards_iban-12                     	  230605	      5120 ns/op	    1294 B/op	      38 allocs/op
-BenchmarkCheck/iban/mavolin/standards_iban-12                     	  223611	      4767 ns/op	    1293 B/op	      38 allocs/op
-BenchmarkCheck/iban/mavolin/standards_iban-12                     	  254701	      4582 ns/op	    1295 B/op	      38 allocs/op
-BenchmarkCheck/iban/mavolin/standards_iban-12                     	  253238	      4733 ns/op	    1294 B/op	      38 allocs/op
-BenchmarkCheck/iban/mavolin/standards_iban-12                     	  253936	      4831 ns/op	    1295 B/op	      38 allocs/op
-BenchmarkCheck/iban/mavolin/standards_iban-12                     	  283635	      4800 ns/op	    1294 B/op	      38 allocs/op
-BenchmarkCheck/iban/jbub/banking_iban-12                          	 2271896	       537.7 ns/op	       0 B/op	       0 allocs/op
-BenchmarkCheck/iban/jbub/banking_iban-12                          	 2253788	       524.0 ns/op	       0 B/op	       0 allocs/op
-BenchmarkCheck/iban/jbub/banking_iban-12                          	 2119760	       538.2 ns/op	       0 B/op	       0 allocs/op
-BenchmarkCheck/iban/jbub/banking_iban-12                          	 2390998	       515.8 ns/op	       0 B/op	       0 allocs/op
-BenchmarkCheck/iban/jbub/banking_iban-12                          	 2350297	       516.3 ns/op	       0 B/op	       0 allocs/op
-BenchmarkCheck/iban/jbub/banking_iban-12                          	 2102468	       537.6 ns/op	       0 B/op	       0 allocs/op
-BenchmarkCheck/bic/mavolin/standards_bic-12                       	 3891228	       303.8 ns/op	       0 B/op	       0 allocs/op
-BenchmarkCheck/bic/mavolin/standards_bic-12                       	 3808398	       324.9 ns/op	       0 B/op	       0 allocs/op
-BenchmarkCheck/bic/mavolin/standards_bic-12                       	 3717373	       317.3 ns/op	       0 B/op	       0 allocs/op
-BenchmarkCheck/bic/mavolin/standards_bic-12                       	 3877069	       313.8 ns/op	       0 B/op	       0 allocs/op
-BenchmarkCheck/bic/mavolin/standards_bic-12                       	 3888517	       323.0 ns/op	       0 B/op	       0 allocs/op
-BenchmarkCheck/bic/mavolin/standards_bic-12                       	 3637251	       329.0 ns/op	       0 B/op	       0 allocs/op
-BenchmarkCheck/bic/jbub/banking_swift-12                          	 5846360	       199.0 ns/op	       0 B/op	       0 allocs/op
-BenchmarkCheck/bic/jbub/banking_swift-12                          	 5262061	       198.0 ns/op	       0 B/op	       0 allocs/op
-BenchmarkCheck/bic/jbub/banking_swift-12                          	 6078742	       197.3 ns/op	       0 B/op	       0 allocs/op
-BenchmarkCheck/bic/jbub/banking_swift-12                          	 5504575	       196.8 ns/op	       0 B/op	       0 allocs/op
-BenchmarkCheck/bic/jbub/banking_swift-12                          	 6200898	       185.0 ns/op	       0 B/op	       0 allocs/op
-BenchmarkCheck/bic/jbub/banking_swift-12                          	 6203966	       186.4 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheck/p0c0-12         	  457166	        26.67 B/value	         1.133 allocs/value	       179.3 cpu-ns/value	       168.8 ns/value
+BenchmarkCheck/p0c0-12         	  416408	        26.67 B/value	         1.133 allocs/value	       183.5 cpu-ns/value	       173.1 ns/value
+BenchmarkCheck/p0c0-12         	  432844	        26.67 B/value	         1.133 allocs/value	       195.4 cpu-ns/value	       184.3 ns/value
+BenchmarkCheck/p0c0-12         	  430533	        26.67 B/value	         1.133 allocs/value	       193.1 cpu-ns/value	       182.1 ns/value
+BenchmarkCheck/p0c0-12         	  466401	        26.67 B/value	         1.133 allocs/value	       185.8 cpu-ns/value	       175.2 ns/value
+BenchmarkCheck/p0c1-12         	 4695170	         0 B/value	         0 allocs/value	        16.95 cpu-ns/value	        16.88 ns/value
+BenchmarkCheck/p0c1-12         	 4781515	         0 B/value	         0 allocs/value	        16.71 cpu-ns/value	        16.67 ns/value
+BenchmarkCheck/p0c1-12         	 4888059	         0 B/value	         0 allocs/value	        16.66 cpu-ns/value	        16.61 ns/value
+BenchmarkCheck/p0c1-12         	 4588174	         0 B/value	         0 allocs/value	        16.86 cpu-ns/value	        16.82 ns/value
+BenchmarkCheck/p0c1-12         	 4761350	         0 B/value	         0 allocs/value	        16.81 cpu-ns/value	        16.77 ns/value
+BenchmarkCheck/p0c2-12         	     906	    148388 B/value	      1048 allocs/value	    159578 cpu-ns/value	     89208 ns/value
+BenchmarkCheck/p0c2-12         	     910	    148174 B/value	      1048 allocs/value	    164271 cpu-ns/value	     89863 ns/value
+BenchmarkCheck/p0c2-12         	     882	    148251 B/value	      1048 allocs/value	    174920 cpu-ns/value	     95559 ns/value
+BenchmarkCheck/p0c2-12         	     859	    148322 B/value	      1048 allocs/value	    175489 cpu-ns/value	     95312 ns/value
+BenchmarkCheck/p0c2-12         	     800	    148317 B/value	      1048 allocs/value	    173231 cpu-ns/value	     94701 ns/value
+BenchmarkCheck/p0c3-12         	 3453070	         0 B/value	         0 allocs/value	        21.93 cpu-ns/value	        21.85 ns/value
+BenchmarkCheck/p0c3-12         	 3568516	         0 B/value	         0 allocs/value	        22.13 cpu-ns/value	        22.07 ns/value
+BenchmarkCheck/p0c3-12         	 3748983	         0 B/value	         0 allocs/value	        21.89 cpu-ns/value	        21.82 ns/value
+BenchmarkCheck/p0c3-12         	 3546332	         0 B/value	         0 allocs/value	        22.19 cpu-ns/value	        22.12 ns/value
+BenchmarkCheck/p0c3-12         	 3969805	         0 B/value	         0 allocs/value	        19.92 cpu-ns/value	        19.86 ns/value
+BenchmarkCheck/p1c0-12         	 3072759	         0 B/value	         0 allocs/value	       171.3 cpu-ns/value	       170.8 ns/value
+BenchmarkCheck/p1c0-12         	 3222979	         0 B/value	         0 allocs/value	       187.2 cpu-ns/value	       186.6 ns/value
+BenchmarkCheck/p1c0-12         	 3744950	         0 B/value	         0 allocs/value	       175.1 cpu-ns/value	       174.5 ns/value
+BenchmarkCheck/p1c0-12         	 3737366	         0 B/value	         0 allocs/value	       161.7 cpu-ns/value	       161.1 ns/value
+BenchmarkCheck/p1c0-12         	 3656882	         0 B/value	         0 allocs/value	       162.0 cpu-ns/value	       161.4 ns/value
+BenchmarkCheck/p2c0-12         	  841987	         9.333 B/value	         0.5833 allocs/value	       111.0 cpu-ns/value	       106.8 ns/value
+BenchmarkCheck/p2c0-12         	  798655	         9.333 B/value	         0.5833 allocs/value	       112.6 cpu-ns/value	       108.5 ns/value
+BenchmarkCheck/p2c0-12         	 1000000	         9.333 B/value	         0.5833 allocs/value	       112.1 cpu-ns/value	       107.9 ns/value
+BenchmarkCheck/p2c0-12         	  904156	         9.333 B/value	         0.5833 allocs/value	       116.4 cpu-ns/value	       112.2 ns/value
+BenchmarkCheck/p2c0-12         	  964630	         9.333 B/value	         0.5833 allocs/value	       116.8 cpu-ns/value	       112.8 ns/value
+BenchmarkCheck/p2c1-12         	  253340	       266.9 B/value	         2.334 allocs/value	       495.3 cpu-ns/value	       380.4 ns/value
+BenchmarkCheck/p2c1-12         	  272892	       266.9 B/value	         2.334 allocs/value	       461.5 cpu-ns/value	       357.7 ns/value
+BenchmarkCheck/p2c1-12         	  290548	       266.9 B/value	         2.334 allocs/value	       463.2 cpu-ns/value	       358.2 ns/value
+BenchmarkCheck/p2c1-12         	  246760	       266.9 B/value	         2.334 allocs/value	       465.8 cpu-ns/value	       360.3 ns/value
+BenchmarkCheck/p2c1-12         	  247741	       266.9 B/value	         2.334 allocs/value	       495.5 cpu-ns/value	       382.0 ns/value
+BenchmarkCheck/p3c0-12         	  654184	        12.44 B/value	         0.7778 allocs/value	       188.0 cpu-ns/value	       182.4 ns/value
+BenchmarkCheck/p3c0-12         	  718081	        12.44 B/value	         0.7778 allocs/value	       185.1 cpu-ns/value	       179.8 ns/value
+BenchmarkCheck/p3c0-12         	  725208	        12.44 B/value	         0.7778 allocs/value	       187.0 cpu-ns/value	       181.9 ns/value
+BenchmarkCheck/p3c0-12         	  667142	        12.44 B/value	         0.7778 allocs/value	       190.9 cpu-ns/value	       185.4 ns/value
+BenchmarkCheck/p3c0-12         	  750655	        12.44 B/value	         0.7778 allocs/value	       185.1 cpu-ns/value	       179.5 ns/value
+BenchmarkCheck/p3c1-12         	 1346830	         0 B/value	         0 allocs/value	        99.24 cpu-ns/value	        98.87 ns/value
+BenchmarkCheck/p3c1-12         	 1235700	         0 B/value	         0 allocs/value	       107.7 cpu-ns/value	       107.3 ns/value
+BenchmarkCheck/p3c1-12         	 1351797	         0 B/value	         0 allocs/value	        98.77 cpu-ns/value	        98.47 ns/value
+BenchmarkCheck/p3c1-12         	 1253377	         0 B/value	         0 allocs/value	       106.9 cpu-ns/value	       106.6 ns/value
+BenchmarkCheck/p3c1-12         	 1276178	         0 B/value	         0 allocs/value	       103.2 cpu-ns/value	       102.8 ns/value
+BenchmarkCheck/p4c0-12         	 2729282	         8.000 B/value	         0.5000 allocs/value	        76.80 cpu-ns/value	        73.38 ns/value
+BenchmarkCheck/p4c0-12         	 2620833	         8.000 B/value	         0.5000 allocs/value	        79.87 cpu-ns/value	        76.49 ns/value
+BenchmarkCheck/p4c0-12         	 2697866	         8.000 B/value	         0.5000 allocs/value	        77.06 cpu-ns/value	        73.63 ns/value
+BenchmarkCheck/p4c0-12         	 2907124	         8.000 B/value	         0.5000 allocs/value	        72.05 cpu-ns/value	        68.93 ns/value
+BenchmarkCheck/p4c0-12         	 2983026	         8.000 B/value	         0.5000 allocs/value	        70.06 cpu-ns/value	        66.97 ns/value
+BenchmarkCheck/p5c0-12         	  785910	         7.385 B/value	         0.4615 allocs/value	       105.8 cpu-ns/value	       102.9 ns/value
+BenchmarkCheck/p5c0-12         	  927597	         7.385 B/value	         0.4615 allocs/value	       107.2 cpu-ns/value	       104.0 ns/value
+BenchmarkCheck/p5c0-12         	  845978	         7.385 B/value	         0.4615 allocs/value	       107.0 cpu-ns/value	       103.8 ns/value
+BenchmarkCheck/p5c0-12         	  912620	         7.385 B/value	         0.4615 allocs/value	       106.4 cpu-ns/value	       103.7 ns/value
+BenchmarkCheck/p5c0-12         	  863073	         7.385 B/value	         0.4615 allocs/value	       108.9 cpu-ns/value	       105.8 ns/value
+BenchmarkCheck/p5c1-12         	  170014	       384.9 B/value	         4.385 allocs/value	       667.9 cpu-ns/value	       536.8 ns/value
+BenchmarkCheck/p5c1-12         	  172977	       384.9 B/value	         4.385 allocs/value	       660.0 cpu-ns/value	       528.6 ns/value
+BenchmarkCheck/p5c1-12         	  174603	       384.9 B/value	         4.385 allocs/value	       656.7 cpu-ns/value	       526.5 ns/value
+BenchmarkCheck/p5c1-12         	  177402	       384.9 B/value	         4.385 allocs/value	       667.9 cpu-ns/value	       532.6 ns/value
+BenchmarkCheck/p5c1-12         	  175194	       384.9 B/value	         4.385 allocs/value	       651.6 cpu-ns/value	       523.6 ns/value
+BenchmarkCheck/p6c0-12         	 1000000	        10.00 B/value	         0.6250 allocs/value	       134.9 cpu-ns/value	       131.1 ns/value
+BenchmarkCheck/p6c0-12         	  998607	        10.00 B/value	         0.6250 allocs/value	       135.0 cpu-ns/value	       130.9 ns/value
+BenchmarkCheck/p6c0-12         	 1000000	        10.00 B/value	         0.6250 allocs/value	       137.6 cpu-ns/value	       133.5 ns/value
+BenchmarkCheck/p6c0-12         	 1000000	        10.00 B/value	         0.6250 allocs/value	       134.1 cpu-ns/value	       129.5 ns/value
+BenchmarkCheck/p6c0-12         	 1000000	        10.00 B/value	         0.6250 allocs/value	       134.8 cpu-ns/value	       130.3 ns/value
+BenchmarkCheck/p6c1-12         	 7810728	         0 B/value	         0 allocs/value	        20.12 cpu-ns/value	        20.06 ns/value
+BenchmarkCheck/p6c1-12         	 6907213	         0 B/value	         0 allocs/value	        21.57 cpu-ns/value	        21.51 ns/value
+BenchmarkCheck/p6c1-12         	 5882544	         0 B/value	         0 allocs/value	        23.95 cpu-ns/value	        23.88 ns/value
+BenchmarkCheck/p6c1-12         	 6715573	         0 B/value	         0 allocs/value	        22.09 cpu-ns/value	        22.02 ns/value
+BenchmarkCheck/p6c1-12         	 7561422	         0 B/value	         0 allocs/value	        21.64 cpu-ns/value	        21.56 ns/value
+BenchmarkCheck/p6c2-12         	 3327808	        17.00 B/value	         0.8750 allocs/value	        53.00 cpu-ns/value	        45.88 ns/value
+BenchmarkCheck/p6c2-12         	 3510404	        17.00 B/value	         0.8750 allocs/value	        52.13 cpu-ns/value	        45.20 ns/value
+BenchmarkCheck/p6c2-12         	 3293265	        17.00 B/value	         0.8750 allocs/value	        53.84 cpu-ns/value	        46.70 ns/value
+BenchmarkCheck/p6c2-12         	 3277154	        17.00 B/value	         0.8750 allocs/value	        50.85 cpu-ns/value	        44.29 ns/value
+BenchmarkCheck/p6c2-12         	 3591147	        17.00 B/value	         0.8750 allocs/value	        51.78 cpu-ns/value	        44.82 ns/value
+BenchmarkCheck/p7c0-12         	 2073528	         0 B/value	         0 allocs/value	        71.75 cpu-ns/value	        71.51 ns/value
+BenchmarkCheck/p7c0-12         	 2179080	         0 B/value	         0 allocs/value	        67.68 cpu-ns/value	        67.47 ns/value
+BenchmarkCheck/p7c0-12         	 2013231	         0 B/value	         0 allocs/value	        74.35 cpu-ns/value	        74.08 ns/value
+BenchmarkCheck/p7c0-12         	 2341728	         0 B/value	         0 allocs/value	        64.84 cpu-ns/value	        64.65 ns/value
+BenchmarkCheck/p7c0-12         	 2205187	         0 B/value	         0 allocs/value	        71.09 cpu-ns/value	        70.84 ns/value
+BenchmarkCheck/p7c1-12         	  272924	       162.0 B/value	         4.751 allocs/value	       612.5 cpu-ns/value	       535.3 ns/value
+BenchmarkCheck/p7c1-12         	  263341	       161.7 B/value	         4.751 allocs/value	       618.5 cpu-ns/value	       543.6 ns/value
+BenchmarkCheck/p7c1-12         	  289650	       161.9 B/value	         4.751 allocs/value	       623.2 cpu-ns/value	       550.3 ns/value
+BenchmarkCheck/p7c1-12         	  298152	       161.8 B/value	         4.751 allocs/value	       633.3 cpu-ns/value	       557.3 ns/value
+BenchmarkCheck/p7c1-12         	  276256	       161.7 B/value	         4.751 allocs/value	       594.8 cpu-ns/value	       524.0 ns/value
+BenchmarkCheck/p7c2-12         	  272300	       275.0 B/value	        13.63 allocs/value	       729.4 cpu-ns/value	       616.0 ns/value
+BenchmarkCheck/p7c2-12         	  215335	       275.0 B/value	        13.63 allocs/value	       745.5 cpu-ns/value	       634.6 ns/value
+BenchmarkCheck/p7c2-12         	  268009	       275.0 B/value	        13.63 allocs/value	       733.9 cpu-ns/value	       619.0 ns/value
+BenchmarkCheck/p7c2-12         	  226376	       275.0 B/value	        13.63 allocs/value	       736.1 cpu-ns/value	       621.5 ns/value
+BenchmarkCheck/p7c2-12         	  256932	       275.0 B/value	        13.63 allocs/value	       684.9 cpu-ns/value	       575.1 ns/value
+BenchmarkCheck/p8c0-12         	 1529389	         8.000 B/value	         0.5000 allocs/value	       100.8 cpu-ns/value	        97.21 ns/value
+BenchmarkCheck/p8c0-12         	 1560084	         8.000 B/value	         0.5000 allocs/value	       100.0 cpu-ns/value	        96.58 ns/value
+BenchmarkCheck/p8c0-12         	 1532152	         8.000 B/value	         0.5000 allocs/value	       102.9 cpu-ns/value	        99.25 ns/value
+BenchmarkCheck/p8c0-12         	 1501857	         8.000 B/value	         0.5000 allocs/value	       100.7 cpu-ns/value	        97.02 ns/value
+BenchmarkCheck/p8c0-12         	 1510220	         8.000 B/value	         0.5000 allocs/value	       104.3 cpu-ns/value	       100.4 ns/value
+BenchmarkCheck/p8c1-12         	 3825610	         0 B/value	         0 allocs/value	        36.49 cpu-ns/value	        36.37 ns/value
+BenchmarkCheck/p8c1-12         	 4267885	         0 B/value	         0 allocs/value	        35.04 cpu-ns/value	        34.96 ns/value
+BenchmarkCheck/p8c1-12         	 4034802	         0 B/value	         0 allocs/value	        37.24 cpu-ns/value	        37.11 ns/value
+BenchmarkCheck/p8c1-12         	 3675414	         0 B/value	         0 allocs/value	        40.01 cpu-ns/value	        39.86 ns/value
+BenchmarkCheck/p8c1-12         	 3777700	         0 B/value	         0 allocs/value	        37.19 cpu-ns/value	        37.06 ns/value
+BenchmarkCheck/p8c2-12         	 7047289	         0 B/value	         0 allocs/value	        21.79 cpu-ns/value	        21.72 ns/value
+BenchmarkCheck/p8c2-12         	 6765244	         0 B/value	         0 allocs/value	        22.50 cpu-ns/value	        22.44 ns/value
+BenchmarkCheck/p8c2-12         	 6985326	         0 B/value	         0 allocs/value	        21.69 cpu-ns/value	        21.64 ns/value
+BenchmarkCheck/p8c2-12         	 6764886	         0 B/value	         0 allocs/value	        21.66 cpu-ns/value	        21.60 ns/value
+BenchmarkCheck/p8c2-12         	 6944102	         0 B/value	         0 allocs/value	        21.71 cpu-ns/value	        21.65 ns/value
+BenchmarkCheck/p9c0-12         	 4287444	        10.67 B/value	         0.6667 allocs/value	        49.86 cpu-ns/value	        45.62 ns/value
+BenchmarkCheck/p9c0-12         	 4767634	        10.67 B/value	         0.6667 allocs/value	        48.84 cpu-ns/value	        44.54 ns/value
+BenchmarkCheck/p9c0-12         	 4505292	        10.67 B/value	         0.6667 allocs/value	        50.08 cpu-ns/value	        45.82 ns/value
+BenchmarkCheck/p9c0-12         	 4243363	        10.67 B/value	         0.6667 allocs/value	        52.97 cpu-ns/value	        48.59 ns/value
+BenchmarkCheck/p9c0-12         	 4099366	        10.67 B/value	         0.6667 allocs/value	        51.52 cpu-ns/value	        47.25 ns/value
+BenchmarkCheck/p10c0-12        	 1381382	        13.00 B/value	         0.7500 allocs/value	       114.7 cpu-ns/value	       108.8 ns/value
+BenchmarkCheck/p10c0-12        	 1425696	        13.00 B/value	         0.7500 allocs/value	       111.1 cpu-ns/value	       105.2 ns/value
+BenchmarkCheck/p10c0-12        	 1436265	        13.00 B/value	         0.7500 allocs/value	       110.8 cpu-ns/value	       104.7 ns/value
+BenchmarkCheck/p10c0-12        	 1473306	        13.00 B/value	         0.7500 allocs/value	       107.4 cpu-ns/value	       101.6 ns/value
+BenchmarkCheck/p10c0-12        	 1504917	        13.00 B/value	         0.7500 allocs/value	       105.6 cpu-ns/value	        99.95 ns/value
 PASS
-ok  	github.com/ZhijieGears/identifier/bench/compare	98.969s
+ok  	github.com/ZhijieGears/identifier/bench/compare	136.681s
+footprint banking-iban heap_bytes 531560
+footprint banking-swift heap_bytes 531400
+footprint baseline heap_bytes 514096
+footprint chinaid heap_bytes 509288
+footprint id-validator heap_bytes 552736
+footprint mimir heap_bytes 552128
+footprint own heap_bytes 602280
+footprint spanish-dni-validator heap_bytes 521728
+footprint standards-bic heap_bytes 579576
+footprint standards-iban heap_bytes 862280
+footprint webfilter-gb11643 heap_bytes 523144
+footprint webfilter-gb32100 heap_bytes 533520
+footprint webfilter-luhn heap_bytes 513792

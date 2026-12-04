@@ -6,6 +6,7 @@ replace github.com/ZhijieGears/identifier => ../
 
 require (
 	github.com/ZhijieGears/identifier v0.0.0
+	github.com/criptalia/spanish_dni_validator v0.0.0-20230502125532-3278e5ffc050
 	github.com/guanguans/id-validator v1.3.0
 	github.com/issue9/webfilter v0.9.0
 	github.com/jbub/banking v0.8.0

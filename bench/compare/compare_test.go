@@ -4,88 +4,19 @@ import (
 	"encoding/json"
 	"os"
 	"path/filepath"
-	"strings"
+	"runtime"
+	"syscall"
 	"testing"
 	"time"
-
-	idvalidator "github.com/guanguans/id-validator"
-	webgb11643 "github.com/issue9/webfilter/gb11643"
-	webgb32100 "github.com/issue9/webfilter/gb32100"
-	webluhn "github.com/issue9/webfilter/luhn"
-	bankiban "github.com/jbub/banking/iban"
-	bankswift "github.com/jbub/banking/swift"
-	mavbic "github.com/mavolin/standards/bic"
-	maviban "github.com/mavolin/standards/iban"
-	"github.com/sleagon/chinaid"
-	"github.com/vdlbk/mimir"
-
-	"github.com/ZhijieGears/identifier/ops"
 )
-
-type candidate struct {
-	name  string
-	valid func(v string) bool
-}
-
-var today = time.Date(2026, 12, 4, 0, 0, 0, 0, time.UTC)
-
-func upper(v string) string { return strings.ToUpper(strings.TrimSpace(v)) }
-
-func drop(seps string) func(string) string {
-	return func(v string) string {
-		return strings.Map(func(r rune) rune {
-			if strings.ContainsRune(seps, r) {
-				return -1
-			}
-			return r
-		}, upper(v))
-	}
-}
-
-type operation struct {
-	file       string
-	normalise  func(string) string
-	candidates []candidate
-}
-
-var operations = []operation{
-	{"cn-resident-id.json", upper, []candidate{
-		{"std", func(v string) bool { return ops.CnResidentID(v, today).Valid }},
-		// issue9/webfilter v0.9.0 IsValid writes into its argument, so it gets its own copy.
-		{"issue9/webfilter gb11643", func(v string) bool { return webgb11643.IsValid([]byte(v)) }},
-		{"guanguans/id-validator", func(v string) bool { return idvalidator.IsValid(v, false) }},
-		{"sleagon/chinaid", func(v string) bool { return chinaid.IDCard(v).Valid() }},
-	}},
-	{"uscc.json", upper, []candidate{
-		{"std", func(v string) bool { return ops.Uscc(v).Valid }},
-		{"issue9/webfilter gb32100", func(v string) bool { return webgb32100.IsValid([]byte(v)) }},
-	}},
-	{"bank-card.json", drop(" -"), []candidate{
-		{"std", func(v string) bool { return ops.BankCard(v).Valid }},
-		{"issue9/webfilter luhn", func(v string) bool { return webluhn.IsValid([]byte(v)) }},
-		{"vdlbk/mimir", func(v string) bool {
-			want, got, err := mimir.GetPaymentCardCheckDigits(v)
-			return err == nil && want == got
-		}},
-	}},
-	{"iban.json", drop(" "), []candidate{
-		{"vdlbk/mimir", func(v string) bool { return mimir.IsIBANValid(v) == nil }},
-		{"mavolin/standards iban", maviban.IsValid},
-		{"jbub/banking iban", func(v string) bool { return bankiban.Validate(v) == nil }},
-	}},
-	{"bic.json", upper, []candidate{
-		{"mavolin/standards bic", mavbic.IsValid},
-		{"jbub/banking swift", func(v string) bool { return bankswift.Validate(v) == nil }},
-	}},
-}
 
 type caseFile struct {
 	Cases []map[string]any `json:"cases"`
 }
 
-func load(tb testing.TB, name string) []map[string]any {
+func load(tb testing.TB, p Part) []map[string]any {
 	tb.Helper()
-	b, err := os.ReadFile(filepath.Join("..", "..", "tests", "cases", name))
+	b, err := os.ReadFile(filepath.Join("..", "..", "tests", "cases", p.File))
 	if err != nil {
 		tb.Fatal(err)
 	}
@@ -93,23 +24,16 @@ func load(tb testing.TB, name string) []map[string]any {
 	if err := json.Unmarshal(b, &f); err != nil {
 		tb.Fatal(err)
 	}
-	return f.Cases
-}
-
-func TestCorrectness(t *testing.T) {
-	for _, op := range operations {
-		cases := load(t, op.file)
-		for _, c := range op.candidates {
-			var wrong []string
-			for _, k := range cases {
-				v := op.normalise(k["value"].(string))
-				if got := safe(c.valid, v); got != k["valid"].(bool) {
-					wrong = append(wrong, k["value"].(string))
-				}
-			}
-			t.Logf("%-16s %-28s %2d/%2d agree; differ on %q", op.file, c.name, len(cases)-len(wrong), len(cases), wrong)
+	var out []map[string]any
+	for _, c := range f.Cases {
+		if p.Cases(c) {
+			out = append(out, c)
 		}
 	}
+	if len(out) == 0 {
+		tb.Fatalf("%s: no cases", p.Name)
+	}
+	return out
 }
 
 func safe(f func(string) bool, v string) (ok bool) {
@@ -121,20 +45,57 @@ func safe(f func(string) bool, v string) (ok bool) {
 	return f(v)
 }
 
+// TestCorrectness prints how many cases each candidate gets right; candidates.yaml records it as cases.
+func TestCorrectness(t *testing.T) {
+	for _, p := range Parts {
+		cases := load(t, p)
+		for _, c := range p.Candidates {
+			var wrong []string
+			for _, k := range cases {
+				if safe(c.Valid, p.Normalise(k["value"].(string))) != k["valid"].(bool) {
+					wrong = append(wrong, k["value"].(string))
+				}
+			}
+			t.Logf("CASES\t%s\t%s\t%d/%d\twrong %q", p.Name, c.Name, len(cases)-len(wrong), len(cases), wrong)
+		}
+	}
+}
+
+func cpuTime() time.Duration {
+	var u syscall.Rusage
+	_ = syscall.Getrusage(syscall.RUSAGE_SELF, &u)
+	return time.Duration(u.Utime.Nano() + u.Stime.Nano())
+}
+
+// BenchmarkCheck reports, per value: wall time, process CPU time (garbage collection included),
+// bytes allocated and allocations.
 func BenchmarkCheck(b *testing.B) {
-	for _, op := range operations {
-		cases := load(b, op.file)
+	for pi, p := range Parts {
+		cases := load(b, p)
 		values := make([]string, len(cases))
 		for i, k := range cases {
-			values[i] = op.normalise(k["value"].(string))
+			values[i] = p.Normalise(k["value"].(string))
 		}
-		for _, c := range op.candidates {
-			b.Run(strings.TrimSuffix(op.file, ".json")+"/"+strings.ReplaceAll(c.name, " ", "_"), func(b *testing.B) {
+		for ci, c := range p.Candidates {
+			b.Run(BenchName(pi, ci), func(b *testing.B) {
+				var m0, m1 runtime.MemStats
+				runtime.GC()
+				runtime.ReadMemStats(&m0)
+				cpu0, wall0 := cpuTime(), time.Now()
+				n := 0
 				for b.Loop() {
 					for _, v := range values {
-						safe(c.valid, v)
+						safe(c.Valid, v)
 					}
+					n += len(values)
 				}
+				wall, cpu := time.Since(wall0), cpuTime()-cpu0
+				runtime.ReadMemStats(&m1)
+				b.ReportMetric(0, "ns/op")
+				b.ReportMetric(float64(wall.Nanoseconds())/float64(n), "ns/value")
+				b.ReportMetric(float64(cpu.Nanoseconds())/float64(n), "cpu-ns/value")
+				b.ReportMetric(float64(m1.TotalAlloc-m0.TotalAlloc)/float64(n), "B/value")
+				b.ReportMetric(float64(m1.Mallocs-m0.Mallocs)/float64(n), "allocs/value")
 			})
 		}
 	}
