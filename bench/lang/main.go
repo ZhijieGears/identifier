@@ -15,7 +15,7 @@
 // and of 1000 values: wall time, CPU of the caller and of the server process, per value, and each
 // server's resident set size.
 //
-// Usage: lang -go GEAR-BINARY -rust RUST-BINARY -wasm RUST-WASM [-samples 5] [-time 1s]
+// Usage: lang -go GEAR-BINARY -rust RUST-BINARY [-samples 5] [-time 1s], after rustcall/build.sh
 //
 //	lang http-serve|grpc-serve unix:PATH|tcp:HOST:PORT   (the Go servers it starts itself)
 package main
@@ -42,6 +42,7 @@ import (
 
 	"github.com/ZhijieGears/identifier"
 	"github.com/ZhijieGears/identifier/bench/lang/pb"
+	"github.com/ZhijieGears/identifier/bench/rustcall"
 	"github.com/ZhijieGears/identifier/gen"
 )
 
@@ -304,11 +305,10 @@ func main() {
 	}
 	goBin := flag.String("go", "", "the gear-identifier binary")
 	rustBin := flag.String("rust", "", "the identifier-rs binary")
-	wasm := flag.String("wasm", "", "identifier_rs.wasm")
 	samples := flag.Int("samples", 5, "samples per path and batch size")
 	dur := flag.Duration("time", time.Second, "length of one sample")
 	flag.Parse()
-	if *goBin == "" || *rustBin == "" || *wasm == "" {
+	if *goBin == "" || *rustBin == "" {
 		flag.Usage()
 		os.Exit(2)
 	}
@@ -321,6 +321,10 @@ func main() {
 		fail(err)
 	}
 	defer os.RemoveAll(dir)
+	wasmCall, err := rustcall.Wasm(1000, 64*1000)
+	if err != nil {
+		fail(err)
+	}
 	g := identifier.New()
 	inproc := func(ctx context.Context, values []string) ([]gen.PersonalIdResult, error) {
 		res, err := g.CheckPersonalId(ctx, &gen.CountryCheckRequest{Country: gen.CountryCheckRequestCountryCN, Values: values})
@@ -332,8 +336,8 @@ func main() {
 	paths := []path{
 		{"go-in-process", inproc, nil},
 		{"go-port", portCall, nil},
-		{"rust-cgo", cgoCall, nil},
-		{"rust-wasm", wasmCaller(*wasm, 1000, 64*1000), nil},
+		{"rust-cgo", rustcall.Cgo, nil},
+		{"rust-wasm", wasmCall, nil},
 	}
 	sock := func(n string) string { return filepath.Join(dir, n+".sock") }
 	servers := []struct {

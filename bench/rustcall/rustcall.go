@@ -1,7 +1,10 @@
-package main
+// Package rustcall calls the Rust version of the resident ID check (lang/rust) from Go, the two
+// in-process ways: linked with cgo, and compiled to WebAssembly and run by wazero. build.sh builds the
+// Rust library and copies the module here before anything that imports this package is compiled.
+package rustcall
 
 /*
-#cgo LDFLAGS: ${SRCDIR}/rust/target/release/libidentifier_rs.a -ldl -lm -lpthread
+#cgo LDFLAGS: ${SRCDIR}/../lang/rust/target/release/libidentifier_rs.a -ldl -lm -lpthread
 #include <stdint.h>
 typedef struct { uint8_t problems, gender, scheme, from15; uint8_t normalized[18]; } Out;
 void cn_check_batch(const uint8_t *input, const uint32_t *offsets, uint32_t n, uint32_t today, Out *out);
@@ -10,9 +13,9 @@ import "C"
 
 import (
 	"context"
+	_ "embed"
 	"encoding/binary"
 	"fmt"
-	"os"
 	"time"
 	"unsafe"
 
@@ -21,8 +24,8 @@ import (
 	"github.com/ZhijieGears/identifier/gen"
 )
 
-// outSize is the size of the Rust Out struct: four bytes and the 18 normalized characters.
-const outSize = 22
+// OutSize is the size of the Rust Out struct: four bytes and the 18 normalized characters.
+const OutSize = 22
 
 // Problem bits of the Rust library, in the contract's order.
 var problemBits = []struct {
@@ -30,13 +33,13 @@ var problemBits = []struct {
 	name gen.ValueProblem
 }{{1, "empty"}, {2, "length"}, {4, "charset"}, {8, "checksum"}, {16, "birth_date"}, {32, "region_code"}}
 
-func today() uint32 {
+func Today() uint32 {
 	y, m, d := time.Now().UTC().Date()
 	return uint32(y*10000 + int(m)*100 + d)
 }
 
-// toResult builds the contract's result from one Out record.
-func toResult(value string, o []byte) gen.PersonalIdResult {
+// ToResult builds the contract's result from one Out record.
+func ToResult(value string, o []byte) gen.PersonalIdResult {
 	r := gen.PersonalIdResult{Value: value, Problems: []gen.ValueProblem{}}
 	for _, b := range problemBits {
 		if o[0]&b.bit != 0 {
@@ -83,44 +86,45 @@ func pack(values []string) ([]byte, []uint32) {
 	return input, offsets
 }
 
-// cgoCall calls the Rust static library linked into this program.
-func cgoCall(_ context.Context, values []string) ([]gen.PersonalIdResult, error) {
+// Cgo calls the Rust static library linked into this program.
+func Cgo(_ context.Context, values []string) ([]gen.PersonalIdResult, error) {
 	input, offsets := pack(values)
 	if len(input) == 0 {
 		input = []byte{0}
 	}
 	out := make([]C.Out, len(values))
-	C.cn_check_batch((*C.uint8_t)(&input[0]), (*C.uint32_t)(&offsets[0]), C.uint32_t(len(values)), C.uint32_t(today()), &out[0])
+	C.cn_check_batch((*C.uint8_t)(&input[0]), (*C.uint32_t)(&offsets[0]), C.uint32_t(len(values)), C.uint32_t(Today()), &out[0])
 	res := make([]gen.PersonalIdResult, len(values))
-	raw := unsafe.Slice((*byte)(unsafe.Pointer(&out[0])), len(out)*outSize)
+	raw := unsafe.Slice((*byte)(unsafe.Pointer(&out[0])), len(out)*OutSize)
 	for i, v := range values {
-		res[i] = toResult(v, raw[i*outSize:(i+1)*outSize])
+		res[i] = ToResult(v, raw[i*OutSize:(i+1)*OutSize])
 	}
 	return res, nil
 }
 
-// wasmCaller runs the Rust library compiled to WebAssembly in this process with wazero. Buffers are
-// allocated once in the module's memory for the largest batch and reused.
-func wasmCaller(path string, maxValues, maxBytes int) func(context.Context, []string) ([]gen.PersonalIdResult, error) {
+//go:embed identifier_rs.wasm
+var module []byte
+
+// Wasm runs the Rust library compiled to WebAssembly in this process with wazero. Buffers for a batch of
+// up to maxValues values of maxBytes in all are allocated once in the module's memory and reused; one
+// instance runs one call at a time.
+func Wasm(maxValues, maxBytes int) (func(context.Context, []string) ([]gen.PersonalIdResult, error), error) {
 	ctx := context.Background()
-	code, err := os.ReadFile(path)
-	if err != nil {
-		fail(err)
-	}
 	rt := wazero.NewRuntime(ctx)
-	mod, err := rt.Instantiate(ctx, code)
+	mod, err := rt.Instantiate(ctx, module)
 	if err != nil {
-		fail(err)
+		return nil, err
 	}
 	alloc, check, mem := mod.ExportedFunction("alloc"), mod.ExportedFunction("cn_check_batch"), mod.Memory()
-	buf := func(size int) uint32 {
+	var ptrs [3]uint32
+	for i, size := range []int{maxBytes, 4 * (maxValues + 1), OutSize * maxValues} {
 		r, err := alloc.Call(ctx, uint64(size))
 		if err != nil {
-			fail(err)
+			return nil, err
 		}
-		return uint32(r[0])
+		ptrs[i] = uint32(r[0])
 	}
-	inPtr, offPtr, outPtr := buf(maxBytes), buf(4*(maxValues+1)), buf(outSize*maxValues)
+	inPtr, offPtr, outPtr := ptrs[0], ptrs[1], ptrs[2]
 	stack := make([]uint64, 5)
 	return func(ctx context.Context, values []string) ([]gen.PersonalIdResult, error) {
 		input, offsets := pack(values)
@@ -133,18 +137,18 @@ func wasmCaller(path string, maxValues, maxBytes int) func(context.Context, []st
 			binary.LittleEndian.PutUint32(off[4*i:], o)
 		}
 		mem.Write(offPtr, off)
-		stack[0], stack[1], stack[2], stack[3], stack[4] = uint64(inPtr), uint64(offPtr), uint64(len(values)), uint64(today()), uint64(outPtr)
+		stack[0], stack[1], stack[2], stack[3], stack[4] = uint64(inPtr), uint64(offPtr), uint64(len(values)), uint64(Today()), uint64(outPtr)
 		if err := check.CallWithStack(ctx, stack); err != nil {
 			return nil, err
 		}
-		raw, ok := mem.Read(outPtr, uint32(outSize*len(values)))
+		raw, ok := mem.Read(outPtr, uint32(OutSize*len(values)))
 		if !ok {
 			return nil, fmt.Errorf("wasm result out of range")
 		}
 		res := make([]gen.PersonalIdResult, len(values))
 		for i, v := range values {
-			res[i] = toResult(v, raw[i*outSize:(i+1)*outSize])
+			res[i] = ToResult(v, raw[i*OutSize:(i+1)*OutSize])
 		}
 		return res, nil
-	}
+	}, nil
 }

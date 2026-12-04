@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 
+	"github.com/ZhijieGears/identifier/bench/rustcall"
 	"github.com/ZhijieGears/identifier/gen"
 )
 
@@ -128,12 +129,12 @@ func portDays(y, m uint32) uint32 {
 }
 
 func portCall(_ context.Context, values []string) ([]gen.PersonalIdResult, error) {
-	t := today()
+	t := rustcall.Today()
 	res := make([]gen.PersonalIdResult, len(values))
-	var o [outSize]byte
+	var o [rustcall.OutSize]byte
 	for i, v := range values {
 		portCheck(v, t, o[:])
-		res[i] = toResult(v, o[:])
+		res[i] = rustcall.ToResult(v, o[:])
 	}
 	return res, nil
 }
