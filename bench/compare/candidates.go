@@ -74,6 +74,11 @@ func country(want string) func(map[string]any) bool {
 
 func all(map[string]any) bool { return true }
 
+func noParams(c map[string]any) bool {
+	_, ok := c["params"]
+	return !ok
+}
+
 func str(v any) string {
 	s, _ := v.(string)
 	return s
@@ -206,11 +211,14 @@ var Parts = []Part{
 		{Own, func(v string) bool { return ops.Mrz(v, today).Valid }, "own"},
 		{"gmrtd/gmrtd mrz", func(v string) bool { _, err := gmrtdmrz.MrzDecode(v); return err == nil }, "gmrtd-mrz"},
 	}},
-	{"VIN", "vin.json", not(func(c map[string]any) bool { _, ok := c["params"]; return ok }), upper, []Candidate{
+	{"VIN", "vin.json", noParams, upper, []Candidate{
 		{Own, func(v string) bool { return ops.Vin(v, true).Valid }, "own"},
 	}},
 	{"集装箱号", "container.json", all, upper, []Candidate{
 		{Own, func(v string) bool { return ops.Container(v).Valid }, "own"},
+	}},
+	{"标准号", "standard.json", noParams, func(v string) string { return v }, []Candidate{
+		{Own, func(v string) bool { return ops.Standard(v, today, nil).Valid }, "own"},
 	}},
 }
 

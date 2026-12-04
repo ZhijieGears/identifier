@@ -28,5 +28,6 @@ func main() {
 		ops.Isin(v)
 		ops.Waybill(v)
 		ops.Mrz(v, time.Now())
+		ops.Standard(v, time.Now(), nil)
 	})
 }
