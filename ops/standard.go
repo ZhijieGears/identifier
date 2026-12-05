@@ -409,7 +409,9 @@ func intlStandard(c *scan, d *standard) bool {
 	d.prefix = orgs
 	switch typ {
 	case "TS", "TR", "PAS":
-		if strings.Contains(orgs, "/") {
+		// ISO writes ISO/TS 16949, joint documents ISO/IEC TR 20000-11 and IEC alone IEC TS 62436 (the canonical
+		// forms of pubid-testsuite 0fe86cf, reference-docs/iec, https://github.com/pubid/pubid-testsuite).
+		if strings.Contains(orgs, "/") || d.style == styleIEC {
 			d.prefix += " " + typ
 		} else {
 			d.prefix += "/" + typ

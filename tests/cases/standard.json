@@ -1,6 +1,6 @@
 {
  "operation": "checkStandard",
- "note": "International: ISO/IEC Directives Part 2:2021, 10.4 and 10.5 (https://www.cta.tech/media/1ebl2xah/iso-iec-directives-part-2.pdf): parts follow the number after a hyphen, dated references add :year (or :year-month, IEC 60417-5017:2002-10), amendments are ISO 7131:2009/Amd 1:2017 in ISO style and IEC 62271-1:2007/AMD1:2011 in IEC style; undated references (ISO 80000-1) have no date. IEC corrigenda and consolidated versions as the IEC webstore names them (IEC 60664-1:2020/COR1:2020, https://webstore.iec.ch/publication/67718; IEC 60601-1:2005+AMD1:2012+AMD2:2020 CSV, https://webstore.iec.ch/en/publication/67497). European: CEN-CENELEC Internal Regulations Part 2:2026, 12.1 (ENs identical to an international standard take its number; https://boss.cen.eu/media/BOSS%20CEN/ref/ir2_e.pdf); CEN BOSS, updating of CEN publications 2.3.3 (amended edition EN 12345:2005+A1:2006, https://boss.cen.eu/reference-material/guidancedoc/pages/update/) and corrigenda 1.5 (a corrigendum is dated, not numbered: /AC:year, https://boss.cen.eu/maintenance/corrcenpub/pages/). CN: 国家标准管理办法 (SAMR order 59, 2022) art. 32: GB, GB/T, GB/Z, sequence number and year; 行业标准管理办法 (SAMR order 86, 2023) art. 17: industry code, /T, number and year (YY 0505-2012 keeps its leading zero); 地方标准管理办法 (SAMR order 26, 2020) art. 18: DB and the first two or four digits of the division code (https://zh.wikisource.org/zh-hans/地方标准管理办法), no local standards for 71 Taiwan; 团体标准管理规定 (2019): T/, the organisation's code, number and year; SAMR announcement of 15 mandatory national standards and 3 amendment sheets (2026: GB 26396—2026 replacing GB/T 26396—2011 from 2027-05-01, GB 12021.4—2013 《第 1 号修改单》; https://scjgj.xinjiang.gov.cn/xjaic/tzgg/202605/89f889a233124ec5a0582f8c77c13441/files/关于批准发布《外科植入物金属材料第1部分：锻造不锈钢》等15项强制性国家标准和3项强制性国家标准修改单的公告.pdf); the /XG1-2020 form as standard catalogues list it (https://www.codeofchina.com/standard/GBT26686-2017XG1-2020.html); IDT, MOD and NEQ of GB/T 1.2-2020; GB 2312-80 is the two-digit year of the old designations. DB4403/T 176.1—2021 and DB11/T 064-2017 are published local standards; T/CECS 123-2020, JB/T 1234-2010, GB/Z 1234-2020 and the MOD adoption are made up in the published shapes. ES: UNE FAQ (ISO 123:2019 adopted as UNE-EN ISO 123:2019, https://www.en.une.org/normalizacion/preguntas-frecuentes); the BOE's monthly lists of UNE standards: May and October 2026 (https://boe.es/boe/dias/2026/06/10/pdfs/BOE-A-2026-12595.pdf, https://www.boe.es/boe/dias/2026/11/12/pdfs/BOE-A-2026-23732.pdf: UNE 23035-2:2026, UNE-ISO/TR 8344:2026 IN, UNE-EN 13141-7:2021+A1:2026, UNE-EN ISO 9612:2009/ERRATUM:2011, UNE-EN ISO 9000:2026 replacing UNE-EN ISO 9000:2015), European standards ratified in May 2026 (https://boe.es/boe/dias/2026/06/10/pdfs/BOE-A-2026-12593.pdf: UNE-EN IEC 60112:2025/AC:2026-04, UNE-HD 60364-8-82:2026/A11:2026), UNE 85160:2017/1M:2022 (https://boe.es/boe/dias/2022/10/13/pdfs/BOE-A-2022-16739.pdf) and UNE-CEN ISO/TS 15011-6:2013 EX (https://boe.es/boe/dias/2013/05/28/pdfs/BOE-A-2013-5608.pdf). The statuses are the caller's data: GB 26396 as announced, the ISO and UNE ones made up for the test.",
+ "note": "International: ISO/IEC Directives Part 2:2021, 10.4 and 10.5 (https://www.cta.tech/media/1ebl2xah/iso-iec-directives-part-2.pdf): parts follow the number after a hyphen, dated references add :year (or :year-month, IEC 60417-5017:2002-10), amendments are ISO 7131:2009/Amd 1:2017 in ISO style and IEC 62271-1:2007/AMD1:2011 in IEC style; undated references (ISO 80000-1) have no date; ISO writes ISO/TS 16949, IEC alone IEC TS 62436 (the older IEC/TS is read and written the current way), as pubid-testsuite's canonical forms do (https://github.com/pubid/pubid-testsuite, reference-docs/iec). IEC corrigenda and consolidated versions as the IEC webstore names them (IEC 60664-1:2020/COR1:2020, https://webstore.iec.ch/publication/67718; IEC 60601-1:2005+AMD1:2012+AMD2:2020 CSV, https://webstore.iec.ch/en/publication/67497). European: CEN-CENELEC Internal Regulations Part 2:2026, 12.1 (ENs identical to an international standard take its number; https://boss.cen.eu/media/BOSS%20CEN/ref/ir2_e.pdf); CEN BOSS, updating of CEN publications 2.3.3 (amended edition EN 12345:2005+A1:2006, https://boss.cen.eu/reference-material/guidancedoc/pages/update/) and corrigenda 1.5 (a corrigendum is dated, not numbered: /AC:year, https://boss.cen.eu/maintenance/corrcenpub/pages/). CN: 国家标准管理办法 (SAMR order 59, 2022) art. 32: GB, GB/T, GB/Z, sequence number and year; 行业标准管理办法 (SAMR order 86, 2023) art. 17: industry code, /T, number and year (YY 0505-2012 keeps its leading zero); 地方标准管理办法 (SAMR order 26, 2020) art. 18: DB and the first two or four digits of the division code (https://zh.wikisource.org/zh-hans/地方标准管理办法), no local standards for 71 Taiwan; 团体标准管理规定 (2019): T/, the organisation's code, number and year; SAMR announcement of 15 mandatory national standards and 3 amendment sheets (2026: GB 26396—2026 replacing GB/T 26396—2011 from 2027-05-01, GB 12021.4—2013 《第 1 号修改单》; https://scjgj.xinjiang.gov.cn/xjaic/tzgg/202605/89f889a233124ec5a0582f8c77c13441/files/关于批准发布《外科植入物金属材料第1部分：锻造不锈钢》等15项强制性国家标准和3项强制性国家标准修改单的公告.pdf); the /XG1-2020 form as standard catalogues list it (https://www.codeofchina.com/standard/GBT26686-2017XG1-2020.html); IDT, MOD and NEQ of GB/T 1.2-2020; GB 2312-80 is the two-digit year of the old designations. DB4403/T 176.1—2021 and DB11/T 064-2017 are published local standards; T/CECS 123-2020, JB/T 1234-2010, GB/Z 1234-2020 and the MOD adoption are made up in the published shapes. ES: UNE FAQ (ISO 123:2019 adopted as UNE-EN ISO 123:2019, https://www.en.une.org/normalizacion/preguntas-frecuentes); the BOE's monthly lists of UNE standards: May and October 2026 (https://boe.es/boe/dias/2026/06/10/pdfs/BOE-A-2026-12595.pdf, https://www.boe.es/boe/dias/2026/11/12/pdfs/BOE-A-2026-23732.pdf: UNE 23035-2:2026, UNE-ISO/TR 8344:2026 IN, UNE-EN 13141-7:2021+A1:2026, UNE-EN ISO 9612:2009/ERRATUM:2011, UNE-EN ISO 9000:2026 replacing UNE-EN ISO 9000:2015), European standards ratified in May 2026 (https://boe.es/boe/dias/2026/06/10/pdfs/BOE-A-2026-12593.pdf: UNE-EN IEC 60112:2025/AC:2026-04, UNE-HD 60364-8-82:2026/A11:2026), UNE 85160:2017/1M:2022 (https://boe.es/boe/dias/2022/10/13/pdfs/BOE-A-2022-16739.pdf) and UNE-CEN ISO/TS 15011-6:2013 EX (https://boe.es/boe/dias/2013/05/28/pdfs/BOE-A-2013-5608.pdf). The statuses are the caller's data: GB 26396 as announced, the ISO and UNE ones made up for the test.",
  "cases": [
   {
    "value": "ISO 9001:2015",
@@ -196,6 +196,28 @@
    "prefix": "ISO/IEC TR",
    "scheme": "international",
    "year": 2015
+  },
+  {
+   "value": "IEC TS 62436:2008",
+   "valid": true,
+   "problems": [],
+   "normalized": "IEC TS 62436:2008",
+   "kind": "technical_specification",
+   "number": "62436",
+   "prefix": "IEC TS",
+   "scheme": "international",
+   "year": 2008
+  },
+  {
+   "value": "IEC/TS 62436:2008",
+   "valid": true,
+   "problems": [],
+   "normalized": "IEC TS 62436:2008",
+   "kind": "technical_specification",
+   "number": "62436",
+   "prefix": "IEC TS",
+   "scheme": "international",
+   "year": 2008
   },
   {
    "value": "ISO Guide 73:2009",
