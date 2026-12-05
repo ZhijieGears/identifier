@@ -1,6 +1,6 @@
 package ops
 
-import "github.com/ZhijieGears/identifier/gen"
+import "github.com/ZhijieGears/identifier/v3/gen"
 
 // ogen v1.27.0 generates no constants for an x-extensible-enum.
 const (

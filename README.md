@@ -4,7 +4,7 @@
 
 - 契约：[`contract/openapi.yaml`](contract/openapi.yaml)；清单：[`gear.yaml`](gear.yaml)。
 - 各语言的实现都要通过的用例：[`tests/cases/`](tests/cases/)。
-- Go：`github.com/ZhijieGears/identifier`；`identifier.New(dataDir)` 读数据包目录、实现生成的 `gen.Handler`（`identifier.Open(dataDir)` 给出 `http.Handler`），launchpad 在进程内直接调，远程调用用 `gen.Client`，签名相同。
+- Go：`github.com/ZhijieGears/identifier/v3`；`identifier.New(dataDir)` 读数据包目录、实现生成的 `gen.Handler`（`identifier.Open(dataDir)` 给出 `http.Handler`），launchpad 在进程内直接调，远程调用用 `gen.Client`，签名相同。
 - 单独运行：`gear-identifier serve --data DIR [--fetch]` 加 `--socket PATH` 或 `--port N`；`/healthz`、`/manifest` 与 `Gear-Timeout` 头来自 [gearkit](https://github.com/ZhijieGears/gearkit)。
 
 按国家的号码（个人身份号码、企业与税务登记号、车牌号、证件号码）在请求里带 `country`（ISO 3166-1 两位代码），现在支持中国（CN）与西班牙（ES），别的国家等项目要用时再加。

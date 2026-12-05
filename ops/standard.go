@@ -6,7 +6,7 @@ import (
 	"time"
 	"unicode"
 
-	"github.com/ZhijieGears/identifier/gen"
+	"github.com/ZhijieGears/identifier/v3/gen"
 )
 
 const (

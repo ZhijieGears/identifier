@@ -9,8 +9,8 @@ import (
 	"runtime/pprof"
 	"time"
 
-	"github.com/ZhijieGears/identifier/gen"
-	"github.com/ZhijieGears/identifier/ops"
+	"github.com/ZhijieGears/identifier/v3/gen"
+	"github.com/ZhijieGears/identifier/v3/ops"
 )
 
 func main() {

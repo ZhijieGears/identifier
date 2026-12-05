@@ -15,7 +15,7 @@ import (
 	"github.com/ZhijieGears/gearkit/go/datapack"
 	"github.com/ZhijieGears/gearkit/go/datapack/build"
 
-	"github.com/ZhijieGears/identifier/ops"
+	"github.com/ZhijieGears/identifier/v3/ops"
 )
 
 // libphonenumber (https://github.com/google/libphonenumber, Apache License 2.0) keeps the numbering plans of every

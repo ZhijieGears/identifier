@@ -3,7 +3,7 @@ package main
 import (
 	bankiban "github.com/jbub/banking/iban"
 
-	"github.com/ZhijieGears/identifier/bench/footprint/measure"
+	"github.com/ZhijieGears/identifier/v3/bench/footprint/measure"
 )
 
 func main() { measure.Run(func(v string) { _ = bankiban.Validate(v) }) }

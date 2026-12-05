@@ -1,13 +1,13 @@
-module github.com/ZhijieGears/identifier/bench
+module github.com/ZhijieGears/identifier/v3/bench
 
 go 1.27.4
 
-replace github.com/ZhijieGears/identifier => ../
+replace github.com/ZhijieGears/identifier/v3 => ../
 
 require (
 	cmdscale.com/corfin v0.5.1
 	github.com/ZhijieGears/gearkit/go v0.2.1
-	github.com/ZhijieGears/identifier v0.0.0
+	github.com/ZhijieGears/identifier/v3 v3.0.0
 	github.com/criptalia/spanish_dni_validator v0.0.0-20230502125532-3278e5ffc050
 	github.com/gmrtd/gmrtd v1.11.4
 	github.com/guanguans/id-validator v1.3.0

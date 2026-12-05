@@ -1,6 +1,6 @@
 package ops
 
-import "github.com/ZhijieGears/identifier/gen"
+import "github.com/ZhijieGears/identifier/v3/gen"
 
 // ISO 7064 mod 97-10, letters counting 10 to 35.
 func mod97(v string) int {

@@ -3,7 +3,7 @@ package main
 import (
 	gmrtdmrz "github.com/gmrtd/gmrtd/mrz"
 
-	"github.com/ZhijieGears/identifier/bench/footprint/measure"
+	"github.com/ZhijieGears/identifier/v3/bench/footprint/measure"
 )
 
 func main() { measure.Run(func(v string) { _, _ = gmrtdmrz.MrzDecode(v) }) }

@@ -3,7 +3,7 @@ package main
 import (
 	skowalakisbn "github.com/skowalak/isbn"
 
-	"github.com/ZhijieGears/identifier/bench/footprint/measure"
+	"github.com/ZhijieGears/identifier/v3/bench/footprint/measure"
 )
 
 func main() {

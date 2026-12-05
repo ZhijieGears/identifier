@@ -8,7 +8,7 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/ZhijieGears/identifier/gen"
+	"github.com/ZhijieGears/identifier/v3/gen"
 )
 
 // The parsing, validation and formatting below follow libphonenumber v9.0.45's PhoneNumberUtil

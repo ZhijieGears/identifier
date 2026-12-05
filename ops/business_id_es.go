@@ -3,7 +3,7 @@ package ops
 import (
 	"strings"
 
-	"github.com/ZhijieGears/identifier/gen"
+	"github.com/ZhijieGears/identifier/v3/gen"
 )
 
 // First letters of a legal entity's NIF (Orden EHA/451/2008).

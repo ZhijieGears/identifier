@@ -5,7 +5,7 @@ import (
 
 	gearkit "github.com/ZhijieGears/gearkit/go"
 
-	"github.com/ZhijieGears/identifier"
+	"github.com/ZhijieGears/identifier/v3"
 )
 
 var version = "dev"

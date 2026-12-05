@@ -1,6 +1,6 @@
 package ops
 
-import "github.com/ZhijieGears/identifier/gen"
+import "github.com/ZhijieGears/identifier/v3/gen"
 
 // ISIN prefixes that are not ISO 3166-1 countries: EU, agency and internal codes, and XK for Kosovo.
 var isinAgencies = map[string]bool{"EU": true, "QS": true, "QT": true, "XA": true, "XB": true, "XC": true, "XD": true, "XF": true, "XK": true, "XS": true}

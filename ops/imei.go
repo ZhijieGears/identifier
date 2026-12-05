@@ -1,6 +1,6 @@
 package ops
 
-import "github.com/ZhijieGears/identifier/gen"
+import "github.com/ZhijieGears/identifier/v3/gen"
 
 func Imei(value string) gen.ImeiResult {
 	r := gen.ImeiResult{Value: value}

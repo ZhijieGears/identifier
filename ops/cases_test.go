@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/ZhijieGears/identifier/gen"
+	"github.com/ZhijieGears/identifier/v3/gen"
 )
 
 type caseFile struct {

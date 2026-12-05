@@ -10,9 +10,9 @@ import (
 	gearkit "github.com/ZhijieGears/gearkit/go"
 	"github.com/ZhijieGears/gearkit/go/datapack"
 
-	"github.com/ZhijieGears/identifier/data"
-	"github.com/ZhijieGears/identifier/gen"
-	"github.com/ZhijieGears/identifier/ops"
+	"github.com/ZhijieGears/identifier/v3/data"
+	"github.com/ZhijieGears/identifier/v3/gen"
+	"github.com/ZhijieGears/identifier/v3/ops"
 )
 
 //go:embed gear.yaml

@@ -8,7 +8,7 @@ import (
 	"runtime"
 	"strings"
 
-	_ "github.com/ZhijieGears/identifier/gen"
+	_ "github.com/ZhijieGears/identifier/v3/gen"
 )
 
 func values() []string {

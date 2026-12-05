@@ -3,7 +3,7 @@ package ops
 import (
 	"strings"
 
-	"github.com/ZhijieGears/identifier/gen"
+	"github.com/ZhijieGears/identifier/v3/gen"
 )
 
 // GB 32100 character set: digits and upper-case letters except I, O, Z, S, V.

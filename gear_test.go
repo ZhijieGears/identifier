@@ -17,7 +17,7 @@ import (
 	gearkit "github.com/ZhijieGears/gearkit/go"
 	"github.com/ZhijieGears/gearkit/go/datapack/build"
 
-	"github.com/ZhijieGears/identifier/data"
+	"github.com/ZhijieGears/identifier/v3/data"
 )
 
 func dataDir(t *testing.T) string {

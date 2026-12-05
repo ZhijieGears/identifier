@@ -8,9 +8,9 @@ import (
 	"github.com/nyaruka/phonenumbers"
 	ttacon "github.com/ttacon/libphonenumber"
 
-	"github.com/ZhijieGears/identifier/ops"
+	"github.com/ZhijieGears/identifier/v3/ops"
 
-	"github.com/ZhijieGears/identifier/bench/phonepack"
+	"github.com/ZhijieGears/identifier/v3/bench/phonepack"
 )
 
 var phones = sync.OnceValue(func() *ops.Phones { return phonepack.Open(filepath.Join("..", "..")) })

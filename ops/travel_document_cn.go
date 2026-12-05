@@ -1,6 +1,6 @@
 package ops
 
-import "github.com/ZhijieGears/identifier/gen"
+import "github.com/ZhijieGears/identifier/v3/gen"
 
 // National Immigration Administration, 出入境证件简明手册 (2019): the second character of the e-passport
 // numbers since April 2017 and of the Hong Kong and Macao permit numbers since December 2018 is a

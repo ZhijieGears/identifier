@@ -5,7 +5,7 @@ import (
 
 	"github.com/mavolin/standards/iso3166"
 
-	"github.com/ZhijieGears/identifier/gen"
+	"github.com/ZhijieGears/identifier/v3/gen"
 )
 
 func luhnValid(d string) bool {

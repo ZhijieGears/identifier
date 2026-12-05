@@ -1,4 +1,4 @@
-module github.com/ZhijieGears/identifier
+module github.com/ZhijieGears/identifier/v3
 
 go 1.27.4
 

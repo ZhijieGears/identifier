@@ -1,6 +1,6 @@
 package ops
 
-import "github.com/ZhijieGears/identifier/gen"
+import "github.com/ZhijieGears/identifier/v3/gen"
 
 // ISO 3779 transliteration of VIN characters to numbers; I, O and Q are not used.
 var vinValues = func() [256]int {

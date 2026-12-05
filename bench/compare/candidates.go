@@ -27,8 +27,8 @@ import (
 	trisalei "github.com/trisacrypto/lei"
 	"github.com/vdlbk/mimir"
 
-	"github.com/ZhijieGears/identifier/gen"
-	"github.com/ZhijieGears/identifier/ops"
+	"github.com/ZhijieGears/identifier/v3/gen"
+	"github.com/ZhijieGears/identifier/v3/ops"
 )
 
 type Candidate struct {

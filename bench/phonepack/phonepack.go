@@ -8,9 +8,9 @@ import (
 	"github.com/ZhijieGears/gearkit/go/datapack"
 	"github.com/ZhijieGears/gearkit/go/datapack/build"
 
-	"github.com/ZhijieGears/identifier"
-	"github.com/ZhijieGears/identifier/data"
-	"github.com/ZhijieGears/identifier/ops"
+	"github.com/ZhijieGears/identifier/v3"
+	"github.com/ZhijieGears/identifier/v3/data"
+	"github.com/ZhijieGears/identifier/v3/ops"
 )
 
 func Open(root string) *ops.Phones {

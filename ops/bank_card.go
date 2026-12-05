@@ -1,6 +1,6 @@
 package ops
 
-import "github.com/ZhijieGears/identifier/gen"
+import "github.com/ZhijieGears/identifier/v3/gen"
 
 func BankCard(value string) gen.SimpleResult {
 	r := gen.SimpleResult{Value: value, Problems: []gen.ValueProblem{}}

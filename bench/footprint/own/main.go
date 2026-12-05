@@ -3,10 +3,10 @@ package main
 import (
 	"time"
 
-	"github.com/ZhijieGears/identifier/gen"
-	"github.com/ZhijieGears/identifier/ops"
+	"github.com/ZhijieGears/identifier/v3/gen"
+	"github.com/ZhijieGears/identifier/v3/ops"
 
-	"github.com/ZhijieGears/identifier/bench/footprint/measure"
+	"github.com/ZhijieGears/identifier/v3/bench/footprint/measure"
 )
 
 func main() {

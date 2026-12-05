@@ -8,7 +8,7 @@ import (
 
 	"github.com/ZhijieGears/gearkit/go/datapack"
 
-	"github.com/ZhijieGears/identifier/ops"
+	"github.com/ZhijieGears/identifier/v3/ops"
 )
 
 func testPhones(t *testing.T) *ops.Phones {

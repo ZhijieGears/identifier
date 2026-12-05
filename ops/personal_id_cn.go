@@ -4,7 +4,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/ZhijieGears/identifier/gen"
+	"github.com/ZhijieGears/identifier/v3/gen"
 	"golang.org/x/text/language"
 )
 

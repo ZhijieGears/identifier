@@ -1,6 +1,6 @@
 package ops
 
-import "github.com/ZhijieGears/identifier/gen"
+import "github.com/ZhijieGears/identifier/v3/gen"
 
 // PRADO ESP-AO-04001: since June 2009 the passport number is three letters and six digits.
 func esTravelDocument(v string) (travelDoc, gen.ValueProblem) {

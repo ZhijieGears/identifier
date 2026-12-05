@@ -3,7 +3,7 @@ package main
 import (
 	phonenumbers "github.com/ttacon/libphonenumber"
 
-	"github.com/ZhijieGears/identifier/bench/footprint/measure"
+	"github.com/ZhijieGears/identifier/v3/bench/footprint/measure"
 )
 
 func main() {

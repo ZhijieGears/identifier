@@ -1,6 +1,6 @@
 package ops
 
-import "github.com/ZhijieGears/identifier/gen"
+import "github.com/ZhijieGears/identifier/v3/gen"
 
 // ISO 6346 letter values: A is 10 and values that are multiples of 11 are skipped.
 var containerLetters = func() [26]int {

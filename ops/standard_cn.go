@@ -1,6 +1,6 @@
 package ops
 
-import "github.com/ZhijieGears/identifier/gen"
+import "github.com/ZhijieGears/identifier/v3/gen"
 
 // cnStandard reads a Chinese designation: code, sequence number and year. National codes GB, GB/T and GB/Z
 // (国家标准管理办法 2022, art. 32); industry codes with /T for recommended standards (行业标准管理办法 2023, art. 17);

@@ -3,7 +3,7 @@ package ops
 import (
 	"strings"
 
-	"github.com/ZhijieGears/identifier/gen"
+	"github.com/ZhijieGears/identifier/v3/gen"
 )
 
 // Check letters of the DNI and of numbers derived from it (NIE, and the K, L and M NIFs): the number

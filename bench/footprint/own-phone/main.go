@@ -1,10 +1,10 @@
 package main
 
 import (
-	"github.com/ZhijieGears/identifier/ops"
+	"github.com/ZhijieGears/identifier/v3/ops"
 
-	"github.com/ZhijieGears/identifier/bench/footprint/measure"
-	"github.com/ZhijieGears/identifier/bench/phonepack"
+	"github.com/ZhijieGears/identifier/v3/bench/footprint/measure"
+	"github.com/ZhijieGears/identifier/v3/bench/phonepack"
 )
 
 func main() {

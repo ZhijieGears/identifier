@@ -5,7 +5,7 @@ import (
 
 	"github.com/jbub/banking/iban"
 
-	"github.com/ZhijieGears/identifier/gen"
+	"github.com/ZhijieGears/identifier/v3/gen"
 )
 
 func Iban(value string) gen.IbanResult {

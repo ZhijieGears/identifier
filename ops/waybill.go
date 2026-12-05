@@ -1,6 +1,6 @@
 package ops
 
-import "github.com/ZhijieGears/identifier/gen"
+import "github.com/ZhijieGears/identifier/v3/gen"
 
 func s10Check(serial string) byte {
 	weights := [8]int{8, 6, 4, 2, 3, 5, 9, 7}
