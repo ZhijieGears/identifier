@@ -1,0 +1,30 @@
+# power profile: performance (was performance)
+# go version go1.27.4 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit 7be6485; 2026-12-05T03:52:52Z
+# parts: 电话号码; round 1 of 2
+goos: linux
+goarch: amd64
+pkg: github.com/ZhijieGears/identifier/bench/compare
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkCheck/电话号码/c0-12              	    1803	       789.0 B/value	        27.61 allocs/value	     11691 cpu-ns/value	     11123 ns/value
+BenchmarkCheck/电话号码/c0-12              	    1900	       565.8 B/value	        25.30 allocs/value	     10833 cpu-ns/value	     10428 ns/value
+BenchmarkCheck/电话号码/c0-12              	    1905	       557.5 B/value	        25.30 allocs/value	     10911 cpu-ns/value	     10505 ns/value
+BenchmarkCheck/电话号码/c0-12              	    1870	       563.1 B/value	        25.30 allocs/value	     10996 cpu-ns/value	     10600 ns/value
+BenchmarkCheck/电话号码/c0-12              	    1923	       564.1 B/value	        25.30 allocs/value	     10966 cpu-ns/value	     10552 ns/value
+BenchmarkCheck/电话号码/c1-12              	     906	      7423 B/value	       129.0 allocs/value	     26549 cpu-ns/value	     21350 ns/value
+BenchmarkCheck/电话号码/c1-12              	     942	      7323 B/value	       128.2 allocs/value	     26136 cpu-ns/value	     21101 ns/value
+BenchmarkCheck/电话号码/c1-12              	     966	      7316 B/value	       128.2 allocs/value	     25833 cpu-ns/value	     20770 ns/value
+BenchmarkCheck/电话号码/c1-12              	     969	      7327 B/value	       128.2 allocs/value	     25937 cpu-ns/value	     20882 ns/value
+BenchmarkCheck/电话号码/c1-12              	     968	      7302 B/value	       128.2 allocs/value	     25541 cpu-ns/value	     20607 ns/value
+BenchmarkCheck/电话号码/c2-12              	     640	     27972 B/value	       369.9 allocs/value	     50561 cpu-ns/value	     30813 ns/value
+BenchmarkCheck/电话号码/c2-12              	     568	     27867 B/value	       368.8 allocs/value	     51538 cpu-ns/value	     32032 ns/value
+BenchmarkCheck/电话号码/c2-12              	     661	     27868 B/value	       368.8 allocs/value	     50789 cpu-ns/value	     31077 ns/value
+BenchmarkCheck/电话号码/c2-12              	     646	     27887 B/value	       368.8 allocs/value	     50499 cpu-ns/value	     30798 ns/value
+BenchmarkCheck/电话号码/c2-12              	     666	     27900 B/value	       368.8 allocs/value	     50406 cpu-ns/value	     30815 ns/value
+PASS
+ok  	github.com/ZhijieGears/identifier/bench/compare	17.671s
+footprint baseline heap_bytes 567608
+footprint own-phone heap_bytes 764512
+footprint nyaruka-phonenumbers heap_bytes 3969184
+footprint ttacon-libphonenumber heap_bytes 3375104
+# other programs used 1.20 cores during the round (limit 12.00)
