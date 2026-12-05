@@ -5,7 +5,6 @@ import (
 	"time"
 
 	"github.com/ZhijieGears/identifier/v3/gen"
-	"golang.org/x/text/language"
 )
 
 // Province-level codes of GB/T 2260, and 81, 82 and 83 of the residence permits for Hong Kong, Macao
@@ -119,13 +118,13 @@ func CnResidentID(value string, today time.Time) gen.PersonalIdResult {
 
 func cnApplicationProvince(a, b byte) bool { return cnProvince(a, b) && a != '7' && a != '8' }
 
+// isoCountry returns the alpha-3 code of an assigned ISO 3166-1 numeric or alpha-3 code, or "".
 func isoCountry(code string) string {
-	r, err := language.ParseRegion(code)
-	if err != nil || !countryAssigned(r.String()) {
-		return ""
+	if allDigits(code) {
+		return numericAlpha3(code)
 	}
-	if a3 := r.ISO3(); allDigits(code) || a3 == code {
-		return a3
+	if alpha3Assigned(code) {
+		return code
 	}
 	return ""
 }

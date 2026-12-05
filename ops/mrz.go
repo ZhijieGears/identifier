@@ -5,7 +5,6 @@ import (
 	"time"
 
 	"github.com/ZhijieGears/identifier/v3/gen"
-	"golang.org/x/text/language"
 )
 
 // Three-letter codes ICAO 9303-3 section 5 adds to ISO 3166-1 alpha-3, deprecated ISO codes it keeps for
@@ -24,8 +23,7 @@ func icaoCode(field string) bool {
 	if icaoExtra(c) {
 		return true
 	}
-	r, err := language.ParseRegion(c)
-	return err == nil && len(c) == 3 && r.ISO3() == c && countryAssigned(r.String())
+	return alpha3Assigned(c)
 }
 
 func mrzValue(c byte) int {

@@ -1,6 +1,6 @@
 {
  "operation": "checkPersonalId",
- "note": "CN: resident ID numbers (GB 11643), residence permits (81, 82, 83) and foreign permanent resident ID numbers: 932682198501010017 and KAZ110090123105 are the examples of the National Immigration Administration notice of 2023-10-13 (https://www.nia.gov.cn/20231013/2.pdf); the 15-character number's check digit is not checked because its algorithm is not published. ES: DNI and NIE; validity of every ES case agrees with python-stdnum 2.2 (dni, nie). K, L and M numbers are tax numbers, not identity documents.",
+ "note": "CN: resident ID numbers (GB 11643), residence permits (81, 82, 83) and foreign permanent resident ID numbers: 932682198501010017 and KAZ110090123105 are the examples of the National Immigration Administration notice of 2023-10-13 (https://www.nia.gov.cn/20231013/2.pdf); the 15-character number's check digit is not checked because its algorithm is not published. The nationality is a currently assigned ISO 3166-1 numeric or alpha-3 code: 280 (West Germany) was withdrawn. ES: DNI and NIE; validity of every ES case agrees with python-stdnum 2.2 (dni, nie). K, L and M numbers are tax numbers, not identity documents.",
  "cases": [
   {
    "value": "11010519491231002X",
@@ -239,6 +239,16 @@
   },
   {
    "value": "932999198501010010",
+   "valid": false,
+   "problems": [
+    "country"
+   ],
+   "params": {
+    "country": "CN"
+   }
+  },
+  {
+   "value": "932280198501010012",
    "valid": false,
    "problems": [
     "country"

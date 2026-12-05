@@ -1,7 +1,0 @@
-# What this Gear's own dependencies allocate at init, beyond devkit gearcheck's list: package, the most it may
-# allocate, reason. Measured with GODEBUG=inittrace=1, Go 1.27.4. Both hold ISO 3166-1 country codes (the BIC,
-# ISIN and MRZ country checks, the nationality of the Chinese foreign permanent resident ID card); launchpad
-# docs/platform/gears.md section 3.3 has projects provide ISO code tables, so the Gear does not carry its own copy.
-github.com/mavolin/standards/iso3166 80KiB ISO 3166-1 alpha-2 codes with their assignment status, the alpha2Codes map built at init (codes.go); 65624 B
-golang.org/x/text/internal/language 8KiB CLDR region tables of x/text v0.44.0 behind language.ParseRegion (alpha-3 and numeric codes); 4112 B
-golang.org/x/text/internal/language/compact 1KiB the same package's compact tags; 560 B

@@ -3,8 +3,6 @@ package ops
 import (
 	"strings"
 
-	"github.com/mavolin/standards/iso3166"
-
 	"github.com/ZhijieGears/identifier/v3/gen"
 )
 
@@ -23,11 +21,6 @@ func luhnValid(d string) bool {
 		double = !double
 	}
 	return sum%10 == 0
-}
-
-func countryAssigned(c string) bool {
-	code, err := iso3166.ParseAlpha2(c)
-	return err == nil && code.Status == iso3166.OfficiallyAssigned
 }
 
 func result(v string, ps problems) (gen.OptString, []gen.ValueProblem, bool) {

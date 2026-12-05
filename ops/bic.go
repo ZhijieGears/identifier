@@ -1,9 +1,6 @@
 package ops
 
-import (
-	"github.com/ZhijieGears/identifier/v3/gen"
-	"github.com/mavolin/standards/iso3166"
-)
+import "github.com/ZhijieGears/identifier/v3/gen"
 
 // SWIFT uses XK for Kosovo. The BIC parser of mavolin/standards v1.0.2 is not
 // used: it also accepts user-assigned codes such as XX.
@@ -11,8 +8,7 @@ func bicCountry(c string) bool {
 	if c == "XK" {
 		return true
 	}
-	code, err := iso3166.ParseAlpha2(c)
-	return err == nil && code.Status == iso3166.OfficiallyAssigned
+	return countryAssigned(c)
 }
 
 func Bic(value string) gen.BicResult {

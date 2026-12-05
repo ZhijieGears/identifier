@@ -22,6 +22,8 @@
 
 IBAN（`checkIban`）按 SWIFT IBAN Registry 的 89 个国家的 BBAN 格式查长度与字符，再查 ISO 7064 MOD 97-10 与 ISO 13616-1 的校验位范围（02 至 98）；注册表把奥兰、根西岛与法国的海外领地等列在 FI、GB、FR 名下，它们没有自己的 IBAN 国家代码。格式取自 schwifty 2026.11.4 从注册表 TXT 版整理的数据（swift.com 不让程序下载），注册表更新时照它改 `ops/iban.go` 的表、发 Gear 的末位版本。
 
+国家代码（BIC、ISIN 与运单号的两位代码，机读区的三位代码，永居证的国籍代码）只认 ISO 3166-1 现行分配的 249 个，只带代码、不带名称，是 `ops/country.go` 里的常量：两位代码取 IANA Language Subtag Registry（File-Date 2026-11-30）里没有废止的两位地区子标签，去掉自用代码与 ISO 3166/MA 特别保留的代码；三位与数字代码取 Unicode CLDR release 49 对这 249 个的对应。已撤销的代码（例如西德的 280）不认。ISO 3166 改动时照这两个来源改，作为 Gear 的补丁版本发布。
+
 标准号（`checkStandard`）解析并规范化 ISO、IEC、CEN 与 CENELEC、中国（国家、行业、地方、团体标准，含修改单与采用国际标准的写法）与西班牙 UNE 的标准号，给出机构前缀、文件类型、号、部分、年份、修改件与它采用的标准。Gear 不带标准清单：标准是否现行每天在变，由 launchpad 在请求的 `statuses` 里传入它知道的状态，Gear 按规范化后的标准号对上；不带年份的引用取现行的那一版。传入的状态没覆盖的值只按写法判断。行业标准代号只查是两个字母，不对照国家标准委公布的代号表；草案与别国机构的写法不在内。
 
 电话号码（`checkPhone`）照 Google libphonenumber v9.0.45 的 `PhoneNumberUtil` 解析、校验与格式化，全世界的号码都按同一套规则：国际写法（`+41 44 668 18 00`）、带请求里 `country` 的国际冠字（中国的 `00`、美国的 `011`）、本国写法（按 `country` 读）、tel URI（RFC 3966，含 `phone-context`）、字母号码（`1-800-FLOWERS`）与分机（`ext. 123`、`x123`、`;ext=123`）都能读；给出 E.164、国际、本国与 RFC 3966 四种写法、号码类型与所属的国家或地区（+1 的号码分到加拿大等，+44 的分到泽西等；+800 这类不属于国家的号码不给国家）。号码落在号段规划之外、长度却可能的，报 `numbering_plan`；调用方要放宽（号段刚开放、数据包还没跟上）时可以按它判断。号段是数据包 `phonemeta`：`data/` 的配方从 libphonenumber 发布的 `PhoneNumberMetadata.xml`（Apache-2.0，原文与许可证在 `data/phonemeta/sources/`，随包带上）取出各地的号段、长度与格式，照它的 `BuildMetadataFromXml` 处理；号段只在需要时更新，不定时去取：改配方里的 libphonenumber 版本、重取来源、发新的数据包，清单指向它、测试在新数据上跑过，再发 Gear 的末位版本（launchpad `docs/platform/gears.md` 3.3 节）；libphonenumber 约两周发一版号段。没有装数据包时 `checkPhone` 报 `data_missing`（503），其余操作照常。未决：运营商（功能目录里有；libphonenumber 另有按号段的运营商表，只覆盖手机号码，携号转网后不准）要不要做、怎样做，待维护者定；地理位置也还没有做。
@@ -36,23 +38,21 @@ IBAN（`checkIban`）按 SWIFT IBAN Registry 的 89 个国家的 BBAN 格式查�
 - 每个值分配的内存 1 KiB 以内；
 - 整个包的常驻内存 256 KiB 以内（随国家与功能增多再定）。
 
-怎样量与上一次的结果见下一节；除电话号码以外现在全部达到（每个值不到 0.3 µs；机读区与标准号不到 1 µs），IBAN 换成自己的实现后还没有量。
-
-未决：电话号码的性能目标待维护者定。它按各国号段的正则解析与格式化，每个值约 10.6 µs、分配约 560 B，号段数据常驻约 187–192 KiB（只解码用到的国家），都超出上面的目标。
+怎样量与上一次的结果见下一节；除电话号码以外现在全部达到（每个值不到 0.3 µs；机读区与标准号不到 1 µs）。电话号码不另设目标，按读数与候选比（结论见下一节）：它按各国号段的正则解析与格式化，每个值约 11 µs、分配约 560 B，号段数据常驻约 0.18 MB（只解码用到的国家），超出上面的目标。
 
 ## 候选与选择
 
 每个部分比过哪些候选、各自的适配、读数、选了哪个与为什么都在 [`candidates.yaml`](candidates.yaml)（Gear 页面按它画出对比），这里只写结论。每个候选先跑共用的用例，再比耗时、CPU、分配与常驻内存；都从写出来的原始值开始计时：库的那一份包括 Gear 调它之前要做的规范化，自己的代码还要构造完整的结果。
 
-- **除 IBAN 与电话号码以外都用自己的代码，并且已经足够强**：用例全过，每个值 0.06–0.8 µs、分配不到 200 B，一次 1000 个值也远小于外面那次调用，换实现对项目没有实际差别，复查时不再找新的候选（launchpad `docs/platform/gears.md` 2.3 节）。现成的库各有判错或缺功能（不查出生日期与地区、不查组织机构代码、接受空值、把签证当成 TD2 与 TD3、不认 IMEISV 等），用例全过的几个（`guanguans/id-validator`、`criptalia/spanish_dni_validator`、`skowalak/isbn`、`trisacrypto/lei`）慢、没有发布版本或多一个依赖；每一项的理由在 `candidates.yaml` 的 `rewrite` 与 `why`。
+- **都用自己的代码，并且已经足够强**：用例全过；除电话号码（见下）以外每个值 0.06–0.8 µs、分配不到 200 B，一次 1000 个值也远小于外面那次调用，换实现对项目没有实际差别，复查时不再找新的候选（launchpad `docs/platform/gears.md` 2.3 节）。现成的库各有判错或缺功能（不查出生日期与地区、不查组织机构代码、接受空值、把签证当成 TD2 与 TD3、不认 IMEISV 等），用例全过的几个（`guanguans/id-validator`、`criptalia/spanish_dni_validator`、`skowalak/isbn`、`trisacrypto/lei`）慢、没有发布版本或多一个依赖；每一项的理由在 `candidates.yaml` 的 `rewrite` 与 `why`。
 - 个人身份号码先按号码分派（加外国人永久居留身份证时），中国居民身份证每个值多约 18 ns（同一时间新旧两版交替各跑 5 次：约 95–102 对 113–120 ns，`bench/results/2026-12-04-travel/pair-cn-resident.txt`）；只去空白一次的写法量不出差别，没有采用。
 - 西班牙 NIF 的 K、L、M 号码：法规（Orden EHA/451/2008、RD 1065/2007）只规定号码的组成，不给算法，也不规定法人号码用数字还是字母；所以照参照 python-stdnum 按 DNI 的模 23 算，法人号码的两种写法都收，用例不覆盖有争议的写法。
 - 机读区：ICAO 9303 允许的长证件号与部分未知的出生日期照原文处理，参照的 Python 库 mrz 0.6.2 不支持这两种，用例说明里写明。
 - 标准号：Go 没有解析标准号的库，pubid 的各版要另起进程、都没有 UNE；和 pubid-testsuite 的规范写法比过（`bench/pubidref`），只有 ISO/IEC 联合文件的修改件写法不同（IEC 的 AMD1 对 ISO 的 Amd 1）。
-- IBAN：换成自己的代码，各国的格式取自 SWIFT IBAN Registry（经 schwifty 整理的 89 个国家）；原来的 `jbub/banking` 初始化时建表、只认 75 个国家。在 `jbub/banking` 认得、结构相同的国家上与它逐个比过（`bench/compare/iban_reference_test.go`）；读数还没有量。
-- 电话号码：自己照 libphonenumber v9.0.45 移植，号段读数据包，59 个用例全对；Go 的两个移植错 5 个与 22 个、更慢，号段编进库里。复查时找到的 Rust 实现 `rlibphonenumber`（号段也是 9.0.45）与 `phonenumber` 正在按原生方式测（`bench/rustphone`），领先的再定交付形态。上次的读数两轮之间各候选相差不到 3%，量时机器上别的程序占着约 1.2 核（`bench/results/2026-12-05-7be6485/`）。libphonenumber 出新版、数据包换版本时只要测试通过，不重测；nyaruka 出了跟上号段的新版、或 Rust 的候选测完时复测。
+- IBAN：换成自己的代码，各国的格式取自 SWIFT IBAN Registry（经 schwifty 整理的 89 个国家）；原来的 `jbub/banking` 初始化时建表、只认 75 个国家。在 `jbub/banking` 认得、结构相同的国家上与它逐个比过（`bench/compare/iban_reference_test.go`）。14 个用例全过，每个值 0.28–0.29 µs，与最快的 `jbub/banking`（0.27–0.28 µs，错 2 个）相当，已经足够强（`bench/results/2026-12-05-97ea401/`）。
+- 电话号码：自己照 libphonenumber v9.0.45 移植，号段读数据包，59 个用例全对；Go 的两个移植错 5 个与 22 个、更慢，号段编进库里。Rust 的两个按原生方式测过（`bench/rustphone`）：`rlibphonenumber`（号段也是 9.0.45）用例全过、每个值 3.07 µs，比自己的 10.8–11.1 µs 只快约 8 µs，对项目没有实际差别，却要常驻约 66 MB（自己的约 0.18 MB）并且号段编进库里，所以不为它定交付形态；`phonenumber` 错 7 个、每个值约 1.3 ms。自己的已经足够强（`bench/results/2026-12-05-97ea401/`）。libphonenumber 出新版、数据包换版本时只要测试通过，不重测；nyaruka 出了跟上号段的新版时复测。
 
-测量：Intel i5-12450H，Linux 7.0，性能电源模式；用 devkit 的 `gearbench` 量（每轮把每个候选跑 5 次取中位数，连跑两轮；用法与 `bench/` 的约定见 devkit 的 README），Go 与工具的版本记在每次测量的原始输出里（`bench/results/` 下各自的目录）。只在比性能时测，比哪几个部分就测哪几个；不比性能的改动（Go、依赖、对比程序、重构）只要测试通过，读数不重测。波动：两轮的中位数之间最多差 20%，相差不到约四分之一的不算证据；不同时间的两次测量之间整体可差约 1.5 倍，所以比较两个版本时在同一时间成对交替地跑。常驻内存由 `bench/footprint/` 里每个候选单独的程序量：跑完全部用例、回收之后比只引入契约类型的基线多占的堆，同一程序两轮相差最多约 6 KiB；自己的代码是一个包，各部分的常驻内存都是整个包的，其中约 64 KiB 是 `mavolin/standards` 的国家代码表（初始化时建好，见 `init-allocations.txt`）。这些检查只用 CPU，没有 GPU 的读数。对比程序在 [`bench/compare/`](bench/compare/)（单独的模块，候选库不进这个 Gear 的依赖），Rust 的候选在 `bench/rustphone/`（跑它要 Rust 工具链）。
+测量：Intel i5-12450H，Linux 7.0，性能电源模式；用 devkit 的 `gearbench` 量（每轮把每个候选跑 5 次取中位数，连跑两轮；用法与 `bench/` 的约定见 devkit 的 README），Go 与工具的版本记在每次测量的原始输出里（`bench/results/` 下各自的目录）。只在比性能时测，比哪几个部分就测哪几个；不比性能的改动（Go、依赖、对比程序、重构）只要测试通过，读数不重测。波动：两轮的中位数之间最多差 20%，相差不到约四分之一的不算证据；不同时间的两次测量之间整体可差约 1.5 倍，所以比较两个版本时在同一时间成对交替地跑。常驻内存由 `bench/footprint/` 里每个候选单独的程序量：跑完全部用例、回收之后比只引入契约类型的基线多占的堆，同一程序两轮相差最多约 6 KiB；自己的代码是一个包，各部分的常驻内存都是整个包的；2026-12-05 以前的读数里含当时 `mavolin/standards` 在初始化时建的国家代码表约 64 KiB，换成常量以后没有这一份，不比性能所以没有重测。这些检查只用 CPU，没有 GPU 的读数。对比程序在 [`bench/compare/`](bench/compare/)（单独的模块，候选库不进这个 Gear 的依赖），Rust 的候选在 `bench/rustphone/`（跑它要 Rust 工具链）。
 
 ## 语言与调用方式
 
