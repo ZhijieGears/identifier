@@ -422,7 +422,13 @@ func intlStandard(c *scan, d *standard) bool {
 	return c.numberPartYear(d)
 }
 
-var intlOrgs = map[string]bool{"ISO": true, "IEC": true, "IEEE": true, "ASTM": true, "SAE": true, "CIE": true}
+func intlOrg(w string) bool {
+	switch w {
+	case "ISO", "IEC", "IEEE", "ASTM", "SAE", "CIE":
+		return true
+	}
+	return false
+}
 
 func intlPrefix(c *scan) (orgs, typ string) {
 	first := c.letters()
@@ -435,7 +441,7 @@ func intlPrefix(c *scan) (orgs, typ string) {
 		c.i++
 		w := c.letters()
 		switch {
-		case intlOrgs[w] && typ == "":
+		case intlOrg(w) && typ == "":
 			orgs += "/" + w
 			continue
 		case w == "TS" || w == "TR" || w == "PAS" || w == "GUIDE":
@@ -689,14 +695,24 @@ func (x *StandardIndex) apply(d *standard, r *gen.StandardResult) {
 	}
 }
 
-var statusRank = map[string]int{StatusCurrent: 3, StatusUpcoming: 2, StatusWithdrawn: 1}
+func statusRank(s string) int {
+	switch s {
+	case StatusCurrent:
+		return 3
+	case StatusUpcoming:
+		return 2
+	case StatusWithdrawn:
+		return 1
+	}
+	return 0
+}
 
 func (x *StandardIndex) latest(base string) (indexed, bool) {
 	var best indexed
 	found := false
 	for _, i := range x.base[base] {
 		e := x.entries[i]
-		if !found || statusRank[e.status] > statusRank[best.status] || statusRank[e.status] == statusRank[best.status] && e.year > best.year {
+		if !found || statusRank(e.status) > statusRank(best.status) || statusRank(e.status) == statusRank(best.status) && e.year > best.year {
 			best, found = e, true
 		}
 	}

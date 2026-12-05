@@ -10,16 +10,18 @@ import (
 
 // Three-letter codes ICAO 9303-3 section 5 adds to ISO 3166-1 alpha-3, deprecated ISO codes it keeps for
 // backward compatibility included.
-var icaoCodes = map[string]bool{
-	"D": true, "GBD": true, "GBN": true, "GBO": true, "GBP": true, "GBS": true, "RKS": true, "EUE": true,
-	"UNO": true, "UNA": true, "UNK": true, "XBA": true, "XIM": true, "XCC": true, "XCE": true, "XCO": true,
-	"XEC": true, "XPO": true, "XES": true, "XMP": true, "XOM": true, "XDC": true, "XXA": true, "XXB": true,
-	"XXC": true, "XXX": true, "ANT": true, "NTZ": true, "UTO": true,
+func icaoExtra(c string) bool {
+	switch c {
+	case "D", "GBD", "GBN", "GBO", "GBP", "GBS", "RKS", "EUE", "UNO", "UNA", "UNK", "XBA", "XIM", "XCC", "XCE", "XCO",
+		"XEC", "XPO", "XES", "XMP", "XOM", "XDC", "XXA", "XXB", "XXC", "XXX", "ANT", "NTZ", "UTO":
+		return true
+	}
+	return false
 }
 
 func icaoCode(field string) bool {
 	c := strings.TrimRight(field, "<")
-	if icaoCodes[c] {
+	if icaoExtra(c) {
 		return true
 	}
 	r, err := language.ParseRegion(c)

@@ -20,7 +20,7 @@ func Open(root string) *ops.Phones {
 	}
 	defer func() { _ = os.RemoveAll(dir) }()
 	args := []string{"build", "phonemeta", filepath.Join(root, "data", "phonemeta", "sources"), dir}
-	if err := build.Run(identifier.Manifest, data.Recipes, args, io.Discard); err != nil {
+	if err := build.Run(identifier.Manifest, data.Recipes(), args, io.Discard); err != nil {
 		panic(err)
 	}
 	p, err := datapack.Open(dir, "phonemeta.gpk")

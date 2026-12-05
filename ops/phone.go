@@ -6,6 +6,7 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"sync"
 	"unicode"
 
 	"github.com/ZhijieGears/identifier/v3/gen"
@@ -58,7 +59,7 @@ const (
 func extnDigits(n int) string { return `(\p{Nd}{1,` + strconv.Itoa(n) + `})` }
 
 // libphonenumber v9.0.45 createExtnPattern(true).
-var phoneExtnForParsing = func() string {
+func phoneExtnForParsing() string {
 	sep := `[ \x{00A0}\t,]*`
 	after := `[:\.\x{FF0E}]?[ \x{00A0}\t,-]*`
 	explicit := `(?:e?xt(?:ensi(?:o\x{0301}?|\x{00F3}))?n?|\x{FF45}?\x{FF58}\x{FF54}\x{FF4E}?|\x{0434}\x{043E}\x{0431}|anexo)`
@@ -72,23 +73,42 @@ var phoneExtnForParsing = func() string {
 		sepNoComma + `(?:,{2}|;)` + after + extnDigits(15) + `#?`,
 		sepNoComma + `(?:,)+` + after + extnDigits(9) + `#?`,
 	}, "|")
-}()
+}
+
+// phoneSyntax holds the number-independent patterns of libphonenumber v9.0.45 PhoneNumberUtil. They compile
+// once, when the phonemeta unit loads (NewPhones), not at package initialization: compiled at init they took
+// about 290 KiB (GODEBUG=inittrace=1, Go 1.27.4; launchpad docs/platform/performance.md section 2).
+type phoneSyntax struct {
+	validStart, unwantedEnd, secondNumber, plusChars, separators, leadSeparator *regexp.Regexp
+	threeAlpha, extn, viable, contextGlobal, contextDomain                      *regexp.Regexp
+}
 
 var (
-	phoneValidStart    = regexp.MustCompile(`[` + phonePlus + `\p{Nd}]`)
-	phoneUnwantedEnd   = regexp.MustCompile(`[^\p{N}\p{L}#]+$`)
-	phoneSecondNumber  = regexp.MustCompile(`[\\/] *x`)
-	phonePlusChars     = regexp.MustCompile(`^[` + phonePlus + `]+`)
-	phoneSeparators    = regexp.MustCompile(`[` + phonePunctuation + `]+`)
-	phoneLeadSeparator = regexp.MustCompile(`^[` + phonePunctuation + `]+`)
-	phoneThreeAlpha    = regexp.MustCompile(`^(?:.*?[A-Za-z]){3}.*$`)
-	phoneExtn          = regexp.MustCompile(`(?i)(?:` + phoneExtnForParsing + `)$`)
-	phoneViable        = regexp.MustCompile(`(?i)^(?:\p{Nd}{2}|[` + phonePlus + `]*(?:[` + phonePunctuation + `*]*\p{Nd}){3,}[` +
-		phonePunctuation + `*` + phoneAlpha + `\p{Nd}]*(?:` + phoneExtnForParsing + `)?)$`)
-	phoneContextGlobal = regexp.MustCompile(`^\+(\p{Nd}|[\-\.\(\)]?)*\p{Nd}(\p{Nd}|[\-\.\(\)]?)*$`)
-	phoneContextDomain = regexp.MustCompile(`^([` + phoneAlpha + `\p{Nd}]+(\-+[` + phoneAlpha + `\p{Nd}]+)*\.)*[` + phoneAlpha +
-		`][` + phoneAlpha + `\p{Nd}]*(\-+[` + phoneAlpha + `\p{Nd}]+)*\.?$`)
+	phoneSyntaxOnce sync.Once
+	phoneSyntaxOf   *phoneSyntax
 )
+
+func syntax() *phoneSyntax {
+	phoneSyntaxOnce.Do(func() {
+		extn := phoneExtnForParsing()
+		phoneSyntaxOf = &phoneSyntax{
+			validStart:    regexp.MustCompile(`[` + phonePlus + `\p{Nd}]`),
+			unwantedEnd:   regexp.MustCompile(`[^\p{N}\p{L}#]+$`),
+			secondNumber:  regexp.MustCompile(`[\\/] *x`),
+			plusChars:     regexp.MustCompile(`^[` + phonePlus + `]+`),
+			separators:    regexp.MustCompile(`[` + phonePunctuation + `]+`),
+			leadSeparator: regexp.MustCompile(`^[` + phonePunctuation + `]+`),
+			threeAlpha:    regexp.MustCompile(`^(?:.*?[A-Za-z]){3}.*$`),
+			extn:          regexp.MustCompile(`(?i)(?:` + extn + `)$`),
+			viable: regexp.MustCompile(`(?i)^(?:\p{Nd}{2}|[` + phonePlus + `]*(?:[` + phonePunctuation + `*]*\p{Nd}){3,}[` +
+				phonePunctuation + `*` + phoneAlpha + `\p{Nd}]*(?:` + extn + `)?)$`),
+			contextGlobal: regexp.MustCompile(`^\+(\p{Nd}|[\-\.\(\)]?)*\p{Nd}(\p{Nd}|[\-\.\(\)]?)*$`),
+			contextDomain: regexp.MustCompile(`^([` + phoneAlpha + `\p{Nd}]+(\-+[` + phoneAlpha + `\p{Nd}]+)*\.)*[` + phoneAlpha +
+				`][` + phoneAlpha + `\p{Nd}]*(\-+[` + phoneAlpha + `\p{Nd}]+)*\.?$`),
+		}
+	})
+	return phoneSyntaxOf
+}
 
 var (
 	errPhoneNotANumber   = errors.New("not a number")
@@ -196,14 +216,14 @@ func (p *Phones) parse(value, defaultRegion string) (phoneNumber, error) {
 	if err != nil {
 		return phoneNumber{}, err
 	}
-	if meta == nil && !phonePlusChars.MatchString(national) {
+	if meta == nil && !syntax().plusChars.MatchString(national) {
 		return phoneNumber{}, errPhoneCountryCode
 	}
 	var n phoneNumber
 	national, n.ext = stripExtension(national)
 	cc, normalized, err := p.extractCountryCode(national, meta)
 	if errors.Is(err, errPhoneCountryCode) {
-		if loc := phonePlusChars.FindStringIndex(national); loc != nil {
+		if loc := syntax().plusChars.FindStringIndex(national); loc != nil {
 			cc, normalized, err = p.extractCountryCode(national[loc[1]:], meta)
 			if err == nil && cc == 0 {
 				err = errPhoneCountryCode
@@ -252,7 +272,7 @@ func nationalNumberForParsing(s string) (string, error) {
 		if j := strings.IndexByte(context, ';'); j >= 0 {
 			context = context[:j]
 		}
-		if context == "" || !phoneContextGlobal.MatchString(context) && !phoneContextDomain.MatchString(context) {
+		if context == "" || !syntax().contextGlobal.MatchString(context) && !syntax().contextDomain.MatchString(context) {
 			return "", errPhoneNotANumber
 		}
 		if context[0] == '+' {
@@ -276,27 +296,27 @@ func nationalNumberForParsing(s string) (string, error) {
 }
 
 func extractPossibleNumber(s string) string {
-	loc := phoneValidStart.FindStringIndex(s)
+	loc := syntax().validStart.FindStringIndex(s)
 	if loc == nil {
 		return ""
 	}
 	s = s[loc[0]:]
-	if loc := phoneUnwantedEnd.FindStringIndex(s); loc != nil {
+	if loc := syntax().unwantedEnd.FindStringIndex(s); loc != nil {
 		s = s[:loc[0]]
 	}
-	if loc := phoneSecondNumber.FindStringIndex(s); loc != nil {
+	if loc := syntax().secondNumber.FindStringIndex(s); loc != nil {
 		s = s[:loc[0]]
 	}
 	return s
 }
 
 func viable(s string) bool {
-	return len(s) >= phoneMinNSN && phoneViable.MatchString(s)
+	return len(s) >= phoneMinNSN && syntax().viable.MatchString(s)
 }
 
 // libphonenumber v9.0.45 maybeStripExtension: the first group that matched is the extension.
 func stripExtension(s string) (string, string) {
-	m := phoneExtn.FindStringSubmatchIndex(s)
+	m := syntax().extn.FindStringSubmatchIndex(s)
 	if m == nil || !viable(s[:m[0]]) {
 		return s, ""
 	}
@@ -330,7 +350,7 @@ var phoneAlphaKeys = [26]byte{
 // otherwise digits of any script are kept as ASCII digits.
 func normalizePhone(s string) string {
 	var b strings.Builder
-	if phoneThreeAlpha.MatchString(s) {
+	if syntax().threeAlpha.MatchString(s) {
 		for _, r := range s {
 			switch u := unicode.ToUpper(r); {
 			case u >= '0' && u <= '9':
@@ -355,7 +375,7 @@ func (p *Phones) extractCountryCode(s string, meta *phoneTerritory) (int, string
 		return 0, "", nil
 	}
 	full, withPrefix := "", false
-	if loc := phonePlusChars.FindStringIndex(s); loc != nil {
+	if loc := syntax().plusChars.FindStringIndex(s); loc != nil {
 		full, withPrefix = normalizePhone(s[loc[1]:]), true
 	} else {
 		full = normalizePhone(s)
@@ -571,7 +591,7 @@ func formatNSN(nsn string, meta *phoneTerritory, kind phoneFormat) string {
 		}
 		s := f.find.ReplaceAllString(nsn, template)
 		if kind == formatRFC3966 {
-			s = phoneSeparators.ReplaceAllString(phoneLeadSeparator.ReplaceAllString(s, ""), "-")
+			s = syntax().separators.ReplaceAllString(syntax().leadSeparator.ReplaceAllString(s, ""), "-")
 		}
 		return s
 	}

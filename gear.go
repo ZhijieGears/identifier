@@ -10,7 +10,7 @@ import (
 	gearkit "github.com/ZhijieGears/gearkit/go"
 	"github.com/ZhijieGears/gearkit/go/datapack"
 
-	"github.com/ZhijieGears/identifier/v3/data"
+	phonedata "github.com/ZhijieGears/identifier/v3/data"
 	"github.com/ZhijieGears/identifier/v3/gen"
 	"github.com/ZhijieGears/identifier/v3/ops"
 )
@@ -19,34 +19,45 @@ import (
 var Manifest []byte
 
 type Gear struct {
-	now           func() time.Time
-	phones        *ops.Phones
-	phonesMissing error
+	now    func() time.Time
+	phones func() (phones, error)
+}
+
+type phones struct {
+	p       *ops.Phones
+	missing error
 }
 
 var _ gen.Handler = (*Gear)(nil)
 
-func New(dataDir string) (*Gear, error) {
-	s, err := datapack.Load(dataDir, Manifest)
+// New builds the Gear on the data installed in dataDir. Its load units (launchpad docs/platform/performance.md
+// section 2) are the phonemeta package and the index built from it, registered under the same name; the other
+// checks build nothing: their tables are switches and constants.
+func New(dataDir string, c gearkit.Config) (*Gear, *gearkit.Units, error) {
+	units := gearkit.NewUnits(c)
+	data, err := units.Data(dataDir, Manifest)
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
-	g := &Gear{now: time.Now}
-	switch p, err := s.Get("phonemeta"); {
-	case errors.Is(err, datapack.ErrMissing):
-		g.phonesMissing = err
-	case err != nil:
-		return nil, err
-	default:
-		if g.phones, err = data.PhonesOf(p); err != nil {
-			return nil, err
+	g := &Gear{now: time.Now, phones: gearkit.Unit(units, "phonemeta", func() (phones, error) {
+		p, err := data.Get("phonemeta")
+		if errors.Is(err, datapack.ErrMissing) {
+			return phones{missing: err}, nil
 		}
+		if err != nil {
+			return phones{}, err
+		}
+		ps, err := phonedata.PhonesOf(p)
+		return phones{p: ps}, err
+	})}
+	if err := units.Start(); err != nil {
+		return nil, nil, err
 	}
-	return g, nil
+	return g, units, nil
 }
 
-func Open(dataDir string) (http.Handler, error) {
-	g, err := New(dataDir)
+func Open(dataDir string, c gearkit.Config) (http.Handler, error) {
+	g, _, err := New(dataDir, c)
 	if err != nil {
 		return nil, err
 	}
@@ -141,13 +152,17 @@ func (g *Gear) CheckStandard(_ context.Context, req *gen.StandardCheckRequest) (
 }
 
 func (g *Gear) CheckPhone(_ context.Context, req *gen.PhoneCheckRequest) (*gen.CheckPhoneOK, error) {
-	if g.phones == nil {
-		return nil, g.phonesMissing
+	ps, err := g.phones()
+	if err != nil {
+		return nil, err
+	}
+	if ps.missing != nil {
+		return nil, ps.missing
 	}
 	country := req.Country.Or("")
 	results := make([]gen.PhoneResult, len(req.Values))
 	for i, v := range req.Values {
-		r, err := ops.Phone(g.phones, country, v)
+		r, err := ops.Phone(ps.p, country, v)
 		if err != nil {
 			return nil, err
 		}

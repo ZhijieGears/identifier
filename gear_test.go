@@ -24,7 +24,7 @@ func dataDir(t *testing.T) string {
 	t.Helper()
 	t.Setenv("XDG_CACHE_HOME", t.TempDir())
 	dir := t.TempDir()
-	if err := build.Run(Manifest, data.Recipes, []string{"build", "phonemeta", filepath.Join("data", "phonemeta", "sources"), dir}, io.Discard); err != nil {
+	if err := build.Run(Manifest, data.Recipes(), []string{"build", "phonemeta", filepath.Join("data", "phonemeta", "sources"), dir}, io.Discard); err != nil {
 		t.Fatal(err)
 	}
 	return dir
@@ -32,12 +32,19 @@ func dataDir(t *testing.T) string {
 
 func testServer(t *testing.T) *httptest.Server {
 	t.Helper()
-	return serverWith(t, dataDir(t))
+	return serverWith(t, dataDir(t), loadModes[0].c)
 }
 
-func serverWith(t *testing.T, dir string) *httptest.Server {
+// loadModes are gearkit's two load times; the functional tests run in both (launchpad
+// docs/platform/performance.md section 2).
+var loadModes = []struct {
+	name string
+	c    gearkit.Config
+}{{"lazy", gearkit.LoadModes()["lazy"]}, {"eager", gearkit.LoadModes()["eager"]}}
+
+func serverWith(t *testing.T, dir string, c gearkit.Config) *httptest.Server {
 	t.Helper()
-	g, err := New(dir)
+	g, _, err := New(dir, c)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -109,7 +116,13 @@ func post(t *testing.T, url string, body any) (int, string, []byte) {
 }
 
 func TestCasesOverHTTP(t *testing.T) {
-	s := testServer(t)
+	dir := dataDir(t)
+	for _, m := range loadModes {
+		t.Run(m.name, func(t *testing.T) { casesOverHTTP(t, serverWith(t, dir, m.c)) })
+	}
+}
+
+func casesOverHTTP(t *testing.T, s *httptest.Server) {
 	paths := paths(t)
 	files, _ := filepath.Glob(filepath.Join("tests", "cases", "*.json"))
 	if len(files) != len(paths) {
@@ -209,7 +222,12 @@ func TestManifest(t *testing.T) {
 }
 
 func TestWithoutPhoneData(t *testing.T) {
-	s := serverWith(t, t.TempDir())
+	for _, m := range loadModes {
+		t.Run(m.name, func(t *testing.T) { withoutPhoneData(t, serverWith(t, t.TempDir(), m.c)) })
+	}
+}
+
+func withoutPhoneData(t *testing.T, s *httptest.Server) {
 	code, _, body := post(t, s.URL+"/phone/check", map[string]any{"values": []string{"+41 44 668 18 00"}})
 	if code != 503 || !strings.Contains(string(body), gearkit.CodeDataMissing) {
 		t.Errorf("phone without its data package: %d %s", code, body)
@@ -220,9 +238,22 @@ func TestWithoutPhoneData(t *testing.T) {
 	}
 }
 
+func TestUnits(t *testing.T) {
+	_, units, err := New(dataDir(t), loadModes[0].c)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := units.Names(); !reflect.DeepEqual(got, []string{"phonemeta"}) {
+		t.Fatalf("units %v, want [phonemeta]", got)
+	}
+	if err := units.Load("phonemeta"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestManifestListsTheBuiltPackage(t *testing.T) {
 	dir := dataDir(t)
-	if err := build.Run(Manifest, data.Recipes, []string{"release", "phonemeta", filepath.Join(dir, "phonemeta.gpk")}, io.Discard); err != nil {
+	if err := build.Run(Manifest, data.Recipes(), []string{"release", "phonemeta", filepath.Join(dir, "phonemeta.gpk")}, io.Discard); err != nil {
 		t.Error(err)
 	}
 }

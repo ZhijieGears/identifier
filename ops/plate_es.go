@@ -3,23 +3,45 @@ package ops
 import "strings"
 
 // Province letters of RGV annex XVIII II.A, with those replaced before 2000 (GE, OR, PM).
-var esProvinces = map[string]bool{
-	"VI": true, "AB": true, "A": true, "AL": true, "O": true, "AV": true, "BA": true, "B": true, "BU": true,
-	"CC": true, "CA": true, "S": true, "CS": true, "CR": true, "CO": true, "C": true, "CU": true, "GI": true,
-	"GR": true, "GU": true, "SS": true, "H": true, "HU": true, "IB": true, "J": true, "LE": true, "L": true,
-	"LU": true, "M": true, "MA": true, "MU": true, "NA": true, "OU": true, "P": true, "GC": true, "PO": true,
-	"LO": true, "SA": true, "TF": true, "SG": true, "SE": true, "SO": true, "T": true, "TE": true, "TO": true,
-	"V": true, "VA": true, "BI": true, "ZA": true, "Z": true, "CE": true, "ML": true,
-	"GE": true, "OR": true, "PM": true,
+func esProvince(p string) bool {
+	switch p {
+	case "VI", "AB", "A", "AL", "O", "AV", "BA", "B", "BU", "CC", "CA", "S", "CS", "CR", "CO", "C", "CU", "GI",
+		"GR", "GU", "SS", "H", "HU", "IB", "J", "LE", "L", "LU", "M", "MA", "MU", "NA", "OU", "P", "GC", "PO",
+		"LO", "SA", "TF", "SG", "SE", "SO", "T", "TE", "TO", "V", "VA", "BI", "ZA", "Z", "CE", "ML",
+		"GE", "OR", "PM":
+		return true
+	}
+	return false
 }
 
 // Province letters used only before 1971 (es.wikipedia, Matrículas automovilísticas de España).
-var esProvincesNumeric = map[string]bool{"ALB": true, "CAC": true, "CAS": true, "SEG": true, "TER": true, "PA": true}
+func esProvinceNumeric(p string) bool {
+	switch p {
+	case "ALB", "CAC", "CAS", "SEG", "TER", "PA":
+		return true
+	}
+	return false
+}
 
 // The type letter before the number of the national-format plates other than ordinary ones (annex XVIII).
-var esTypes = map[byte]string{
-	'E': PlateEsSpecial, 'R': PlateEsTrailer, 'C': PlateEsMoped, 'T': PlateEsTourist, 'H': PlateEsHistoric,
-	'P': PlateEsTemporaryPrivate, 'S': PlateEsTemporaryCompany, 'V': PlateEsTemporaryCompany,
+func esType(c byte) string {
+	switch c {
+	case 'E':
+		return PlateEsSpecial
+	case 'R':
+		return PlateEsTrailer
+	case 'C':
+		return PlateEsMoped
+	case 'T':
+		return PlateEsTourist
+	case 'H':
+		return PlateEsHistoric
+	case 'P':
+		return PlateEsTemporaryPrivate
+	case 'S', 'V':
+		return PlateEsTemporaryCompany
+	}
+	return ""
 }
 
 func esSplit(v string) (prefix, number, letters string, ok bool) {
@@ -73,13 +95,13 @@ func esPlate(v string) (scheme, region, serial string, ps problems) {
 			return "", "", "", problems{ProblemCharset}
 		}
 		return PlateEsOrdinary, "", number + letters, nil
-	case len(prefix) == 1 && len(number) == 4 && len(letters) == 3 && esTypes[prefix[0]] != "":
+	case len(prefix) == 1 && len(number) == 4 && len(letters) == 3 && esType(prefix[0]) != "":
 		if !esConsonants(letters) {
 			return "", "", "", problems{ProblemCharset}
 		}
-		return esTypes[prefix[0]], "", number + letters, nil
+		return esType(prefix[0]), "", number + letters, nil
 	case prefix != "" && len(number) == 4 && (len(letters) == 1 || len(letters) == 2):
-		if !esProvinces[prefix] {
+		if !esProvince(prefix) {
 			return "", "", "", problems{ProblemRegionCode}
 		}
 		if !esProvincialLetters(letters) {
@@ -87,7 +109,7 @@ func esPlate(v string) (scheme, region, serial string, ps problems) {
 		}
 		return PlateEsProvincial, prefix, number + letters, nil
 	case prefix != "" && letters == "" && number[0] != '0':
-		if !esProvinces[prefix] && !esProvincesNumeric[prefix] {
+		if !esProvince(prefix) && !esProvinceNumeric(prefix) {
 			return "", "", "", problems{ProblemRegionCode}
 		}
 		return PlateEsProvincialNumeric, prefix, number, nil

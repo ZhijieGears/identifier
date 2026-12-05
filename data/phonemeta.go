@@ -6,7 +6,6 @@ import (
 	"errors"
 	"fmt"
 	"os"
-	"regexp"
 	"slices"
 	"strconv"
 	"strings"
@@ -145,9 +144,17 @@ type xmlTerritory struct {
 	NoInternationalDialing *xmlDesc `xml:"noInternationalDialling"`
 }
 
-var whitespace = regexp.MustCompile(`\s`)
-
-func compactRE(s string) string { return whitespace.ReplaceAllString(s, "") }
+// compactRE drops what RE2's \s matches (https://github.com/google/re2/wiki/Syntax: [\t\n\f\r ]), the layout
+// whitespace of PhoneNumberMetadata.xml's patterns.
+func compactRE(s string) string {
+	return strings.Map(func(r rune) rune {
+		switch r {
+		case '\t', '\n', '\f', '\r', ' ':
+			return -1
+		}
+		return r
+	}, s)
+}
 
 // PhoneTerritories reads PhoneNumberMetadata.xml as libphonenumber's BuildMetadataFromXml does
 // (https://github.com/google/libphonenumber/blob/v9.0.45/tools/java/common/src/com/google/i18n/phonenumbers/BuildMetadataFromXml.java),

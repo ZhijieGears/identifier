@@ -7,4 +7,4 @@ import (
 	"github.com/ZhijieGears/identifier/v3/data"
 )
 
-func main() { build.Main(identifier.Manifest, data.Recipes) }
+func main() { build.Main(identifier.Manifest, data.Recipes()) }

@@ -92,6 +92,7 @@ type PhoneEntry struct {
 // NewPhones takes the entries in the order of PhoneNumberMetadata.xml: as in libphonenumber v9.0.45, the regions of a calling code are tried in
 // that order after the main one (BuildMetadataFromXml.buildCountryCodeToRegionCodeMap).
 func NewPhones(release string, entries []PhoneEntry) *Phones {
+	syntax()
 	p := &Phones{Release: release, byRegion: map[string]*lazyTerritory{}, byCode: map[int][]*lazyTerritory{}}
 	for _, e := range entries {
 		l := &lazyTerritory{region: e.Region, get: sync.OnceValues(func() (*phoneTerritory, error) {
@@ -159,17 +160,41 @@ func (t *phoneTerritory) descs() []*PhoneDesc {
 	}
 }
 
-var javaGroup = regexp.MustCompile(`\$(\d)`)
+// javaGroup finds the first group reference ($0 to $9, java.util.regex.Matcher.appendReplacement in Java 21) at or
+// after i, -1 if none.
+func javaGroup(s string, i int) int {
+	for ; i+1 < len(s); i++ {
+		if s[i] == '$' && s[i+1] >= '0' && s[i+1] <= '9' {
+			return i
+		}
+	}
+	return -1
+}
 
 // goTemplate writes Java's $1 as ${1}: Go would read $1x as a group named 1x (https://pkg.go.dev/regexp#Regexp.Expand).
-func goTemplate(s string) string { return javaGroup.ReplaceAllString(s, "$${$1}") }
+func goTemplate(s string) string {
+	var b strings.Builder
+	last := 0
+	for i := javaGroup(s, 0); i >= 0; i = javaGroup(s, i+2) {
+		b.WriteString(s[last:i])
+		b.WriteString("${")
+		b.WriteByte(s[i+1])
+		b.WriteByte('}')
+		last = i + 2
+	}
+	if last == 0 {
+		return s
+	}
+	b.WriteString(s[last:])
+	return b.String()
+}
 
 // withNationalPrefix replaces the first group reference of a format with the national prefix formatting rule, whose
 // $1 stands for that reference (libphonenumber v9.0.45 PhoneNumberUtil.formatNsnUsingPattern).
 func withNationalPrefix(format, rule string) string {
-	loc := javaGroup.FindStringIndex(format)
-	if loc == nil {
+	i := javaGroup(format, 0)
+	if i < 0 {
 		return format
 	}
-	return format[:loc[0]] + strings.ReplaceAll(rule, "$1", format[loc[0]:loc[1]]) + format[loc[1]:]
+	return format[:i] + strings.ReplaceAll(rule, "$1", format[i:i+2]) + format[i+2:]
 }

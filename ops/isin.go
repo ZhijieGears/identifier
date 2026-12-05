@@ -3,7 +3,13 @@ package ops
 import "github.com/ZhijieGears/identifier/v3/gen"
 
 // ISIN prefixes that are not ISO 3166-1 countries: EU, agency and internal codes, and XK for Kosovo.
-var isinAgencies = map[string]bool{"EU": true, "QS": true, "QT": true, "XA": true, "XB": true, "XC": true, "XD": true, "XF": true, "XK": true, "XS": true}
+func isinAgency(c string) bool {
+	switch c {
+	case "EU", "QS", "QT", "XA", "XB", "XC", "XD", "XF", "XK", "XS":
+		return true
+	}
+	return false
+}
 
 // ISO 6166: letters become two digits (A = 10), then the Luhn check covers the whole number.
 func Isin(value string) gen.IsinResult {
@@ -17,7 +23,7 @@ func Isin(value string) gen.IsinResult {
 		ps.add(ProblemLength)
 	case v[0] < 'A' || v[0] > 'Z' || v[1] < 'A' || v[1] > 'Z' || !allUpperAlnum(v[2:11]) || !allDigits(v[11:]):
 		ps.add(ProblemCharset)
-	case !isinAgencies[v[:2]] && !countryAssigned(v[:2]):
+	case !isinAgency(v[:2]) && !countryAssigned(v[:2]):
 		ps.add(ProblemCountry)
 	default:
 		digits := make([]byte, 0, 24)

@@ -9,9 +9,24 @@ import (
 const cnProvinces = "京津冀晋蒙辽吉黑沪苏浙皖闽赣鲁豫鄂湘粤桂琼渝川贵云藏陕甘青宁新"
 
 // GA 36-2018 5.10: the suffixes of special plates.
-var cnSuffixes = map[rune]string{
-	'学': PlateCnCoach, '警': PlateCnPolice, '挂': PlateCnTrailer, '港': PlateCnHongKong,
-	'澳': PlateCnMacao, '试': PlateCnTest, '超': PlateCnOversize,
+func cnSuffix(r rune) string {
+	switch r {
+	case '学':
+		return PlateCnCoach
+	case '警':
+		return PlateCnPolice
+	case '挂':
+		return PlateCnTrailer
+	case '港':
+		return PlateCnHongKong
+	case '澳':
+		return PlateCnMacao
+	case '试':
+		return PlateCnTest
+	case '超':
+		return PlateCnOversize
+	}
+	return ""
 }
 
 // New energy serial letters: GA 36-2018 table 5 (large, last position) and table 6 as amended by
@@ -54,7 +69,7 @@ func cnPlate(v string) (scheme, region, authority, serial, energy string, ps pro
 	}
 	region, authority, rest = string(first), rest[:1], rest[1:]
 	last, lsize := utf8.DecodeLastRuneInString(rest)
-	if s, ok := cnSuffixes[last]; ok {
+	if s := cnSuffix(last); s != "" {
 		serial = rest[:len(rest)-lsize]
 		if len(serial) != 4 && len(serial) != 5 {
 			return "", "", "", "", "", problems{ProblemLength}
