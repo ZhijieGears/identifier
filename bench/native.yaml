@@ -1,0 +1,2 @@
+- {part: 电话号码, candidate: rlibphonenumber, dir: rustphone, run: [cargo, run, --release, --quiet, --bin, rlibphonenumber]}
+- {part: 电话号码, candidate: phonenumber（Rust）, dir: rustphone, run: [cargo, run, --release, --quiet, --bin, phonenumber]}

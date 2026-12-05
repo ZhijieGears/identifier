@@ -158,7 +158,6 @@ func ibanBBAN(country string) string {
 	return ""
 }
 
-// ibanBBANLength is the BBAN length of an ibanBBAN format.
 func ibanBBANLength(format string) int {
 	total, n := 0, 0
 	for i := 0; i < len(format); i++ {
