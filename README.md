@@ -4,12 +4,12 @@
 
 - 契约：[`contract/openapi.yaml`](contract/openapi.yaml)；清单：[`gear.yaml`](gear.yaml)。
 - 各语言的实现都要通过的用例：[`tests/cases/`](tests/cases/)。
-- Go：`github.com/ZhijieGears/identifier`；`identifier.New()` 实现生成的 `gen.Handler`，launchpad 在进程内直接调，远程调用用 `gen.Client`，签名相同。
-- 单独运行：`gear-identifier serve --socket PATH` 或 `--port N`；`/healthz`、`/manifest` 与 `Gear-Timeout` 头来自 [gearkit](https://github.com/ZhijieGears/gearkit)。
+- Go：`github.com/ZhijieGears/identifier`；`identifier.New(dataDir)` 读数据包目录、实现生成的 `gen.Handler`（`identifier.Open(dataDir)` 给出 `http.Handler`），launchpad 在进程内直接调，远程调用用 `gen.Client`，签名相同。
+- 单独运行：`gear-identifier serve --data DIR [--fetch]` 加 `--socket PATH` 或 `--port N`；`/healthz`、`/manifest` 与 `Gear-Timeout` 头来自 [gearkit](https://github.com/ZhijieGears/gearkit)。
 
 按国家的号码（个人身份号码、企业与税务登记号、车牌号、证件号码）在请求里带 `country`（ISO 3166-1 两位代码），现在支持中国（CN）与西班牙（ES），别的国家等项目要用时再加。
 
-不用模型、数据包、基础服务或别的 Gear。中国身份证的地区只查到省级（前两位）；六位的区划码每年都变，项目需要时做成数据包。
+不用模型、基础服务或别的 Gear；数据包只有电话号码的号段 `phonemeta`，其余的号码不用数据包。中国身份证的地区只查到省级（前两位）；六位的区划码每年都变，项目需要时做成数据包。
 
 外国人永久居留身份证按国家移民管理局 2023 年的通知：12 月起的 18 位号码（9、受理省份、数字的国籍代码、出生日期、顺序码与身份证同样的校验码）全部查，受理省份只认内地的省级代码（台湾的 71 与居住证的 81 至 83 不受理永居证）；此前的 15 位号码不查最后的校验位，算法没有公布。
 
@@ -20,6 +20,8 @@
 - 西班牙照《车辆总条例》附件十八：现行的全国格式、带类型字母的各类号牌，以及 2000 年以前发的、现在仍在路上的省份号牌；外交与国家机关号牌不在内。
 
 标准号（`checkStandard`）解析并规范化 ISO、IEC、CEN 与 CENELEC、中国（国家、行业、地方、团体标准，含修改单与采用国际标准的写法）与西班牙 UNE 的标准号，给出机构前缀、文件类型、号、部分、年份、修改件与它采用的标准。Gear 不带标准清单：标准是否现行每天在变，由 launchpad 在请求的 `statuses` 里传入它知道的状态，Gear 按规范化后的标准号对上；不带年份的引用取现行的那一版。传入的状态没覆盖的值只按写法判断。行业标准代号只查是两个字母，不对照国家标准委公布的代号表；草案与别国机构的写法不在内。
+
+电话号码（`checkPhone`）照 Google libphonenumber v9.0.45 的 `PhoneNumberUtil` 解析、校验与格式化，全世界的号码都按同一套规则：国际写法（`+41 44 668 18 00`）、带请求里 `country` 的国际冠字（中国的 `00`、美国的 `011`）、本国写法（按 `country` 读）、tel URI（RFC 3966，含 `phone-context`）、字母号码（`1-800-FLOWERS`）与分机（`ext. 123`、`x123`、`;ext=123`）都能读；给出 E.164、国际、本国与 RFC 3966 四种写法、号码类型与所属的国家或地区（+1 的号码分到加拿大等，+44 的分到泽西等；+800 这类不属于国家的号码不给国家）。号码落在号段规划之外、长度却可能的，报 `numbering_plan`；调用方要放宽（号段刚开放、数据包还没跟上）时可以按它判断。号段是数据包 `phonemeta`：`data/` 的配方从 libphonenumber 发布的 `PhoneNumberMetadata.xml`（Apache-2.0，原文与许可证在 `data/phonemeta/sources/`，随包带上）取出各地的号段、长度与格式，照它的 `BuildMetadataFromXml` 处理；libphonenumber 约两周发一版新号段，更新时改配方里的版本、重取来源、发新的数据包，不用发 Gear 的新版本。没有装数据包时 `checkPhone` 报 `data_missing`（503），其余操作照常。运营商（libphonenumber 另有按号段的运营商表，只覆盖手机号码，携号转网后不准）与地理位置还没有做。
 
 每个功能做到了哪一步、依据哪些标准与法规、比过哪些候选、选了哪个：[`candidates.yaml`](candidates.yaml)。
 

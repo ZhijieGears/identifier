@@ -6,6 +6,7 @@ replace github.com/ZhijieGears/identifier => ../
 
 require (
 	cmdscale.com/corfin v0.5.1
+	github.com/ZhijieGears/gearkit/go v0.2.1
 	github.com/ZhijieGears/identifier v0.0.0
 	github.com/criptalia/spanish_dni_validator v0.0.0-20230502125532-3278e5ffc050
 	github.com/gmrtd/gmrtd v1.11.4
@@ -15,11 +16,13 @@ require (
 	github.com/lukasaron/isbn v1.0.0
 	github.com/mavolin/standards v1.0.2
 	github.com/moraes/isbn v0.0.0-20151007102746-e6388fb1bfd5
+	github.com/nyaruka/phonenumbers v1.8.1
 	github.com/osamingo/checkdigit v1.1.0
 	github.com/robfordww/finident v0.2.1
 	github.com/skowalak/isbn v0.0.0-20240205221643-aa3ad5df03ab
 	github.com/sleagon/chinaid v0.4.2
 	github.com/trisacrypto/lei v1.0.0
+	github.com/ttacon/libphonenumber v1.2.1
 	github.com/vdlbk/mimir v0.10.0
 )
 
@@ -32,6 +35,7 @@ require (
 	github.com/go-faster/yaml v0.4.6 // indirect
 	github.com/go-logr/logr v1.4.4 // indirect
 	github.com/go-logr/stdr v1.2.2 // indirect
+	github.com/golang/protobuf v1.5.0 // indirect
 	github.com/google/uuid v1.6.0 // indirect
 	github.com/issue9/cache v0.18.0 // indirect
 	github.com/issue9/config v0.8.0 // indirect
@@ -44,6 +48,7 @@ require (
 	github.com/segmentio/asm v1.2.1 // indirect
 	github.com/shopspring/decimal v1.6.0 // indirect
 	github.com/spf13/cast v1.6.0 // indirect
+	github.com/ttacon/builder v0.0.0-20170518171403-c099f663e1c2 // indirect
 	go.opentelemetry.io/auto/sdk v1.2.1 // indirect
 	go.opentelemetry.io/otel v1.47.0 // indirect
 	go.opentelemetry.io/otel/log v1.47.0 // indirect
@@ -56,4 +61,5 @@ require (
 	golang.org/x/sync v0.25.0 // indirect
 	golang.org/x/sys v0.50.0 // indirect
 	golang.org/x/text v0.44.0 // indirect
+	google.golang.org/protobuf v1.36.11 // indirect
 )
