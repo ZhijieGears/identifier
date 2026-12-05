@@ -114,6 +114,23 @@ func (UnimplementedHandler) CheckPersonalId(ctx context.Context, req *CountryChe
 	return r, ht.ErrNotImplemented
 }
 
+// CheckPhone implements checkPhone operation.
+//
+// Parses, validates and formats a number written in any common way: international (+41 44 668 18 00,
+// or with the international call prefix of the request's country, 00 41 44 668 18 00), national (044
+// 668 18 00, read in the request's country), as a tel URI (RFC 3966), with letters (1-800-FLOWERS) and
+// with an extension (ext. 123, x123, ;ext=123). The numbering plans come from the phone data package,
+// built from libphonenumber's PhoneNumberMetadata.xml; the parsing, validation and formatting follow
+// libphonenumber's PhoneNumberUtil (parse, isValidNumber, getNumberType, getRegionCodeForNumber,
+// format). A number is valid when it lies in a range its country's plan assigns; one with a possible
+// length outside those ranges reports numbering_plan. Without the data package the operation fails
+// with gear.data_missing.
+//
+// POST /phone/check
+func (UnimplementedHandler) CheckPhone(ctx context.Context, req *PhoneCheckRequest) (r *CheckPhoneOK, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
 // CheckPlate implements checkPlate operation.
 //
 // CN (GA 36-2018 with amendment No. 2): province abbreviation, issuing authority letter and serial:

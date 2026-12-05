@@ -15,13 +15,34 @@ import (
 	"time"
 
 	gearkit "github.com/ZhijieGears/gearkit/go"
+	"github.com/ZhijieGears/gearkit/go/datapack/build"
+
+	"github.com/ZhijieGears/identifier/data"
 )
+
+func dataDir(t *testing.T) string {
+	t.Helper()
+	t.Setenv("XDG_CACHE_HOME", t.TempDir())
+	dir := t.TempDir()
+	if err := build.Run(Manifest, data.Recipes, []string{"build", "phonemeta", filepath.Join("data", "phonemeta", "sources"), dir}, io.Discard); err != nil {
+		t.Fatal(err)
+	}
+	return dir
+}
 
 func testServer(t *testing.T) *httptest.Server {
 	t.Helper()
-	g := New()
+	return serverWith(t, dataDir(t))
+}
+
+func serverWith(t *testing.T, dir string) *httptest.Server {
+	t.Helper()
+	g, err := New(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
 	g.now = func() time.Time { return time.Date(2026, 12, 4, 0, 0, 0, 0, time.UTC) }
-	srv, err := Server(g)
+	srv, err := Handler(g)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -142,18 +163,21 @@ func TestRejectedRequests(t *testing.T) {
 	tooMany := make([]string, 1001)
 	cases := []struct {
 		name string
+		path string
 		body any
 	}{
-		{"no values", map[string]any{"country": "CN"}},
-		{"empty batch", map[string]any{"country": "CN", "values": []string{}}},
-		{"too many", map[string]any{"country": "CN", "values": tooMany}},
-		{"too long", map[string]any{"country": "CN", "values": []string{strings.Repeat("1", 65)}}},
-		{"no country", map[string]any{"values": []string{"x"}}},
-		{"country without rules", map[string]any{"country": "FR", "values": []string{"x"}}},
-		{"not json", "{"},
+		{"no values", "/business-id/check", map[string]any{"country": "CN"}},
+		{"empty batch", "/business-id/check", map[string]any{"country": "CN", "values": []string{}}},
+		{"too many", "/business-id/check", map[string]any{"country": "CN", "values": tooMany}},
+		{"too long", "/business-id/check", map[string]any{"country": "CN", "values": []string{strings.Repeat("1", 65)}}},
+		{"no country", "/business-id/check", map[string]any{"values": []string{"x"}}},
+		{"country without rules", "/business-id/check", map[string]any{"country": "FR", "values": []string{"x"}}},
+		{"not json", "/business-id/check", "{"},
+		{"phone country in lower case", "/phone/check", map[string]any{"country": "ch", "values": []string{"044 668 18 00"}}},
+		{"phone value too long", "/phone/check", map[string]any{"values": []string{"+" + strings.Repeat("1", 64)}}},
 	}
 	for _, c := range cases {
-		code, ct, body := post(t, s.URL+"/business-id/check", c.body)
+		code, ct, body := post(t, s.URL+c.path, c.body)
 		var p map[string]any
 		_ = json.Unmarshal(body, &p)
 		if code != 400 || ct != "application/problem+json" || p["code"] != gearkit.CodeInvalidRequest || p["retryable"] != false {
@@ -181,5 +205,24 @@ func TestManifest(t *testing.T) {
 		if !strings.Contains(string(b), op+":") {
 			t.Errorf("manifest does not list %s", op)
 		}
+	}
+}
+
+func TestWithoutPhoneData(t *testing.T) {
+	s := serverWith(t, t.TempDir())
+	code, _, body := post(t, s.URL+"/phone/check", map[string]any{"values": []string{"+41 44 668 18 00"}})
+	if code != 503 || !strings.Contains(string(body), gearkit.CodeDataMissing) {
+		t.Errorf("phone without its data package: %d %s", code, body)
+	}
+	code, _, body = post(t, s.URL+"/imei/check", map[string]any{"values": []string{"490154203237518"}})
+	if code != 200 {
+		t.Errorf("imei without data packages: %d %s", code, body)
+	}
+}
+
+func TestManifestListsTheBuiltPackage(t *testing.T) {
+	dir := dataDir(t)
+	if err := build.Run(Manifest, data.Recipes, []string{"release", "phonemeta", filepath.Join(dir, "phonemeta.gpk")}, io.Discard); err != nil {
+		t.Error(err)
 	}
 }

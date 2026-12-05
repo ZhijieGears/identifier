@@ -150,6 +150,20 @@ func encodeCheckPersonalIdRequest(
 	return nil
 }
 
+func encodeCheckPhoneRequest(
+	req *PhoneCheckRequest,
+	r *http.Request,
+) error {
+	const contentType = "application/json"
+	e := new(jx.Encoder)
+	{
+		req.Encode(e)
+	}
+	encoded := e.Bytes()
+	ht.SetBody(r, bytes.NewReader(encoded), contentType)
+	return nil
+}
+
 func encodeCheckPlateRequest(
 	req *CountryCheckRequest,
 	r *http.Request,

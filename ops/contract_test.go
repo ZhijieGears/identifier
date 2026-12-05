@@ -57,6 +57,7 @@ func TestSchemesMatchContract(t *testing.T) {
 		{"StandardResult", "kind"}:         StandardKinds,
 		{"StandardResult", "status"}:       StandardStatuses,
 		{"StandardSupplement", "type"}:     StandardSupplementTypes,
+		{"PhoneResult", "type"}:            PhoneTypes,
 	} {
 		if want := extensibleEnum(t, field[0], field[1]); !slices.Equal(got, want) {
 			t.Errorf("%s %s = %v, contract lists %v", field[0], field[1], got, want)

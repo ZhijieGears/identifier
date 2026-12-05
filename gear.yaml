@@ -20,10 +20,19 @@ operations:
   checkVin: {call: request}
   checkContainer: {call: request}
   checkStandard: {call: request}
+  checkPhone: {call: request}
 config: {type: object, additionalProperties: false}
 health: /healthz
 models: []
-data: []
+data:
+  - name: phonemeta
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/identifier/releases/download/data/phonemeta/2026.12.05/phonemeta.gpk
+    size: 332984
+    sha256: 8e51dca281a94ebbe3ec911d03c26600826f04ce7057ee813b7285774318848e
+    license: Apache-2.0
+    attribution: libphonenumber v9.0.45 metadata (PhoneNumberMetadata.xml), Copyright The Libphonenumber Authors, licensed under the Apache License 2.0, whose text is included in the package (https://github.com/google/libphonenumber)
 provided: []
 services: []
 needs: []

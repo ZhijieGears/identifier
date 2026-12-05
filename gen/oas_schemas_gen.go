@@ -356,6 +356,20 @@ func (s *CheckPersonalIdOK) SetResults(val []PersonalIdResult) {
 	s.Results = val
 }
 
+type CheckPhoneOK struct {
+	Results []PhoneResult `json:"results"`
+}
+
+// GetResults returns the value of Results.
+func (s *CheckPhoneOK) GetResults() []PhoneResult {
+	return s.Results
+}
+
+// SetResults sets the value of Results.
+func (s *CheckPhoneOK) SetResults(val []PhoneResult) {
+	s.Results = val
+}
+
 type CheckPlateOK struct {
 	Results []PlateResult `json:"results"`
 }
@@ -2153,6 +2167,184 @@ func (s *PersonalIdResultGender) UnmarshalText(data []byte) error {
 	default:
 		return errors.Errorf("invalid value: %q", data)
 	}
+}
+
+// Ref: #/components/schemas/PhoneCheckRequest
+type PhoneCheckRequest struct {
+	// ISO 3166-1 alpha-2 code of the country in which numbers written without + are read: in its national
+	// format, or after its international call prefix. Without it, or for a country the data package does
+	// not know, such numbers report country.
+	Country OptString `json:"country"`
+	Values  []string  `json:"values"`
+}
+
+// GetCountry returns the value of Country.
+func (s *PhoneCheckRequest) GetCountry() OptString {
+	return s.Country
+}
+
+// GetValues returns the value of Values.
+func (s *PhoneCheckRequest) GetValues() []string {
+	return s.Values
+}
+
+// SetCountry sets the value of Country.
+func (s *PhoneCheckRequest) SetCountry(val OptString) {
+	s.Country = val
+}
+
+// SetValues sets the value of Values.
+func (s *PhoneCheckRequest) SetValues(val []string) {
+	s.Values = val
+}
+
+// Ref: #/components/schemas/PhoneResult
+type PhoneResult struct {
+	Value string `json:"value"`
+	Valid bool   `json:"valid"`
+	// E.164: + and the digits, without the extension.
+	Normalized OptString      `json:"normalized"`
+	Problems   []ValueProblem `json:"problems"`
+	// As dialled from abroad, grouped as the country writes it: +41 44 668 18 00.
+	International OptString `json:"international"`
+	// As written in the country, with its national prefix where it is used: 044 668 18 00.
+	National OptString `json:"national"`
+	// Tel URI (RFC 3966): tel:+41-44-668-18-00.
+	Rfc3966 OptString `json:"rfc3966"`
+	// ITU-T E.164 country calling code: 41.
+	CountryCallingCode OptInt `json:"country_calling_code"`
+	// The national significant number: 446681800.
+	NationalNumber OptString `json:"national_number"`
+	// Digits of the extension; present when the value has one.
+	Extension OptString `json:"extension"`
+	// ISO 3166-1 alpha-2 code of the country or territory the number belongs to (CA for a Canadian +1
+	// number); absent for numbers of the non-geographic codes (international freephone +800, satellite
+	// services +881, ...).
+	Country OptString `json:"country"`
+	// The kind of number. fixed_line_or_mobile: the plan does not tell the two apart (the United States
+	// and Canada, for example). uan: universal access number of a company. More may be added; clients
+	// treat an unknown value as a number of another kind.
+	Type OptString `json:"type"`
+}
+
+// GetValue returns the value of Value.
+func (s *PhoneResult) GetValue() string {
+	return s.Value
+}
+
+// GetValid returns the value of Valid.
+func (s *PhoneResult) GetValid() bool {
+	return s.Valid
+}
+
+// GetNormalized returns the value of Normalized.
+func (s *PhoneResult) GetNormalized() OptString {
+	return s.Normalized
+}
+
+// GetProblems returns the value of Problems.
+func (s *PhoneResult) GetProblems() []ValueProblem {
+	return s.Problems
+}
+
+// GetInternational returns the value of International.
+func (s *PhoneResult) GetInternational() OptString {
+	return s.International
+}
+
+// GetNational returns the value of National.
+func (s *PhoneResult) GetNational() OptString {
+	return s.National
+}
+
+// GetRfc3966 returns the value of Rfc3966.
+func (s *PhoneResult) GetRfc3966() OptString {
+	return s.Rfc3966
+}
+
+// GetCountryCallingCode returns the value of CountryCallingCode.
+func (s *PhoneResult) GetCountryCallingCode() OptInt {
+	return s.CountryCallingCode
+}
+
+// GetNationalNumber returns the value of NationalNumber.
+func (s *PhoneResult) GetNationalNumber() OptString {
+	return s.NationalNumber
+}
+
+// GetExtension returns the value of Extension.
+func (s *PhoneResult) GetExtension() OptString {
+	return s.Extension
+}
+
+// GetCountry returns the value of Country.
+func (s *PhoneResult) GetCountry() OptString {
+	return s.Country
+}
+
+// GetType returns the value of Type.
+func (s *PhoneResult) GetType() OptString {
+	return s.Type
+}
+
+// SetValue sets the value of Value.
+func (s *PhoneResult) SetValue(val string) {
+	s.Value = val
+}
+
+// SetValid sets the value of Valid.
+func (s *PhoneResult) SetValid(val bool) {
+	s.Valid = val
+}
+
+// SetNormalized sets the value of Normalized.
+func (s *PhoneResult) SetNormalized(val OptString) {
+	s.Normalized = val
+}
+
+// SetProblems sets the value of Problems.
+func (s *PhoneResult) SetProblems(val []ValueProblem) {
+	s.Problems = val
+}
+
+// SetInternational sets the value of International.
+func (s *PhoneResult) SetInternational(val OptString) {
+	s.International = val
+}
+
+// SetNational sets the value of National.
+func (s *PhoneResult) SetNational(val OptString) {
+	s.National = val
+}
+
+// SetRfc3966 sets the value of Rfc3966.
+func (s *PhoneResult) SetRfc3966(val OptString) {
+	s.Rfc3966 = val
+}
+
+// SetCountryCallingCode sets the value of CountryCallingCode.
+func (s *PhoneResult) SetCountryCallingCode(val OptInt) {
+	s.CountryCallingCode = val
+}
+
+// SetNationalNumber sets the value of NationalNumber.
+func (s *PhoneResult) SetNationalNumber(val OptString) {
+	s.NationalNumber = val
+}
+
+// SetExtension sets the value of Extension.
+func (s *PhoneResult) SetExtension(val OptString) {
+	s.Extension = val
+}
+
+// SetCountry sets the value of Country.
+func (s *PhoneResult) SetCountry(val OptString) {
+	s.Country = val
+}
+
+// SetType sets the value of Type.
+func (s *PhoneResult) SetType(val OptString) {
+	s.Type = val
 }
 
 // Ref: #/components/schemas/PlateResult

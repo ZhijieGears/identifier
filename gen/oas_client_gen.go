@@ -98,6 +98,20 @@ type Invoker interface {
 	//
 	// POST /personal-id/check
 	CheckPersonalId(ctx context.Context, request *CountryCheckRequest) (*CheckPersonalIdOK, error)
+	// CheckPhone invokes checkPhone operation.
+	//
+	// Parses, validates and formats a number written in any common way: international (+41 44 668 18 00,
+	// or with the international call prefix of the request's country, 00 41 44 668 18 00), national (044
+	// 668 18 00, read in the request's country), as a tel URI (RFC 3966), with letters (1-800-FLOWERS) and
+	// with an extension (ext. 123, x123, ;ext=123). The numbering plans come from the phone data package,
+	// built from libphonenumber's PhoneNumberMetadata.xml; the parsing, validation and formatting follow
+	// libphonenumber's PhoneNumberUtil (parse, isValidNumber, getNumberType, getRegionCodeForNumber,
+	// format). A number is valid when it lies in a range its country's plan assigns; one with a possible
+	// length outside those ranges reports numbering_plan. Without the data package the operation fails
+	// with gear.data_missing.
+	//
+	// POST /phone/check
+	CheckPhone(ctx context.Context, request *PhoneCheckRequest) (*CheckPhoneOK, error)
 	// CheckPlate invokes checkPlate operation.
 	//
 	// CN (GA 36-2018 with amendment No. 2): province abbreviation, issuing authority letter and serial:
@@ -1048,6 +1062,97 @@ func (c *Client) sendCheckPersonalId(ctx context.Context, request *CountryCheckR
 
 	stage = "DecodeResponse"
 	result, err := decodeCheckPersonalIdResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// CheckPhone invokes checkPhone operation.
+//
+// Parses, validates and formats a number written in any common way: international (+41 44 668 18 00,
+// or with the international call prefix of the request's country, 00 41 44 668 18 00), national (044
+// 668 18 00, read in the request's country), as a tel URI (RFC 3966), with letters (1-800-FLOWERS) and
+// with an extension (ext. 123, x123, ;ext=123). The numbering plans come from the phone data package,
+// built from libphonenumber's PhoneNumberMetadata.xml; the parsing, validation and formatting follow
+// libphonenumber's PhoneNumberUtil (parse, isValidNumber, getNumberType, getRegionCodeForNumber,
+// format). A number is valid when it lies in a range its country's plan assigns; one with a possible
+// length outside those ranges reports numbering_plan. Without the data package the operation fails
+// with gear.data_missing.
+//
+// POST /phone/check
+func (c *Client) CheckPhone(ctx context.Context, request *PhoneCheckRequest) (*CheckPhoneOK, error) {
+	res, err := c.sendCheckPhone(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendCheckPhone(ctx context.Context, request *PhoneCheckRequest) (res *CheckPhoneOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("checkPhone"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/phone/check"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, CheckPhoneOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/phone/check"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeCheckPhoneRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeCheckPhoneResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}

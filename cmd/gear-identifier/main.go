@@ -1,7 +1,6 @@
 package main
 
 import (
-	"fmt"
 	"os"
 
 	gearkit "github.com/ZhijieGears/gearkit/go"
@@ -12,12 +11,7 @@ import (
 var version = "dev"
 
 func main() {
-	srv, err := identifier.Server(identifier.New())
-	if err != nil {
-		fmt.Fprintln(os.Stderr, err)
-		os.Exit(1)
-	}
 	os.Exit(gearkit.Main(gearkit.Gear{
-		Name: "identifier", Version: version, Manifest: identifier.Manifest, Handler: srv,
+		Name: "identifier", Version: version, Manifest: identifier.Manifest, Open: identifier.Open,
 	}, os.Args[1:], os.Stdout, os.Stderr))
 }

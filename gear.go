@@ -3,10 +3,14 @@ package identifier
 import (
 	"context"
 	_ "embed"
+	"errors"
+	"net/http"
 	"time"
 
 	gearkit "github.com/ZhijieGears/gearkit/go"
+	"github.com/ZhijieGears/gearkit/go/datapack"
 
+	"github.com/ZhijieGears/identifier/data"
 	"github.com/ZhijieGears/identifier/gen"
 	"github.com/ZhijieGears/identifier/ops"
 )
@@ -15,12 +19,39 @@ import (
 var Manifest []byte
 
 type Gear struct {
-	now func() time.Time
+	now           func() time.Time
+	phones        *ops.Phones
+	phonesMissing error
 }
 
 var _ gen.Handler = (*Gear)(nil)
 
-func New() *Gear { return &Gear{now: time.Now} }
+func New(dataDir string) (*Gear, error) {
+	s, err := datapack.Load(dataDir, Manifest)
+	if err != nil {
+		return nil, err
+	}
+	g := &Gear{now: time.Now}
+	switch p, err := s.Get("phonemeta"); {
+	case errors.Is(err, datapack.ErrMissing):
+		g.phonesMissing = err
+	case err != nil:
+		return nil, err
+	default:
+		if g.phones, err = data.PhonesOf(p); err != nil {
+			return nil, err
+		}
+	}
+	return g, nil
+}
+
+func Open(dataDir string) (http.Handler, error) {
+	g, err := New(dataDir)
+	if err != nil {
+		return nil, err
+	}
+	return Handler(g)
+}
 
 func each[R any](values []string, check func(string) R) []R {
 	out := make([]R, len(values))
@@ -109,6 +140,22 @@ func (g *Gear) CheckStandard(_ context.Context, req *gen.StandardCheckRequest) (
 	})}, nil
 }
 
+func (g *Gear) CheckPhone(_ context.Context, req *gen.PhoneCheckRequest) (*gen.CheckPhoneOK, error) {
+	if g.phones == nil {
+		return nil, g.phonesMissing
+	}
+	country := req.Country.Or("")
+	results := make([]gen.PhoneResult, len(req.Values))
+	for i, v := range req.Values {
+		r, err := ops.Phone(g.phones, country, v)
+		if err != nil {
+			return nil, err
+		}
+		results[i] = r
+	}
+	return &gen.CheckPhoneOK{Results: results}, nil
+}
+
 func (g *Gear) NewError(ctx context.Context, err error) *gen.ProblemStatusCode {
 	p := gearkit.ProblemFor(ctx, err)
 	return &gen.ProblemStatusCode{StatusCode: p.Status, Response: gen.Problem{
@@ -117,7 +164,7 @@ func (g *Gear) NewError(ctx context.Context, err error) *gen.ProblemStatusCode {
 	}}
 }
 
-func Server(g *Gear) (*gen.Server, error) {
+func Handler(g *Gear) (http.Handler, error) {
 	return gen.NewServer(g,
 		gen.WithErrorHandler(gearkit.ErrorHandler),
 		gen.WithNotFound(gearkit.NotFound),

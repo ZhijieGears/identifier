@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: identifier
-  version: 3.1.0
+  version: 3.2.0
   description: |
     Validates and parses identifiers and codes. Every operation takes a batch of
     values and returns one result per value, in the same order. A value that is
@@ -420,6 +420,37 @@ paths:
                     type: array
                     items: {$ref: '#/components/schemas/StandardResult'}
         default: {$ref: '#/components/responses/Problem'}
+  /phone/check:
+    post:
+      operationId: checkPhone
+      summary: Telephone numbers worldwide, as Google libphonenumber reads them
+      description: |
+        Parses, validates and formats a number written in any common way: international (+41 44 668 18 00, or with
+        the international call prefix of the request's country, 00 41 44 668 18 00), national (044 668 18 00, read
+        in the request's country), as a tel URI (RFC 3966), with letters (1-800-FLOWERS) and with an extension
+        (ext. 123, x123, ;ext=123). The numbering plans come from the phone data package, built from libphonenumber's
+        PhoneNumberMetadata.xml; the parsing, validation and formatting follow libphonenumber's PhoneNumberUtil
+        (parse, isValidNumber, getNumberType, getRegionCodeForNumber, format). A number is valid when it lies in a
+        range its country's plan assigns; one with a possible length outside those ranges reports numbering_plan.
+        Without the data package the operation fails with gear.data_missing.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/PhoneCheckRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/PhoneResult'}
+        default: {$ref: '#/components/responses/Problem'}
 components:
   responses:
     Problem:
@@ -483,12 +514,14 @@ components:
         "the value is not valid for another reason".
         date: a date in the value is not a calendar date.
         body: the designation does not start with a standards body the Gear covers.
-        format: the designation does not follow its body's rules.
+        format: the value is not written as its scheme requires: a standard designation that does not follow its
+          body's rules, text that is not a telephone number.
+        numbering_plan: a telephone number of a possible length that lies in no range of its country's numbering plan.
         year: a year lies in the future, before 1900, or before the edition it amends.
         withdrawn: the caller's statuses say the standard is withdrawn.
         not_in_force: the caller's statuses say the standard is published but not yet in force.
       x-extensible-enum: [empty, length, charset, checksum, org_checksum, birth_date, region_code, category, country, date,
-        body, format, year, withdrawn, not_in_force]
+        body, format, year, withdrawn, not_in_force, numbering_plan]
     SimpleResult:
       type: object
       required: [value, valid, problems]
@@ -841,3 +874,49 @@ components:
         number: {type: integer, description: "Absent when the body does not number them (EN corrigenda)"}
         year: {type: integer, description: "Absent when not given (CN 第1号修改单)"}
         consolidated: {type: boolean, description: "Written with + : the edition with the supplement merged in"}
+    PhoneCheckRequest:
+      type: object
+      required: [values]
+      properties:
+        country:
+          type: string
+          pattern: '^[A-Z]{2}$'
+          description: |
+            ISO 3166-1 alpha-2 code of the country in which numbers written without + are read: in its national
+            format, or after its international call prefix. Without it, or for a country the data package does not
+            know, such numbers report country.
+        values:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items: {type: string, maxLength: 64}
+    PhoneResult:
+      type: object
+      required: [value, valid, problems]
+      properties:
+        value: {type: string}
+        valid: {type: boolean}
+        normalized: {type: string, description: "E.164: + and the digits, without the extension"}
+        problems:
+          type: array
+          items: {$ref: '#/components/schemas/ValueProblem'}
+        international: {type: string, description: "As dialled from abroad, grouped as the country writes it: +41 44 668 18 00"}
+        national: {type: string, description: "As written in the country, with its national prefix where it is used: 044 668 18 00"}
+        rfc3966: {type: string, description: "tel URI (RFC 3966): tel:+41-44-668-18-00"}
+        country_calling_code: {type: integer, description: "ITU-T E.164 country calling code: 41"}
+        national_number: {type: string, description: "The national significant number: 446681800"}
+        extension: {type: string, description: Digits of the extension; present when the value has one}
+        country:
+          type: string
+          description: |
+            ISO 3166-1 alpha-2 code of the country or territory the number belongs to (CA for a Canadian +1 number);
+            absent for numbers of the non-geographic codes (international freephone +800, satellite services +881,
+            ...)
+        type:
+          type: string
+          x-extensible-enum: [fixed_line, mobile, fixed_line_or_mobile, toll_free, premium_rate, shared_cost, voip,
+            personal_number, pager, uan, voicemail]
+          description: |
+            The kind of number. fixed_line_or_mobile: the plan does not tell the two apart (the United
+            States and Canada, for example). uan: universal access number of a company. More may be added; clients treat
+            an unknown value as a number of another kind

@@ -1,0 +1,14 @@
+[
+ {
+  "file": "LICENSE",
+  "url": "https://raw.githubusercontent.com/google/libphonenumber/v9.0.45/LICENSE",
+  "retrieved": "2026-12-05",
+  "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9"
+ },
+ {
+  "file": "PhoneNumberMetadata.xml",
+  "url": "https://raw.githubusercontent.com/google/libphonenumber/v9.0.45/resources/PhoneNumberMetadata.xml",
+  "retrieved": "2026-12-05",
+  "sha256": "f62a559f536414faeb33f5d966f8b3ef21a14484c6cfdbbe57beae9ecdbdc581"
+ }
+]

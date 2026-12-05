@@ -1,0 +1,842 @@
+{
+ "operation": "checkPhone",
+ "note": "Sources. libphonenumber README (v9.0.45, https://github.com/google/libphonenumber/blob/v9.0.45/README.md): the Swiss number 044 668 18 00 and its three formats. PhoneNumberUtilTest.java (v9.0.45, https://github.com/google/libphonenumber/blob/v9.0.45/java/libphonenumber/test/com/google/i18n/phonenumbers/PhoneNumberUtilTest.java): the inputs of testParseNationalNumber, testParseWithInternationalPrefixes, testParseNonAscii, testParseNumbersMexico, testParseNumbersWithPlusWithNoRegion, testParseExtensions and testFailedParseOnInvalidNumbers. That test runs on libphonenumber's test metadata, so the expected results here are what PhoneNumberUtil gives with the real metadata of v9.0.45, cross-checked with nyaruka/phonenumbers v1.8.1 (metadata of 9.0.32): the two agree on every case except where noted. Differences from the test file that come from the real metadata: 1800 six-flags is 12 digits, too long for a North American number; +52 1 33 1234-5678 is no longer read, since Mexico dropped the mobile token 1; tel:253-0000;phone-context=www.google.com is a local-only length in the US. The other valid numbers are example numbers of PhoneNumberMetadata.xml v9.0.45 (those of CN, ES, FR, JP, IN, BR, RU, KZ, CA, JE, DE, FO, NO, IE and of the codes +800, +881, +979), which libphonenumber's ExampleNumbersTest requires to be valid and of their type; data/phonemeta_test.go checks every one of them. Formats follow formatNsnUsingPattern: the national prefix formatting rule replaces the first group of the format, so Argentina's $2 15-$3-$4 with 0$1 gives 011 15-8765-4321 (nyaruka/phonenumbers gives 09 15-8765-4321). FO 20 12 34, NO 406 12 345 and IE 0818 123 456 follow formats changed after 9.0.32: nyaruka/phonenumbers formats them as 201234, 40 61 23 45 and (0818) 123 456. +1 123 456 7890 has the length of a North American number but no area code starts with 1: numbering_plan. GB numbers take the preferred extension prefix x. A number shared by the regions of a code belongs to the first region that has it in its plan (07797 712345 read in GB is a Jersey mobile).",
+ "cases": [
+  {
+   "params": {
+    "country": "CH"
+   },
+   "value": "044 668 18 00",
+   "valid": true,
+   "normalized": "+41446681800",
+   "problems": [],
+   "international": "+41 44 668 18 00",
+   "national": "044 668 18 00",
+   "rfc3966": "tel:+41-44-668-18-00",
+   "country_calling_code": 41,
+   "national_number": "446681800",
+   "country": "CH",
+   "type": "fixed_line"
+  },
+  {
+   "params": {
+    "country": "NZ"
+   },
+   "value": "033316005",
+   "valid": true,
+   "normalized": "+6433316005",
+   "problems": [],
+   "international": "+64 3 331 6005",
+   "national": "03 331 6005",
+   "rfc3966": "tel:+64-3-331-6005",
+   "country_calling_code": 64,
+   "national_number": "33316005",
+   "country": "NZ",
+   "type": "fixed_line"
+  },
+  {
+   "params": {
+    "country": "NZ"
+   },
+   "value": "03-331 6005",
+   "valid": true,
+   "normalized": "+6433316005",
+   "problems": [],
+   "international": "+64 3 331 6005",
+   "national": "03 331 6005",
+   "rfc3966": "tel:+64-3-331-6005",
+   "country_calling_code": 64,
+   "national_number": "33316005",
+   "country": "NZ",
+   "type": "fixed_line"
+  },
+  {
+   "params": {
+    "country": "NZ"
+   },
+   "value": "tel:03-331-6005;phone-context=+64",
+   "valid": true,
+   "normalized": "+6433316005",
+   "problems": [],
+   "international": "+64 3 331 6005",
+   "national": "03 331 6005",
+   "rfc3966": "tel:+64-3-331-6005",
+   "country_calling_code": 64,
+   "national_number": "33316005",
+   "country": "NZ",
+   "type": "fixed_line"
+  },
+  {
+   "params": {
+    "country": "US"
+   },
+   "value": "tel:331-6005;phone-context=+64-3",
+   "valid": true,
+   "normalized": "+6433316005",
+   "problems": [],
+   "international": "+64 3 331 6005",
+   "national": "03 331 6005",
+   "rfc3966": "tel:+64-3-331-6005",
+   "country_calling_code": 64,
+   "national_number": "33316005",
+   "country": "NZ",
+   "type": "fixed_line"
+  },
+  {
+   "params": {
+    "country": "NZ"
+   },
+   "value": "tel:+64-3-331-6005;isub=12345",
+   "valid": true,
+   "normalized": "+6433316005",
+   "problems": [],
+   "international": "+64 3 331 6005",
+   "national": "03 331 6005",
+   "rfc3966": "tel:+64-3-331-6005",
+   "country_calling_code": 64,
+   "national_number": "33316005",
+   "country": "NZ",
+   "type": "fixed_line"
+  },
+  {
+   "params": {
+    "country": "NZ"
+   },
+   "value": "0064 3 331 6005",
+   "valid": true,
+   "normalized": "+6433316005",
+   "problems": [],
+   "international": "+64 3 331 6005",
+   "national": "03 331 6005",
+   "rfc3966": "tel:+64-3-331-6005",
+   "country_calling_code": 64,
+   "national_number": "33316005",
+   "country": "NZ",
+   "type": "fixed_line"
+  },
+  {
+   "params": {
+    "country": "US"
+   },
+   "value": "01164 3 331 6005",
+   "valid": true,
+   "normalized": "+6433316005",
+   "problems": [],
+   "international": "+64 3 331 6005",
+   "national": "03 331 6005",
+   "rfc3966": "tel:+64-3-331-6005",
+   "country_calling_code": 64,
+   "national_number": "33316005",
+   "country": "NZ",
+   "type": "fixed_line"
+  },
+  {
+   "params": {
+    "country": "NZ"
+   },
+   "value": "+ 00 64 3 331 6005",
+   "valid": true,
+   "normalized": "+6433316005",
+   "problems": [],
+   "international": "+64 3 331 6005",
+   "national": "03 331 6005",
+   "rfc3966": "tel:+64-3-331-6005",
+   "country_calling_code": 64,
+   "national_number": "33316005",
+   "country": "NZ",
+   "type": "fixed_line"
+  },
+  {
+   "value": "Tel: +64 3 331 6005",
+   "valid": true,
+   "normalized": "+6433316005",
+   "problems": [],
+   "international": "+64 3 331 6005",
+   "national": "03 331 6005",
+   "rfc3966": "tel:+64-3-331-6005",
+   "country_calling_code": 64,
+   "national_number": "33316005",
+   "country": "NZ",
+   "type": "fixed_line"
+  },
+  {
+   "params": {
+    "country": "NZ"
+   },
+   "value": "03 331 6005 ext 3456",
+   "valid": true,
+   "normalized": "+6433316005",
+   "problems": [],
+   "international": "+64 3 331 6005 ext. 3456",
+   "national": "03 331 6005 ext. 3456",
+   "rfc3966": "tel:+64-3-331-6005;ext=3456",
+   "country_calling_code": 64,
+   "national_number": "33316005",
+   "extension": "3456",
+   "country": "NZ",
+   "type": "fixed_line"
+  },
+  {
+   "params": {
+    "country": "NZ"
+   },
+   "value": "03-3316005x3456",
+   "valid": true,
+   "normalized": "+6433316005",
+   "problems": [],
+   "international": "+64 3 331 6005 ext. 3456",
+   "national": "03 331 6005 ext. 3456",
+   "rfc3966": "tel:+64-3-331-6005;ext=3456",
+   "country_calling_code": 64,
+   "national_number": "33316005",
+   "extension": "3456",
+   "country": "NZ",
+   "type": "fixed_line"
+  },
+  {
+   "params": {
+    "country": "NZ"
+   },
+   "value": "03 3316005 #3456",
+   "valid": true,
+   "normalized": "+6433316005",
+   "problems": [],
+   "international": "+64 3 331 6005 ext. 3456",
+   "national": "03 331 6005 ext. 3456",
+   "rfc3966": "tel:+64-3-331-6005;ext=3456",
+   "country_calling_code": 64,
+   "national_number": "33316005",
+   "extension": "3456",
+   "country": "NZ",
+   "type": "fixed_line"
+  },
+  {
+   "params": {
+    "country": "GB"
+   },
+   "value": "+44 2034567890 x456",
+   "valid": true,
+   "normalized": "+442034567890",
+   "problems": [],
+   "international": "+44 20 3456 7890 x456",
+   "national": "020 3456 7890 x456",
+   "rfc3966": "tel:+44-20-3456-7890;ext=456",
+   "country_calling_code": 44,
+   "national_number": "2034567890",
+   "extension": "456",
+   "country": "GB",
+   "type": "fixed_line"
+  },
+  {
+   "params": {
+    "country": "US"
+   },
+   "value": "1800 six-flags",
+   "valid": false,
+   "problems": [
+    "length"
+   ]
+  },
+  {
+   "params": {
+    "country": "SG"
+   },
+   "value": "0011-650-253-0000",
+   "valid": true,
+   "normalized": "+16502530000",
+   "problems": [],
+   "international": "+1 650-253-0000",
+   "national": "(650) 253-0000",
+   "rfc3966": "tel:+1-650-253-0000",
+   "country_calling_code": 1,
+   "national_number": "6502530000",
+   "country": "US",
+   "type": "fixed_line_or_mobile"
+  },
+  {
+   "params": {
+    "country": "SG"
+   },
+   "value": "＋１　（６５０）　２５３－００００",
+   "valid": true,
+   "normalized": "+16502530000",
+   "problems": [],
+   "international": "+1 650-253-0000",
+   "national": "(650) 253-0000",
+   "rfc3966": "tel:+1-650-253-0000",
+   "country_calling_code": 1,
+   "national_number": "6502530000",
+   "country": "US",
+   "type": "fixed_line_or_mobile"
+  },
+  {
+   "params": {
+    "country": "US"
+   },
+   "value": "1 (650) 253­-0000",
+   "valid": true,
+   "normalized": "+16502530000",
+   "problems": [],
+   "international": "+1 650-253-0000",
+   "national": "(650) 253-0000",
+   "rfc3966": "tel:+1-650-253-0000",
+   "country_calling_code": 1,
+   "national_number": "6502530000",
+   "country": "US",
+   "type": "fixed_line_or_mobile"
+  },
+  {
+   "params": {
+    "country": "US"
+   },
+   "value": "011 800 1234 5678",
+   "valid": true,
+   "normalized": "+80012345678",
+   "problems": [],
+   "international": "+800 1234 5678",
+   "national": "1234 5678",
+   "rfc3966": "tel:+800-1234-5678",
+   "country_calling_code": 800,
+   "national_number": "12345678",
+   "type": "toll_free"
+  },
+  {
+   "params": {
+    "country": "AR"
+   },
+   "value": "011 8765 4321",
+   "valid": true,
+   "normalized": "+541187654321",
+   "problems": [],
+   "international": "+54 11 8765-4321",
+   "national": "011 8765-4321",
+   "rfc3966": "tel:+54-11-8765-4321",
+   "country_calling_code": 54,
+   "national_number": "1187654321",
+   "country": "AR",
+   "type": "fixed_line"
+  },
+  {
+   "params": {
+    "country": "AR"
+   },
+   "value": "911 876 54321",
+   "valid": true,
+   "normalized": "+5491187654321",
+   "problems": [],
+   "international": "+54 9 11 8765-4321",
+   "national": "011 15-8765-4321",
+   "rfc3966": "tel:+54-9-11-8765-4321",
+   "country_calling_code": 54,
+   "national_number": "91187654321",
+   "country": "AR",
+   "type": "mobile"
+  },
+  {
+   "params": {
+    "country": "AR"
+   },
+   "value": "011 15 8765-4321",
+   "valid": true,
+   "normalized": "+5491187654321",
+   "problems": [],
+   "international": "+54 9 11 8765-4321",
+   "national": "011 15-8765-4321",
+   "rfc3966": "tel:+54-9-11-8765-4321",
+   "country_calling_code": 54,
+   "national_number": "91187654321",
+   "country": "AR",
+   "type": "mobile"
+  },
+  {
+   "params": {
+    "country": "MX"
+   },
+   "value": "+52 (449)978-0001",
+   "valid": true,
+   "normalized": "+524499780001",
+   "problems": [],
+   "international": "+52 449 978 0001",
+   "national": "449 978 0001",
+   "rfc3966": "tel:+52-449-978-0001",
+   "country_calling_code": 52,
+   "national_number": "4499780001",
+   "country": "MX",
+   "type": "fixed_line_or_mobile"
+  },
+  {
+   "params": {
+    "country": "MX"
+   },
+   "value": "+52 1 33 1234-5678",
+   "valid": false,
+   "problems": [
+    "length"
+   ]
+  },
+  {
+   "params": {
+    "country": "IT"
+   },
+   "value": "02 3661 8300",
+   "valid": true,
+   "normalized": "+390236618300",
+   "problems": [],
+   "international": "+39 02 3661 8300",
+   "national": "02 3661 8300",
+   "rfc3966": "tel:+39-02-3661-8300",
+   "country_calling_code": 39,
+   "national_number": "0236618300",
+   "country": "IT",
+   "type": "fixed_line"
+  },
+  {
+   "params": {
+    "country": "GB"
+   },
+   "value": "020 7031 3000",
+   "valid": true,
+   "normalized": "+442070313000",
+   "problems": [],
+   "international": "+44 20 7031 3000",
+   "national": "020 7031 3000",
+   "rfc3966": "tel:+44-20-7031-3000",
+   "country_calling_code": 44,
+   "national_number": "2070313000",
+   "country": "GB",
+   "type": "fixed_line"
+  },
+  {
+   "params": {
+    "country": "US"
+   },
+   "value": "tel:253-0000;phone-context=www.google.com",
+   "valid": false,
+   "problems": [
+    "length"
+   ]
+  },
+  {
+   "params": {
+    "country": "NZ"
+   },
+   "value": "This is not a phone number",
+   "valid": false,
+   "problems": [
+    "format"
+   ]
+  },
+  {
+   "params": {
+    "country": "NZ"
+   },
+   "value": "1 Still not a number",
+   "valid": false,
+   "problems": [
+    "format"
+   ]
+  },
+  {
+   "params": {
+    "country": "GB"
+   },
+   "value": "01495 72553301873 810104",
+   "valid": false,
+   "problems": [
+    "length"
+   ]
+  },
+  {
+   "params": {
+    "country": "DE"
+   },
+   "value": "+---",
+   "valid": false,
+   "problems": [
+    "format"
+   ]
+  },
+  {
+   "params": {
+    "country": "DE"
+   },
+   "value": "+49 0",
+   "valid": false,
+   "problems": [
+    "length"
+   ]
+  },
+  {
+   "params": {
+    "country": "NZ"
+   },
+   "value": "+210 3456 56789",
+   "valid": false,
+   "problems": [
+    "country"
+   ]
+  },
+  {
+   "params": {
+    "country": "NZ"
+   },
+   "value": "+ 00 210 3 331 6005",
+   "valid": false,
+   "problems": [
+    "country"
+   ]
+  },
+  {
+   "value": "123 456 7890",
+   "valid": false,
+   "problems": [
+    "country"
+   ]
+  },
+  {
+   "params": {
+    "country": "US"
+   },
+   "value": "0119",
+   "valid": false,
+   "problems": [
+    "length"
+   ]
+  },
+  {
+   "value": "+1 123 456 7890",
+   "valid": false,
+   "problems": [
+    "numbering_plan"
+   ]
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "value": "010 1234 5678",
+   "valid": true,
+   "normalized": "+861012345678",
+   "problems": [],
+   "international": "+86 10 1234 5678",
+   "national": "010 1234 5678",
+   "rfc3966": "tel:+86-10-1234-5678",
+   "country_calling_code": 86,
+   "national_number": "1012345678",
+   "country": "CN",
+   "type": "fixed_line"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "value": "131 2345 6789",
+   "valid": true,
+   "normalized": "+8613123456789",
+   "problems": [],
+   "international": "+86 131 2345 6789",
+   "national": "131 2345 6789",
+   "rfc3966": "tel:+86-131-2345-6789",
+   "country_calling_code": 86,
+   "national_number": "13123456789",
+   "country": "CN",
+   "type": "mobile"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "value": "400 123 4567",
+   "valid": true,
+   "normalized": "+864001234567",
+   "problems": [],
+   "international": "+86 400 123 4567",
+   "national": "400 123 4567",
+   "rfc3966": "tel:+86-400-123-4567",
+   "country_calling_code": 86,
+   "national_number": "4001234567",
+   "country": "CN",
+   "type": "shared_cost"
+  },
+  {
+   "params": {
+    "country": "ES"
+   },
+   "value": "810 12 34 56",
+   "valid": true,
+   "normalized": "+34810123456",
+   "problems": [],
+   "international": "+34 810 12 34 56",
+   "national": "810 12 34 56",
+   "rfc3966": "tel:+34-810-12-34-56",
+   "country_calling_code": 34,
+   "national_number": "810123456",
+   "country": "ES",
+   "type": "fixed_line"
+  },
+  {
+   "params": {
+    "country": "ES"
+   },
+   "value": "612 34 56 78",
+   "valid": true,
+   "normalized": "+34612345678",
+   "problems": [],
+   "international": "+34 612 34 56 78",
+   "national": "612 34 56 78",
+   "rfc3966": "tel:+34-612-34-56-78",
+   "country_calling_code": 34,
+   "national_number": "612345678",
+   "country": "ES",
+   "type": "mobile"
+  },
+  {
+   "params": {
+    "country": "FR"
+   },
+   "value": "01 23 45 67 89",
+   "valid": true,
+   "normalized": "+33123456789",
+   "problems": [],
+   "international": "+33 1 23 45 67 89",
+   "national": "01 23 45 67 89",
+   "rfc3966": "tel:+33-1-23-45-67-89",
+   "country_calling_code": 33,
+   "national_number": "123456789",
+   "country": "FR",
+   "type": "fixed_line"
+  },
+  {
+   "params": {
+    "country": "JP"
+   },
+   "value": "090-1234-5678",
+   "valid": true,
+   "normalized": "+819012345678",
+   "problems": [],
+   "international": "+81 90-1234-5678",
+   "national": "090-1234-5678",
+   "rfc3966": "tel:+81-90-1234-5678",
+   "country_calling_code": 81,
+   "national_number": "9012345678",
+   "country": "JP",
+   "type": "mobile"
+  },
+  {
+   "params": {
+    "country": "IN"
+   },
+   "value": "081234 56789",
+   "valid": true,
+   "normalized": "+918123456789",
+   "problems": [],
+   "international": "+91 81234 56789",
+   "national": "081234 56789",
+   "rfc3966": "tel:+91-81234-56789",
+   "country_calling_code": 91,
+   "national_number": "8123456789",
+   "country": "IN",
+   "type": "mobile"
+  },
+  {
+   "params": {
+    "country": "BR"
+   },
+   "value": "(11) 96123-4567",
+   "valid": true,
+   "normalized": "+5511961234567",
+   "problems": [],
+   "international": "+55 11 96123-4567",
+   "national": "(11) 96123-4567",
+   "rfc3966": "tel:+55-11-96123-4567",
+   "country_calling_code": 55,
+   "national_number": "11961234567",
+   "country": "BR",
+   "type": "mobile"
+  },
+  {
+   "params": {
+    "country": "RU"
+   },
+   "value": "8 (301) 123-45-67",
+   "valid": true,
+   "normalized": "+73011234567",
+   "problems": [],
+   "international": "+7 301 123-45-67",
+   "national": "8 (301) 123-45-67",
+   "rfc3966": "tel:+7-301-123-45-67",
+   "country_calling_code": 7,
+   "national_number": "3011234567",
+   "country": "RU",
+   "type": "fixed_line"
+  },
+  {
+   "value": "+7 701 123 4567",
+   "valid": true,
+   "normalized": "+77011234567",
+   "problems": [],
+   "international": "+7 701 123 4567",
+   "national": "8 (701) 123 4567",
+   "rfc3966": "tel:+7-701-123-4567",
+   "country_calling_code": 7,
+   "national_number": "7011234567",
+   "country": "KZ",
+   "type": "mobile"
+  },
+  {
+   "params": {
+    "country": "CA"
+   },
+   "value": "506 234 5678",
+   "valid": true,
+   "normalized": "+15062345678",
+   "problems": [],
+   "international": "+1 506-234-5678",
+   "national": "(506) 234-5678",
+   "rfc3966": "tel:+1-506-234-5678",
+   "country_calling_code": 1,
+   "national_number": "5062345678",
+   "country": "CA",
+   "type": "fixed_line_or_mobile"
+  },
+  {
+   "params": {
+    "country": "GB"
+   },
+   "value": "07797 712345",
+   "valid": true,
+   "normalized": "+447797712345",
+   "problems": [],
+   "international": "+44 7797 712345",
+   "national": "07797 712345",
+   "rfc3966": "tel:+44-7797-712345",
+   "country_calling_code": 44,
+   "national_number": "7797712345",
+   "country": "JE",
+   "type": "mobile"
+  },
+  {
+   "value": "+800 1234 5678",
+   "valid": true,
+   "normalized": "+80012345678",
+   "problems": [],
+   "international": "+800 1234 5678",
+   "national": "1234 5678",
+   "rfc3966": "tel:+800-1234-5678",
+   "country_calling_code": 800,
+   "national_number": "12345678",
+   "type": "toll_free"
+  },
+  {
+   "value": "+881 6 1234 5678",
+   "valid": true,
+   "normalized": "+881612345678",
+   "problems": [],
+   "international": "+881 6 123 45678",
+   "national": "6 123 45678",
+   "rfc3966": "tel:+881-6-123-45678",
+   "country_calling_code": 881,
+   "national_number": "612345678",
+   "type": "mobile"
+  },
+  {
+   "params": {
+    "country": "DE"
+   },
+   "value": "030 123456",
+   "valid": true,
+   "normalized": "+4930123456",
+   "problems": [],
+   "international": "+49 30 123456",
+   "national": "030 123456",
+   "rfc3966": "tel:+49-30-123456",
+   "country_calling_code": 49,
+   "national_number": "30123456",
+   "country": "DE",
+   "type": "fixed_line"
+  },
+  {
+   "params": {
+    "country": "FO"
+   },
+   "value": "20 12 34",
+   "valid": true,
+   "normalized": "+298201234",
+   "problems": [],
+   "international": "+298 20 12 34",
+   "national": "20 12 34",
+   "rfc3966": "tel:+298-20-12-34",
+   "country_calling_code": 298,
+   "national_number": "201234",
+   "country": "FO",
+   "type": "fixed_line"
+  },
+  {
+   "params": {
+    "country": "NO"
+   },
+   "value": "406 12 345",
+   "valid": true,
+   "normalized": "+4740612345",
+   "problems": [],
+   "international": "+47 406 12 345",
+   "national": "406 12 345",
+   "rfc3966": "tel:+47-406-12-345",
+   "country_calling_code": 47,
+   "national_number": "40612345",
+   "country": "NO",
+   "type": "mobile"
+  },
+  {
+   "params": {
+    "country": "IE"
+   },
+   "value": "0818 123 456",
+   "valid": true,
+   "normalized": "+353818123456",
+   "problems": [],
+   "international": "+353 818 123 456",
+   "national": "0818 123 456",
+   "rfc3966": "tel:+353-818-123-456",
+   "country_calling_code": 353,
+   "national_number": "818123456",
+   "country": "IE",
+   "type": "uan"
+  },
+  {
+   "value": "+979 1 2345 6789",
+   "valid": true,
+   "normalized": "+979123456789",
+   "problems": [],
+   "international": "+979 1 2345 6789",
+   "national": "1 2345 6789",
+   "rfc3966": "tel:+979-1-2345-6789",
+   "country_calling_code": 979,
+   "national_number": "123456789",
+   "type": "premium_rate"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "value": "800 123 4567",
+   "valid": true,
+   "normalized": "+868001234567",
+   "problems": [],
+   "international": "+86 800 123 4567",
+   "national": "800 123 4567",
+   "rfc3966": "tel:+86-800-123-4567",
+   "country_calling_code": 86,
+   "national_number": "8001234567",
+   "country": "CN",
+   "type": "toll_free"
+  },
+  {
+   "value": " ",
+   "valid": false,
+   "problems": [
+    "empty"
+   ]
+  }
+ ]
+}
