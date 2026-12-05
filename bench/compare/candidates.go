@@ -162,6 +162,7 @@ var Parts = []Part{
 		}), "mimir"},
 	}},
 	{"IBAN", "iban.json", all, drop(" "), []Candidate{
+		{Own, valid(func(v string) bool { return ops.Iban(v).Valid }), "own"},
 		{"jbub/banking iban", valid(func(v string) bool { return bankiban.Validate(v) == nil }), "banking-iban"},
 		{"mavolin/standards iban", valid(maviban.IsValid), "standards-iban"},
 		{"vdlbk/mimir", valid(func(v string) bool { return mimir.IsIBANValid(v) == nil }), "mimir"},

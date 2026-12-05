@@ -1,6 +1,6 @@
 {
  "operation": "checkIban",
- "note": "Valid examples are the published examples of the SWIFT IBAN registry. Spaces are ignored; lower case is accepted and normalised.",
+ "note": "Valid examples are the published examples of the SWIFT IBAN registry (São Tomé, El Salvador, Brazil and Seychelles as listed in schwifty 2026.11.4's tests/test_iban.py). Spaces are ignored; lower case is accepted and normalised. Check digits 99 are outside ISO 13616-1's 02 to 98 even where MOD 97-10 gives 1: DE99… and DE02… with the same BBAN (99 is 2 modulo 97).",
  "cases": [
   {
    "value": "GB82 WEST 1234 5698 7654 32",
@@ -59,6 +59,53 @@
    "valid": false,
    "problems": [
     "empty"
+   ]
+  },
+  {
+   "value": "ST68 0001 0001 0051 8453 1011 2",
+   "valid": true,
+   "problems": [],
+   "normalized": "ST68000100010051845310112",
+   "bban": "000100010051845310112",
+   "country": "ST"
+  },
+  {
+   "value": "SV62 CENR 0000 0000 0000 0070 0025",
+   "valid": true,
+   "problems": [],
+   "normalized": "SV62CENR00000000000000700025",
+   "bban": "CENR00000000000000700025",
+   "country": "SV"
+  },
+  {
+   "value": "BR18 0000 0000 1414 5512 3924 100C 2",
+   "valid": true,
+   "problems": [],
+   "normalized": "BR1800000000141455123924100C2",
+   "bban": "00000000141455123924100C2",
+   "country": "BR"
+  },
+  {
+   "value": "SC18 SSCB 1101 0000 0000 0000 1497 USD",
+   "valid": true,
+   "problems": [],
+   "normalized": "SC18SSCB11010000000000001497USD",
+   "bban": "SSCB11010000000000001497USD",
+   "country": "SC"
+  },
+  {
+   "value": "DE02370400440000000024",
+   "valid": true,
+   "problems": [],
+   "normalized": "DE02370400440000000024",
+   "bban": "370400440000000024",
+   "country": "DE"
+  },
+  {
+   "value": "DE99370400440000000024",
+   "valid": false,
+   "problems": [
+    "checksum"
    ]
   }
  ]
