@@ -1,0 +1,68 @@
+# power profile: performance (was performance)
+# go version go1.27.4 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit 97ea401; 2026-12-05T14:13:22Z
+# parts: IBAN, 电话号码; load: true; round 2 of 2
+goos: linux
+goarch: amd64
+pkg: github.com/ZhijieGears/identifier/v3/bench/compare
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkCheck/IBAN/c0-12      	  292903	        25.14 B/value	         0.8571 allocs/value	       297.8 cpu-ns/value	       278.4 ns/value
+BenchmarkCheck/IBAN/c0-12      	  309538	        25.14 B/value	         0.8571 allocs/value	       304.2 cpu-ns/value	       284.8 ns/value
+BenchmarkCheck/IBAN/c0-12      	  303375	        25.14 B/value	         0.8571 allocs/value	       300.4 cpu-ns/value	       281.1 ns/value
+BenchmarkCheck/IBAN/c0-12      	  275066	        25.14 B/value	         0.8571 allocs/value	       305.6 cpu-ns/value	       286.7 ns/value
+BenchmarkCheck/IBAN/c0-12      	  275754	        25.14 B/value	         0.8571 allocs/value	       299.4 cpu-ns/value	       280.5 ns/value
+BenchmarkCheck/IBAN/c1-12      	  309309	        18.57 B/value	         0.5714 allocs/value	       320.4 cpu-ns/value	       308.1 ns/value
+BenchmarkCheck/IBAN/c1-12      	  286606	        18.57 B/value	         0.5714 allocs/value	       305.2 cpu-ns/value	       291.3 ns/value
+BenchmarkCheck/IBAN/c1-12      	  311116	        18.57 B/value	         0.5714 allocs/value	       285.4 cpu-ns/value	       270.8 ns/value
+BenchmarkCheck/IBAN/c1-12      	  311805	        18.57 B/value	         0.5714 allocs/value	       286.2 cpu-ns/value	       271.4 ns/value
+BenchmarkCheck/IBAN/c1-12      	  292348	        18.57 B/value	         0.5714 allocs/value	       290.3 cpu-ns/value	       276.4 ns/value
+BenchmarkCheck/IBAN/c2-12      	  106974	       234.1 B/value	         5.715 allocs/value	       928.4 cpu-ns/value	       762.4 ns/value
+BenchmarkCheck/IBAN/c2-12      	  113238	       233.6 B/value	         5.715 allocs/value	       918.7 cpu-ns/value	       749.1 ns/value
+BenchmarkCheck/IBAN/c2-12      	  110848	       234.2 B/value	         5.715 allocs/value	       922.6 cpu-ns/value	       755.5 ns/value
+BenchmarkCheck/IBAN/c2-12      	  113427	       234.2 B/value	         5.715 allocs/value	       913.4 cpu-ns/value	       744.8 ns/value
+BenchmarkCheck/IBAN/c2-12      	  106952	       233.8 B/value	         5.715 allocs/value	       939.7 cpu-ns/value	       769.9 ns/value
+BenchmarkCheck/IBAN/c3-12      	   78050	       450.3 B/value	        21.14 allocs/value	      1369 cpu-ns/value	      1046 ns/value
+BenchmarkCheck/IBAN/c3-12      	   91078	       450.3 B/value	        21.14 allocs/value	      1444 cpu-ns/value	      1133 ns/value
+BenchmarkCheck/IBAN/c3-12      	   85196	       450.3 B/value	        21.14 allocs/value	      1379 cpu-ns/value	      1047 ns/value
+BenchmarkCheck/IBAN/c3-12      	   79972	       450.3 B/value	        21.14 allocs/value	      1336 cpu-ns/value	      1018 ns/value
+BenchmarkCheck/IBAN/c3-12      	   85166	       450.3 B/value	        21.14 allocs/value	      1307 cpu-ns/value	       995.0 ns/value
+BenchmarkCheck/电话号码/c0-12                 	    1653	       812.1 B/value	        27.73 allocs/value	     11812 cpu-ns/value	     11248 ns/value
+BenchmarkCheck/电话号码/c0-12                 	    1903	       560.3 B/value	        25.30 allocs/value	     11012 cpu-ns/value	     10626 ns/value
+BenchmarkCheck/电话号码/c0-12                 	    1837	       561.7 B/value	        25.30 allocs/value	     11323 cpu-ns/value	     10901 ns/value
+BenchmarkCheck/电话号码/c0-12                 	    1837	       562.2 B/value	        25.30 allocs/value	     11471 cpu-ns/value	     11075 ns/value
+BenchmarkCheck/电话号码/c0-12                 	    1837	       565.0 B/value	        25.30 allocs/value	     11495 cpu-ns/value	     11087 ns/value
+BenchmarkCheck/电话号码/c1-12                 	     829	      7469 B/value	       129.1 allocs/value	     28846 cpu-ns/value	     23518 ns/value
+BenchmarkCheck/电话号码/c1-12                 	     888	      7363 B/value	       128.3 allocs/value	     28587 cpu-ns/value	     23421 ns/value
+BenchmarkCheck/电话号码/c1-12                 	     886	      7361 B/value	       128.3 allocs/value	     29058 cpu-ns/value	     23822 ns/value
+BenchmarkCheck/电话号码/c1-12                 	     816	      7345 B/value	       128.2 allocs/value	     28723 cpu-ns/value	     23759 ns/value
+BenchmarkCheck/电话号码/c1-12                 	     921	      7347 B/value	       128.3 allocs/value	     28434 cpu-ns/value	     23293 ns/value
+BenchmarkCheck/电话号码/c2-12                 	     589	     28107 B/value	       370.0 allocs/value	     53159 cpu-ns/value	     33283 ns/value
+BenchmarkCheck/电话号码/c2-12                 	     656	     27897 B/value	       368.8 allocs/value	     49742 cpu-ns/value	     30568 ns/value
+BenchmarkCheck/电话号码/c2-12                 	     661	     27923 B/value	       368.8 allocs/value	     50533 cpu-ns/value	     30927 ns/value
+BenchmarkCheck/电话号码/c2-12                 	     669	     27942 B/value	       368.8 allocs/value	     51010 cpu-ns/value	     31570 ns/value
+BenchmarkCheck/电话号码/c2-12                 	     658	     27912 B/value	       368.8 allocs/value	     50514 cpu-ns/value	     31310 ns/value
+PASS
+ok  	github.com/ZhijieGears/identifier/v3/bench/compare	41.779s
+native	电话号码	rlibphonenumber	value 3223.4 3223.2 726.1
+native	电话号码	rlibphonenumber	value 3034.2 3033.9 726.1
+native	电话号码	rlibphonenumber	value 3076.6 3076.4 726.1
+native	电话号码	rlibphonenumber	value 3080.1 3079.9 726.1
+native	电话号码	rlibphonenumber	value 3080.3 3080.1 726.1
+native	电话号码	rlibphonenumber	cases 59/59
+native	电话号码	phonenumber（Rust）	value 1272521.0 1272497.6 4218875.8
+native	电话号码	phonenumber（Rust）	value 1273336.1 1273240.9 4218875.8
+native	电话号码	phonenumber（Rust）	value 1256538.7 1256332.9 4218875.8
+native	电话号码	phonenumber（Rust）	value 1246870.9 1246702.2 4218875.8
+native	电话号码	phonenumber（Rust）	value 1252772.3 1252755.4 4218875.8
+native	电话号码	phonenumber（Rust）	cases 52/59
+load-all ns 696117 cpu 805000 heap_bytes 169264
+load-all ns 674700 cpu 757000 heap_bytes 164328
+load-all ns 995005 cpu 1105000 heap_bytes 164008
+load-all ns 993796 cpu 1071000 heap_bytes 169264
+load-all ns 985933 cpu 1093000 heap_bytes 164008
+load-unit phonemeta ns 653435 cpu 721000 heap_bytes 168256
+load-unit phonemeta ns 798625 cpu 892000 heap_bytes 162840
+load-unit phonemeta ns 773121 cpu 848000 heap_bytes 168688
+load-unit phonemeta ns 554454 cpu 619000 heap_bytes 168736
+load-unit phonemeta ns 817051 cpu 909000 heap_bytes 162840
+# other programs used 1.60 cores during the round
