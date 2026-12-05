@@ -123,13 +123,13 @@ functions:
         - {own: true, lang: go, cases: 6/6, ns: [57, 57], cpu: [63, 63], alloc: [15, 15], mem: [97840, 97728], chosen: true}
   电话号码：E.164 格式化、号码类型、所属国家与地区、运营商:
     - part: 电话号码
-      status: 进行中
-      note: 按 libphonenumber v9.0.45 的 PhoneNumberUtil 解析、校验与格式化：国际、本国、tel URI、字母号码与分机都能读；给出 E.164、国际、本国与 RFC 3966 的写法、号码类型与所属国家或地区。各国号段是数据包 phonemeta，从 libphonenumber 的 PhoneNumberMetadata.xml 构建，libphonenumber 约两周发一版新号段，更新只发新的数据包。比较时比合法与否、四种写法、类型与国家。运营商还没有做（见 README）
+      status: 已发布
+      note: 按 libphonenumber v9.0.45 的 PhoneNumberUtil 解析、校验与格式化：国际、本国、tel URI、字母号码与分机都能读；给出 E.164、国际、本国与 RFC 3966 的写法、号码类型与所属国家或地区。各国号段是数据包 phonemeta，从 libphonenumber 的 PhoneNumberMetadata.xml 构建，号段只在需要时取新版、发新的数据包，不定时更新。比较时比合法与否、四种写法、类型与国家。运营商与这一部分的性能目标待维护者定（README）
       refs: [{title: ITU-T E.164, url: https://www.itu.int/rec/T-REC-E.164}, {title: RFC 3966 tel URI, url: https://www.rfc-editor.org/rfc/rfc3966}, {title: libphonenumber v9.0.45（Apache-2.0，号段数据与参照实现）, url: https://github.com/google/libphonenumber/tree/v9.0.45}]
       candidates:
-        - {own: true, lang: go, cases: 59/59, ns: [10552, 10837], cpu: [10966, 11249], alloc: [564, 561], mem: [196904, 191584], note: 照 libphonenumber 的 PhoneNumberUtil 移植解析、校验与格式化，号段读数据包；PhoneNumberMetadata.xml 里全部的示例号码都合法且类型对（data/phonemeta_test.go，即 libphonenumber 的 ExampleNumbersTest）}
-        - {name: nyaruka/phonenumbers, project: https://github.com/nyaruka/phonenumbers, version: v1.8.1, lang: go, license: MIT, cases: 54/59, ns: [20882, 21401], cpu: [25937, 26426], alloc: [7323, 7323], mem: [3401576, 3400984], note: libphonenumber 的 Go 移植，号段编进库里（9.0.32），要更新号段得等它发版}
-        - {name: ttacon/libphonenumber, project: https://github.com/ttacon/libphonenumber, version: v1.2.1, lang: go, license: MIT, cases: 37/59, ns: [30815, 30441], cpu: [50561, 49913], alloc: [27887, 27892], mem: [2807496, 2807256], note: nyaruka/phonenumbers 的前身，2021 年以后没有更新，号段过时}
+        - {own: true, lang: go, cases: 59/59, ns: [10552, 10837], cpu: [10966, 11249], alloc: [564, 561], mem: [196904, 191584], chosen: true, note: 照 libphonenumber 的 PhoneNumberUtil 移植解析、校验与格式化，号段读数据包；PhoneNumberMetadata.xml 里全部的示例号码都合法且类型对（data/phonemeta_test.go，即 libphonenumber 的 ExampleNumbersTest）}
+        - {name: nyaruka/phonenumbers, project: https://github.com/nyaruka/phonenumbers, version: v1.8.1, lang: go, license: MIT, cases: 54/59, ns: [20882, 21401], cpu: [25937, 26426], alloc: [7323, 7323], mem: [3401576, 3400984], why: 号段编进库里（9.0.32），要更新得等它发版，9.0.32 以后改过的格式与阿根廷手机的本国写法不对；慢约 2 倍，每个值分配约 7 KiB，常驻内存多约 3.2 MiB}
+        - {name: ttacon/libphonenumber, project: https://github.com/ttacon/libphonenumber, version: v1.2.1, lang: go, license: MIT, cases: 37/59, ns: [30815, 30441], cpu: [50561, 49913], alloc: [27887, 27892], mem: [2807496, 2807256], why: nyaruka/phonenumbers 的前身，2021 年以后没有更新，号段过时，59 个用例错 22 个；慢约 3 倍}
         - {name: libphonenumber（Java）, project: https://github.com/google/libphonenumber, version: v9.0.45, lang: java, license: Apache-2.0, why: 参照实现本身；要 JVM、另起进程，每次调用多 60–120 µs（README 的“语言与调用方式”），没有跑}
         - {name: phonenumbers（Python）, project: https://github.com/daviddrysdale/python-phonenumbers, version: 9.0.45, lang: python, license: Apache-2.0, why: libphonenumber 的 Python 移植；要 Python 运行时、另起进程，同上，没有跑}
         - {name: phonenumber（Rust）, project: https://github.com/whisperfish/rust-phonenumber, version: 0.3.10+9.0.33, lang: rust, license: Apache-2.0, why: 要 cgo 或 WASM 才能在 Go 进程里调，这个 Gear 量过一个值时跨边界比检查本身贵（README 的“语言与调用方式”）；号段编进库里（9.0.33），没有跑}
