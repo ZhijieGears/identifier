@@ -1,6 +1,9 @@
 {
  "operation": "checkLei",
  "note": "LEI; validity agrees with python-stdnum 2.2 (lei). HWUPKR0MPOU8FGXBT394 (characters 5 and 6 not 00) is the LEI of Apple Inc.",
+ "echo": [
+  "value"
+ ],
  "cases": [
   {
    "value": "HWUPKR0MPOU8FGXBT394",
@@ -8,7 +11,8 @@
    "problems": [],
    "normalized": "HWUPKR0MPOU8FGXBT394",
    "lou": "HWUP",
-   "entity": "KR0MPOU8FGXBT3"
+   "entity": "KR0MPOU8FGXBT3",
+   "source": "https://search.gleif.org/#/record/HWUPKR0MPOU8FGXBT394"
   },
   {
    "value": "5493001kjtiigc8y1r12",
@@ -16,7 +20,8 @@
    "problems": [],
    "normalized": "5493001KJTIIGC8Y1R12",
    "lou": "5493",
-   "entity": "001KJTIIGC8Y1R"
+   "entity": "001KJTIIGC8Y1R",
+   "source": "https://en.wikipedia.org/wiki/ISO_17442"
   },
   {
    "value": "7LTW FZYI CNSX 8D62 1K86",
@@ -24,35 +29,40 @@
    "problems": [],
    "normalized": "7LTWFZYICNSX8D621K86",
    "lou": "7LTW",
-   "entity": "FZYICNSX8D621K"
+   "entity": "FZYICNSX8D621K",
+   "source": "https://en.wikipedia.org/wiki/ISO_17442"
   },
   {
    "value": "5493001KJTIIGC8Y1R13",
    "valid": false,
    "problems": [
     "checksum"
-   ]
+   ],
+   "source": "https://en.wikipedia.org/wiki/ISO_17442"
   },
   {
    "value": "5493001KJTIIGC8Y1R1",
    "valid": false,
    "problems": [
     "length"
-   ]
+   ],
+   "source": "https://en.wikipedia.org/wiki/ISO_17442"
   },
   {
    "value": "5493001KJTIIGC8Y1R1A",
    "valid": false,
    "problems": [
     "charset"
-   ]
+   ],
+   "source": "https://en.wikipedia.org/wiki/ISO_17442"
   },
   {
    "value": "",
    "valid": false,
    "problems": [
     "empty"
-   ]
+   ],
+   "source": "https://en.wikipedia.org/wiki/ISO_17442"
   }
  ]
 }

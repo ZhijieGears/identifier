@@ -1,6 +1,9 @@
 {
  "operation": "checkStandard",
  "note": "International: ISO/IEC Directives Part 2:2021, 10.4 and 10.5 (https://www.cta.tech/media/1ebl2xah/iso-iec-directives-part-2.pdf): parts follow the number after a hyphen, dated references add :year (or :year-month, IEC 60417-5017:2002-10), amendments are ISO 7131:2009/Amd 1:2017 in ISO style and IEC 62271-1:2007/AMD1:2011 in IEC style; undated references (ISO 80000-1) have no date; ISO writes ISO/TS 16949, IEC alone IEC TS 62436 (the older IEC/TS is read and written the current way), as pubid-testsuite's canonical forms do (https://github.com/pubid/pubid-testsuite, reference-docs/iec). IEC corrigenda and consolidated versions as the IEC webstore names them (IEC 60664-1:2020/COR1:2020, https://webstore.iec.ch/publication/67718; IEC 60601-1:2005+AMD1:2012+AMD2:2020 CSV, https://webstore.iec.ch/en/publication/67497). European: CEN-CENELEC Internal Regulations Part 2:2026, 12.1 (ENs identical to an international standard take its number; https://boss.cen.eu/media/BOSS%20CEN/ref/ir2_e.pdf); CEN BOSS, updating of CEN publications 2.3.3 (amended edition EN 12345:2005+A1:2006, https://boss.cen.eu/reference-material/guidancedoc/pages/update/) and corrigenda 1.5 (a corrigendum is dated, not numbered: /AC:year, https://boss.cen.eu/maintenance/corrcenpub/pages/). CN: 国家标准管理办法 (SAMR order 59, 2022) art. 32: GB, GB/T, GB/Z, sequence number and year; 行业标准管理办法 (SAMR order 86, 2023) art. 17: industry code, /T, number and year (YY 0505-2012 keeps its leading zero); 地方标准管理办法 (SAMR order 26, 2020) art. 18: DB and the first two or four digits of the division code (https://zh.wikisource.org/zh-hans/地方标准管理办法), no local standards for 71 Taiwan; 团体标准管理规定 (2019): T/, the organisation's code, number and year; SAMR announcement of 15 mandatory national standards and 3 amendment sheets (2026: GB 26396—2026 replacing GB/T 26396—2011 from 2027-05-01, GB 12021.4—2013 《第 1 号修改单》; https://scjgj.xinjiang.gov.cn/xjaic/tzgg/202605/89f889a233124ec5a0582f8c77c13441/files/关于批准发布《外科植入物金属材料第1部分：锻造不锈钢》等15项强制性国家标准和3项强制性国家标准修改单的公告.pdf); the /XG1-2020 form as standard catalogues list it (https://www.codeofchina.com/standard/GBT26686-2017XG1-2020.html); IDT, MOD and NEQ of GB/T 1.2-2020; GB 2312-80 is the two-digit year of the old designations. DB4403/T 176.1—2021 and DB11/T 064-2017 are published local standards; T/CECS 123-2020, JB/T 1234-2010, GB/Z 1234-2020 and the MOD adoption are made up in the published shapes. ES: UNE FAQ (ISO 123:2019 adopted as UNE-EN ISO 123:2019, https://www.en.une.org/normalizacion/preguntas-frecuentes); the BOE's monthly lists of UNE standards: May and October 2026 (https://boe.es/boe/dias/2026/06/10/pdfs/BOE-A-2026-12595.pdf, https://www.boe.es/boe/dias/2026/11/12/pdfs/BOE-A-2026-23732.pdf: UNE 23035-2:2026, UNE-ISO/TR 8344:2026 IN, UNE-EN 13141-7:2021+A1:2026, UNE-EN ISO 9612:2009/ERRATUM:2011, UNE-EN ISO 9000:2026 replacing UNE-EN ISO 9000:2015), European standards ratified in May 2026 (https://boe.es/boe/dias/2026/06/10/pdfs/BOE-A-2026-12593.pdf: UNE-EN IEC 60112:2025/AC:2026-04, UNE-HD 60364-8-82:2026/A11:2026), UNE 85160:2017/1M:2022 (https://boe.es/boe/dias/2022/10/13/pdfs/BOE-A-2022-16739.pdf) and UNE-CEN ISO/TS 15011-6:2013 EX (https://boe.es/boe/dias/2013/05/28/pdfs/BOE-A-2013-5608.pdf). The statuses are the caller's data: GB 26396 as announced, the ISO and UNE ones made up for the test.",
+ "echo": [
+  "value"
+ ],
  "cases": [
   {
    "value": "ISO 9001:2015",
@@ -11,7 +14,8 @@
    "number": "9001",
    "prefix": "ISO",
    "scheme": "international",
-   "year": 2015
+   "year": 2015,
+   "source": "https://www.cta.tech/media/1ebl2xah/iso-iec-directives-part-2.pdf"
   },
   {
    "value": "iso 9001 : 2015",
@@ -22,7 +26,8 @@
    "number": "9001",
    "prefix": "ISO",
    "scheme": "international",
-   "year": 2015
+   "year": 2015,
+   "source": "https://www.cta.tech/media/1ebl2xah/iso-iec-directives-part-2.pdf"
   },
   {
    "value": "ISO 80000-1",
@@ -33,7 +38,8 @@
    "number": "80000",
    "part": "1",
    "prefix": "ISO",
-   "scheme": "international"
+   "scheme": "international",
+   "source": "https://www.cta.tech/media/1ebl2xah/iso-iec-directives-part-2.pdf"
   },
   {
    "value": "ISO 7131:2009/Amd 1:2017",
@@ -52,7 +58,8 @@
      "year": 2017
     }
    ],
-   "year": 2009
+   "year": 2009,
+   "source": "https://www.cta.tech/media/1ebl2xah/iso-iec-directives-part-2.pdf"
   },
   {
    "value": "ISO 23537:2016/Amd 1:2018",
@@ -71,7 +78,8 @@
      "year": 2018
     }
    ],
-   "year": 2016
+   "year": 2016,
+   "source": "https://www.cta.tech/media/1ebl2xah/iso-iec-directives-part-2.pdf"
   },
   {
    "value": "IEC 62271-1:2007/AMD1:2011",
@@ -91,7 +99,8 @@
      "year": 2011
     }
    ],
-   "year": 2007
+   "year": 2007,
+   "source": "https://www.cta.tech/media/1ebl2xah/iso-iec-directives-part-2.pdf"
   },
   {
    "value": "IEC 60601-1:2005+AMD1:2012+AMD2:2020 CSV",
@@ -117,7 +126,8 @@
      "year": 2020
     }
    ],
-   "year": 2005
+   "year": 2005,
+   "source": "https://webstore.iec.ch/en/publication/67497"
   },
   {
    "value": "IEC 60664-1:2020/COR1:2020",
@@ -137,7 +147,8 @@
      "year": 2020
     }
    ],
-   "year": 2020
+   "year": 2020,
+   "source": "https://webstore.iec.ch/publication/67718"
   },
   {
    "value": "IEC 60417-5017:2002-10",
@@ -149,7 +160,8 @@
    "part": "5017",
    "prefix": "IEC",
    "scheme": "international",
-   "year": 2002
+   "year": 2002,
+   "source": "https://www.cta.tech/media/1ebl2xah/iso-iec-directives-part-2.pdf"
   },
   {
    "value": "ISO/IEC 27001:2022",
@@ -160,7 +172,8 @@
    "number": "27001",
    "prefix": "ISO/IEC",
    "scheme": "international",
-   "year": 2022
+   "year": 2022,
+   "source": "https://www.cta.tech/media/1ebl2xah/iso-iec-directives-part-2.pdf"
   },
   {
    "value": "ISO/IEC/IEEE 29119-1:2022",
@@ -172,7 +185,8 @@
    "part": "1",
    "prefix": "ISO/IEC/IEEE",
    "scheme": "international",
-   "year": 2022
+   "year": 2022,
+   "source": "https://www.cta.tech/media/1ebl2xah/iso-iec-directives-part-2.pdf"
   },
   {
    "value": "ISO/TS 16949:2009",
@@ -183,7 +197,8 @@
    "number": "16949",
    "prefix": "ISO/TS",
    "scheme": "international",
-   "year": 2009
+   "year": 2009,
+   "source": "https://www.cta.tech/media/1ebl2xah/iso-iec-directives-part-2.pdf"
   },
   {
    "value": "ISO/IEC TR 20000-11:2015",
@@ -195,7 +210,8 @@
    "part": "11",
    "prefix": "ISO/IEC TR",
    "scheme": "international",
-   "year": 2015
+   "year": 2015,
+   "source": "https://www.cta.tech/media/1ebl2xah/iso-iec-directives-part-2.pdf"
   },
   {
    "value": "IEC TS 62436:2008",
@@ -206,7 +222,8 @@
    "number": "62436",
    "prefix": "IEC TS",
    "scheme": "international",
-   "year": 2008
+   "year": 2008,
+   "source": "https://github.com/pubid/pubid-testsuite"
   },
   {
    "value": "IEC/TS 62436:2008",
@@ -217,7 +234,8 @@
    "number": "62436",
    "prefix": "IEC TS",
    "scheme": "international",
-   "year": 2008
+   "year": 2008,
+   "source": "https://github.com/pubid/pubid-testsuite"
   },
   {
    "value": "ISO Guide 73:2009",
@@ -228,42 +246,48 @@
    "number": "73",
    "prefix": "ISO Guide",
    "scheme": "international",
-   "year": 2009
+   "year": 2009,
+   "source": "https://www.cta.tech/media/1ebl2xah/iso-iec-directives-part-2.pdf"
   },
   {
    "value": "ISO 9001:2030",
    "valid": false,
    "problems": [
     "year"
-   ]
+   ],
+   "source": "https://www.cta.tech/media/1ebl2xah/iso-iec-directives-part-2.pdf"
   },
   {
    "value": "ISO 9001:2015/Amd 1:2010",
    "valid": false,
    "problems": [
     "year"
-   ]
+   ],
+   "source": "https://www.cta.tech/media/1ebl2xah/iso-iec-directives-part-2.pdf"
   },
   {
    "value": "ISO 9001/Amd 1:2010",
    "valid": false,
    "problems": [
     "format"
-   ]
+   ],
+   "source": "https://www.cta.tech/media/1ebl2xah/iso-iec-directives-part-2.pdf"
   },
   {
    "value": "ISO/DIS 1234",
    "valid": false,
    "problems": [
     "format"
-   ]
+   ],
+   "source": "https://www.cta.tech/media/1ebl2xah/iso-iec-directives-part-2.pdf"
   },
   {
    "value": "",
    "valid": false,
    "problems": [
     "empty"
-   ]
+   ],
+   "source": "https://www.cta.tech/media/1ebl2xah/iso-iec-directives-part-2.pdf"
   },
   {
    "value": "EN 12345:2005+A1:2006",
@@ -282,7 +306,8 @@
      "year": 2006
     }
    ],
-   "year": 2005
+   "year": 2005,
+   "source": "https://boss.cen.eu/reference-material/guidancedoc/pages/update/"
   },
   {
    "value": "EN 1993-1-1:2005/AC:2009",
@@ -301,14 +326,16 @@
      "year": 2009
     }
    ],
-   "year": 2005
+   "year": 2005,
+   "source": "https://boss.cen.eu/maintenance/corrcenpub/pages/"
   },
   {
    "value": "EN 1993-1-1:2005/AC1:2009",
    "valid": false,
    "problems": [
     "format"
-   ]
+   ],
+   "source": "https://boss.cen.eu/maintenance/corrcenpub/pages/"
   },
   {
    "value": "EN IEC 60112:2025/AC:2026-04",
@@ -330,7 +357,8 @@
      "year": 2026
     }
    ],
-   "year": 2025
+   "year": 2025,
+   "source": "https://boe.es/boe/dias/2026/06/10/pdfs/BOE-A-2026-12593.pdf"
   },
   {
    "value": "EN ISO/IEC 22123-1:2026",
@@ -346,7 +374,8 @@
    "part": "1",
    "prefix": "EN ISO/IEC",
    "scheme": "european",
-   "year": 2026
+   "year": 2026,
+   "source": "https://boss.cen.eu/media/BOSS%20CEN/ref/ir2_e.pdf"
   },
   {
    "value": "CEN ISO/TS 18683:2026",
@@ -361,7 +390,8 @@
    "number": "18683",
    "prefix": "CEN ISO/TS",
    "scheme": "european",
-   "year": 2026
+   "year": 2026,
+   "source": "https://boss.cen.eu/media/BOSS%20CEN/ref/ir2_e.pdf"
   },
   {
    "value": "CEN/TS 18212-1:2026",
@@ -373,7 +403,8 @@
    "part": "1",
    "prefix": "CEN/TS",
    "scheme": "european",
-   "year": 2026
+   "year": 2026,
+   "source": "https://boss.cen.eu/media/BOSS%20CEN/ref/ir2_e.pdf"
   },
   {
    "value": "HD 60364-8-82:2026",
@@ -385,7 +416,8 @@
    "part": "8-82",
    "prefix": "HD",
    "scheme": "european",
-   "year": 2026
+   "year": 2026,
+   "source": "https://boe.es/boe/dias/2026/06/10/pdfs/BOE-A-2026-12593.pdf"
   },
   {
    "value": "GB/T 19001-2016/ISO 9001:2015",
@@ -401,7 +433,8 @@
    "number": "19001",
    "prefix": "GB/T",
    "scheme": "cn_national",
-   "year": 2016
+   "year": 2016,
+   "source": "https://zh.wikisource.org/zh-hans/国家标准管理办法"
   },
   {
    "value": "GB 26396—2026",
@@ -413,7 +446,8 @@
    "number": "26396",
    "prefix": "GB",
    "scheme": "cn_national",
-   "year": 2026
+   "year": 2026,
+   "source": "https://scjgj.xinjiang.gov.cn/xjaic/tzgg/202605/89f889a233124ec5a0582f8c77c13441/files/关于批准发布《外科植入物金属材料第1部分：锻造不锈钢》等15项强制性国家标准和3项强制性国家标准修改单的公告.pdf"
   },
   {
    "value": "GB/T 1.1—2020",
@@ -426,7 +460,8 @@
    "part": "1",
    "prefix": "GB/T",
    "scheme": "cn_national",
-   "year": 2020
+   "year": 2020,
+   "source": "https://zh.wikisource.org/zh-hans/国家标准管理办法"
   },
   {
    "value": "GB/Z 1234-2020",
@@ -438,7 +473,8 @@
    "number": "1234",
    "prefix": "GB/Z",
    "scheme": "cn_national",
-   "year": 2020
+   "year": 2020,
+   "source": "https://zh.wikisource.org/zh-hans/国家标准管理办法"
   },
   {
    "value": "GB 2312-80",
@@ -450,7 +486,8 @@
    "number": "2312",
    "prefix": "GB",
    "scheme": "cn_national",
-   "year": 1980
+   "year": 1980,
+   "source": "https://zh.wikisource.org/zh-hans/国家标准管理办法"
   },
   {
    "value": "GB 12021.4—2013 《第 1 号修改单》",
@@ -470,7 +507,8 @@
      "type": "amendment"
     }
    ],
-   "year": 2013
+   "year": 2013,
+   "source": "https://scjgj.xinjiang.gov.cn/xjaic/tzgg/202605/89f889a233124ec5a0582f8c77c13441/files/关于批准发布《外科植入物金属材料第1部分：锻造不锈钢》等15项强制性国家标准和3项强制性国家标准修改单的公告.pdf"
   },
   {
    "value": "GB/T 26686-2017/XG1-2020",
@@ -490,14 +528,16 @@
      "year": 2020
     }
    ],
-   "year": 2017
+   "year": 2017,
+   "source": "https://www.codeofchina.com/standard/GBT26686-2017XG1-2020.html"
   },
   {
    "value": "GB/T 26686/XG1-2020",
    "valid": false,
    "problems": [
     "format"
-   ]
+   ],
+   "source": "https://www.codeofchina.com/standard/GBT26686-2017XG1-2020.html"
   },
   {
    "value": "DB4403/T 176.1—2021",
@@ -510,7 +550,8 @@
    "part": "1",
    "prefix": "DB4403/T",
    "scheme": "cn_local",
-   "year": 2021
+   "year": 2021,
+   "source": "https://zh.wikisource.org/zh-hans/地方标准管理办法"
   },
   {
    "value": "DB11/T 064-2017",
@@ -522,14 +563,16 @@
    "number": "064",
    "prefix": "DB11/T",
    "scheme": "cn_local",
-   "year": 2017
+   "year": 2017,
+   "source": "https://zh.wikisource.org/zh-hans/地方标准管理办法"
   },
   {
    "value": "DB71/T 1-2020",
    "valid": false,
    "problems": [
     "region_code"
-   ]
+   ],
+   "source": "https://zh.wikisource.org/zh-hans/地方标准管理办法"
   },
   {
    "value": "T/CECS 123-2020",
@@ -540,7 +583,8 @@
    "number": "123",
    "prefix": "T/CECS",
    "scheme": "cn_group",
-   "year": 2020
+   "year": 2020,
+   "source": "https://www.samr.gov.cn/"
   },
   {
    "value": "JB/T 1234-2010",
@@ -552,7 +596,8 @@
    "number": "1234",
    "prefix": "JB/T",
    "scheme": "cn_industry",
-   "year": 2010
+   "year": 2010,
+   "source": "https://zh.wikisource.org/zh-hans/行业标准管理办法"
   },
   {
    "value": "YY 0505-2012",
@@ -564,7 +609,8 @@
    "number": "0505",
    "prefix": "YY",
    "scheme": "cn_industry",
-   "year": 2012
+   "year": 2012,
+   "source": "https://zh.wikisource.org/zh-hans/行业标准管理办法"
   },
   {
    "value": "ＧＢ／Ｔ　１２３４－２０２０（ＩＳＯ　５６７８：２０１９，ＭＯＤ）",
@@ -580,21 +626,24 @@
    "number": "1234",
    "prefix": "GB/T",
    "scheme": "cn_national",
-   "year": 2020
+   "year": 2020,
+   "source": "https://zh.wikisource.org/zh-hans/国家标准管理办法"
   },
   {
    "value": "GB/T 1234-2020 (ISO 5678:2019, XYZ)",
    "valid": false,
    "problems": [
     "format"
-   ]
+   ],
+   "source": "https://zh.wikisource.org/zh-hans/国家标准管理办法"
   },
   {
    "value": "BS EN 1234:2020",
    "valid": false,
    "problems": [
     "body"
-   ]
+   ],
+   "source": "https://boss.cen.eu/media/BOSS%20CEN/ref/ir2_e.pdf"
   },
   {
    "value": "UNE-EN ISO 123:2019",
@@ -610,7 +659,8 @@
    "number": "123",
    "prefix": "UNE-EN ISO",
    "scheme": "es_une",
-   "year": 2019
+   "year": 2019,
+   "source": "https://www.en.une.org/normalizacion/preguntas-frecuentes"
   },
   {
    "value": "UNE EN ISO 9001:2015",
@@ -626,7 +676,8 @@
    "number": "9001",
    "prefix": "UNE-EN ISO",
    "scheme": "es_une",
-   "year": 2015
+   "year": 2015,
+   "source": "https://www.en.une.org/normalizacion/preguntas-frecuentes"
   },
   {
    "value": "UNE 23035-2:2026",
@@ -638,7 +689,8 @@
    "part": "2",
    "prefix": "UNE",
    "scheme": "es_une",
-   "year": 2026
+   "year": 2026,
+   "source": "https://www.boe.es/boe/dias/2026/11/12/pdfs/BOE-A-2026-23732.pdf"
   },
   {
    "value": "UNE-EN 13141-7:2021+A1:2026",
@@ -662,7 +714,8 @@
      "year": 2026
     }
    ],
-   "year": 2021
+   "year": 2021,
+   "source": "https://www.boe.es/boe/dias/2026/11/12/pdfs/BOE-A-2026-23732.pdf"
   },
   {
    "value": "UNE 85160:2017/1M:2022",
@@ -681,7 +734,8 @@
      "year": 2022
     }
    ],
-   "year": 2017
+   "year": 2017,
+   "source": "https://boe.es/boe/dias/2022/10/13/pdfs/BOE-A-2022-16739.pdf"
   },
   {
    "value": "UNE-EN ISO 9612:2009/ERRATUM:2011",
@@ -704,7 +758,8 @@
      "year": 2011
     }
    ],
-   "year": 2009
+   "year": 2009,
+   "source": "https://www.boe.es/boe/dias/2026/11/12/pdfs/BOE-A-2026-23732.pdf"
   },
   {
    "value": "UNE-ISO/TR 8344:2026 IN",
@@ -719,7 +774,8 @@
    "number": "8344",
    "prefix": "UNE-ISO/TR",
    "scheme": "es_une",
-   "year": 2026
+   "year": 2026,
+   "source": "https://www.boe.es/boe/dias/2026/11/12/pdfs/BOE-A-2026-23732.pdf"
   },
   {
    "value": "UNE-CEN ISO/TS 15011-6:2013 EX",
@@ -736,7 +792,8 @@
    "part": "6",
    "prefix": "UNE-CEN ISO/TS",
    "scheme": "es_une",
-   "year": 2013
+   "year": 2013,
+   "source": "https://boe.es/boe/dias/2013/05/28/pdfs/BOE-A-2013-5608.pdf"
   },
   {
    "value": "UNE-HD 60364-8-82:2026/A11:2026",
@@ -760,14 +817,16 @@
      "year": 2026
     }
    ],
-   "year": 2026
+   "year": 2026,
+   "source": "https://boe.es/boe/dias/2026/06/10/pdfs/BOE-A-2026-12593.pdf"
   },
   {
    "value": "UNE-XYZ 1:2020",
    "valid": false,
    "problems": [
     "format"
-   ]
+   ],
+   "source": "https://www.en.une.org/normalizacion/preguntas-frecuentes"
   },
   {
    "params": {
@@ -814,7 +873,8 @@
    "replaced_by": "GB 26396-2026",
    "scheme": "cn_national",
    "status": "withdrawn",
-   "year": 2011
+   "year": 2011,
+   "source": "https://scjgj.xinjiang.gov.cn/xjaic/tzgg/202605/89f889a233124ec5a0582f8c77c13441/files/关于批准发布《外科植入物金属材料第1部分：锻造不锈钢》等15项强制性国家标准和3项强制性国家标准修改单的公告.pdf"
   },
   {
    "params": {
@@ -860,7 +920,8 @@
    "prefix": "GB",
    "scheme": "cn_national",
    "status": "upcoming",
-   "year": 2026
+   "year": 2026,
+   "source": "https://scjgj.xinjiang.gov.cn/xjaic/tzgg/202605/89f889a233124ec5a0582f8c77c13441/files/关于批准发布《外科植入物金属材料第1部分：锻造不锈钢》等15项强制性国家标准和3项强制性国家标准修改单的公告.pdf"
   },
   {
    "params": {
@@ -906,7 +967,8 @@
    "prefix": "GB/T",
    "replaced_by": "GB 26396-2026",
    "scheme": "cn_national",
-   "status": "withdrawn"
+   "status": "withdrawn",
+   "source": "https://scjgj.xinjiang.gov.cn/xjaic/tzgg/202605/89f889a233124ec5a0582f8c77c13441/files/关于批准发布《外科植入物金属材料第1部分：锻造不锈钢》等15项强制性国家标准和3项强制性国家标准修改单的公告.pdf"
   },
   {
    "params": {
@@ -949,7 +1011,8 @@
    "number": "9001",
    "prefix": "ISO",
    "scheme": "international",
-   "status": "current"
+   "status": "current",
+   "source": "https://www.cta.tech/media/1ebl2xah/iso-iec-directives-part-2.pdf"
   },
   {
    "params": {
@@ -1000,7 +1063,8 @@
      "year": 2024
     }
    ],
-   "year": 2015
+   "year": 2015,
+   "source": "https://www.cta.tech/media/1ebl2xah/iso-iec-directives-part-2.pdf"
   },
   {
    "params": {
@@ -1046,7 +1110,8 @@
    "replaced_by": "ISO 9001:2015",
    "scheme": "international",
    "status": "withdrawn",
-   "year": 2008
+   "year": 2008,
+   "source": "https://www.cta.tech/media/1ebl2xah/iso-iec-directives-part-2.pdf"
   },
   {
    "params": {
@@ -1094,7 +1159,8 @@
    "number": "9000",
    "prefix": "UNE-EN ISO",
    "scheme": "es_une",
-   "status": "current"
+   "status": "current",
+   "source": "https://www.boe.es/boe/dias/2026/11/12/pdfs/BOE-A-2026-23732.pdf"
   },
   {
    "params": {
@@ -1145,7 +1211,8 @@
    "replaced_by": "UNE-EN ISO 9000:2026",
    "scheme": "es_une",
    "status": "withdrawn",
-   "year": 2015
+   "year": 2015,
+   "source": "https://www.boe.es/boe/dias/2026/11/12/pdfs/BOE-A-2026-23732.pdf"
   },
   {
    "params": {
@@ -1187,7 +1254,8 @@
    "number": "14001",
    "prefix": "ISO",
    "scheme": "international",
-   "year": 2015
+   "year": 2015,
+   "source": "https://www.cta.tech/media/1ebl2xah/iso-iec-directives-part-2.pdf"
   }
  ]
 }

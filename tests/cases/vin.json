@@ -1,6 +1,9 @@
 {
  "operation": "checkVin",
  "note": "Check digit per ISO 3779 transliteration and weights (FMVSS 565, GB 16735). I, O and Q are not allowed. Cases with require_check_digit false skip only the check digit.",
+ "echo": [
+  "value"
+ ],
  "cases": [
   {
    "value": "1M8GDM9AXKP042788",
@@ -10,7 +13,8 @@
    "wmi": "1M8",
    "vds": "GDM9AX",
    "vis": "KP042788",
-   "model_year_code": "K"
+   "model_year_code": "K",
+   "source": "https://en.wikipedia.org/wiki/Vehicle_identification_number"
   },
   {
    "value": "lsvau218xn2183294",
@@ -20,14 +24,16 @@
    "wmi": "LSV",
    "vds": "AU218X",
    "vis": "N2183294",
-   "model_year_code": "N"
+   "model_year_code": "N",
+   "source": "https://en.wikipedia.org/wiki/Vehicle_identification_number"
   },
   {
    "value": "LSVAU2180N2183294",
    "valid": false,
    "problems": [
     "checksum"
-   ]
+   ],
+   "source": "https://en.wikipedia.org/wiki/Vehicle_identification_number"
   },
   {
    "value": "LSVAU2180N2183294",
@@ -40,28 +46,32 @@
    "model_year_code": "N",
    "params": {
     "require_check_digit": false
-   }
+   },
+   "source": "https://en.wikipedia.org/wiki/Vehicle_identification_number"
   },
   {
    "value": "LSVAU2180N218329",
    "valid": false,
    "problems": [
     "length"
-   ]
+   ],
+   "source": "https://en.wikipedia.org/wiki/Vehicle_identification_number"
   },
   {
    "value": "LSVAU2I80N2183294",
    "valid": false,
    "problems": [
     "charset"
-   ]
+   ],
+   "source": "https://en.wikipedia.org/wiki/Vehicle_identification_number"
   },
   {
    "value": "",
    "valid": false,
    "problems": [
     "empty"
-   ]
+   ],
+   "source": "https://en.wikipedia.org/wiki/Vehicle_identification_number"
   }
  ]
 }

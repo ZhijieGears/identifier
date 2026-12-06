@@ -1,6 +1,9 @@
 {
  "operation": "checkWaybill",
  "note": "UPU S10 item identifiers and IATA air waybill numbers; validity agrees with a separate reference written from UPU S10-12 and the IATA mod-7 rule (ZZ is not an assigned country code).",
+ "echo": [
+  "value"
+ ],
  "cases": [
   {
    "value": "RR 123456785 CN",
@@ -10,7 +13,8 @@
    "scheme": "upu_s10",
    "service_indicator": "RR",
    "serial": "12345678",
-   "country": "CN"
+   "country": "CN",
+   "source": "https://en.wikipedia.org/wiki/S10_(UPU_standard)"
   },
   {
    "value": "ee876543216es",
@@ -20,7 +24,8 @@
    "scheme": "upu_s10",
    "service_indicator": "EE",
    "serial": "87654321",
-   "country": "ES"
+   "country": "ES",
+   "source": "https://en.wikipedia.org/wiki/S10_(UPU_standard)"
   },
   {
    "value": "176-12345675",
@@ -29,49 +34,56 @@
    "normalized": "17612345675",
    "scheme": "iata_awb",
    "airline_prefix": "176",
-   "serial": "12345675"
+   "serial": "12345675",
+   "source": "https://en.wikipedia.org/wiki/Air_waybill"
   },
   {
    "value": "RR123456784CN",
    "valid": false,
    "problems": [
     "checksum"
-   ]
+   ],
+   "source": "https://en.wikipedia.org/wiki/S10_(UPU_standard)"
   },
   {
    "value": "RR123456785ZZ",
    "valid": false,
    "problems": [
     "country"
-   ]
+   ],
+   "source": "https://en.wikipedia.org/wiki/S10_(UPU_standard)"
   },
   {
    "value": "176-12345674",
    "valid": false,
    "problems": [
     "checksum"
-   ]
+   ],
+   "source": "https://en.wikipedia.org/wiki/Air_waybill"
   },
   {
    "value": "RR12345678CN",
    "valid": false,
    "problems": [
     "length"
-   ]
+   ],
+   "source": "https://en.wikipedia.org/wiki/S10_(UPU_standard)"
   },
   {
    "value": "R1123456785CN",
    "valid": false,
    "problems": [
     "charset"
-   ]
+   ],
+   "source": "https://en.wikipedia.org/wiki/S10_(UPU_standard)"
   },
   {
    "value": "",
    "valid": false,
    "problems": [
     "empty"
-   ]
+   ],
+   "source": "https://en.wikipedia.org/wiki/S10_(UPU_standard)"
   }
  ]
 }

@@ -1,6 +1,9 @@
 {
  "operation": "checkPlate",
  "note": "CN: GA 36-2018 table 2 (provinces), table 3 (serials; no I or O; ordinary plates 4 or 5 characters with at most two letters), table 5 (large new energy: last letter D A B C E pure electric, F G H J K otherwise) and table 6 as replaced by amendment No. 2 (2026-02-28; small new energy: first letter D A B C E P Q R S T pure electric, F G H J K L M N otherwise, the second a digit or letter), 5.10 (suffixes). Ordinary plates without a suffix have 5 serial characters; 4 characters occur only before a suffix. Amendment No. 2 added 冀X (雄安). ES: Reglamento General de Vehículos annex XVIII (BOE consolidated): national and type-letter plates use four digits and three letters without vowels, Ñ or Q; provincial plates (1971-2000) take the province letters of annex XVIII II.A plus GE, OR, PM that were replaced before 2000, four digits and one or two letters never Ñ, Q or R, the second never A E I O (es.wikipedia, Matrículas automovilísticas de España); the numeric provincial format (before 1971) has up to six digits without a leading zero.",
+ "echo": [
+  "value"
+ ],
  "cases": [
   {
    "params": {
@@ -13,7 +16,8 @@
    "scheme": "cn_ordinary",
    "serial": "12345",
    "region": "粤",
-   "issuing_authority": "B"
+   "issuing_authority": "B",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/0/00/GA_36-2018.pdf"
   },
   {
    "params": {
@@ -26,7 +30,8 @@
    "scheme": "cn_ordinary",
    "serial": "1B2C3",
    "region": "京",
-   "issuing_authority": "A"
+   "issuing_authority": "A",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/0/00/GA_36-2018.pdf"
   },
   {
    "params": {
@@ -40,7 +45,8 @@
    "serial": "D12345",
    "region": "沪",
    "issuing_authority": "A",
-   "energy": "electric"
+   "energy": "electric",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/0/00/GA_36-2018.pdf"
   },
   {
    "params": {
@@ -54,7 +60,8 @@
    "serial": "FA1234",
    "region": "浙",
    "issuing_authority": "A",
-   "energy": "non_electric"
+   "energy": "non_electric",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/0/00/GA_36-2018.pdf"
   },
   {
    "params": {
@@ -68,7 +75,8 @@
    "serial": "P12345",
    "region": "苏",
    "issuing_authority": "E",
-   "energy": "electric"
+   "energy": "electric",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/0/00/GA_36-2018.pdf"
   },
   {
    "params": {
@@ -82,7 +90,8 @@
    "serial": "N12345",
    "region": "鲁",
    "issuing_authority": "A",
-   "energy": "non_electric"
+   "energy": "non_electric",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/0/00/GA_36-2018.pdf"
   },
   {
    "params": {
@@ -96,7 +105,8 @@
    "serial": "12345D",
    "region": "川",
    "issuing_authority": "A",
-   "energy": "electric"
+   "energy": "electric",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/0/00/GA_36-2018.pdf"
   },
   {
    "params": {
@@ -110,7 +120,8 @@
    "serial": "12345K",
    "region": "冀",
    "issuing_authority": "X",
-   "energy": "non_electric"
+   "energy": "non_electric",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/0/00/GA_36-2018.pdf"
   },
   {
    "params": {
@@ -123,7 +134,8 @@
    "scheme": "cn_hong_kong",
    "serial": "1234",
    "region": "粤",
-   "issuing_authority": "Z"
+   "issuing_authority": "Z",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/0/00/GA_36-2018.pdf"
   },
   {
    "params": {
@@ -136,7 +148,8 @@
    "scheme": "cn_police",
    "serial": "1234",
    "region": "京",
-   "issuing_authority": "A"
+   "issuing_authority": "A",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/0/00/GA_36-2018.pdf"
   },
   {
    "params": {
@@ -149,7 +162,8 @@
    "scheme": "cn_coach",
    "serial": "1234",
    "region": "湘",
-   "issuing_authority": "A"
+   "issuing_authority": "A",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/0/00/GA_36-2018.pdf"
   },
   {
    "params": {
@@ -162,7 +176,8 @@
    "scheme": "cn_trailer",
    "serial": "1234",
    "region": "豫",
-   "issuing_authority": "A"
+   "issuing_authority": "A",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/0/00/GA_36-2018.pdf"
   },
   {
    "params": {
@@ -172,7 +187,8 @@
    "valid": false,
    "problems": [
     "empty"
-   ]
+   ],
+   "source": "https://upload.wikimedia.org/wikipedia/commons/0/00/GA_36-2018.pdf"
   },
   {
    "params": {
@@ -182,7 +198,8 @@
    "valid": false,
    "problems": [
     "region_code"
-   ]
+   ],
+   "source": "https://upload.wikimedia.org/wikipedia/commons/0/00/GA_36-2018.pdf"
   },
   {
    "params": {
@@ -192,7 +209,8 @@
    "valid": false,
    "problems": [
     "length"
-   ]
+   ],
+   "source": "https://upload.wikimedia.org/wikipedia/commons/0/00/GA_36-2018.pdf"
   },
   {
    "params": {
@@ -202,7 +220,8 @@
    "valid": false,
    "problems": [
     "charset"
-   ]
+   ],
+   "source": "https://upload.wikimedia.org/wikipedia/commons/0/00/GA_36-2018.pdf"
   },
   {
    "params": {
@@ -212,7 +231,8 @@
    "valid": false,
    "problems": [
     "charset"
-   ]
+   ],
+   "source": "https://upload.wikimedia.org/wikipedia/commons/0/00/GA_36-2018.pdf"
   },
   {
    "params": {
@@ -222,7 +242,8 @@
    "valid": false,
    "problems": [
     "charset"
-   ]
+   ],
+   "source": "https://upload.wikimedia.org/wikipedia/commons/0/00/GA_36-2018.pdf"
   },
   {
    "params": {
@@ -232,7 +253,8 @@
    "valid": false,
    "problems": [
     "charset"
-   ]
+   ],
+   "source": "https://upload.wikimedia.org/wikipedia/commons/0/00/GA_36-2018.pdf"
   },
   {
    "params": {
@@ -242,7 +264,8 @@
    "valid": false,
    "problems": [
     "charset"
-   ]
+   ],
+   "source": "https://upload.wikimedia.org/wikipedia/commons/0/00/GA_36-2018.pdf"
   },
   {
    "params": {
@@ -253,7 +276,8 @@
    "problems": [],
    "normalized": "1234BCD",
    "scheme": "es_ordinary",
-   "serial": "1234BCD"
+   "serial": "1234BCD",
+   "source": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826"
   },
   {
    "params": {
@@ -264,7 +288,8 @@
    "problems": [],
    "normalized": "0000ZZZ",
    "scheme": "es_ordinary",
-   "serial": "0000ZZZ"
+   "serial": "0000ZZZ",
+   "source": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826"
   },
   {
    "params": {
@@ -275,7 +300,8 @@
    "problems": [],
    "normalized": "E1234BCD",
    "scheme": "es_special",
-   "serial": "1234BCD"
+   "serial": "1234BCD",
+   "source": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826"
   },
   {
    "params": {
@@ -286,7 +312,8 @@
    "problems": [],
    "normalized": "R1234BBB",
    "scheme": "es_trailer",
-   "serial": "1234BBB"
+   "serial": "1234BBB",
+   "source": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826"
   },
   {
    "params": {
@@ -297,7 +324,8 @@
    "problems": [],
    "normalized": "C1234BCD",
    "scheme": "es_moped",
-   "serial": "1234BCD"
+   "serial": "1234BCD",
+   "source": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826"
   },
   {
    "params": {
@@ -308,7 +336,8 @@
    "problems": [],
    "normalized": "H1234BCD",
    "scheme": "es_historic",
-   "serial": "1234BCD"
+   "serial": "1234BCD",
+   "source": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826"
   },
   {
    "params": {
@@ -319,7 +348,8 @@
    "problems": [],
    "normalized": "V1234BCD",
    "scheme": "es_temporary_company",
-   "serial": "1234BCD"
+   "serial": "1234BCD",
+   "source": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826"
   },
   {
    "params": {
@@ -331,7 +361,8 @@
    "normalized": "M1234AB",
    "scheme": "es_provincial",
    "serial": "1234AB",
-   "region": "M"
+   "region": "M",
+   "source": "https://es.wikipedia.org/wiki/Matrículas_automovilísticas_de_España"
   },
   {
    "params": {
@@ -343,7 +374,8 @@
    "normalized": "GE5678Z",
    "scheme": "es_provincial",
    "serial": "5678Z",
-   "region": "GE"
+   "region": "GE",
+   "source": "https://es.wikipedia.org/wiki/Matrículas_automovilísticas_de_España"
   },
   {
    "params": {
@@ -355,7 +387,8 @@
    "normalized": "M960985",
    "scheme": "es_provincial_numeric",
    "serial": "960985",
-   "region": "M"
+   "region": "M",
+   "source": "https://es.wikipedia.org/wiki/Matrículas_automovilísticas_de_España"
   },
   {
    "params": {
@@ -365,7 +398,8 @@
    "valid": false,
    "problems": [
     "charset"
-   ]
+   ],
+   "source": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826"
   },
   {
    "params": {
@@ -375,7 +409,8 @@
    "valid": false,
    "problems": [
     "charset"
-   ]
+   ],
+   "source": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826"
   },
   {
    "params": {
@@ -385,7 +420,8 @@
    "valid": false,
    "problems": [
     "region_code"
-   ]
+   ],
+   "source": "https://es.wikipedia.org/wiki/Matrículas_automovilísticas_de_España"
   },
   {
    "params": {
@@ -395,7 +431,8 @@
    "valid": false,
    "problems": [
     "charset"
-   ]
+   ],
+   "source": "https://es.wikipedia.org/wiki/Matrículas_automovilísticas_de_España"
   },
   {
    "params": {
@@ -405,7 +442,8 @@
    "valid": false,
    "problems": [
     "charset"
-   ]
+   ],
+   "source": "https://es.wikipedia.org/wiki/Matrículas_automovilísticas_de_España"
   },
   {
    "params": {
@@ -415,7 +453,8 @@
    "valid": false,
    "problems": [
     "length"
-   ]
+   ],
+   "source": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826"
   },
   {
    "params": {
@@ -425,7 +464,8 @@
    "valid": false,
    "problems": [
     "charset"
-   ]
+   ],
+   "source": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826"
   }
  ]
 }

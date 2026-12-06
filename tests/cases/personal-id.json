@@ -1,6 +1,9 @@
 {
  "operation": "checkPersonalId",
  "note": "CN: resident ID numbers (GB 11643), residence permits (81, 82, 83) and foreign permanent resident ID numbers: 932682198501010017 and KAZ110090123105 are the examples of the National Immigration Administration notice of 2023-10-13 (https://www.nia.gov.cn/20231013/2.pdf); the 15-character number's check digit is not checked because its algorithm is not published. The nationality is a currently assigned ISO 3166-1 numeric or alpha-3 code: 280 (West Germany) was withdrawn. ES: DNI and NIE; validity of every ES case agrees with python-stdnum 2.2 (dni, nie). K, L and M numbers are tax numbers, not identity documents.",
+ "echo": [
+  "value"
+ ],
  "cases": [
   {
    "value": "11010519491231002X",
@@ -14,7 +17,8 @@
    "scheme": "cn_resident_id",
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://zh.wikipedia.org/wiki/中华人民共和国公民身份号码"
   },
   {
    "value": "440304200102291014",
@@ -24,7 +28,8 @@
    ],
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://zh.wikipedia.org/wiki/中华人民共和国公民身份号码"
   },
   {
    "value": "310115200002291219",
@@ -38,7 +43,8 @@
    "scheme": "cn_resident_id",
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://zh.wikipedia.org/wiki/中华人民共和国公民身份号码"
   },
   {
    "value": "51010419850810006X",
@@ -52,7 +58,8 @@
    "scheme": "cn_resident_id",
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://zh.wikipedia.org/wiki/中华人民共和国公民身份号码"
   },
   {
    "value": "51010419850810006x",
@@ -66,7 +73,8 @@
    "scheme": "cn_resident_id",
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://zh.wikipedia.org/wiki/中华人民共和国公民身份号码"
   },
   {
    "value": "110105194912310020",
@@ -76,7 +84,8 @@
    ],
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://zh.wikipedia.org/wiki/中华人民共和国公民身份号码"
   },
   {
    "value": " 11010519491231002X ",
@@ -90,7 +99,8 @@
    "scheme": "cn_resident_id",
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://zh.wikipedia.org/wiki/中华人民共和国公民身份号码"
   },
   {
    "value": "110105491231002",
@@ -104,7 +114,8 @@
    "scheme": "cn_resident_id",
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://zh.wikipedia.org/wiki/中华人民共和国公民身份号码"
   },
   {
    "value": "110105491331002",
@@ -114,7 +125,8 @@
    ],
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://zh.wikipedia.org/wiki/中华人民共和国公民身份号码"
   },
   {
    "value": "810000199001011230",
@@ -128,7 +140,8 @@
    "scheme": "cn_residence_permit",
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://www.gov.cn/zhengce/content/2018-08/19/content_5314865.htm"
   },
   {
    "value": "830000198511112268",
@@ -142,7 +155,8 @@
    "scheme": "cn_residence_permit",
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://www.gov.cn/zhengce/content/2018-08/19/content_5314865.htm"
   },
   {
    "value": "000105194912310024",
@@ -152,7 +166,8 @@
    ],
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://zh.wikipedia.org/wiki/中华人民共和国公民身份号码"
   },
   {
    "value": "110105219912310028",
@@ -162,7 +177,8 @@
    ],
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://zh.wikipedia.org/wiki/中华人民共和国公民身份号码"
   },
   {
    "value": "",
@@ -172,7 +188,8 @@
    ],
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://zh.wikipedia.org/wiki/中华人民共和国公民身份号码"
   },
   {
    "value": "1101051949123100",
@@ -182,7 +199,8 @@
    ],
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://zh.wikipedia.org/wiki/中华人民共和国公民身份号码"
   },
   {
    "value": "11010519491231002A",
@@ -192,7 +210,8 @@
    ],
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://zh.wikipedia.org/wiki/中华人民共和国公民身份号码"
   },
   {
    "value": "1101051949123100X2",
@@ -202,7 +221,8 @@
    ],
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://zh.wikipedia.org/wiki/中华人民共和国公民身份号码"
   },
   {
    "value": "932682198501010017",
@@ -215,7 +235,8 @@
    "birth_date": "1985-01-01",
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://www.nia.gov.cn/20231013/2.pdf"
   },
   {
    "value": "932682198501010018",
@@ -225,7 +246,8 @@
    ],
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://www.nia.gov.cn/20231013/2.pdf"
   },
   {
    "value": "971682198501010013",
@@ -235,7 +257,8 @@
    ],
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://www.nia.gov.cn/20231013/2.pdf"
   },
   {
    "value": "932999198501010010",
@@ -245,7 +268,8 @@
    ],
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://www.nia.gov.cn/20231013/2.pdf"
   },
   {
    "value": "932280198501010012",
@@ -255,7 +279,8 @@
    ],
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://www.nia.gov.cn/20231013/2.pdf"
   },
   {
    "value": "932682198502300016",
@@ -265,7 +290,8 @@
    ],
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://www.nia.gov.cn/20231013/2.pdf"
   },
   {
    "value": "KAZ110090123105",
@@ -277,7 +303,8 @@
    "nationality": "KAZ",
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://www.nia.gov.cn/20231013/2.pdf"
   },
   {
    "value": " kaz110090123105",
@@ -289,7 +316,8 @@
    "nationality": "KAZ",
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://www.nia.gov.cn/20231013/2.pdf"
   },
   {
    "value": "KAZ110000022915",
@@ -301,7 +329,8 @@
    "nationality": "KAZ",
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://www.nia.gov.cn/20231013/2.pdf"
   },
   {
    "value": "KAZ110090022915",
@@ -311,7 +340,8 @@
    ],
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://www.nia.gov.cn/20231013/2.pdf"
   },
   {
    "value": "QQQ110090123105",
@@ -321,7 +351,8 @@
    ],
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://www.nia.gov.cn/20231013/2.pdf"
   },
   {
    "value": "KAZ810090123105",
@@ -331,7 +362,8 @@
    ],
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://www.nia.gov.cn/20231013/2.pdf"
   },
   {
    "value": "KA1110090123105",
@@ -341,7 +373,8 @@
    ],
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://www.nia.gov.cn/20231013/2.pdf"
   },
   {
    "value": "12345678Z",
@@ -351,7 +384,8 @@
    "scheme": "es_dni",
    "params": {
     "country": "ES"
-   }
+   },
+   "source": "https://es.wikipedia.org/wiki/Documento_nacional_de_identidad_(España)"
   },
   {
    "value": "12345678-z",
@@ -361,7 +395,8 @@
    "scheme": "es_dni",
    "params": {
     "country": "ES"
-   }
+   },
+   "source": "https://es.wikipedia.org/wiki/Documento_nacional_de_identidad_(España)"
   },
   {
    "value": "X1234567L",
@@ -371,7 +406,8 @@
    "scheme": "es_nie",
    "params": {
     "country": "ES"
-   }
+   },
+   "source": "https://es.wikipedia.org/wiki/Número_de_identidad_de_extranjero"
   },
   {
    "value": "Y1234567X",
@@ -381,7 +417,8 @@
    "scheme": "es_nie",
    "params": {
     "country": "ES"
-   }
+   },
+   "source": "https://es.wikipedia.org/wiki/Número_de_identidad_de_extranjero"
   },
   {
    "value": "Z1234567R",
@@ -391,7 +428,8 @@
    "scheme": "es_nie",
    "params": {
     "country": "ES"
-   }
+   },
+   "source": "https://es.wikipedia.org/wiki/Número_de_identidad_de_extranjero"
   },
   {
    "value": "12345678A",
@@ -401,7 +439,8 @@
    ],
    "params": {
     "country": "ES"
-   }
+   },
+   "source": "https://es.wikipedia.org/wiki/Documento_nacional_de_identidad_(España)"
   },
   {
    "value": "X1234567A",
@@ -411,7 +450,8 @@
    ],
    "params": {
     "country": "ES"
-   }
+   },
+   "source": "https://es.wikipedia.org/wiki/Número_de_identidad_de_extranjero"
   },
   {
    "value": "1234567Z",
@@ -421,7 +461,8 @@
    ],
    "params": {
     "country": "ES"
-   }
+   },
+   "source": "https://es.wikipedia.org/wiki/Documento_nacional_de_identidad_(España)"
   },
   {
    "value": "K1234567L",
@@ -431,7 +472,8 @@
    ],
    "params": {
     "country": "ES"
-   }
+   },
+   "source": "https://es.wikipedia.org/wiki/Número_de_identidad_de_extranjero"
   },
   {
    "value": "A1234567Z",
@@ -441,7 +483,8 @@
    ],
    "params": {
     "country": "ES"
-   }
+   },
+   "source": "https://es.wikipedia.org/wiki/Documento_nacional_de_identidad_(España)"
   },
   {
    "value": "1234567AZ",
@@ -451,7 +494,8 @@
    ],
    "params": {
     "country": "ES"
-   }
+   },
+   "source": "https://es.wikipedia.org/wiki/Documento_nacional_de_identidad_(España)"
   },
   {
    "value": "",
@@ -461,7 +505,8 @@
    ],
    "params": {
     "country": "ES"
-   }
+   },
+   "source": "https://es.wikipedia.org/wiki/Documento_nacional_de_identidad_(España)"
   }
  ]
 }

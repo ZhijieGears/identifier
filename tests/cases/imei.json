@@ -1,6 +1,9 @@
 {
  "operation": "checkImei",
  "note": "IMEI and IMEISV; validity agrees with python-stdnum 2.2 (imei) except 35209900176148: python-stdnum accepts a 14-digit IMEI without its check digit, the contract does not.",
+ "echo": [
+  "value"
+ ],
  "cases": [
   {
    "value": "35-209900-176148-1",
@@ -9,7 +12,8 @@
    "normalized": "352099001761481",
    "scheme": "imei",
    "tac": "35209900",
-   "serial": "176148"
+   "serial": "176148",
+   "source": "https://en.wikipedia.org/wiki/International_Mobile_Equipment_Identity"
   },
   {
    "value": "490154203237518",
@@ -18,7 +22,8 @@
    "normalized": "490154203237518",
    "scheme": "imei",
    "tac": "49015420",
-   "serial": "323751"
+   "serial": "323751",
+   "source": "https://en.wikipedia.org/wiki/International_Mobile_Equipment_Identity"
   },
   {
    "value": "3520990017614823",
@@ -28,35 +33,40 @@
    "scheme": "imeisv",
    "tac": "35209900",
    "serial": "176148",
-   "software_version": "23"
+   "software_version": "23",
+   "source": "https://en.wikipedia.org/wiki/International_Mobile_Equipment_Identity"
   },
   {
    "value": "490154203237517",
    "valid": false,
    "problems": [
     "checksum"
-   ]
+   ],
+   "source": "https://en.wikipedia.org/wiki/International_Mobile_Equipment_Identity"
   },
   {
    "value": "4901542032375A8",
    "valid": false,
    "problems": [
     "charset"
-   ]
+   ],
+   "source": "https://en.wikipedia.org/wiki/International_Mobile_Equipment_Identity"
   },
   {
    "value": "",
    "valid": false,
    "problems": [
     "empty"
-   ]
+   ],
+   "source": "https://en.wikipedia.org/wiki/International_Mobile_Equipment_Identity"
   },
   {
    "value": "35209900176148",
    "valid": false,
    "problems": [
     "length"
-   ]
+   ],
+   "source": "https://en.wikipedia.org/wiki/International_Mobile_Equipment_Identity"
   }
  ]
 }

@@ -1,6 +1,9 @@
 {
  "operation": "parseMrz",
  "note": "MRZ of travel documents and visas (ICAO 9303, 8th edition 2021). Validity of the cases a reference covers agrees with python mrz 0.6.2; the specimens are the ones printed in ICAO 9303 parts 3, 5, 6 and 7. Dates are read as of 2026-12-04. Cases: 1: specimen TD3, ICAO 9303-3; 2: same, one line, lower case, spaces for fillers; 3: specimen TD1, ICAO 9303-5; 4: specimen TD2, ICAO 9303-6; 5: specimen MRV-A, ICAO 9303-7; 6: specimen MRV-B, ICAO 9303-7; 7: TD1 with a 12-character document number (ICAO 9303-5 note j); python mrz 0.6.2 does not implement it; 8: birth date partly unknown, written with fillers (ICAO 9303-3 4.8); python mrz 0.6.2 rejects it; 9: month 13; 10: issuing state and nationality ZZZ; 11: document number check digit wrong; 12: second line one character short; 13: character outside the MRZ set; 14: empty.",
+ "echo": [
+  "value"
+ ],
  "cases": [
   {
    "birth_date": "1974-08-12",
@@ -24,7 +27,8 @@
    "secondary_identifier": "ANNA MARIA",
    "sex": "female",
    "valid": true,
-   "value": "P<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<\nL898902C36UTO7408122F1204159ZE184226B<<<<<10"
+   "value": "P<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<\nL898902C36UTO7408122F1204159ZE184226B<<<<<10",
+   "source": "https://www.icao.int/publications/doc-series/doc-9303"
   },
   {
    "birth_date": "1974-08-12",
@@ -48,7 +52,8 @@
    "secondary_identifier": "ANNA MARIA",
    "sex": "female",
    "valid": true,
-   "value": "p utoeriksson  anna maria                   l898902c36uto7408122f1204159ze184226b     10"
+   "value": "p utoeriksson  anna maria                   l898902c36uto7408122f1204159ze184226b     10",
+   "source": "https://www.icao.int/publications/doc-series/doc-9303"
   },
   {
    "birth_date": "1974-08-12",
@@ -70,7 +75,8 @@
    "secondary_identifier": "ANNA MARIA",
    "sex": "female",
    "valid": true,
-   "value": "I<UTOD231458907<<<<<<<<<<<<<<<\n7408122F1204159UTO<<<<<<<<<<<6\nERIKSSON<<ANNA<MARIA<<<<<<<<<<"
+   "value": "I<UTOD231458907<<<<<<<<<<<<<<<\n7408122F1204159UTO<<<<<<<<<<<6\nERIKSSON<<ANNA<MARIA<<<<<<<<<<",
+   "source": "https://www.icao.int/publications/doc-series/doc-9303"
   },
   {
    "birth_date": "1974-08-12",
@@ -92,7 +98,8 @@
    "secondary_identifier": "ANNA MARIA",
    "sex": "female",
    "valid": true,
-   "value": "I<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<\nD231458907UTO7408122F1204159<<<<<<<6"
+   "value": "I<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<\nD231458907UTO7408122F1204159<<<<<<<6",
+   "source": "https://www.icao.int/publications/doc-series/doc-9303"
   },
   {
    "birth_date": "1974-08-12",
@@ -114,7 +121,8 @@
    "secondary_identifier": "ANNA MARIA",
    "sex": "female",
    "valid": true,
-   "value": "V<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<\nL8988901C4XXX7408122F96121096ZE184226B<<<<<<"
+   "value": "V<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<\nL8988901C4XXX7408122F96121096ZE184226B<<<<<<",
+   "source": "https://www.icao.int/publications/doc-series/doc-9303"
   },
   {
    "birth_date": "1974-08-12",
@@ -135,7 +143,8 @@
    "secondary_identifier": "ANNA MARIA",
    "sex": "female",
    "valid": true,
-   "value": "V<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<\nL8988901C4XXX7408122F9612109<<<<<<<<"
+   "value": "V<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<\nL8988901C4XXX7408122F9612109<<<<<<<<",
+   "source": "https://www.icao.int/publications/doc-series/doc-9303"
   },
   {
    "birth_date": "1990-01-01",
@@ -157,7 +166,8 @@
    "secondary_identifier": "JUAN",
    "sex": "male",
    "valid": true,
-   "value": "I<ESPCAA123456<78X5<<<<<<<<<<<\n9001011M3101012ESP<<<<<<<<<<<0\nGARCIA<LOPEZ<<JUAN<<<<<<<<<<<<"
+   "value": "I<ESPCAA123456<78X5<<<<<<<<<<<\n9001011M3101012ESP<<<<<<<<<<<0\nGARCIA<LOPEZ<<JUAN<<<<<<<<<<<<",
+   "source": "https://www.icao.int/publications/doc-series/doc-9303"
   },
   {
    "check_digits": {
@@ -179,7 +189,8 @@
    "secondary_identifier": "WEI",
    "sex": "unspecified",
    "valid": true,
-   "value": "P<CHNZHANG<<WEI<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\nE123456782CHN80<<<<6<3001019<<<<<<<<<<<<<<04"
+   "value": "P<CHNZHANG<<WEI<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\nE123456782CHN80<<<<6<3001019<<<<<<<<<<<<<<04",
+   "source": "https://www.icao.int/publications/doc-series/doc-9303"
   },
   {
    "check_digits": {
@@ -203,7 +214,8 @@
    "secondary_identifier": "ANA",
    "sex": "female",
    "valid": false,
-   "value": "P<ESPGARCIA<<ANA<<<<<<<<<<<<<<<<<<<<<<<<<<<<\nPAB1234561ESP9013326F3001019<<<<<<<<<<<<<<02"
+   "value": "P<ESPGARCIA<<ANA<<<<<<<<<<<<<<<<<<<<<<<<<<<<\nPAB1234561ESP9013326F3001019<<<<<<<<<<<<<<02",
+   "source": "https://www.icao.int/publications/doc-series/doc-9303"
   },
   {
    "birth_date": "1990-01-01",
@@ -228,7 +240,8 @@
    "secondary_identifier": "ANA",
    "sex": "female",
    "valid": false,
-   "value": "P<ZZZGARCIA<<ANA<<<<<<<<<<<<<<<<<<<<<<<<<<<<\nPAB1234561ZZZ9001011F3001019<<<<<<<<<<<<<<04"
+   "value": "P<ZZZGARCIA<<ANA<<<<<<<<<<<<<<<<<<<<<<<<<<<<\nPAB1234561ZZZ9001011F3001019<<<<<<<<<<<<<<04",
+   "source": "https://www.icao.int/publications/doc-series/doc-9303"
   },
   {
    "birth_date": "1974-08-12",
@@ -254,28 +267,32 @@
    "secondary_identifier": "ANNA MARIA",
    "sex": "female",
    "valid": false,
-   "value": "P<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<\nL898902C35UTO7408122F1204159ZE184226B<<<<<10"
+   "value": "P<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<\nL898902C35UTO7408122F1204159ZE184226B<<<<<10",
+   "source": "https://www.icao.int/publications/doc-series/doc-9303"
   },
   {
    "problems": [
     "length"
    ],
    "valid": false,
-   "value": "P<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<\nL898902C36UTO7408122F1204159ZE184226B<<<<<1"
+   "value": "P<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<\nL898902C36UTO7408122F1204159ZE184226B<<<<<1",
+   "source": "https://www.icao.int/publications/doc-series/doc-9303"
   },
   {
    "problems": [
     "charset"
    ],
    "valid": false,
-   "value": "P<UTOERIK*SON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<\nL898902C36UTO7408122F1204159ZE184226B<<<<<10"
+   "value": "P<UTOERIK*SON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<\nL898902C36UTO7408122F1204159ZE184226B<<<<<10",
+   "source": "https://www.icao.int/publications/doc-series/doc-9303"
   },
   {
    "problems": [
     "empty"
    ],
    "valid": false,
-   "value": ""
+   "value": "",
+   "source": "https://www.icao.int/publications/doc-series/doc-9303"
   }
  ]
 }

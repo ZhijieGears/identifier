@@ -1,6 +1,9 @@
 {
  "operation": "checkIsbn",
  "note": "ISBN-10 and ISBN-13; validity agrees with python-stdnum 2.2 (isbn). 4006381333931 is a valid EAN-13 outside the book prefixes.",
+ "echo": [
+  "value"
+ ],
  "cases": [
   {
    "value": "978-0-306-40615-7",
@@ -9,7 +12,8 @@
    "normalized": "9780306406157",
    "isbn10": "0306406152",
    "prefix": "978",
-   "from_isbn10": false
+   "from_isbn10": false,
+   "source": "https://en.wikipedia.org/wiki/ISBN"
   },
   {
    "value": "0-306-40615-2",
@@ -18,7 +22,8 @@
    "normalized": "9780306406157",
    "isbn10": "0306406152",
    "prefix": "978",
-   "from_isbn10": true
+   "from_isbn10": true,
+   "source": "https://en.wikipedia.org/wiki/ISBN"
   },
   {
    "value": "0-8044-2957-x",
@@ -27,7 +32,8 @@
    "normalized": "9780804429573",
    "isbn10": "080442957X",
    "prefix": "978",
-   "from_isbn10": true
+   "from_isbn10": true,
+   "source": "https://en.wikipedia.org/wiki/ISBN"
   },
   {
    "value": "979-10-90636-07-1",
@@ -35,49 +41,56 @@
    "problems": [],
    "normalized": "9791090636071",
    "prefix": "979",
-   "from_isbn10": false
+   "from_isbn10": false,
+   "source": "https://en.wikipedia.org/wiki/ISBN"
   },
   {
    "value": "978-0-306-40615-8",
    "valid": false,
    "problems": [
     "checksum"
-   ]
+   ],
+   "source": "https://en.wikipedia.org/wiki/ISBN"
   },
   {
    "value": "0-306-40615-3",
    "valid": false,
    "problems": [
     "checksum"
-   ]
+   ],
+   "source": "https://en.wikipedia.org/wiki/ISBN"
   },
   {
    "value": "4006381333931",
    "valid": false,
    "problems": [
     "category"
-   ]
+   ],
+   "source": "https://en.wikipedia.org/wiki/ISBN"
   },
   {
    "value": "0-306-4061A-2",
    "valid": false,
    "problems": [
     "charset"
-   ]
+   ],
+   "source": "https://en.wikipedia.org/wiki/ISBN"
   },
   {
    "value": "97803064061",
    "valid": false,
    "problems": [
     "length"
-   ]
+   ],
+   "source": "https://en.wikipedia.org/wiki/ISBN"
   },
   {
    "value": "",
    "valid": false,
    "problems": [
     "empty"
-   ]
+   ],
+   "source": "https://en.wikipedia.org/wiki/ISBN"
   }
  ]
 }

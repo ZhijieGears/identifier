@@ -1,6 +1,9 @@
 {
  "operation": "checkTravelDocument",
  "note": "CN: National Immigration Administration, 出入境证件简明手册 (2019, https://www.nia.gov.cn/n741440/n741547/c1197066/content.html): e-passports E and 8 digits, from April 2017 E, a letter other than I or O and 7 digits; earlier passports G and 8 digits; Hong Kong and Macao permits C and 8 digits, from December 2018 C, a letter other than I or O and 7 digits; Taiwan permits L and 8 digits, the booklet T and 8 digits; mainland travel permits for Hong Kong and Macao residents H or M and 8 digits, followed by the two-digit renewal count on the 1999 card (公安部, 港澳居民来往内地通行证号码规则, http://www.locpg.hk/fuzn/2013-03/05/c_125939266.htm; first issue 00); for Taiwan residents 8 digits with a two-digit issue count. HA and MA and 7 digits for non-Chinese permanent residents (Guangzhou public security, https://gaj.gz.gov.cn/zwfw/ywtd/crjimmigration/crjzx/content/post_9745305.html: 9 characters). ES: PRADO ESP-AO-04001, three letters and six digits since June 2009. The numbers are made up in the published shapes.",
+ "echo": [
+  "value"
+ ],
  "cases": [
   {
    "value": "E12345678",
@@ -10,7 +13,8 @@
    "scheme": "cn_passport",
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://www.nia.gov.cn/n741440/n741547/c1197066/content.html"
   },
   {
    "value": "EA1234567",
@@ -20,7 +24,8 @@
    "scheme": "cn_passport",
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://www.nia.gov.cn/n741440/n741547/c1197066/content.html"
   },
   {
    "value": "e 1234 5678",
@@ -30,7 +35,8 @@
    "scheme": "cn_passport",
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://www.nia.gov.cn/n741440/n741547/c1197066/content.html"
   },
   {
    "value": "EI1234567",
@@ -40,7 +46,8 @@
    ],
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://www.nia.gov.cn/n741440/n741547/c1197066/content.html"
   },
   {
    "value": "G12345678",
@@ -50,7 +57,8 @@
    "scheme": "cn_passport_g",
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://www.nia.gov.cn/n741440/n741547/c1197066/content.html"
   },
   {
    "value": "GA1234567",
@@ -60,7 +68,8 @@
    ],
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://www.nia.gov.cn/n741440/n741547/c1197066/content.html"
   },
   {
    "value": "C12345678",
@@ -70,7 +79,8 @@
    "scheme": "cn_hk_macao_permit",
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://www.nia.gov.cn/n741440/n741547/c1197066/content.html"
   },
   {
    "value": "CB1234567",
@@ -80,7 +90,8 @@
    "scheme": "cn_hk_macao_permit",
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://www.nia.gov.cn/n741440/n741547/c1197066/content.html"
   },
   {
    "value": "CO1234567",
@@ -90,7 +101,8 @@
    ],
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://www.nia.gov.cn/n741440/n741547/c1197066/content.html"
   },
   {
    "value": "L12345678",
@@ -100,7 +112,8 @@
    "scheme": "cn_taiwan_permit",
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://www.nia.gov.cn/n741440/n741547/c1197066/content.html"
   },
   {
    "value": "T12345678",
@@ -110,7 +123,8 @@
    "scheme": "cn_taiwan_permit_t",
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://www.nia.gov.cn/n741440/n741547/c1197066/content.html"
   },
   {
    "value": "H12345678",
@@ -121,7 +135,8 @@
    "region": "HK",
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://www.nia.gov.cn/n741440/n741547/c1197066/content.html"
   },
   {
    "value": "M1234567801",
@@ -133,7 +148,8 @@
    "issue_count": 1,
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://www.nia.gov.cn/n741440/n741547/c1197066/content.html"
   },
   {
    "value": "H1234567800",
@@ -145,7 +161,8 @@
    "issue_count": 0,
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://www.nia.gov.cn/n741440/n741547/c1197066/content.html"
   },
   {
    "value": "HA1234567",
@@ -156,7 +173,8 @@
    "region": "HK",
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://gaj.gz.gov.cn/zwfw/ywtd/crjimmigration/crjzx/content/post_9745305.html"
   },
   {
    "value": "MA1234567",
@@ -167,7 +185,8 @@
    "region": "MO",
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://gaj.gz.gov.cn/zwfw/ywtd/crjimmigration/crjzx/content/post_9745305.html"
   },
   {
    "value": "HB1234567",
@@ -177,7 +196,8 @@
    ],
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://gaj.gz.gov.cn/zwfw/ywtd/crjimmigration/crjzx/content/post_9745305.html"
   },
   {
    "value": "12345678",
@@ -187,7 +207,8 @@
    "scheme": "cn_taiwan_resident_permit",
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://www.nia.gov.cn/n741440/n741547/c1197066/content.html"
   },
   {
    "value": "1234567802",
@@ -198,7 +219,8 @@
    "issue_count": 2,
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://www.nia.gov.cn/n741440/n741547/c1197066/content.html"
   },
   {
    "value": "X12345678",
@@ -208,7 +230,8 @@
    ],
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://www.nia.gov.cn/n741440/n741547/c1197066/content.html"
   },
   {
    "value": "E1234567",
@@ -218,7 +241,8 @@
    ],
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://www.nia.gov.cn/n741440/n741547/c1197066/content.html"
   },
   {
    "value": "",
@@ -228,7 +252,8 @@
    ],
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://www.nia.gov.cn/n741440/n741547/c1197066/content.html"
   },
   {
    "value": "A1234567801",
@@ -238,7 +263,8 @@
    ],
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://www.nia.gov.cn/n741440/n741547/c1197066/content.html"
   },
   {
    "value": "PAA123456",
@@ -248,7 +274,8 @@
    "scheme": "es_passport",
    "params": {
     "country": "ES"
-   }
+   },
+   "source": "https://en.wikipedia.org/wiki/Spanish_passport"
   },
   {
    "value": "paa-123456",
@@ -258,7 +285,8 @@
    "scheme": "es_passport",
    "params": {
     "country": "ES"
-   }
+   },
+   "source": "https://en.wikipedia.org/wiki/Spanish_passport"
   },
   {
    "value": "PA1234567",
@@ -268,7 +296,8 @@
    ],
    "params": {
     "country": "ES"
-   }
+   },
+   "source": "https://en.wikipedia.org/wiki/Spanish_passport"
   },
   {
    "value": "PAA12345",
@@ -278,7 +307,8 @@
    ],
    "params": {
     "country": "ES"
-   }
+   },
+   "source": "https://en.wikipedia.org/wiki/Spanish_passport"
   }
  ]
 }

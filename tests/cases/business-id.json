@@ -1,6 +1,9 @@
 {
  "operation": "checkBusinessId",
  "note": "CN: unified social credit codes (GB 32100) and organization codes (GB 11714), told apart by length. ES: NIF of legal entities and natural persons; validity of every ES case agrees with python-stdnum 2.2 (nif). Not covered because sources disagree: whether A, B, E and H numbers may end in the check letter, and P, Q, R, S, N and W in the check digit (the Gear accepts either, as python-stdnum does).",
+ "echo": [
+  "value"
+ ],
  "cases": [
   {
    "value": "91440300MA5F12342Q",
@@ -14,7 +17,8 @@
    "scheme": "cn_uscc",
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://zh.wikipedia.org/wiki/统一社会信用代码"
   },
   {
    "value": "12110000123456788t",
@@ -28,7 +32,8 @@
    "scheme": "cn_uscc",
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://zh.wikipedia.org/wiki/统一社会信用代码"
   },
   {
    "value": "91440300MA5F12342R",
@@ -38,7 +43,8 @@
    ],
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://zh.wikipedia.org/wiki/统一社会信用代码"
   },
   {
    "value": "91440300MA5F12341M",
@@ -48,7 +54,8 @@
    ],
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://zh.wikipedia.org/wiki/统一社会信用代码"
   },
   {
    "value": "91440300MA5F1234I0",
@@ -58,7 +65,8 @@
    ],
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://zh.wikipedia.org/wiki/统一社会信用代码"
   },
   {
    "value": "9144030",
@@ -68,7 +76,8 @@
    ],
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://zh.wikipedia.org/wiki/统一社会信用代码"
   },
   {
    "value": "",
@@ -78,7 +87,8 @@
    ],
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://zh.wikipedia.org/wiki/统一社会信用代码"
   },
   {
    "value": "MA5F12342",
@@ -88,7 +98,8 @@
    "scheme": "cn_org_code",
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://zh.wikipedia.org/wiki/组织机构代码"
   },
   {
    "value": "MA5F1234-2",
@@ -98,7 +109,8 @@
    "scheme": "cn_org_code",
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://zh.wikipedia.org/wiki/组织机构代码"
   },
   {
    "value": "123456788",
@@ -108,7 +120,8 @@
    "scheme": "cn_org_code",
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://zh.wikipedia.org/wiki/组织机构代码"
   },
   {
    "value": "MA5F12341",
@@ -118,7 +131,8 @@
    ],
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://zh.wikipedia.org/wiki/组织机构代码"
   },
   {
    "value": "10000018X",
@@ -128,7 +142,8 @@
    "scheme": "cn_org_code",
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://zh.wikipedia.org/wiki/组织机构代码"
   },
   {
    "value": "1234567",
@@ -138,7 +153,8 @@
    ],
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://zh.wikipedia.org/wiki/组织机构代码"
   },
   {
    "value": "1234#6789",
@@ -148,7 +164,8 @@
    ],
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://zh.wikipedia.org/wiki/组织机构代码"
   },
   {
    "value": "",
@@ -158,7 +175,8 @@
    ],
    "params": {
     "country": "CN"
-   }
+   },
+   "source": "https://zh.wikipedia.org/wiki/组织机构代码"
   },
   {
    "value": "A28015865",
@@ -169,7 +187,8 @@
    "entity_type": "A",
    "params": {
     "country": "ES"
-   }
+   },
+   "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2008-3580"
   },
   {
    "value": "B12345674",
@@ -180,7 +199,8 @@
    "entity_type": "B",
    "params": {
     "country": "ES"
-   }
+   },
+   "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2008-3580"
   },
   {
    "value": "b-1234567-4",
@@ -191,7 +211,8 @@
    "entity_type": "B",
    "params": {
     "country": "ES"
-   }
+   },
+   "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2008-3580"
   },
   {
    "value": "Q2826000H",
@@ -202,7 +223,8 @@
    "entity_type": "Q",
    "params": {
     "country": "ES"
-   }
+   },
+   "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2008-3580"
   },
   {
    "value": "12345678Z",
@@ -212,7 +234,8 @@
    "scheme": "es_nif_person",
    "params": {
     "country": "ES"
-   }
+   },
+   "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2008-3580"
   },
   {
    "value": "X1234567L",
@@ -222,7 +245,8 @@
    "scheme": "es_nif_person",
    "params": {
     "country": "ES"
-   }
+   },
+   "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2008-3580"
   },
   {
    "value": "K1234567L",
@@ -232,7 +256,8 @@
    "scheme": "es_nif_person",
    "params": {
     "country": "ES"
-   }
+   },
+   "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2008-3580"
   },
   {
    "value": "A28015866",
@@ -242,7 +267,8 @@
    ],
    "params": {
     "country": "ES"
-   }
+   },
+   "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2008-3580"
   },
   {
    "value": "B1234567E",
@@ -252,7 +278,8 @@
    ],
    "params": {
     "country": "ES"
-   }
+   },
+   "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2008-3580"
   },
   {
    "value": "B123456",
@@ -262,7 +289,8 @@
    ],
    "params": {
     "country": "ES"
-   }
+   },
+   "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2008-3580"
   },
   {
    "value": "B12345K74",
@@ -272,7 +300,8 @@
    ],
    "params": {
     "country": "ES"
-   }
+   },
+   "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2008-3580"
   },
   {
    "value": "I12345674",
@@ -282,7 +311,8 @@
    ],
    "params": {
     "country": "ES"
-   }
+   },
+   "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2008-3580"
   },
   {
    "value": "",
@@ -292,7 +322,8 @@
    ],
    "params": {
     "country": "ES"
-   }
+   },
+   "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2008-3580"
   }
  ]
 }

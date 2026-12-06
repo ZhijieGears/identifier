@@ -1,6 +1,9 @@
 {
  "operation": "checkPhone",
  "note": "Sources. libphonenumber README (v9.0.45, https://github.com/google/libphonenumber/blob/v9.0.45/README.md): the Swiss number 044 668 18 00 and its three formats. PhoneNumberUtilTest.java (v9.0.45, https://github.com/google/libphonenumber/blob/v9.0.45/java/libphonenumber/test/com/google/i18n/phonenumbers/PhoneNumberUtilTest.java): the inputs of testParseNationalNumber, testParseWithInternationalPrefixes, testParseNonAscii, testParseNumbersMexico, testParseNumbersWithPlusWithNoRegion, testParseExtensions and testFailedParseOnInvalidNumbers. That test runs on libphonenumber's test metadata, so the expected results here are what PhoneNumberUtil gives with the real metadata of v9.0.45, cross-checked with nyaruka/phonenumbers v1.8.1 (metadata of 9.0.32): the two agree on every case except where noted. Differences from the test file that come from the real metadata: 1800 six-flags is 12 digits, too long for a North American number; +52 1 33 1234-5678 is no longer read, since Mexico dropped the mobile token 1; tel:253-0000;phone-context=www.google.com is a local-only length in the US. The other valid numbers are example numbers of PhoneNumberMetadata.xml v9.0.45 (those of CN, ES, FR, JP, IN, BR, RU, KZ, CA, JE, DE, FO, NO, IE and of the codes +800, +881, +979), which libphonenumber's ExampleNumbersTest requires to be valid and of their type; data/phonemeta_test.go checks every one of them. Formats follow formatNsnUsingPattern: the national prefix formatting rule replaces the first group of the format, so Argentina's $2 15-$3-$4 with 0$1 gives 011 15-8765-4321 (nyaruka/phonenumbers gives 09 15-8765-4321). FO 20 12 34, NO 406 12 345 and IE 0818 123 456 follow formats changed after 9.0.32: nyaruka/phonenumbers formats them as 201234, 40 61 23 45 and (0818) 123 456. +1 123 456 7890 has the length of a North American number but no area code starts with 1: numbering_plan. GB numbers take the preferred extension prefix x. A number shared by the regions of a code belongs to the first region that has it in its plan (07797 712345 read in GB is a Jersey mobile).",
+ "echo": [
+  "value"
+ ],
  "cases": [
   {
    "params": {
@@ -16,7 +19,9 @@
    "country_calling_code": 41,
    "national_number": "446681800",
    "country": "CH",
-   "type": "fixed_line"
+   "type": "fixed_line",
+   "note": "phonemeta",
+   "source": "https://github.com/google/libphonenumber/blob/v9.0.45/README.md"
   },
   {
    "params": {
@@ -32,7 +37,8 @@
    "country_calling_code": 64,
    "national_number": "33316005",
    "country": "NZ",
-   "type": "fixed_line"
+   "type": "fixed_line",
+   "source": "https://github.com/google/libphonenumber/blob/v9.0.45/java/libphonenumber/test/com/google/i18n/phonenumbers/PhoneNumberUtilTest.java"
   },
   {
    "params": {
@@ -48,7 +54,8 @@
    "country_calling_code": 64,
    "national_number": "33316005",
    "country": "NZ",
-   "type": "fixed_line"
+   "type": "fixed_line",
+   "source": "https://github.com/google/libphonenumber/blob/v9.0.45/java/libphonenumber/test/com/google/i18n/phonenumbers/PhoneNumberUtilTest.java"
   },
   {
    "params": {
@@ -64,7 +71,8 @@
    "country_calling_code": 64,
    "national_number": "33316005",
    "country": "NZ",
-   "type": "fixed_line"
+   "type": "fixed_line",
+   "source": "https://github.com/google/libphonenumber/blob/v9.0.45/java/libphonenumber/test/com/google/i18n/phonenumbers/PhoneNumberUtilTest.java"
   },
   {
    "params": {
@@ -80,7 +88,8 @@
    "country_calling_code": 64,
    "national_number": "33316005",
    "country": "NZ",
-   "type": "fixed_line"
+   "type": "fixed_line",
+   "source": "https://github.com/google/libphonenumber/blob/v9.0.45/java/libphonenumber/test/com/google/i18n/phonenumbers/PhoneNumberUtilTest.java"
   },
   {
    "params": {
@@ -96,7 +105,8 @@
    "country_calling_code": 64,
    "national_number": "33316005",
    "country": "NZ",
-   "type": "fixed_line"
+   "type": "fixed_line",
+   "source": "https://github.com/google/libphonenumber/blob/v9.0.45/java/libphonenumber/test/com/google/i18n/phonenumbers/PhoneNumberUtilTest.java"
   },
   {
    "params": {
@@ -112,7 +122,8 @@
    "country_calling_code": 64,
    "national_number": "33316005",
    "country": "NZ",
-   "type": "fixed_line"
+   "type": "fixed_line",
+   "source": "https://github.com/google/libphonenumber/blob/v9.0.45/java/libphonenumber/test/com/google/i18n/phonenumbers/PhoneNumberUtilTest.java"
   },
   {
    "params": {
@@ -128,7 +139,8 @@
    "country_calling_code": 64,
    "national_number": "33316005",
    "country": "NZ",
-   "type": "fixed_line"
+   "type": "fixed_line",
+   "source": "https://github.com/google/libphonenumber/blob/v9.0.45/java/libphonenumber/test/com/google/i18n/phonenumbers/PhoneNumberUtilTest.java"
   },
   {
    "params": {
@@ -144,7 +156,8 @@
    "country_calling_code": 64,
    "national_number": "33316005",
    "country": "NZ",
-   "type": "fixed_line"
+   "type": "fixed_line",
+   "source": "https://github.com/google/libphonenumber/blob/v9.0.45/java/libphonenumber/test/com/google/i18n/phonenumbers/PhoneNumberUtilTest.java"
   },
   {
    "value": "Tel: +64 3 331 6005",
@@ -157,7 +170,8 @@
    "country_calling_code": 64,
    "national_number": "33316005",
    "country": "NZ",
-   "type": "fixed_line"
+   "type": "fixed_line",
+   "source": "https://github.com/google/libphonenumber/blob/v9.0.45/java/libphonenumber/test/com/google/i18n/phonenumbers/PhoneNumberUtilTest.java"
   },
   {
    "params": {
@@ -174,7 +188,8 @@
    "national_number": "33316005",
    "extension": "3456",
    "country": "NZ",
-   "type": "fixed_line"
+   "type": "fixed_line",
+   "source": "https://github.com/google/libphonenumber/blob/v9.0.45/java/libphonenumber/test/com/google/i18n/phonenumbers/PhoneNumberUtilTest.java"
   },
   {
    "params": {
@@ -191,7 +206,8 @@
    "national_number": "33316005",
    "extension": "3456",
    "country": "NZ",
-   "type": "fixed_line"
+   "type": "fixed_line",
+   "source": "https://github.com/google/libphonenumber/blob/v9.0.45/java/libphonenumber/test/com/google/i18n/phonenumbers/PhoneNumberUtilTest.java"
   },
   {
    "params": {
@@ -208,7 +224,8 @@
    "national_number": "33316005",
    "extension": "3456",
    "country": "NZ",
-   "type": "fixed_line"
+   "type": "fixed_line",
+   "source": "https://github.com/google/libphonenumber/blob/v9.0.45/java/libphonenumber/test/com/google/i18n/phonenumbers/PhoneNumberUtilTest.java"
   },
   {
    "params": {
@@ -225,7 +242,8 @@
    "national_number": "2034567890",
    "extension": "456",
    "country": "GB",
-   "type": "fixed_line"
+   "type": "fixed_line",
+   "source": "https://github.com/google/libphonenumber/blob/v9.0.45/java/libphonenumber/test/com/google/i18n/phonenumbers/PhoneNumberUtilTest.java"
   },
   {
    "params": {
@@ -235,7 +253,8 @@
    "valid": false,
    "problems": [
     "length"
-   ]
+   ],
+   "source": "https://github.com/google/libphonenumber/blob/v9.0.45/java/libphonenumber/test/com/google/i18n/phonenumbers/PhoneNumberUtilTest.java"
   },
   {
    "params": {
@@ -251,7 +270,8 @@
    "country_calling_code": 1,
    "national_number": "6502530000",
    "country": "US",
-   "type": "fixed_line_or_mobile"
+   "type": "fixed_line_or_mobile",
+   "source": "https://github.com/google/libphonenumber/blob/v9.0.45/java/libphonenumber/test/com/google/i18n/phonenumbers/PhoneNumberUtilTest.java"
   },
   {
    "params": {
@@ -267,7 +287,8 @@
    "country_calling_code": 1,
    "national_number": "6502530000",
    "country": "US",
-   "type": "fixed_line_or_mobile"
+   "type": "fixed_line_or_mobile",
+   "source": "https://github.com/google/libphonenumber/blob/v9.0.45/java/libphonenumber/test/com/google/i18n/phonenumbers/PhoneNumberUtilTest.java"
   },
   {
    "params": {
@@ -283,7 +304,8 @@
    "country_calling_code": 1,
    "national_number": "6502530000",
    "country": "US",
-   "type": "fixed_line_or_mobile"
+   "type": "fixed_line_or_mobile",
+   "source": "https://github.com/google/libphonenumber/blob/v9.0.45/java/libphonenumber/test/com/google/i18n/phonenumbers/PhoneNumberUtilTest.java"
   },
   {
    "params": {
@@ -298,7 +320,8 @@
    "rfc3966": "tel:+800-1234-5678",
    "country_calling_code": 800,
    "national_number": "12345678",
-   "type": "toll_free"
+   "type": "toll_free",
+   "source": "https://github.com/google/libphonenumber/blob/v9.0.45/java/libphonenumber/test/com/google/i18n/phonenumbers/PhoneNumberUtilTest.java"
   },
   {
    "params": {
@@ -314,7 +337,8 @@
    "country_calling_code": 54,
    "national_number": "1187654321",
    "country": "AR",
-   "type": "fixed_line"
+   "type": "fixed_line",
+   "source": "https://github.com/google/libphonenumber/blob/v9.0.45/java/libphonenumber/test/com/google/i18n/phonenumbers/PhoneNumberUtilTest.java"
   },
   {
    "params": {
@@ -330,7 +354,8 @@
    "country_calling_code": 54,
    "national_number": "91187654321",
    "country": "AR",
-   "type": "mobile"
+   "type": "mobile",
+   "source": "https://github.com/google/libphonenumber/blob/v9.0.45/java/libphonenumber/test/com/google/i18n/phonenumbers/PhoneNumberUtilTest.java"
   },
   {
    "params": {
@@ -346,7 +371,8 @@
    "country_calling_code": 54,
    "national_number": "91187654321",
    "country": "AR",
-   "type": "mobile"
+   "type": "mobile",
+   "source": "https://github.com/google/libphonenumber/blob/v9.0.45/java/libphonenumber/test/com/google/i18n/phonenumbers/PhoneNumberUtilTest.java"
   },
   {
    "params": {
@@ -362,7 +388,8 @@
    "country_calling_code": 52,
    "national_number": "4499780001",
    "country": "MX",
-   "type": "fixed_line_or_mobile"
+   "type": "fixed_line_or_mobile",
+   "source": "https://github.com/google/libphonenumber/blob/v9.0.45/java/libphonenumber/test/com/google/i18n/phonenumbers/PhoneNumberUtilTest.java"
   },
   {
    "params": {
@@ -372,7 +399,8 @@
    "valid": false,
    "problems": [
     "length"
-   ]
+   ],
+   "source": "https://github.com/google/libphonenumber/blob/v9.0.45/java/libphonenumber/test/com/google/i18n/phonenumbers/PhoneNumberUtilTest.java"
   },
   {
    "params": {
@@ -388,7 +416,8 @@
    "country_calling_code": 39,
    "national_number": "0236618300",
    "country": "IT",
-   "type": "fixed_line"
+   "type": "fixed_line",
+   "source": "https://github.com/google/libphonenumber/blob/v9.0.45/java/libphonenumber/test/com/google/i18n/phonenumbers/PhoneNumberUtilTest.java"
   },
   {
    "params": {
@@ -404,7 +433,8 @@
    "country_calling_code": 44,
    "national_number": "2070313000",
    "country": "GB",
-   "type": "fixed_line"
+   "type": "fixed_line",
+   "source": "https://github.com/google/libphonenumber/blob/v9.0.45/java/libphonenumber/test/com/google/i18n/phonenumbers/PhoneNumberUtilTest.java"
   },
   {
    "params": {
@@ -414,7 +444,8 @@
    "valid": false,
    "problems": [
     "length"
-   ]
+   ],
+   "source": "https://github.com/google/libphonenumber/blob/v9.0.45/java/libphonenumber/test/com/google/i18n/phonenumbers/PhoneNumberUtilTest.java"
   },
   {
    "params": {
@@ -424,7 +455,8 @@
    "valid": false,
    "problems": [
     "format"
-   ]
+   ],
+   "source": "https://github.com/google/libphonenumber/blob/v9.0.45/java/libphonenumber/test/com/google/i18n/phonenumbers/PhoneNumberUtilTest.java"
   },
   {
    "params": {
@@ -434,7 +466,8 @@
    "valid": false,
    "problems": [
     "format"
-   ]
+   ],
+   "source": "https://github.com/google/libphonenumber/blob/v9.0.45/java/libphonenumber/test/com/google/i18n/phonenumbers/PhoneNumberUtilTest.java"
   },
   {
    "params": {
@@ -444,7 +477,8 @@
    "valid": false,
    "problems": [
     "length"
-   ]
+   ],
+   "source": "https://github.com/google/libphonenumber/blob/v9.0.45/java/libphonenumber/test/com/google/i18n/phonenumbers/PhoneNumberUtilTest.java"
   },
   {
    "params": {
@@ -454,7 +488,8 @@
    "valid": false,
    "problems": [
     "format"
-   ]
+   ],
+   "source": "https://github.com/google/libphonenumber/blob/v9.0.45/java/libphonenumber/test/com/google/i18n/phonenumbers/PhoneNumberUtilTest.java"
   },
   {
    "params": {
@@ -464,7 +499,8 @@
    "valid": false,
    "problems": [
     "length"
-   ]
+   ],
+   "source": "https://github.com/google/libphonenumber/blob/v9.0.45/java/libphonenumber/test/com/google/i18n/phonenumbers/PhoneNumberUtilTest.java"
   },
   {
    "params": {
@@ -474,7 +510,8 @@
    "valid": false,
    "problems": [
     "country"
-   ]
+   ],
+   "source": "https://github.com/google/libphonenumber/blob/v9.0.45/java/libphonenumber/test/com/google/i18n/phonenumbers/PhoneNumberUtilTest.java"
   },
   {
    "params": {
@@ -484,14 +521,16 @@
    "valid": false,
    "problems": [
     "country"
-   ]
+   ],
+   "source": "https://github.com/google/libphonenumber/blob/v9.0.45/java/libphonenumber/test/com/google/i18n/phonenumbers/PhoneNumberUtilTest.java"
   },
   {
    "value": "123 456 7890",
    "valid": false,
    "problems": [
     "country"
-   ]
+   ],
+   "source": "https://github.com/google/libphonenumber/blob/v9.0.45/java/libphonenumber/test/com/google/i18n/phonenumbers/PhoneNumberUtilTest.java"
   },
   {
    "params": {
@@ -501,14 +540,16 @@
    "valid": false,
    "problems": [
     "length"
-   ]
+   ],
+   "source": "https://github.com/google/libphonenumber/blob/v9.0.45/java/libphonenumber/test/com/google/i18n/phonenumbers/PhoneNumberUtilTest.java"
   },
   {
    "value": "+1 123 456 7890",
    "valid": false,
    "problems": [
     "numbering_plan"
-   ]
+   ],
+   "source": "https://github.com/google/libphonenumber/blob/v9.0.45/java/libphonenumber/test/com/google/i18n/phonenumbers/PhoneNumberUtilTest.java"
   },
   {
    "params": {
@@ -524,7 +565,8 @@
    "country_calling_code": 86,
    "national_number": "1012345678",
    "country": "CN",
-   "type": "fixed_line"
+   "type": "fixed_line",
+   "source": "https://github.com/google/libphonenumber/blob/v9.0.45/resources/PhoneNumberMetadata.xml"
   },
   {
    "params": {
@@ -540,7 +582,8 @@
    "country_calling_code": 86,
    "national_number": "13123456789",
    "country": "CN",
-   "type": "mobile"
+   "type": "mobile",
+   "source": "https://github.com/google/libphonenumber/blob/v9.0.45/resources/PhoneNumberMetadata.xml"
   },
   {
    "params": {
@@ -556,7 +599,8 @@
    "country_calling_code": 86,
    "national_number": "4001234567",
    "country": "CN",
-   "type": "shared_cost"
+   "type": "shared_cost",
+   "source": "https://github.com/google/libphonenumber/blob/v9.0.45/resources/PhoneNumberMetadata.xml"
   },
   {
    "params": {
@@ -572,7 +616,8 @@
    "country_calling_code": 34,
    "national_number": "810123456",
    "country": "ES",
-   "type": "fixed_line"
+   "type": "fixed_line",
+   "source": "https://github.com/google/libphonenumber/blob/v9.0.45/resources/PhoneNumberMetadata.xml"
   },
   {
    "params": {
@@ -588,7 +633,8 @@
    "country_calling_code": 34,
    "national_number": "612345678",
    "country": "ES",
-   "type": "mobile"
+   "type": "mobile",
+   "source": "https://github.com/google/libphonenumber/blob/v9.0.45/resources/PhoneNumberMetadata.xml"
   },
   {
    "params": {
@@ -604,7 +650,8 @@
    "country_calling_code": 33,
    "national_number": "123456789",
    "country": "FR",
-   "type": "fixed_line"
+   "type": "fixed_line",
+   "source": "https://github.com/google/libphonenumber/blob/v9.0.45/resources/PhoneNumberMetadata.xml"
   },
   {
    "params": {
@@ -620,7 +667,8 @@
    "country_calling_code": 81,
    "national_number": "9012345678",
    "country": "JP",
-   "type": "mobile"
+   "type": "mobile",
+   "source": "https://github.com/google/libphonenumber/blob/v9.0.45/resources/PhoneNumberMetadata.xml"
   },
   {
    "params": {
@@ -636,7 +684,8 @@
    "country_calling_code": 91,
    "national_number": "8123456789",
    "country": "IN",
-   "type": "mobile"
+   "type": "mobile",
+   "source": "https://github.com/google/libphonenumber/blob/v9.0.45/resources/PhoneNumberMetadata.xml"
   },
   {
    "params": {
@@ -652,7 +701,8 @@
    "country_calling_code": 55,
    "national_number": "11961234567",
    "country": "BR",
-   "type": "mobile"
+   "type": "mobile",
+   "source": "https://github.com/google/libphonenumber/blob/v9.0.45/resources/PhoneNumberMetadata.xml"
   },
   {
    "params": {
@@ -668,7 +718,8 @@
    "country_calling_code": 7,
    "national_number": "3011234567",
    "country": "RU",
-   "type": "fixed_line"
+   "type": "fixed_line",
+   "source": "https://github.com/google/libphonenumber/blob/v9.0.45/resources/PhoneNumberMetadata.xml"
   },
   {
    "value": "+7 701 123 4567",
@@ -681,7 +732,8 @@
    "country_calling_code": 7,
    "national_number": "7011234567",
    "country": "KZ",
-   "type": "mobile"
+   "type": "mobile",
+   "source": "https://github.com/google/libphonenumber/blob/v9.0.45/resources/PhoneNumberMetadata.xml"
   },
   {
    "params": {
@@ -697,7 +749,8 @@
    "country_calling_code": 1,
    "national_number": "5062345678",
    "country": "CA",
-   "type": "fixed_line_or_mobile"
+   "type": "fixed_line_or_mobile",
+   "source": "https://github.com/google/libphonenumber/blob/v9.0.45/resources/PhoneNumberMetadata.xml"
   },
   {
    "params": {
@@ -713,7 +766,8 @@
    "country_calling_code": 44,
    "national_number": "7797712345",
    "country": "JE",
-   "type": "mobile"
+   "type": "mobile",
+   "source": "https://github.com/google/libphonenumber/blob/v9.0.45/resources/PhoneNumberMetadata.xml"
   },
   {
    "value": "+800 1234 5678",
@@ -725,7 +779,8 @@
    "rfc3966": "tel:+800-1234-5678",
    "country_calling_code": 800,
    "national_number": "12345678",
-   "type": "toll_free"
+   "type": "toll_free",
+   "source": "https://github.com/google/libphonenumber/blob/v9.0.45/resources/PhoneNumberMetadata.xml"
   },
   {
    "value": "+881 6 1234 5678",
@@ -737,7 +792,8 @@
    "rfc3966": "tel:+881-6-123-45678",
    "country_calling_code": 881,
    "national_number": "612345678",
-   "type": "mobile"
+   "type": "mobile",
+   "source": "https://github.com/google/libphonenumber/blob/v9.0.45/resources/PhoneNumberMetadata.xml"
   },
   {
    "params": {
@@ -753,7 +809,8 @@
    "country_calling_code": 49,
    "national_number": "30123456",
    "country": "DE",
-   "type": "fixed_line"
+   "type": "fixed_line",
+   "source": "https://github.com/google/libphonenumber/blob/v9.0.45/resources/PhoneNumberMetadata.xml"
   },
   {
    "params": {
@@ -769,7 +826,8 @@
    "country_calling_code": 298,
    "national_number": "201234",
    "country": "FO",
-   "type": "fixed_line"
+   "type": "fixed_line",
+   "source": "https://github.com/google/libphonenumber/blob/v9.0.45/resources/PhoneNumberMetadata.xml"
   },
   {
    "params": {
@@ -785,7 +843,8 @@
    "country_calling_code": 47,
    "national_number": "40612345",
    "country": "NO",
-   "type": "mobile"
+   "type": "mobile",
+   "source": "https://github.com/google/libphonenumber/blob/v9.0.45/resources/PhoneNumberMetadata.xml"
   },
   {
    "params": {
@@ -801,7 +860,8 @@
    "country_calling_code": 353,
    "national_number": "818123456",
    "country": "IE",
-   "type": "uan"
+   "type": "uan",
+   "source": "https://github.com/google/libphonenumber/blob/v9.0.45/resources/PhoneNumberMetadata.xml"
   },
   {
    "value": "+979 1 2345 6789",
@@ -813,7 +873,8 @@
    "rfc3966": "tel:+979-1-2345-6789",
    "country_calling_code": 979,
    "national_number": "123456789",
-   "type": "premium_rate"
+   "type": "premium_rate",
+   "source": "https://github.com/google/libphonenumber/blob/v9.0.45/resources/PhoneNumberMetadata.xml"
   },
   {
    "params": {
@@ -829,14 +890,16 @@
    "country_calling_code": 86,
    "national_number": "8001234567",
    "country": "CN",
-   "type": "toll_free"
+   "type": "toll_free",
+   "source": "https://github.com/google/libphonenumber/blob/v9.0.45/resources/PhoneNumberMetadata.xml"
   },
   {
    "value": " ",
    "valid": false,
    "problems": [
     "empty"
-   ]
+   ],
+   "source": "https://github.com/google/libphonenumber/blob/v9.0.45/java/libphonenumber/test/com/google/i18n/phonenumbers/PhoneNumberUtilTest.java"
   }
  ]
 }

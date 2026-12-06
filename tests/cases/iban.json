@@ -1,6 +1,9 @@
 {
  "operation": "checkIban",
  "note": "Valid examples are the published examples of the SWIFT IBAN registry (São Tomé, El Salvador, Brazil and Seychelles as listed in schwifty 2026.11.4's tests/test_iban.py). Spaces are ignored; lower case is accepted and normalised. Check digits 99 are outside ISO 13616-1's 02 to 98 even where MOD 97-10 gives 1: DE99… and DE02… with the same BBAN (99 is 2 modulo 97).",
+ "echo": [
+  "value"
+ ],
  "cases": [
   {
    "value": "GB82 WEST 1234 5698 7654 32",
@@ -8,7 +11,8 @@
    "problems": [],
    "normalized": "GB82WEST12345698765432",
    "bban": "WEST12345698765432",
-   "country": "GB"
+   "country": "GB",
+   "source": "https://en.wikipedia.org/wiki/International_Bank_Account_Number"
   },
   {
    "value": "DE89370400440532013000",
@@ -16,7 +20,8 @@
    "problems": [],
    "normalized": "DE89370400440532013000",
    "bban": "370400440532013000",
-   "country": "DE"
+   "country": "DE",
+   "source": "https://en.wikipedia.org/wiki/International_Bank_Account_Number"
   },
   {
    "value": "fr1420041010050500013m02606",
@@ -24,42 +29,48 @@
    "problems": [],
    "normalized": "FR1420041010050500013M02606",
    "bban": "20041010050500013M02606",
-   "country": "FR"
+   "country": "FR",
+   "source": "https://en.wikipedia.org/wiki/International_Bank_Account_Number"
   },
   {
    "value": "GB82WEST12345698765433",
    "valid": false,
    "problems": [
     "checksum"
-   ]
+   ],
+   "source": "https://en.wikipedia.org/wiki/International_Bank_Account_Number"
   },
   {
    "value": "DE8937040044053201300",
    "valid": false,
    "problems": [
     "length"
-   ]
+   ],
+   "source": "https://en.wikipedia.org/wiki/International_Bank_Account_Number"
   },
   {
    "value": "XX82WEST12345698765432",
    "valid": false,
    "problems": [
     "country"
-   ]
+   ],
+   "source": "https://en.wikipedia.org/wiki/International_Bank_Account_Number"
   },
   {
    "value": "GB82-WEST-1234",
    "valid": false,
    "problems": [
     "charset"
-   ]
+   ],
+   "source": "https://en.wikipedia.org/wiki/International_Bank_Account_Number"
   },
   {
    "value": "",
    "valid": false,
    "problems": [
     "empty"
-   ]
+   ],
+   "source": "https://en.wikipedia.org/wiki/International_Bank_Account_Number"
   },
   {
    "value": "ST68 0001 0001 0051 8453 1011 2",
@@ -67,7 +78,8 @@
    "problems": [],
    "normalized": "ST68000100010051845310112",
    "bban": "000100010051845310112",
-   "country": "ST"
+   "country": "ST",
+   "source": "https://github.com/mdomke/schwifty/blob/main/tests/test_iban.py"
   },
   {
    "value": "SV62 CENR 0000 0000 0000 0070 0025",
@@ -75,7 +87,8 @@
    "problems": [],
    "normalized": "SV62CENR00000000000000700025",
    "bban": "CENR00000000000000700025",
-   "country": "SV"
+   "country": "SV",
+   "source": "https://github.com/mdomke/schwifty/blob/main/tests/test_iban.py"
   },
   {
    "value": "BR18 0000 0000 1414 5512 3924 100C 2",
@@ -83,7 +96,8 @@
    "problems": [],
    "normalized": "BR1800000000141455123924100C2",
    "bban": "00000000141455123924100C2",
-   "country": "BR"
+   "country": "BR",
+   "source": "https://github.com/mdomke/schwifty/blob/main/tests/test_iban.py"
   },
   {
    "value": "SC18 SSCB 1101 0000 0000 0000 1497 USD",
@@ -91,7 +105,8 @@
    "problems": [],
    "normalized": "SC18SSCB11010000000000001497USD",
    "bban": "SSCB11010000000000001497USD",
-   "country": "SC"
+   "country": "SC",
+   "source": "https://github.com/mdomke/schwifty/blob/main/tests/test_iban.py"
   },
   {
    "value": "DE02370400440000000024",
@@ -99,14 +114,16 @@
    "problems": [],
    "normalized": "DE02370400440000000024",
    "bban": "370400440000000024",
-   "country": "DE"
+   "country": "DE",
+   "source": "https://en.wikipedia.org/wiki/International_Bank_Account_Number"
   },
   {
    "value": "DE99370400440000000024",
    "valid": false,
    "problems": [
     "checksum"
-   ]
+   ],
+   "source": "https://en.wikipedia.org/wiki/International_Bank_Account_Number"
   }
  ]
 }

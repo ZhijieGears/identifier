@@ -1,6 +1,9 @@
 {
  "operation": "checkIsin",
- "note": "ISIN; validity agrees with python-stdnum 2.2 (isin).",
+ "note": "ISIN (ISO 6166): the prefix is an ISO 3166-1 country code or one of the agency codes; validity agrees with python-stdnum 2.2 (isin, tests/sources/python-stdnum). ZZ0378331001 has a correct check digit under an unassigned prefix: robfordww/finident v0.2.1 and cmdscale.com/corfin v0.5.1 accept it.",
+ "echo": [
+  "value"
+ ],
  "cases": [
   {
    "value": "US0378331005",
@@ -8,7 +11,8 @@
    "problems": [],
    "normalized": "US0378331005",
    "country": "US",
-   "nsin": "037833100"
+   "nsin": "037833100",
+   "source": "https://en.wikipedia.org/wiki/International_Securities_Identification_Number"
   },
   {
    "value": "es0144580y14",
@@ -16,7 +20,8 @@
    "problems": [],
    "normalized": "ES0144580Y14",
    "country": "ES",
-   "nsin": "0144580Y1"
+   "nsin": "0144580Y1",
+   "source": "https://en.wikipedia.org/wiki/International_Securities_Identification_Number"
   },
   {
    "value": "CNE100000296",
@@ -24,42 +29,56 @@
    "problems": [],
    "normalized": "CNE100000296",
    "country": "CN",
-   "nsin": "E10000029"
+   "nsin": "E10000029",
+   "source": "https://en.wikipedia.org/wiki/International_Securities_Identification_Number"
   },
   {
    "value": "US0378331006",
    "valid": false,
    "problems": [
     "checksum"
-   ]
+   ],
+   "source": "https://en.wikipedia.org/wiki/International_Securities_Identification_Number"
   },
   {
    "value": "ZZ0378331005",
    "valid": false,
    "problems": [
     "country"
-   ]
+   ],
+   "source": "https://en.wikipedia.org/wiki/International_Securities_Identification_Number"
+  },
+  {
+   "value": "ZZ0378331001",
+   "valid": false,
+   "problems": [
+    "country"
+   ],
+   "source": "https://en.wikipedia.org/wiki/International_Securities_Identification_Number"
   },
   {
    "value": "1S0378331005",
    "valid": false,
    "problems": [
     "charset"
-   ]
+   ],
+   "source": "https://en.wikipedia.org/wiki/International_Securities_Identification_Number"
   },
   {
    "value": "US037833100",
    "valid": false,
    "problems": [
     "length"
-   ]
+   ],
+   "source": "https://en.wikipedia.org/wiki/International_Securities_Identification_Number"
   },
   {
    "value": "",
    "valid": false,
    "problems": [
     "empty"
-   ]
+   ],
+   "source": "https://en.wikipedia.org/wiki/International_Securities_Identification_Number"
   }
  ]
 }
