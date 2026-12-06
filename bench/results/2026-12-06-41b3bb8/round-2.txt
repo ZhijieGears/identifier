@@ -1,0 +1,51 @@
+# power profile: performance (was performance)
+# go version go1.27.4 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit 41b3bb8; 2026-12-06T10:48:19Z
+# parts: 中国居民身份证, 西班牙 DNI 与 NIE, ISBN, LEI; load: true; round 2 of 2
+goos: linux
+goarch: amd64
+pkg: github.com/ZhijieGears/identifier/v3/bench/compare
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkParts/中国居民身份证/c0-12                    	  790938	        19.20 B/value	         1.000 allocs/value	       101.3 cpu-ns/value	        85.94 ns/value
+BenchmarkParts/中国居民身份证/c0-12                    	  935598	        19.20 B/value	         1.000 allocs/value	       101.0 cpu-ns/value	        85.50 ns/value
+BenchmarkParts/中国居民身份证/c0-12                    	  985032	        19.20 B/value	         1.000 allocs/value	       104.9 cpu-ns/value	        89.50 ns/value
+BenchmarkParts/中国居民身份证/c0-12                    	 1000000	        19.20 B/value	         1.000 allocs/value	        97.31 cpu-ns/value	        81.93 ns/value
+BenchmarkParts/中国居民身份证/c0-12                    	  925605	        19.20 B/value	         1.000 allocs/value	       102.5 cpu-ns/value	        87.23 ns/value
+BenchmarkParts/中国居民身份证/c1-12                    	     886	    147498 B/value	      1048 allocs/value	    213769 cpu-ns/value	     91240 ns/value
+BenchmarkParts/中国居民身份证/c1-12                    	     837	    147501 B/value	      1048 allocs/value	    216222 cpu-ns/value	     91205 ns/value
+BenchmarkParts/中国居民身份证/c1-12                    	     882	    147338 B/value	      1048 allocs/value	    217524 cpu-ns/value	     92163 ns/value
+BenchmarkParts/中国居民身份证/c1-12                    	     873	    147468 B/value	      1048 allocs/value	    222313 cpu-ns/value	     93581 ns/value
+BenchmarkParts/中国居民身份证/c1-12                    	     837	    147414 B/value	      1048 allocs/value	    225097 cpu-ns/value	     95987 ns/value
+BenchmarkParts/西班牙_DNI_与_NIE/c0-12              	  772132	        12.00 B/value	         0.7500 allocs/value	       138.7 cpu-ns/value	       127.4 ns/value
+BenchmarkParts/西班牙_DNI_与_NIE/c0-12              	  885723	        12.00 B/value	         0.7500 allocs/value	       126.6 cpu-ns/value	       116.3 ns/value
+BenchmarkParts/西班牙_DNI_与_NIE/c0-12              	  897633	        12.00 B/value	         0.7500 allocs/value	       127.6 cpu-ns/value	       117.3 ns/value
+BenchmarkParts/西班牙_DNI_与_NIE/c0-12              	  838375	        12.00 B/value	         0.7500 allocs/value	       129.0 cpu-ns/value	       118.9 ns/value
+BenchmarkParts/西班牙_DNI_与_NIE/c0-12              	  910201	        12.00 B/value	         0.7500 allocs/value	       123.7 cpu-ns/value	       113.6 ns/value
+BenchmarkParts/西班牙_DNI_与_NIE/c1-12              	  240932	       269.5 B/value	         2.500 allocs/value	       641.0 cpu-ns/value	       422.0 ns/value
+BenchmarkParts/西班牙_DNI_与_NIE/c1-12              	  234336	       269.5 B/value	         2.500 allocs/value	       645.6 cpu-ns/value	       428.5 ns/value
+BenchmarkParts/西班牙_DNI_与_NIE/c1-12              	  245098	       269.5 B/value	         2.500 allocs/value	       636.5 cpu-ns/value	       420.8 ns/value
+BenchmarkParts/西班牙_DNI_与_NIE/c1-12              	  216066	       269.5 B/value	         2.500 allocs/value	       640.1 cpu-ns/value	       424.4 ns/value
+BenchmarkParts/西班牙_DNI_与_NIE/c1-12              	  245696	       269.5 B/value	         2.500 allocs/value	       622.6 cpu-ns/value	       410.1 ns/value
+BenchmarkParts/ISBN/c0-12                       	  671404	        39.20 B/value	         2.300 allocs/value	       209.2 cpu-ns/value	       178.3 ns/value
+BenchmarkParts/ISBN/c0-12                       	  673363	        39.20 B/value	         2.300 allocs/value	       218.2 cpu-ns/value	       186.8 ns/value
+BenchmarkParts/ISBN/c0-12                       	  590612	        39.20 B/value	         2.300 allocs/value	       214.7 cpu-ns/value	       182.6 ns/value
+BenchmarkParts/ISBN/c0-12                       	  681945	        39.20 B/value	         2.300 allocs/value	       211.4 cpu-ns/value	       179.8 ns/value
+BenchmarkParts/ISBN/c0-12                       	  577527	        39.20 B/value	         2.300 allocs/value	       209.5 cpu-ns/value	       178.3 ns/value
+BenchmarkParts/ISBN/c1-12                       	  335306	       120.9 B/value	         4.900 allocs/value	       469.1 cpu-ns/value	       373.1 ns/value
+BenchmarkParts/ISBN/c1-12                       	  328635	       120.9 B/value	         4.900 allocs/value	       471.2 cpu-ns/value	       374.9 ns/value
+BenchmarkParts/ISBN/c1-12                       	  309655	       120.9 B/value	         4.900 allocs/value	       487.7 cpu-ns/value	       389.2 ns/value
+BenchmarkParts/ISBN/c1-12                       	  288991	       120.9 B/value	         4.900 allocs/value	       475.8 cpu-ns/value	       377.5 ns/value
+BenchmarkParts/ISBN/c1-12                       	  299121	       120.9 B/value	         4.900 allocs/value	       459.7 cpu-ns/value	       365.1 ns/value
+BenchmarkParts/LEI/c0-12                        	  899859	        17.14 B/value	         0.8571 allocs/value	       210.6 cpu-ns/value	       195.9 ns/value
+BenchmarkParts/LEI/c0-12                        	  869252	        17.14 B/value	         0.8571 allocs/value	       210.6 cpu-ns/value	       196.4 ns/value
+BenchmarkParts/LEI/c0-12                        	  843411	        17.14 B/value	         0.8571 allocs/value	       210.9 cpu-ns/value	       196.0 ns/value
+BenchmarkParts/LEI/c0-12                        	  883341	        17.14 B/value	         0.8571 allocs/value	       213.3 cpu-ns/value	       198.1 ns/value
+BenchmarkParts/LEI/c0-12                        	  850224	        17.14 B/value	         0.8571 allocs/value	       214.1 cpu-ns/value	       199.3 ns/value
+BenchmarkParts/LEI/c1-12                        	  723064	        26.30 B/value	         0.8572 allocs/value	       242.3 cpu-ns/value	       220.9 ns/value
+BenchmarkParts/LEI/c1-12                        	  782542	        26.30 B/value	         0.8572 allocs/value	       240.8 cpu-ns/value	       218.6 ns/value
+BenchmarkParts/LEI/c1-12                        	  727096	        26.30 B/value	         0.8572 allocs/value	       234.8 cpu-ns/value	       213.1 ns/value
+BenchmarkParts/LEI/c1-12                        	  810885	        26.30 B/value	         0.8572 allocs/value	       237.3 cpu-ns/value	       215.0 ns/value
+BenchmarkParts/LEI/c1-12                        	  769912	        26.30 B/value	         0.8572 allocs/value	       237.6 cpu-ns/value	       216.8 ns/value
+PASS
+ok  	github.com/ZhijieGears/identifier/v3/bench/compare	47.645s
+# other programs used 2.09 cores during the round
