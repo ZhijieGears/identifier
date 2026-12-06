@@ -1,0 +1,41 @@
+{
+ "reference": "python-stdnum 2.2",
+ "vectors": [
+  {
+   "value": "US0378331005",
+   "valid": true
+  },
+  {
+   "value": "es0144580y14",
+   "valid": true
+  },
+  {
+   "value": "CNE100000296",
+   "valid": true
+  },
+  {
+   "value": "US0378331006",
+   "valid": false
+  },
+  {
+   "value": "ZZ0378331005",
+   "valid": false
+  },
+  {
+   "value": "ZZ0378331001",
+   "valid": false
+  },
+  {
+   "value": "1S0378331005",
+   "valid": false
+  },
+  {
+   "value": "US037833100",
+   "valid": false
+  },
+  {
+   "value": "",
+   "valid": false
+  }
+ ]
+}

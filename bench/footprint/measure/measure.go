@@ -1,85 +1,40 @@
 package measure
 
 import (
-	"encoding/json"
 	"fmt"
 	"os"
-	"path/filepath"
-	"runtime"
-	"strings"
 
+	"github.com/ZhijieGears/devkit/go/bench"
+
+	"github.com/ZhijieGears/identifier/v3/bench/cases"
 	_ "github.com/ZhijieGears/identifier/v3/gen"
 )
 
-func values() []string {
-	files, _ := filepath.Glob(filepath.Join("..", "tests", "cases", "*.json"))
-	var out []string
-	for _, p := range files {
-		b, err := os.ReadFile(p)
-		if err != nil {
-			panic(err)
+func Run(part string, prepare func(c map[string]any) any, run func(in any) any) {
+	bench.Footprint(func() []any {
+		if part == "" {
+			return nil
 		}
-		var f struct {
-			Cases []struct {
-				Value string `json:"value"`
-			} `json:"cases"`
+		src, err := cases.Of(part)
+		if err == nil {
+			var cs []map[string]any
+			if cs, _, err = src.Read(part, ".."); err == nil {
+				ins := make([]any, len(cs))
+				for i, c := range cs {
+					ins[i] = any(c)
+					if prepare != nil {
+						ins[i] = prepare(c)
+					}
+				}
+				return ins
+			}
 		}
-		if err := json.Unmarshal(b, &f); err != nil {
-			panic(err)
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+		return nil
+	}, func(in any) {
+		if run != nil {
+			run(in)
 		}
-		for _, c := range f.Cases {
-			out = append(out, strings.ToUpper(strings.TrimSpace(c.Value)))
-		}
-	}
-	return out
-}
-
-func Run(check func(string)) {
-	vs := values()
-	for range 100 {
-		for _, v := range vs {
-			func() {
-				defer func() { _ = recover() }()
-				check(v)
-			}()
-		}
-	}
-	report()
-	runtime.KeepAlive(vs)
-}
-
-func RunPhone(check func(country, value string)) {
-	b, err := os.ReadFile(filepath.Join("..", "tests", "cases", "phone.json"))
-	if err != nil {
-		panic(err)
-	}
-	var f struct {
-		Cases []struct {
-			Params struct {
-				Country string `json:"country"`
-			} `json:"params"`
-			Value string `json:"value"`
-		} `json:"cases"`
-	}
-	if err := json.Unmarshal(b, &f); err != nil {
-		panic(err)
-	}
-	for range 100 {
-		for _, c := range f.Cases {
-			func() {
-				defer func() { _ = recover() }()
-				check(c.Params.Country, c.Value)
-			}()
-		}
-	}
-	report()
-	runtime.KeepAlive(f)
-}
-
-func report() {
-	runtime.GC()
-	runtime.GC()
-	var m runtime.MemStats
-	runtime.ReadMemStats(&m)
-	fmt.Printf("heap_bytes %d\n", m.HeapAlloc)
+	})
 }

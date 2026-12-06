@@ -1,6 +1,6 @@
 {
  "operation": "checkIsbn",
- "note": "ISBN-10 and ISBN-13; validity agrees with python-stdnum 2.2 (isbn). 4006381333931 is a valid EAN-13 outside the book prefixes.",
+ "note": "ISBN-10 and ISBN-13; validity agrees with python-stdnum 2.2 (isbn), compared in tests/sources/python-stdnum. 4006381333931 is a valid EAN-13 outside the book prefixes.",
  "echo": [
   "value"
  ],

@@ -1,7 +1,5 @@
 package main
 
-import (
-	"github.com/ZhijieGears/identifier/v3/bench/footprint/measure"
-)
+import "github.com/ZhijieGears/identifier/v3/bench/footprint/measure"
 
-func main() { measure.Run(func(v string) {}) }
+func main() { measure.Run("", nil, nil) }

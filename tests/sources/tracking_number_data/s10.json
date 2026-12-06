@@ -1,0 +1,11 @@
+{
+ "reference": "tracking_number_data couriers/s10.json at commit 03af203 (MIT), https://github.com/jkeen/tracking_number_data/blob/03af203/couriers/s10.json: its S10 test numbers",
+ "vectors": [
+  {"value": "RB123456785GB", "valid": true},
+  {"value": "RB123456785US", "valid": true},
+  {"value": "RB123456785CV", "valid": true},
+  {"value": "RB123456785CF", "valid": true},
+  {"value": "RB123456786US", "valid": false},
+  {"value": "RB123456785XX", "valid": false}
+ ]
+}

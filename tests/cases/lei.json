@@ -1,6 +1,6 @@
 {
  "operation": "checkLei",
- "note": "LEI; validity agrees with python-stdnum 2.2 (lei). HWUPKR0MPOU8FGXBT394 (characters 5 and 6 not 00) is the LEI of Apple Inc.",
+ "note": "LEI; validity agrees with python-stdnum 2.2 (lei), compared in tests/sources/python-stdnum. HWUPKR0MPOU8FGXBT394 (characters 5 and 6 not 00) is the LEI of Apple Inc.",
  "echo": [
   "value"
  ],

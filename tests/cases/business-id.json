@@ -1,6 +1,6 @@
 {
  "operation": "checkBusinessId",
- "note": "CN: unified social credit codes (GB 32100) and organization codes (GB 11714), told apart by length. ES: NIF of legal entities and natural persons; validity of every ES case agrees with python-stdnum 2.2 (nif). Not covered because sources disagree: whether A, B, E and H numbers may end in the check letter, and P, Q, R, S, N and W in the check digit (the Gear accepts either, as python-stdnum does).",
+ "note": "CN: unified social credit codes (GB 32100) and organization codes (GB 11714), told apart by length. ES: NIF of legal entities and natural persons; validity of every ES case agrees with python-stdnum 2.2 (nif), compared in tests/sources/python-stdnum. Not covered because sources disagree: whether A, B, E and H numbers may end in the check letter, and P, Q, R, S, N and W in the check digit (the Gear accepts either, as python-stdnum does).",
  "echo": [
   "value"
  ],

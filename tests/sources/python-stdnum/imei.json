@@ -1,0 +1,33 @@
+{
+ "reference": "python-stdnum 2.2",
+ "vectors": [
+  {
+   "value": "35-209900-176148-1",
+   "valid": true
+  },
+  {
+   "value": "490154203237518",
+   "valid": true
+  },
+  {
+   "value": "3520990017614823",
+   "valid": true
+  },
+  {
+   "value": "490154203237517",
+   "valid": false
+  },
+  {
+   "value": "4901542032375A8",
+   "valid": false
+  },
+  {
+   "value": "",
+   "valid": false
+  },
+  {
+   "value": "35209900176148",
+   "valid": true
+  }
+ ]
+}

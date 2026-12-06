@@ -1,6 +1,6 @@
 {
  "operation": "checkWaybill",
- "note": "UPU S10 item identifiers and IATA air waybill numbers; validity agrees with a separate reference written from UPU S10-12 and the IATA mod-7 rule (ZZ is not an assigned country code).",
+ "note": "UPU S10 item identifiers and IATA air waybill numbers (ZZ is not an assigned country code); the S10 test numbers of tracking_number_data, the reference, are checked in tests/sources/tracking_number_data.",
  "echo": [
   "value"
  ],

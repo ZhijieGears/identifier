@@ -1,6 +1,6 @@
 {
  "operation": "checkImei",
- "note": "IMEI and IMEISV; validity agrees with python-stdnum 2.2 (imei) except 35209900176148: python-stdnum accepts a 14-digit IMEI without its check digit, the contract does not.",
+ "note": "IMEI and IMEISV; validity agrees with python-stdnum 2.2 (imei, compared in tests/sources/python-stdnum) except 35209900176148: python-stdnum accepts a 14-digit IMEI without its check digit, the contract does not.",
  "echo": [
   "value"
  ],

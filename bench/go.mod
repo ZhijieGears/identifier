@@ -14,9 +14,7 @@ require (
 	github.com/guanguans/id-validator v1.3.0
 	github.com/issue9/webfilter v0.9.0
 	github.com/jbub/banking v0.8.0
-	github.com/lukasaron/isbn v1.0.0
 	github.com/mavolin/standards v1.0.2
-	github.com/moraes/isbn v0.0.0-20151007102746-e6388fb1bfd5
 	github.com/nyaruka/phonenumbers v1.8.1
 	github.com/osamingo/checkdigit v1.1.0
 	github.com/robfordww/finident v0.2.1

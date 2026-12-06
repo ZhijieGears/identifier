@@ -1,0 +1,33 @@
+{
+ "reference": "python-stdnum 2.2",
+ "vectors": [
+  {
+   "value": "HWUPKR0MPOU8FGXBT394",
+   "valid": true
+  },
+  {
+   "value": "5493001kjtiigc8y1r12",
+   "valid": true
+  },
+  {
+   "value": "7LTW FZYI CNSX 8D62 1K86",
+   "valid": true
+  },
+  {
+   "value": "5493001KJTIIGC8Y1R13",
+   "valid": false
+  },
+  {
+   "value": "5493001KJTIIGC8Y1R1",
+   "valid": false
+  },
+  {
+   "value": "5493001KJTIIGC8Y1R1A",
+   "valid": false
+  },
+  {
+   "value": "",
+   "valid": false
+  }
+ ]
+}

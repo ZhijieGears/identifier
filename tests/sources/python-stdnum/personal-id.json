@@ -1,0 +1,89 @@
+{
+ "reference": "python-stdnum 2.2",
+ "vectors": [
+  {
+   "params": {
+    "country": "ES"
+   },
+   "value": "12345678Z",
+   "valid": true
+  },
+  {
+   "params": {
+    "country": "ES"
+   },
+   "value": "12345678-z",
+   "valid": true
+  },
+  {
+   "params": {
+    "country": "ES"
+   },
+   "value": "X1234567L",
+   "valid": true
+  },
+  {
+   "params": {
+    "country": "ES"
+   },
+   "value": "Y1234567X",
+   "valid": true
+  },
+  {
+   "params": {
+    "country": "ES"
+   },
+   "value": "Z1234567R",
+   "valid": true
+  },
+  {
+   "params": {
+    "country": "ES"
+   },
+   "value": "12345678A",
+   "valid": false
+  },
+  {
+   "params": {
+    "country": "ES"
+   },
+   "value": "X1234567A",
+   "valid": false
+  },
+  {
+   "params": {
+    "country": "ES"
+   },
+   "value": "1234567Z",
+   "valid": false
+  },
+  {
+   "params": {
+    "country": "ES"
+   },
+   "value": "K1234567L",
+   "valid": false
+  },
+  {
+   "params": {
+    "country": "ES"
+   },
+   "value": "A1234567Z",
+   "valid": false
+  },
+  {
+   "params": {
+    "country": "ES"
+   },
+   "value": "1234567AZ",
+   "valid": false
+  },
+  {
+   "params": {
+    "country": "ES"
+   },
+   "value": "",
+   "valid": false
+  }
+ ]
+}
