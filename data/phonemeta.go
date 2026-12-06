@@ -37,9 +37,14 @@ var phonemeta = build.Recipe{
 	Build: buildPhonemeta,
 }
 
-// PhonemetaColumns: a territory row has its region (001 for the non-geographic entities, as in libphonenumber v9.0.45),
-// calling code, 1 in main for the main region of its code, and its metadata as JSON (ops.PhoneTerritory).
-var PhonemetaColumns = []string{"kind", "region", "calling_code", "main", "value"}
+// PhonemetaColumns: row 0 is the libphonenumber release, row 1 its licence; then a row per territory with its region
+// (001 for the non-geographic entities, as in libphonenumber v9.0.45), calling code and metadata as JSON
+// (ops.PhoneTerritory), grouped by calling code in the order libphonenumber v9.0.45 tries the regions of a code: the
+// main one, then the others as PhoneNumberMetadata.xml lists them (BuildMetadataFromXml
+// .buildCountryCodeToRegionCodeMap). The indexes are searched in place, nothing is built when the package loads
+// (launchpad docs/platform/gears.md section 3.3): region_key is the region of a geographic territory, code_key the
+// calling code on the first row of its group.
+var PhonemetaColumns = []string{"kind", "region", "calling_code", "region_key", "code_key", "value"}
 
 func buildPhonemeta(sources *os.Root, _ []datapack.Source) (datapack.Meta, []datapack.Row, error) {
 	fail := func(err error) (datapack.Meta, []datapack.Row, error) { return datapack.Meta{}, nil, err }
@@ -59,48 +64,72 @@ func buildPhonemeta(sources *os.Root, _ []datapack.Source) (datapack.Meta, []dat
 		return datapack.Row{From: datapack.OpenFrom, To: datapack.OpenTo, Values: values}
 	}
 	rows := []datapack.Row{
-		row(map[string]string{"kind": "license", "value": string(license)}),
 		row(map[string]string{"kind": "release", "value": libphonenumberTag}),
+		row(map[string]string{"kind": "license", "value": string(license)}),
 	}
-	for _, t := range territories {
+	slices.SortStableFunc(territories, func(a, b ops.PhoneTerritory) int {
+		if a.CallingCode != b.CallingCode {
+			return a.CallingCode - b.CallingCode
+		}
+		switch {
+		case a.Main && !b.Main:
+			return -1
+		case b.Main && !a.Main:
+			return 1
+		}
+		return 0
+	})
+	for i, t := range territories {
 		j, err := json.Marshal(t)
 		if err != nil {
 			return fail(err)
 		}
-		main := ""
-		if t.Main {
-			main = "1"
+		cc := strconv.Itoa(t.CallingCode)
+		values := map[string]string{"kind": "territory", "region": t.Region, "calling_code": cc, "value": string(j)}
+		if t.Region != ops.PhoneNonGeoRegion {
+			values["region_key"] = t.Region
 		}
-		rows = append(rows, row(map[string]string{
-			"kind": "territory", "region": t.Region, "calling_code": strconv.Itoa(t.CallingCode), "main": main, "value": string(j),
-		}))
+		if i == 0 || territories[i-1].CallingCode != t.CallingCode {
+			values["code_key"] = cc
+		}
+		rows = append(rows, row(values))
 	}
-	return datapack.Meta{Columns: PhonemetaColumns, Keys: map[string][]string{}}, rows, nil
+	keys := map[string][]string{"region": {"region_key"}, "calling_code": {"code_key"}}
+	return datapack.Meta{Columns: PhonemetaColumns, Keys: keys}, rows, nil
 }
 
 func PhonesOf(p *datapack.Pack) (*ops.Phones, error) {
-	release := ""
-	var entries []ops.PhoneEntry
-	for r := range p.Rows() {
-		switch p.Value(r, "kind") {
-		case "release":
-			release = p.Value(r, "value")
-		case "territory":
-			cc, err := strconv.Atoi(p.Value(r, "calling_code"))
-			if err != nil {
-				return nil, fmt.Errorf("phonemeta row %d: %w", r, err)
-			}
-			entries = append(entries, ops.PhoneEntry{
-				Region: p.Value(r, "region"), CallingCode: cc, Main: p.Value(r, "main") == "1",
-				Metadata: func() string { return p.Value(r, "value") },
-			})
-		}
+	if p.Rows() < 3 || p.Value(0, "kind") != "release" || !p.HasIndex("region") || !p.HasIndex("calling_code") {
+		return nil, errors.New("phonemeta: not a package of this recipe (no release row, territories or indexes)")
 	}
-	if release == "" || len(entries) == 0 {
-		return nil, errors.New("phonemeta: no release or no territories")
-	}
-	return ops.NewPhones(release, entries), nil
+	return ops.NewPhones(p.Value(0, "value"), phoneRows{p}), nil
 }
+
+type phoneRows struct{ p *datapack.Pack }
+
+func (r phoneRows) Region(code string) (int, bool) {
+	rows := r.p.Find("region", code, nil)
+	if len(rows) == 0 {
+		return 0, false
+	}
+	return rows[0], true
+}
+
+func (r phoneRows) Code(cc int) []int {
+	key := strconv.Itoa(cc)
+	rows := r.p.Find("calling_code", key, nil)
+	if len(rows) == 0 {
+		return nil
+	}
+	for i := rows[0] + 1; i < r.p.Rows() && r.p.Value(i, "calling_code") == key; i++ {
+		rows = append(rows, i)
+	}
+	return rows
+}
+
+func (r phoneRows) RegionOf(row int) string { return r.p.Value(row, "region") }
+
+func (r phoneRows) Metadata(row int) string { return r.p.Value(row, "value") }
 
 type xmlAttrs []xml.Attr
 

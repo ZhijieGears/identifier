@@ -72,9 +72,10 @@ type phoneTerritory struct {
 }
 
 type Phones struct {
-	Release  string
-	byRegion map[string]*lazyTerritory
-	byCode   map[int][]*lazyTerritory
+	Release string
+	src     PhoneSource
+	rows    sync.Map
+	codes   sync.Map
 }
 
 type lazyTerritory struct {
@@ -82,32 +83,42 @@ type lazyTerritory struct {
 	get    func() (*phoneTerritory, error)
 }
 
-type PhoneEntry struct {
-	Region      string
-	CallingCode int
-	Main        bool
-	Metadata    func() string
+// PhoneSource finds the territories' rows in the phonemeta package, which stays where it is mapped. Code gives the
+// rows of a calling code in the order libphonenumber v9.0.45 tries them: the main region first, then the order of
+// PhoneNumberMetadata.xml (BuildMetadataFromXml.buildCountryCodeToRegionCodeMap).
+type PhoneSource interface {
+	Region(code string) (row int, ok bool)
+	Code(cc int) []int
+	RegionOf(row int) string
+	Metadata(row int) string
 }
 
-// NewPhones takes the entries in the order of PhoneNumberMetadata.xml: as in libphonenumber v9.0.45, the regions of a calling code are tried in
-// that order after the main one (BuildMetadataFromXml.buildCountryCodeToRegionCodeMap).
-func NewPhones(release string, entries []PhoneEntry) *Phones {
+// NewPhones decodes a territory when a number first needs it and keeps it for the next ones.
+func NewPhones(release string, src PhoneSource) *Phones {
 	syntax()
-	p := &Phones{Release: release, byRegion: map[string]*lazyTerritory{}, byCode: map[int][]*lazyTerritory{}}
-	for _, e := range entries {
-		l := &lazyTerritory{region: e.Region, get: sync.OnceValues(func() (*phoneTerritory, error) {
-			return decodeTerritory(e.Metadata())
-		})}
-		if e.Region != phoneNonGeoRegion {
-			p.byRegion[e.Region] = l
-		}
-		if e.Main {
-			p.byCode[e.CallingCode] = append([]*lazyTerritory{l}, p.byCode[e.CallingCode]...)
-		} else {
-			p.byCode[e.CallingCode] = append(p.byCode[e.CallingCode], l)
-		}
+	return &Phones{Release: release, src: src}
+}
+
+func (p *Phones) territory(row int) *lazyTerritory {
+	if l, ok := p.rows.Load(row); ok {
+		return l.(*lazyTerritory)
 	}
-	return p
+	l, _ := p.rows.LoadOrStore(row, &lazyTerritory{region: p.src.RegionOf(row), get: sync.OnceValues(func() (*phoneTerritory, error) {
+		return decodeTerritory(p.src.Metadata(row))
+	})})
+	return l.(*lazyTerritory)
+}
+
+func (p *Phones) code(cc int) []*lazyTerritory {
+	if list, ok := p.codes.Load(cc); ok {
+		return list.([]*lazyTerritory)
+	}
+	var list []*lazyTerritory
+	for _, row := range p.src.Code(cc) {
+		list = append(list, p.territory(row))
+	}
+	got, _ := p.codes.LoadOrStore(cc, list)
+	return got.([]*lazyTerritory)
 }
 
 func decodeTerritory(s string) (*phoneTerritory, error) {

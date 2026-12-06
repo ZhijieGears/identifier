@@ -17,7 +17,7 @@ import (
 // names in comments are its methods and constants.
 
 const (
-	phoneNonGeoRegion = "001"
+	PhoneNonGeoRegion = "001"
 	phoneMinNSN       = 2
 	phoneMaxNSN       = 17
 	phoneMaxInput     = 250
@@ -163,7 +163,7 @@ func Phone(p *Phones, defaultRegion, value string) (gen.PhoneResult, error) {
 	if meta != nil {
 		typ = numberType(n.nsn, meta)
 	}
-	formatting, err := p.byCode[n.cc][0].get()
+	formatting, err := p.code(n.cc)[0].get()
 	if err != nil {
 		return r, err
 	}
@@ -185,7 +185,7 @@ func Phone(p *Phones, defaultRegion, value string) (gen.PhoneResult, error) {
 	if n.ext != "" {
 		r.Extension = gen.NewOptString(n.ext)
 	}
-	if region != phoneNonGeoRegion {
+	if region != PhoneNonGeoRegion {
 		r.Country = gen.NewOptString(region)
 	}
 	r.Type = gen.NewOptString(typ.String())
@@ -193,11 +193,11 @@ func Phone(p *Phones, defaultRegion, value string) (gen.PhoneResult, error) {
 }
 
 func (p *Phones) region(code string) (*phoneTerritory, error) {
-	l, ok := p.byRegion[code]
+	row, ok := p.src.Region(code)
 	if !ok {
 		return nil, nil
 	}
-	return l.get()
+	return p.territory(row).get()
 }
 
 // libphonenumber v9.0.45 parseHelper with checkRegion and without keeping the raw input.
@@ -234,7 +234,7 @@ func (p *Phones) parse(value, defaultRegion string) (phoneNumber, error) {
 		return phoneNumber{}, err
 	}
 	if cc != 0 {
-		main := p.byCode[cc][0]
+		main := p.code(cc)[0]
 		if main.region != defaultRegion {
 			if meta, err = main.get(); err != nil {
 				return phoneNumber{}, err
@@ -390,7 +390,7 @@ func (p *Phones) extractCountryCode(s string, meta *phoneTerritory) (int, string
 		if full[0] != '0' {
 			for i := 1; i <= 3 && i <= len(full); i++ {
 				cc, _ := strconv.Atoi(full[:i])
-				if _, ok := p.byCode[cc]; ok {
+				if len(p.code(cc)) > 0 {
 					return cc, full[i:], nil
 				}
 			}
@@ -519,7 +519,7 @@ func numberType(nsn string, meta *phoneTerritory) phoneType {
 
 // libphonenumber v9.0.45 getRegionCodeForNumber with the metadata of that region; "" and nil when no region of the code matches.
 func (p *Phones) regionOf(n phoneNumber) (string, *phoneTerritory, error) {
-	list := p.byCode[n.cc]
+	list := p.code(n.cc)
 	if len(list) == 1 {
 		t, err := list[0].get()
 		return list[0].region, t, err

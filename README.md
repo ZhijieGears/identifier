@@ -5,7 +5,7 @@
 - 契约：[`contract/openapi.yaml`](contract/openapi.yaml)；清单：[`gear.yaml`](gear.yaml)。
 - 各语言的实现都要通过的用例：[`tests/cases/`](tests/cases/)。
 - Go：`github.com/ZhijieGears/identifier/v3`；`identifier.New(dataDir, config)` 读数据包目录、实现生成的 `gen.Handler`，并给出加载单位（`identifier.Open(dataDir, config)` 给出 `http.Handler`），launchpad 在进程内直接调，远程调用用 `gen.Client`，签名相同。
-- 加载单位（gearkit 的 `Units`）只有一个 `phonemeta`：数据包与从它建的号段索引、号码的通用正则；默认在启动时加载，配置的 `lazy` 写上它就第一次查电话号码时才加载。其余的检查不建任何东西：表是 `switch` 与常量，包初始化时什么都不分配。
+- 加载单位（gearkit 的 `Units`）只有一个 `phonemeta`：数据包（mmap 打开，按它自带的地区与国家代码索引就地查找，加载时不建索引；一个地区的号段在第一次用到时解码并留下）与号码的通用正则；默认在启动时加载，配置的 `lazy` 写上它就第一次查电话号码时才加载。其余的检查不建任何东西：表是 `switch` 与常量，包初始化时什么都不分配。
 - 单独运行：`gear-identifier serve --data DIR [--fetch]` 加 `--socket PATH` 或 `--port N`；`/healthz`、`/manifest` 与 `Gear-Timeout` 头来自 [gearkit](https://github.com/ZhijieGears/gearkit)。
 
 按国家的号码（个人身份号码、企业与税务登记号、车牌号、证件号码）在请求里带 `country`（ISO 3166-1 两位代码），现在支持中国（CN）与西班牙（ES），别的国家等项目要用时再加。
