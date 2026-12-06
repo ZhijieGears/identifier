@@ -74,8 +74,9 @@ type phoneTerritory struct {
 type Phones struct {
 	Release string
 	src     PhoneSource
-	rows    sync.Map
-	codes   sync.Map
+	mu      sync.RWMutex
+	rows    map[int]*lazyTerritory
+	codes   map[int][]*lazyTerritory
 }
 
 type lazyTerritory struct {
@@ -93,32 +94,53 @@ type PhoneSource interface {
 	Metadata(row int) string
 }
 
-// NewPhones decodes a territory when a number first needs it and keeps it for the next ones.
+// NewPhones builds nothing from the package: a territory is decoded when a number first needs it and kept for the
+// next ones (launchpad docs/platform/gears.md section 3.3).
 func NewPhones(release string, src PhoneSource) *Phones {
 	syntax()
-	return &Phones{Release: release, src: src}
+	return &Phones{Release: release, src: src, rows: map[int]*lazyTerritory{}, codes: map[int][]*lazyTerritory{}}
 }
 
 func (p *Phones) territory(row int) *lazyTerritory {
-	if l, ok := p.rows.Load(row); ok {
-		return l.(*lazyTerritory)
+	p.mu.RLock()
+	l, ok := p.rows[row]
+	p.mu.RUnlock()
+	if ok {
+		return l
 	}
-	l, _ := p.rows.LoadOrStore(row, &lazyTerritory{region: p.src.RegionOf(row), get: sync.OnceValues(func() (*phoneTerritory, error) {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	return p.territoryLocked(row)
+}
+
+func (p *Phones) territoryLocked(row int) *lazyTerritory {
+	if l, ok := p.rows[row]; ok {
+		return l
+	}
+	l := &lazyTerritory{region: p.src.RegionOf(row), get: sync.OnceValues(func() (*phoneTerritory, error) {
 		return decodeTerritory(p.src.Metadata(row))
-	})})
-	return l.(*lazyTerritory)
+	})}
+	p.rows[row] = l
+	return l
 }
 
 func (p *Phones) code(cc int) []*lazyTerritory {
-	if list, ok := p.codes.Load(cc); ok {
-		return list.([]*lazyTerritory)
+	p.mu.RLock()
+	list, ok := p.codes[cc]
+	p.mu.RUnlock()
+	if ok {
+		return list
 	}
-	var list []*lazyTerritory
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	if list, ok := p.codes[cc]; ok {
+		return list
+	}
 	for _, row := range p.src.Code(cc) {
-		list = append(list, p.territory(row))
+		list = append(list, p.territoryLocked(row))
 	}
-	got, _ := p.codes.LoadOrStore(cc, list)
-	return got.([]*lazyTerritory)
+	p.codes[cc] = list
+	return list
 }
 
 func decodeTerritory(s string) (*phoneTerritory, error) {
