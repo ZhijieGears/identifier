@@ -9,13 +9,13 @@ functions:
       status: 已发布
       country: CN
       refs: [{title: GB 11643-1999 公民身份号码}, {title: GB/T 2260 中华人民共和国行政区划代码}]
-      strong: 用例全过（15/15），没有硬性缺陷；每个值 0.11–0.12 µs、分配 19 B，整个包常驻约 96 KB（量时其中约 64 KB 是 mavolin/standards 的国家代码表、17 KB 是 IBAN 用的 jbub/banking，两者都已换掉）；一次请求最多 1000 个值，换实现对项目没有实际差别
+      strong: 用例全过（15/15），没有硬性缺陷；每个值 76–86 ns、分配 19 B，常驻约 23 KB（2026-12-06 的读数，量时别的程序占着 2–3 核，两轮之间的差算波动）；一次请求最多 1000 个值，换实现对项目没有实际差别
       delivery: {candidate: 自己写, form: wasm, why: 用 Rust 重写只为比语言与调用方式（README 的“语言与调用方式”）：嵌进 Go 先用 WASM（gears.md 2.3 节），在 2026-12-04-rust 那一轮里一次一个值慢约 4 倍（cgo 约 3.5 倍），一次 1000 个值时只多约 10%；cgo 的读数一并记下。两种形态都没有选，Go 的实现留在 main}
       rewrite: {condition: slow, why: 唯一用例全过的 guanguans/id-validator 每个值约 123 µs、分配约 145 KiB（每次调用重读区划表），比自己的慢约 1000 倍；issue9/webfilter 与 sleagon/chinaid 不查出生日期与地区}
       candidates:
         - {own: true, lang: go, cases: 15/15, ns: [76, 86], cpu: [90, 101], alloc: [19, 19], mem: [23192], chosen: true, note: 多查出生日期与地区，所以比只算校验位的库慢}
         - {name: issue9/webfilter gb11643, project: 'https://github.com/issue9/webfilter', version: v0.9.0, lang: go, license: MIT, roles: [measured], fit: {extras: 别的过滤与校验（邮箱、网址、敏感词）, released: '2024-12-05', commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go；仓库已归档, vulns: none}, cases: 11/15, ns: [58, 57], cpu: [59, 58], alloc: [2, 2], mem: [9528, 3632], why: 不查出生日期与地区}
-        - {name: guanguans/id-validator, project: 'https://github.com/guanguans/id-validator', version: v1.3.0, lang: go, license: MIT, roles: [measured, reference], fit: {extras: 按地区代码查地名、生成假号码, released: '2024-04-28', commits: 14, license_use: project, deploy: Go 库，进程内，纯 Go，每次调用读一遍区划表, vulns: none}, out: slower, cases: 15/15, ns: [125767, 92163], cpu: [225726, 217524], alloc: [147336, 147468], mem: [61496], why: 每次调用都重新加载区划表，慢约 1000 倍，每个值分配约 145 KiB}
+        - {name: guanguans/id-validator, project: 'https://github.com/guanguans/id-validator', version: v1.3.0, lang: go, license: MIT, roles: [measured, reference], fit: {extras: 按地区代码查地名、生成假号码, released: '2024-04-28', commits: 14, license_use: project, deploy: Go 库，进程内，纯 Go，每次调用读一遍区划表, vulns: none}, out: slower, cases: 15/15, ns: [125767, 92163], cpu: [225726, 217524], alloc: [147336, 147468], mem: [61496], why: 每次调用都重新加载区划表，每个值 92–126 µs，慢约 1000 倍，每个值分配约 145 KiB}
         - {name: sleagon/chinaid, project: 'https://github.com/sleagon/chinaid', version: v0.4.2, lang: go, license: MIT, roles: [measured], fit: {extras: none, released: '2020-09-15', commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go, vulns: none}, cases: 11/15, ns: [57, 55], cpu: [57, 55], alloc: [2, 2], mem: [1248, 0], why: 不查出生日期与地区}
         - {own: true, form: cgo, cases: 15/15, ns: [234, 234], cpu: [333, 333], alloc: [265, 265], mem: [10448, 15976], out: slower, note: Rust 重写（标签 tried/rust 的 bench/lang/rust），经 cgo 链进 Go；读数来自 2026-12-04-rust 那一轮，与表里其余候选不是同一轮，倍数以那一轮为准, why: 一次一个值时跨 cgo 边界与转成契约结果的开销比检查本身大，慢约 3.5 倍；一次 1000 个值时与 Go 相当（README 的“语言与调用方式”）。cgo 要 C 工具链与按平台构建}
         - {own: true, form: wasm, cases: 15/15, ns: [276, 269], cpu: [375, 368], alloc: [257, 257], mem: [46792, 46936], out: slower, note: Rust 重写（标签 tried/rust 的 bench/lang/rust），编成 WASM 由 wazero 在同一进程里跑；读数来自 2026-12-04-rust 那一轮，倍数以那一轮为准, why: 一次一个值慢约 4 倍，运行时与模块常驻约 46 KiB；一次 1000 个值时只比 Go 多约 10%（README 的“语言与调用方式”）}
@@ -44,11 +44,11 @@ functions:
       status: 已发布
       country: ES
       refs: [{title: Real Decreto 1065/2007（NIF 的组成）, url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2007-15984'}, {title: python-stdnum 2.2（参照实现）, url: 'https://pypi.org/project/python-stdnum/'}]
-      strong: 用例全过（12/12），没有硬性缺陷；每个值 0.13 µs、分配 12 B；一次请求最多 1000 个值，换实现对项目没有实际差别
+      strong: 用例全过（12/12），没有硬性缺陷；每个值 117–134 ns、分配 12 B（2026-12-06 的读数，量时别的程序占着 2–3 核，两轮之间的差算波动）；一次请求最多 1000 个值，换实现对项目没有实际差别
       rewrite: {condition: cheap, why: DNI 与 NIE 是八位数字模 23 取一个字母（Real Decreto 1065/2007），算法很小；用例全过的 criptalia/spanish_dni_validator 用正则，慢约 4 倍、每个值分配 270 B，也没有发布版本}
       candidates:
         - {own: true, lang: go, cases: 12/12, ns: [134, 117], cpu: [144, 128], alloc: [12, 12], mem: [22904], chosen: true}
-        - {name: criptalia/spanish_dni_validator, project: 'https://github.com/criptalia/spanish_dni_validator', version: v0.0.0-20230502125532-3278e5ffc050, lang: go, license: MIT, roles: [measured], fit: {extras: none, released: none, commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go，用正则, vulns: none}, out: slower, cases: 12/12, ns: [462, 422], cpu: [691, 640], alloc: [270, 270], mem: [29816], why: 用正则匹配，慢约 4 倍，每个值分配 270 B；没有发布版本}
+        - {name: criptalia/spanish_dni_validator, project: 'https://github.com/criptalia/spanish_dni_validator', version: v0.0.0-20230502125532-3278e5ffc050, lang: go, license: MIT, roles: [measured], fit: {extras: none, released: none, commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go，用正则, vulns: none}, out: slower, cases: 12/12, ns: [462, 422], cpu: [691, 640], alloc: [270, 270], mem: [29816], why: 用正则匹配，每个值 422–462 ns，慢约 3.5 倍，分配 270 B；没有发布版本}
         - {name: python-stdnum, project: 'https://github.com/arthurdejong/python-stdnum', version: '2.2', lang: python, license: LGPL-2.1-or-later, roles: [reference], fit: {extras: 两百多种别的号码, released: '2026-01-04', commits: 30, license_use: project, deploy: Python 库：另起 Python 进程或服务, vulns: none}, note: refs 里的参照实现：用例的合法与否与它的 es.dni、es.nie 一致（tests/cases/personal-id.json 的说明）, why: Python 库，要另起 Python 进程；只当差分参照}
   各国企业与税务登记号：校验与解析（按国家；例如中国统一社会信用代码与组织机构代码、欧盟增值税号、美国 EIN）:
     - part: 中国统一社会信用代码
@@ -118,13 +118,13 @@ functions:
     - part: ISBN
       status: 已发布
       refs: [{title: ISO 2108（ISBN）}, {title: python-stdnum 2.2（参照实现）, url: 'https://pypi.org/project/python-stdnum/'}]
-      strong: 用例全过（10/10），没有硬性缺陷；每个值约 0.2 µs、分配 39 B；一次请求最多 1000 个值，换实现对项目没有实际差别
+      strong: 用例全过（10/10），没有硬性缺陷；每个值 180–197 ns、分配 39 B（2026-12-06 的读数，量时别的程序占着 2–3 核，两轮之间的差算波动）；一次请求最多 1000 个值，换实现对项目没有实际差别
       rewrite: {condition: cheap, why: ISBN 是 978、979 前缀加 EAN-13 或模 11 校验，算法很小；用例全过的 skowalak/isbn 慢约 2 倍、没有发布版本，别的把别的 EAN-13 当作 ISBN 或不认 979}
       candidates:
         - {own: true, lang: go, cases: 10/10, ns: [197, 180], cpu: [231, 211], alloc: [39, 39], mem: [17168], chosen: true}
         - {name: moraes/isbn, project: 'https://github.com/moraes/isbn', version: v0.0.0-20151007102746-e6388fb1bfd5, lang: go, license: BSD-3-Clause, roles: [measured], fit: {extras: none, released: none, commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go, vulns: none}, cases: 9/10, ns: [232, 226], cpu: [247, 241], alloc: [32, 32], mem: [0, 0], why: 把 978、979 以外的 EAN-13 当作 ISBN}
         - {name: lukasaron/isbn, project: 'https://github.com/lukasaron/isbn', version: v1.0.0, lang: go, license: BSD-3-Clause, roles: [measured], fit: {extras: ISBN-10 与 ISBN-13 互转, released: '2020-01-24', commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go, vulns: none}, cases: 9/10, ns: [710, 698], cpu: [751, 737], alloc: [83, 83], mem: [0, 2320], why: 不认 979 开头的 ISBN}
-        - {name: skowalak/isbn, project: 'https://github.com/skowalak/isbn', version: v0.0.0-20240205221643-aa3ad5df03ab, lang: go, license: MIT, roles: [measured], fit: {extras: ISBN-10 与 ISBN-13 互转, released: none, commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go, vulns: none}, out: slower, cases: 10/10, ns: [410, 375], cpu: [513, 471], alloc: [121, 121], mem: [22904], why: 慢约 2 倍，每个值分配 121 B；没有发布版本}
+        - {name: skowalak/isbn, project: 'https://github.com/skowalak/isbn', version: v0.0.0-20240205221643-aa3ad5df03ab, lang: go, license: MIT, roles: [measured], fit: {extras: ISBN-10 与 ISBN-13 互转, released: none, commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go, vulns: none}, out: slower, cases: 10/10, ns: [410, 375], cpu: [513, 471], alloc: [121, 121], mem: [22904], why: 每个值 375–410 ns，慢约 2 倍，分配 121 B；没有发布版本}
         - {name: osamingo/checkdigit, project: 'https://github.com/osamingo/checkdigit', version: v1.1.0, lang: go, license: MIT, roles: [measured], fit: {extras: Verhoeff、Damm 等别的校验位算法, released: '2025-03-22', commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go, vulns: none}, cases: 9/10, ns: [158, 156], cpu: [166, 164], alloc: [18, 18], mem: [0, 0], why: 只算校验位，把 978、979 以外的 EAN-13 当作 ISBN}
         - {name: python-stdnum, project: 'https://github.com/arthurdejong/python-stdnum', version: '2.2', lang: python, license: LGPL-2.1-or-later, roles: [reference], fit: {extras: 两百多种别的号码, released: '2026-01-04', commits: 30, license_use: project, deploy: Python 库：另起 Python 进程或服务, vulns: none}, note: 用例的合法与否与它的 isbn 一致（tests/cases/isbn.json 的说明）, why: Python 库，要另起 Python 进程；只当差分参照}
     - part: IMEI
@@ -139,12 +139,12 @@ functions:
     - part: LEI
       status: 已发布
       refs: [{title: 'ISO 17442-1:2020（LEI）'}, {title: python-stdnum 2.2（参照实现）, url: 'https://pypi.org/project/python-stdnum/'}]
-      strong: 用例全过（7/7），没有硬性缺陷；每个值约 0.21 µs、分配 17 B；一次请求最多 1000 个值，换实现对项目没有实际差别
+      strong: 用例全过（7/7），没有硬性缺陷；每个值 196–208 ns、分配 17 B（2026-12-06 的读数，量时别的程序占着 2–3 核，两轮之间的差算波动）；一次请求最多 1000 个值，换实现对项目没有实际差别
       rewrite: {condition: cheap, why: LEI 是 ISO 7064 MOD 97-10，算法很小，还要给出各部分；用例全过的 trisacrypto/lei 耗时相当，多一个依赖、不给出各部分；robfordww/finident 还要求第 5、6 位是 00}
       candidates:
         - {own: true, lang: go, cases: 7/7, ns: [208, 196], cpu: [223, 211], alloc: [17, 17], mem: [22904], chosen: true}
         - {name: robfordww/finident, project: 'https://github.com/robfordww/finident', version: v0.2.1, lang: go, license: MIT, roles: [measured], fit: {extras: CUSIP、SEDOL, released: '2025-09-17', commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go, vulns: none}, cases: 5/7, ns: [248, 241], cpu: [263, 258], alloc: [35, 35], mem: [0, 368], why: '要求第 5、6 位是 00，拒绝不是 00 的有效 LEI（ISO 17442-1:2020 已取消这条）'}
-        - {name: trisacrypto/lei, project: 'https://github.com/trisacrypto/lei', version: v1.0.0, lang: go, license: MIT, roles: [measured], fit: {extras: 生成 LEI, released: '2023-07-07', commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go, vulns: none}, out: slower, cases: 7/7, ns: [231, 217], cpu: [253, 238], alloc: [26, 26], mem: [23072], why: 读数比自己写的慢约 25%（262–269 对 210–215 ns），在波动的边上：性能相当时留现在的 main；多一个依赖，也不给出各部分}
+        - {name: trisacrypto/lei, project: 'https://github.com/trisacrypto/lei', version: v1.0.0, lang: go, license: MIT, roles: [measured], fit: {extras: 生成 LEI, released: '2023-07-07', commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go, vulns: none}, out: slower, cases: 7/7, ns: [231, 217], cpu: [253, 238], alloc: [26, 26], mem: [23072], why: 每个值 217–231 ns 对自己写的 196–208 ns，只慢约 10%，在波动之内：性能相当时留现在的 main；多一个依赖，也不给出各部分}
         - {name: python-stdnum, project: 'https://github.com/arthurdejong/python-stdnum', version: '2.2', lang: python, license: LGPL-2.1-or-later, roles: [reference], fit: {extras: 两百多种别的号码, released: '2026-01-04', commits: 30, license_use: project, deploy: Python 库：另起 Python 进程或服务, vulns: none}, note: 用例的合法与否与它的 lei 一致（tests/cases/lei.json 的说明）, why: Python 库，要另起 Python 进程；只当差分参照}
     - part: ISIN
       status: 已发布
