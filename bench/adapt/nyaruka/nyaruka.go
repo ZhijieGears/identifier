@@ -16,7 +16,7 @@ var types = map[phonenumbers.PhoneNumberType]string{
 	phonenumbers.VOICEMAIL: "voicemail",
 }
 
-// Run answers as the Gear does; libphonenumber's region 001 (non-geographic entities) is no country.
+// Run answers as the Gear does; libphonenumber v9.0.45's region 001 (non-geographic entities) is no country.
 func Run(in any) any {
 	v := value.Of(in)
 	n, err := phonenumbers.Parse(v.Value, v.Country)

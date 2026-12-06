@@ -51,7 +51,6 @@ type Part struct {
 	Check      func(got any, k map[string]any) bool
 }
 
-// valid compares a candidate's verdict: most libraries say only whether a value is valid.
 func valid(got any, k map[string]any) bool { return got == k["valid"] }
 
 func phone(got any, k map[string]any) bool { return got == value.PhoneWant(k) }
@@ -113,7 +112,8 @@ var Parts = []Part{
 	{Name: "VIN", Check: valid, Candidates: []Candidate{c(Own, "", own.Vin)}},
 	{Name: "集装箱号", Check: valid, Candidates: []Candidate{c(Own, "", own.Container)}},
 	{Name: "电话号码", Check: phone, Candidates: []Candidate{
-		{Name: Own, Prepare: own.PreparePhone, Run: own.Phone}, c("nyaruka/phonenumbers", "", nyaruka.Run),
+		{Name: Own, Prepare: own.PreparePhone, Run: own.Phone},
+		c("nyaruka/phonenumbers", "", nyaruka.Run),
 		c("ttacon/libphonenumber", "", ttacon.Run),
 	}},
 	{Name: "标准号", Check: valid, Candidates: []Candidate{c(Own, "", own.Standard)}},

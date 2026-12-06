@@ -53,7 +53,6 @@ type phone struct {
 	in     value.Input
 }
 
-// PreparePhone opens the phonemeta package built from the archived sources once, outside the timed calls.
 func PreparePhone(c map[string]any) any {
 	return phone{phones(), value.Of(value.Prepare(c))}
 }

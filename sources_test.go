@@ -24,8 +24,8 @@ func readSource(t *testing.T, v any, path ...string) {
 
 type validity struct {
 	Vectors []struct {
-		Value  string         `json:"value"`
-		Valid  bool           `json:"valid"`
+		Value string `json:"value"`
+		Valid bool   `json:"valid"`
 	} `json:"vectors"`
 }
 

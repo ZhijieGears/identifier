@@ -30,7 +30,6 @@ import (
 	"github.com/ZhijieGears/identifier/v3/internal/casejson"
 )
 
-// today is the date the cases are read on: birth and expiry dates, and standards' years, are checked against it.
 var today = time.Date(2026, 12, 4, 0, 0, 0, 0, time.UTC)
 
 func dataDir(t *testing.T) string {
@@ -86,23 +85,23 @@ var batch = map[string]struct {
 	field string
 	item  []string
 }{
-	"checkPersonalId": values,
-	"checkBusinessId": values,
-	"checkBankCard": values,
-	"checkIban": values,
-	"checkBic": values,
-	"checkIsbn": values,
-	"checkImei": values,
-	"checkLei": values,
-	"checkIsin": values,
-	"checkWaybill": values,
-	"parseMrz": values,
-	"checkPlate": values,
+	"checkPersonalId":     values,
+	"checkBusinessId":     values,
+	"checkBankCard":       values,
+	"checkIban":           values,
+	"checkBic":            values,
+	"checkIsbn":           values,
+	"checkImei":           values,
+	"checkLei":            values,
+	"checkIsin":           values,
+	"checkWaybill":        values,
+	"parseMrz":            values,
+	"checkPlate":          values,
 	"checkTravelDocument": values,
-	"checkVin": values,
-	"checkContainer": values,
-	"checkStandard": values,
-	"checkPhone": values,
+	"checkVin":            values,
+	"checkContainer":      values,
+	"checkStandard":       values,
+	"checkPhone":          values,
 }
 
 func item(c map[string]any, keys []string) any {
@@ -476,7 +475,8 @@ var rejected = []struct {
 	{"phone value too long", "/phone/check", map[string]any{"values": []string{"+" + strings.Repeat("1", 64)}}},
 }
 
-// Without the phonemeta package only checkPhone fails, with data_missing; the other checks use no data.
+// Without its data package the operation using it answers data_missing and the others go on (launchpad
+// docs/platform/gears.md section 3.3).
 func TestWithoutPhoneData(t *testing.T) {
 	for name, c := range gearkit.LoadModes() {
 		t.Run(name, func(t *testing.T) {
@@ -493,7 +493,8 @@ func TestWithoutPhoneData(t *testing.T) {
 	}
 }
 
-// The recipe in data/ rebuilds the package the manifest lists from the archived sources, byte for byte.
+// The same archived sources build the same bytes (launchpad docs/platform/gears.md section 3.3): the package the
+// manifest lists.
 func TestManifestListsTheBuiltPackage(t *testing.T) {
 	t.Setenv("XDG_CACHE_HOME", t.TempDir())
 	dir := t.TempDir()

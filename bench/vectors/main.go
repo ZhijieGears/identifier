@@ -53,7 +53,6 @@ func differs(country string) string {
 	return ""
 }
 
-// Alphabet is what a changed character may become.
 const Alphabet = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 
 type example struct {
