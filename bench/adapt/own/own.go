@@ -1,14 +1,10 @@
 package own
 
 import (
-	"path/filepath"
-	"sync"
-
 	"github.com/ZhijieGears/identifier/v3/gen"
 	"github.com/ZhijieGears/identifier/v3/ops"
 
 	"github.com/ZhijieGears/identifier/v3/bench/adapt/value"
-	"github.com/ZhijieGears/identifier/v3/bench/phonepack"
 )
 
 var Prepare = value.Prepare
@@ -45,26 +41,3 @@ func Vin(in any) any       { return ops.Vin(value.Of(in).Value, true).Valid }
 func Container(in any) any { return ops.Container(value.Of(in).Value).Valid }
 func Mrz(in any) any       { return ops.Mrz(value.Of(in).Value, value.Today).Valid }
 func Standard(in any) any  { return ops.Standard(value.Of(in).Value, value.Today, nil).Valid }
-
-var phones = sync.OnceValue(func() *ops.Phones { return phonepack.Open(filepath.Join("..", "..")) })
-
-type phone struct {
-	phones *ops.Phones
-	in     value.Input
-}
-
-func PreparePhone(c map[string]any) any {
-	return phone{phones(), value.Of(value.Prepare(c))}
-}
-
-func Phone(in any) any {
-	p, _ := in.(phone)
-	r, err := ops.Phone(p.phones, p.in.Country, p.in.Value)
-	if err != nil {
-		panic(err)
-	}
-	if !r.Valid {
-		return "invalid"
-	}
-	return value.Phone(r.Normalized.Value, r.International.Value, r.National.Value, r.Rfc3966.Value, r.Type.Value, r.Country.Value)
-}

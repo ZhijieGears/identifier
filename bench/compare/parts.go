@@ -16,6 +16,7 @@ import (
 	"github.com/ZhijieGears/identifier/v3/bench/adapt/mimir"
 	"github.com/ZhijieGears/identifier/v3/bench/adapt/nyaruka"
 	"github.com/ZhijieGears/identifier/v3/bench/adapt/own"
+	"github.com/ZhijieGears/identifier/v3/bench/adapt/ownphone"
 	"github.com/ZhijieGears/identifier/v3/bench/adapt/skowalakisbn"
 	"github.com/ZhijieGears/identifier/v3/bench/adapt/spanishdni"
 	"github.com/ZhijieGears/identifier/v3/bench/adapt/standards"
@@ -112,7 +113,7 @@ var Parts = []Part{
 	{Name: "VIN", Check: valid, Candidates: []Candidate{c(Own, "", own.Vin)}},
 	{Name: "集装箱号", Check: valid, Candidates: []Candidate{c(Own, "", own.Container)}},
 	{Name: "电话号码", Check: phone, Candidates: []Candidate{
-		{Name: Own, Prepare: own.PreparePhone, Run: own.Phone},
+		{Name: Own, Prepare: ownphone.Prepare, Run: ownphone.Run},
 		c("nyaruka/phonenumbers", "", nyaruka.Run),
 		c("ttacon/libphonenumber", "", ttacon.Run),
 	}},
