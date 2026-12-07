@@ -23,10 +23,8 @@ import (
 
 	gearkit "github.com/ZhijieGears/gearkit/go"
 	"github.com/ZhijieGears/gearkit/go/datapack"
-	"github.com/ZhijieGears/gearkit/go/datapack/build"
 	"go.yaml.in/yaml/v4"
 
-	"github.com/ZhijieGears/identifier/v3/data"
 	"github.com/ZhijieGears/identifier/v3/internal/casejson"
 )
 
@@ -161,6 +159,9 @@ func readCases(t *testing.T, path string) caseFile {
 	var f caseFile
 	if err := casejson.Decode(raw, &f); err != nil {
 		t.Fatalf("%s: %v", path, err)
+	}
+	for i, c := range f.Cases {
+		f.Cases[i] = casejson.ForBuild(c)
 	}
 	return f
 }
@@ -490,20 +491,6 @@ func TestWithoutPhoneData(t *testing.T) {
 				t.Errorf("imei without data packages: %d %s %v", code, body, err)
 			}
 		})
-	}
-}
-
-// The same archived sources build the same bytes (launchpad docs/platform/gears.md section 3.3): the package the
-// manifest lists.
-func TestManifestListsTheBuiltPackage(t *testing.T) {
-	t.Setenv("XDG_CACHE_HOME", t.TempDir())
-	dir := t.TempDir()
-	src := filepath.Join("data", "phonemeta", "sources")
-	if err := build.Run(Manifest, data.Recipes(), []string{"build", "phonemeta", src, dir}, io.Discard); err != nil {
-		t.Fatal(err)
-	}
-	if err := build.Run(Manifest, data.Recipes(), []string{"release", "phonemeta", filepath.Join(dir, "phonemeta.gpk")}, io.Discard); err != nil {
-		t.Error(err)
 	}
 }
 

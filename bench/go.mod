@@ -6,8 +6,8 @@ replace github.com/ZhijieGears/identifier/v3 => ../
 
 require (
 	cmdscale.com/corfin v0.5.1
-	github.com/ZhijieGears/devkit/go v0.13.0
-	github.com/ZhijieGears/gearkit/go v0.4.5
+	github.com/ZhijieGears/devkit/go v0.14.1
+	github.com/ZhijieGears/gearkit/go v0.5.1
 	github.com/ZhijieGears/identifier/v3 v3.0.0
 	github.com/criptalia/spanish_dni_validator v0.0.0-20230502125532-3278e5ffc050
 	github.com/gmrtd/gmrtd v1.11.4
