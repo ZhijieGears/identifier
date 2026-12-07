@@ -260,7 +260,8 @@ functions:
   标准号解析与有效性核对（ISO、IEC、EN 与各国标准，例如 GB、ANSI、JIS）:
     - part: 标准号
       status: 已发布
-      note: ISO、IEC、CEN 与 CENELEC、中国（国家、行业、地方、团体标准）与西班牙 UNE；标准是否现行由 launchpad 在请求里传入，Gear 不带标准清单。行业标准代号只查是两个字母，不对照国家标准委公布的代号表。草案（DIS、prEN、PNE）、ETSI 带版本号的 EN 与别国机构（BS、DIN 等）的写法不在内。和 pubid-testsuite（提交 0fe86cf）里 ISO、IEC 与 CEN-CENELEC 的规范写法比过：读得出的 9551 个里 9339 个写法相同，其余 212 个是 ISO/IEC 联合文件的修改件，pubid 的 IEC 清单按 IEC 的写法（AMD1）、自己按 ISO 的写法（Amd 1）（bench/pubidref，输出在 bench/results/2026-12-05-pubid/）
+      note: ISO、IEC、CEN 与 CENELEC、中国（国家、行业、地方、团体标准）与西班牙 UNE；标准是否现行由 launchpad 在请求里传入，Gear 不带标准清单。行业标准代号只查是两个字母，不对照国家标准委公布的代号表。草案（DIS、prEN、PNE）、ETSI 带版本号的 EN 与别国机构（BS、DIN 等）的写法不在内。
+      no_reference: 能读 ISO 与 IEC 标准号的只有 pubid 的 Ruby 与 TypeScript 版，要 Ruby 或 Node 运行时，这个仓库不运行它们；pubid 的测试集 pubid-testsuite 没有许可证，它的规范写法不能存成 tests/sources 的向量；正确性由用例守住
       refs:
         - {title: 'ISO/IEC Directives Part 2:2021 第 10.4、10.5 节（标准号的写法、分部分、修改件）', url: 'https://www.cta.tech/media/1ebl2xah/iso-iec-directives-part-2.pdf'}
         - {title: IEC Webstore（勘误 COR、合并版 CSV 的写法）, url: 'https://webstore.iec.ch/publication/67718'}
@@ -281,6 +282,6 @@ functions:
       candidates:
         - {own: true, lang: go, cases: 56/56, ns: [730, 734], cpu: [796, 803], alloc: [160, 160], mem: [107736, 101920], chosen: true, note: 每个值约 0.7 µs、分配 160 B（要拼出规范形式与各字段），在性能目标之内；量时机器上别的程序占着约 4.8 核，两轮之间的差别算波动；读数是加 IEC TS 两个用例之前 54 个用例时量的}
         - {name: '@pubid/pubid', project: 'https://github.com/pubid/pubid-ts', version: 0.1.75, lang: typescript, license: MIT, fit: {extras: 四十多个标准组织（BSI、DIN、ITU、NIST 等）、URN, released: '2026-12-02', commits: 384, license_use: project, deploy: Node 库：另起 Node 进程或服务, vulns: none}, why: 要在 Node 里跑，launchpad 在 Go 进程里调这个 Gear，只能另起进程，每次调用多 60–120 µs（README 的“语言与调用方式”）；只认它测试集里有的标准号（它的 README：corpus mode 不是开放的解析器）；没有 UNE}
-        - {name: pubid（Ruby）, project: 'https://github.com/pubid/pubid', version: 2.0.62, lang: ruby, license: BSD-2-Clause, roles: [reference], fit: {extras: 四十多个标准组织、URN、标准号的生成, released: '2026-12-02', commits: 1073, license_use: project, deploy: Ruby 库：另起 Ruby 进程或服务, vulns: none}, note: 比的是它的测试集 pubid-testsuite 里的规范写法（Ruby 版是参照实现，测试集是它的输出）, why: 要 Ruby 运行时、另起进程；没有 UNE}
+        - {name: pubid（Ruby）, project: 'https://github.com/pubid/pubid', version: 2.0.62, lang: ruby, license: BSD-2-Clause, fit: {extras: 四十多个标准组织、URN、标准号的生成, released: '2026-12-02', commits: 1073, license_use: project, deploy: Ruby 库：另起 Ruby 进程或服务, vulns: none}, why: 要 Ruby 运行时、另起进程；没有 UNE}
         - {name: pubid-rs, project: 'https://github.com/pubid/pubid-rs', version: main（未发布到 crates.io）, lang: rust, license: MIT, fit: {extras: none, released: none, commits: 75, license_use: project, deploy: Rust 库：编成 WASM 或经 cgo, vulns: none}, why: 已移植的语法里没有 ISO 与 IEC，也没有 UNE，用例过不了；没有发布版本}
         - {name: ben-garside/Standard-Identifier-Regex, project: 'https://github.com/ben-garside/Standard-Identifier-Regex', version: 2015-09-07 的提交, lang: regex, license: MIT, fit: {extras: none, released: none, commits: 0, license_use: project, deploy: 一条正则, vulns: none}, why: 一条面向英国 BS 的正则，用了 Go 的 RE2 不支持的后行断言，没有 GB 与 UNE，2015 年以后没有更新}

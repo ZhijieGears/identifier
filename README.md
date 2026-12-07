@@ -42,7 +42,7 @@ IBAN（`checkIban`）按 SWIFT IBAN Registry 的 89 个国家的 BBAN 格式查�
 - 个人身份号码先按号码分派（加外国人永久居留身份证时），中国居民身份证每个值多约 18 ns（同一时间新旧两版交替各跑 5 次：约 95–102 对 113–120 ns，`bench/results/2026-12-04-travel/pair-cn-resident.txt`）；只去空白一次的写法量不出差别，没有采用。
 - 西班牙 NIF 的 K、L、M 号码：法规（Orden EHA/451/2008、RD 1065/2007）只规定号码的组成，不给算法，也不规定法人号码用数字还是字母；所以照参照 python-stdnum 按 DNI 的模 23 算，法人号码的两种写法都收，用例不覆盖有争议的写法。
 - 机读区：ICAO 9303 允许的长证件号与部分未知的出生日期照原文处理，参照的 Python 库 mrz 0.6.2 不支持这两种，用例说明里写明。
-- 标准号：Go 没有解析标准号的库，pubid 的各版要另起进程、都没有 UNE；和 pubid-testsuite 的规范写法比过（`bench/pubidref`），只有 ISO/IEC 联合文件的修改件写法不同（IEC 的 AMD1 对 ISO 的 Amd 1）。
+- 标准号：Go 没有解析标准号的库，pubid 的各版要另起进程、都没有 UNE；没有差分参照（pubid 要 Ruby 或 Node 运行时，它的测试集没有许可证，不能存成向量），正确性由用例守住。
 - IBAN：换成自己的代码，各国的格式取自 SWIFT IBAN Registry（经 schwifty 整理的 89 个国家）；原来的 `jbub/banking` 初始化时建表、只认 75 个国家。在 `jbub/banking` 认得、结构相同的国家上与它逐个比（注册表的示例与它们每个只改一个字符的值；`bench/vectors` 把它的判断写成 `tests/sources/jbub-banking/`，测试逐条比）。14 个用例全过，每个值 0.28–0.29 µs，与最快的 `jbub/banking`（0.27–0.28 µs，错 2 个）相当，已经足够强（`bench/results/2026-12-05-97ea401/`）。
 - 电话号码：自己照 libphonenumber v9.0.45 移植，号段读数据包，59 个用例全对；Go 的两个移植错 5 个与 22 个、更慢，号段编进库里。Rust 的两个按原生方式测过（`bench/rustphone`）：`rlibphonenumber`（号段也是 9.0.45）用例全过、每个值 3.07 µs，比自己的 10.8–11.1 µs 只快约 8 µs，对项目没有实际差别，却要常驻约 66 MB（自己的约 0.18 MB）并且号段编进库里，所以不为它定交付形态；`phonenumber` 错 7 个、每个值约 1.3 ms。自己的已经足够强（`bench/results/2026-12-05-97ea401/`）。libphonenumber 出新版、数据包换版本时只要测试通过，不重测；nyaruka 出了跟上号段的新版时复测。
 
