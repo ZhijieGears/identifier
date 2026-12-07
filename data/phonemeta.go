@@ -281,6 +281,9 @@ func phoneTerritory(x xmlTerritory) (ops.PhoneTerritory, error) {
 		}
 		all, allLocal = union(all, l), union(allLocal, local)
 	}
+	if len(all) == 0 {
+		return t, errors.New("no possible lengths in any number type")
+	}
 	t.General = ops.PhoneDesc{Pattern: compactRE(x.General.Pattern), Lengths: all, LocalOnly: without(allLocal, all)}
 	descs := []*ops.PhoneDesc{
 		&t.Types.FixedLine, &t.Types.Mobile, &t.Types.TollFree, &t.Types.PremiumRate, &t.Types.SharedCost,

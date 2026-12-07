@@ -50,10 +50,9 @@ func (t phoneType) String() string { return PhoneTypes[t-1] }
 // libphonenumber v9.0.45 patterns rewritten for RE2 (https://github.com/google/re2/wiki/Syntax): the possessive [+＋]*+ of VALID_PHONE_NUMBER as a plain *, and the class
 // intersection of UNWANTED_END_CHARS as one negated class.
 const (
-	phonePunctuation = `\-x\x{2010}-\x{2015}\x{2212}\x{30FC}\x{FF0D}-\x{FF0F} \x{00A0}\x{00AD}\x{200B}\x{2060}\x{3000}()` +
-		`\x{FF08}\x{FF09}\x{FF3B}\x{FF3D}.\[\]/~\x{2053}\x{223C}\x{FF5E}`
-	phonePlus  = `+\x{FF0B}`
-	phoneAlpha = `A-Za-z`
+	phonePunctuation = `\-x\x{2010}-\x{2015}\x{2212}\x{30FC}\x{FF0D}-\x{FF0F} \x{00A0}\x{00AD}\x{200B}\x{2060}\x{3000}()\x{FF08}\x{FF09}\x{FF3B}\x{FF3D}.\[\]/~\x{2053}\x{223C}\x{FF5E}`
+	phonePlus        = `+\x{FF0B}`
+	phoneAlpha       = `A-Za-z`
 )
 
 func extnDigits(n int) string { return `(\p{Nd}{1,` + strconv.Itoa(n) + `})` }
@@ -244,6 +243,7 @@ func (p *Phones) parse(value, defaultRegion string) (phoneNumber, error) {
 		normalized = normalizePhone(national)
 		cc = meta.CallingCode
 	}
+	// equivalent mutant: CONDITIONALS_BOUNDARY: no plan of the archived PhoneNumberMetadata.xml has a possible length of 2 (data TestEquivalentMutantPremises), so a national number of 2 digits reports length whether it stops here or at the length check.
 	if len(normalized) < phoneMinNSN {
 		return phoneNumber{}, errPhoneTooShortNSN
 	}
@@ -255,6 +255,7 @@ func (p *Phones) parse(value, defaultRegion string) (phoneNumber, error) {
 		}
 	}
 	switch {
+	// equivalent mutant: CONDITIONALS_BOUNDARY: no plan of the archived PhoneNumberMetadata.xml has a possible length of 2 (data TestEquivalentMutantPremises), so a national number of 2 digits reports length whether it stops here or at the length check.
 	case len(normalized) < phoneMinNSN:
 		return phoneNumber{}, errPhoneTooShortNSN
 	case len(normalized) > phoneMaxNSN:
@@ -269,6 +270,7 @@ func nationalNumberForParsing(s string) (string, error) {
 	var national string
 	if i := strings.Index(s, ";phone-context="); i >= 0 {
 		context := s[i+len(";phone-context="):]
+		// equivalent mutant: CONDITIONALS_BOUNDARY: at j == 0 the mutant keeps the context ";…", which neither context pattern of RFC 3966 section 3 allows, so it is not a number either way.
 		if j := strings.IndexByte(context, ';'); j >= 0 {
 			context = context[:j]
 		}
@@ -289,6 +291,7 @@ func nationalNumberForParsing(s string) (string, error) {
 	} else {
 		national = extractPossibleNumber(s)
 	}
+	// equivalent mutant: CONDITIONALS_BOUNDARY: at k == 0 the number is ";isub=…" or, cut, empty: neither is viable (VALID_PHONE_NUMBER of libphonenumber v9.0.45 has no ;), so it is not a number either way.
 	if k := strings.Index(national, ";isub="); k > 0 {
 		national = national[:k]
 	}
@@ -320,7 +323,9 @@ func stripExtension(s string) (string, string) {
 	if m == nil || !viable(s[:m[0]]) {
 		return s, ""
 	}
+	// equivalent mutant: CONDITIONALS_BOUNDARY: every alternative of libphonenumber v9.0.45's extension pattern captures its digits, so a match sets a group and the loop returns before g reaches len(m).
 	for g := 2; g < len(m); g += 2 {
+		// equivalent mutant: CONDITIONALS_BOUNDARY: a group cannot start at 0, since the extension follows a viable number of at least 2 characters (MIN_LENGTH_FOR_NSN of libphonenumber v9.0.45).
 		if m[g] >= 0 {
 			return s[:m[0]], s[m[g]:m[g+1]]
 		}
@@ -388,6 +393,7 @@ func (p *Phones) extractCountryCode(s string, meta *phoneTerritory) (int, string
 			return 0, "", errPhoneTooShortIDD
 		}
 		if full[0] != '0' {
+			// equivalent mutant: INVERT_LOGICAL: country calling codes have at most three digits (ITU-T E.164 section 6.2.1), so longer prefixes find no code; len(full) is at least 3 here, so i <= 3 already keeps i within it.
 			for i := 1; i <= 3 && i <= len(full); i++ {
 				cc, _ := strconv.Atoi(full[:i])
 				if len(p.code(cc)) > 0 {
@@ -436,6 +442,7 @@ func stripNationalPrefix(s string, meta *phoneTerritory) (string, bool) {
 	}
 	viableOriginal := matchPattern(s, &meta.General)
 	groups := meta.nationalPrefix.NumSubexp()
+	// equivalent mutant: CONDITIONALS_BOUNDARY, ARITHMETIC_BASE: with groups == 0, m[0] is the start of the match and never negative, so groups >= 0 decides the same; 2/groups is 2*groups for one group, and for more the mutant reads m[1] or m[0], the bounds of the whole match, never negative, so it transforms where the last group did not take part, which gives the plain strip when the rule is that group (true of every such plan in the archived PhoneNumberMetadata.xml, data TestEquivalentMutantPremises).
 	if meta.transform == "" || groups > 0 && m[2*groups] < 0 {
 		if viableOriginal && !matchPattern(s[m[1]:], &meta.General) {
 			return s, false
@@ -460,18 +467,16 @@ func matchDesc(s string, d *PhoneDesc) bool {
 	return matchPattern(s, d)
 }
 
-// libphonenumber v9.0.45 testNumberLength for the unknown type: the general lengths.
+// libphonenumber v9.0.45 testNumberLength for the unknown type: the general lengths, never empty (decodeTerritory).
 func testNumberLength(s string, meta *phoneTerritory) lengthResult {
 	lengths := meta.General.Lengths
-	if len(lengths) == 0 || lengths[0] == -1 {
-		return invalidLength
-	}
 	n := len(s)
 	switch {
 	case slices.Contains(meta.General.LocalOnly, n):
 		return isPossibleLocalOnly
 	case lengths[0] == n:
 		return isPossible
+	// equivalent mutant: CONDITIONALS_BOUNDARY: lengths[0] == n returned isPossible in the case above.
 	case lengths[0] > n:
 		return tooShort
 	case lengths[len(lengths)-1] < n:

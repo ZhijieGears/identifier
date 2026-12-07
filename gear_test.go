@@ -2,6 +2,7 @@ package identifier
 
 import (
 	"bytes"
+	"context"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -25,7 +26,9 @@ import (
 	"github.com/ZhijieGears/gearkit/go/datapack"
 	"go.yaml.in/yaml/v4"
 
+	"github.com/ZhijieGears/identifier/v3/gen"
 	"github.com/ZhijieGears/identifier/v3/internal/casejson"
+	"github.com/ZhijieGears/identifier/v3/ops"
 )
 
 var today = time.Date(2026, 12, 4, 0, 0, 0, 0, time.UTC)
@@ -502,6 +505,27 @@ func TestRejectedRequests(t *testing.T) {
 		_ = json.Unmarshal(body, &p)
 		if err != nil || code != http.StatusBadRequest || ct != "application/problem+json" || p["code"] != gearkit.CodeInvalidRequest || p["retryable"] != false {
 			t.Errorf("%s: %d %s %s", c.name, code, ct, body)
+		}
+	}
+}
+
+// In-process callers (address, through needs) are not held to the contract's 64 characters: libphonenumber v9.0.45
+// reads up to 250 (PhoneNumberUtil.MAX_INPUT_STRING_LENGTH) and reports longer input as too long.
+func TestPhoneInputUpTo250Characters(t *testing.T) {
+	g, _, err := New(dataDir(t), gearkit.Config{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	number := "+41446681800"
+	for n, valid := range map[int]bool{250: true, 251: false} {
+		v := number + strings.Repeat(" ", n-len(number))
+		out, err := g.CheckPhone(context.Background(), &gen.PhoneCheckRequest{Values: []string{v}})
+		if err != nil {
+			t.Fatal(err)
+		}
+		r := out.Results[0]
+		if r.Valid != valid || !valid && !slices.Equal(r.Problems, []gen.ValueProblem{ops.ProblemLength}) {
+			t.Errorf("%d characters: valid %v, problems %v; want valid %v (length when not)", n, r.Valid, r.Problems, valid)
 		}
 	}
 }

@@ -1,10 +1,13 @@
 package identifier
 
 import (
+	"context"
 	"os"
 	"path/filepath"
 	"slices"
 	"testing"
+
+	gearkit "github.com/ZhijieGears/gearkit/go"
 
 	"github.com/ZhijieGears/identifier/v3/gen"
 	"github.com/ZhijieGears/identifier/v3/internal/casejson"
@@ -104,6 +107,38 @@ func TestAgainstPythonStdnum(t *testing.T) {
 			if got := check(v.Value); got != v.Valid && !slices.Contains(stdnumDiffers, v.Value) {
 				t.Errorf("%s %q: own %v, python-stdnum %v", file, v.Value, got, v.Valid)
 			}
+		}
+	}
+}
+
+// TestPhoneAgainstPythonPhonenumbers compares every field of the phone results with phonenumbers 9.0.45, the Python
+// port of libphonenumber v9.0.45 on the same metadata, the reference: on the values of tests/cases/phone.json and on
+// every example number of PhoneNumberMetadata.xml written the ways people write it (bench/phonenumbers writes the
+// vectors).
+func TestPhoneAgainstPythonPhonenumbers(t *testing.T) {
+	var f struct {
+		Vectors []map[string]any `json:"vectors"`
+	}
+	readSource(t, &f, "python-phonenumbers", "phone.json")
+	g, _, err := New(dataDir(t), gearkit.Config{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(f.Vectors) == 0 {
+		t.Fatal("no vectors")
+	}
+	for _, v := range f.Vectors {
+		req := &gen.PhoneCheckRequest{Values: []string{v["value"].(string)}}
+		if p, ok := v["params"].(map[string]any); ok {
+			req.Country = gen.NewOptString(p["country"].(string))
+		}
+		out, err := g.CheckPhone(context.Background(), req)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if got := &out.Results[0]; !casejson.Matches(got, v, nil, []string{"value"}) {
+			b, _ := got.MarshalJSON()
+			t.Errorf("%v %q: own %s, phonenumbers %v", v["params"], v["value"], b, v)
 		}
 	}
 }

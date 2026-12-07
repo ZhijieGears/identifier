@@ -1,6 +1,6 @@
 {
  "operation": "checkPhone",
- "note": "Sources. libphonenumber README (v9.0.45, https://github.com/google/libphonenumber/blob/v9.0.45/README.md): the Swiss number 044 668 18 00 and its three formats. PhoneNumberUtilTest.java (v9.0.45, https://github.com/google/libphonenumber/blob/v9.0.45/java/libphonenumber/test/com/google/i18n/phonenumbers/PhoneNumberUtilTest.java): the inputs of testParseNationalNumber, testParseWithInternationalPrefixes, testParseNonAscii, testParseNumbersMexico, testParseNumbersWithPlusWithNoRegion, testParseExtensions and testFailedParseOnInvalidNumbers. That test runs on libphonenumber's test metadata, so the expected results here are what PhoneNumberUtil gives with the real metadata of v9.0.45, cross-checked with nyaruka/phonenumbers v1.8.1 (metadata of 9.0.32): the two agree on every case except where noted. Differences from the test file that come from the real metadata: 1800 six-flags is 12 digits, too long for a North American number; +52 1 33 1234-5678 is no longer read, since Mexico dropped the mobile token 1; tel:253-0000;phone-context=www.google.com is a local-only length in the US. The other valid numbers are example numbers of PhoneNumberMetadata.xml v9.0.45 (those of CN, ES, FR, JP, IN, BR, RU, KZ, CA, JE, DE, FO, NO, IE and of the codes +800, +881, +979), which libphonenumber's ExampleNumbersTest requires to be valid and of their type; data/phonemeta_test.go checks every one of them. Formats follow formatNsnUsingPattern: the national prefix formatting rule replaces the first group of the format, so Argentina's $2 15-$3-$4 with 0$1 gives 011 15-8765-4321 (nyaruka/phonenumbers gives 09 15-8765-4321). FO 20 12 34, NO 406 12 345 and IE 0818 123 456 follow formats changed after 9.0.32: nyaruka/phonenumbers formats them as 201234, 40 61 23 45 and (0818) 123 456. +1 123 456 7890 has the length of a North American number but no area code starts with 1: numbering_plan. GB numbers take the preferred extension prefix x. A number shared by the regions of a code belongs to the first region that has it in its plan (07797 712345 read in GB is a Jersey mobile).",
+ "note": "Sources. libphonenumber README (v9.0.45, https://github.com/google/libphonenumber/blob/v9.0.45/README.md): the Swiss number 044 668 18 00 and its three formats. PhoneNumberUtilTest.java (v9.0.45, https://github.com/google/libphonenumber/blob/v9.0.45/java/libphonenumber/test/com/google/i18n/phonenumbers/PhoneNumberUtilTest.java): the inputs of testParseNationalNumber, testParseWithInternationalPrefixes, testParseNonAscii, testParseNumbersMexico, testParseNumbersWithPlusWithNoRegion, testParseExtensions and testFailedParseOnInvalidNumbers. That test runs on libphonenumber's test metadata, so the expected results here are what PhoneNumberUtil gives with the real metadata of v9.0.45, cross-checked with nyaruka/phonenumbers v1.8.1 (metadata of 9.0.32): the two agree on every case except where noted. Differences from the test file that come from the real metadata: 1800 six-flags is 12 digits, too long for a North American number; +52 1 33 1234-5678 is no longer read, since Mexico dropped the mobile token 1; tel:253-0000;phone-context=www.google.com is a local-only length in the US. The other valid numbers are example numbers of PhoneNumberMetadata.xml v9.0.45 (those of CN, ES, FR, JP, IN, BR, RU, KZ, CA, JE, DE, FO, NO, IE and of the codes +800, +881, +979), which libphonenumber's ExampleNumbersTest requires to be valid and of their type. Formats follow formatNsnUsingPattern: the national prefix formatting rule replaces the first group of the format, so Argentina's $2 15-$3-$4 with 0$1 gives 011 15-8765-4321 (nyaruka/phonenumbers gives 09 15-8765-4321). FO 20 12 34, NO 406 12 345 and IE 0818 123 456 follow formats changed after 9.0.32: nyaruka/phonenumbers formats them as 201234, 40 61 23 45 and (0818) 123 456. +1 123 456 7890 has the length of a North American number but no area code starts with 1: numbering_plan. GB numbers take the preferred extension prefix x. A number shared by the regions of a code belongs to the first region that has it in its plan (07797 712345 read in GB is a Jersey mobile). Cases with source reference are what phonenumbers 9.0.45 (the Python port of libphonenumber v9.0.45 on the same metadata) gives, stored in tests/sources/python-phonenumbers with the example numbers of every territory.",
  "echo": [
   "value"
  ],
@@ -900,6 +900,186 @@
     "empty"
    ],
    "source": "https://github.com/google/libphonenumber/blob/v9.0.45/java/libphonenumber/test/com/google/i18n/phonenumbers/PhoneNumberUtilTest.java"
+  },
+  {
+   "value": ";phone-context=+41446681800;x",
+   "valid": true,
+   "normalized": "+41446681800",
+   "problems": [],
+   "international": "+41 44 668 18 00",
+   "national": "044 668 18 00",
+   "rfc3966": "tel:+41-44-668-18-00",
+   "country_calling_code": 41,
+   "national_number": "446681800",
+   "country": "CH",
+   "type": "fixed_line",
+   "note": "the number is the phone-context: what follows it is not read",
+   "source": "reference"
+  },
+  {
+   "params": {
+    "country": "CH"
+   },
+   "value": "tel:044 668 18 00;phone-context=",
+   "valid": false,
+   "problems": [
+    "format"
+   ],
+   "note": "an empty phone-context is not a number (RFC 3966 section 3)",
+   "source": "reference"
+  },
+  {
+   "params": {
+    "country": "CH"
+   },
+   "value": "tel:044 668 18 00;phone-context=foo..bar",
+   "valid": false,
+   "problems": [
+    "format"
+   ],
+   "note": "a phone-context that is neither a global number nor a domain name is not a number",
+   "source": "reference"
+  },
+  {
+   "value": "tel:;phone-context=+41446681800",
+   "valid": true,
+   "normalized": "+41446681800",
+   "problems": [],
+   "international": "+41 44 668 18 00",
+   "national": "044 668 18 00",
+   "rfc3966": "tel:+41-44-668-18-00",
+   "country_calling_code": 41,
+   "national_number": "446681800",
+   "country": "CH",
+   "type": "fixed_line",
+   "note": "tel: directly followed by the phone-context",
+   "source": "reference"
+  },
+  {
+   "params": {
+    "country": "CH"
+   },
+   "value": "12",
+   "valid": false,
+   "problems": [
+    "length"
+   ],
+   "note": "two digits are a number to read, too short for any plan",
+   "source": "reference"
+  },
+  {
+   "params": {
+    "country": "US"
+   },
+   "value": "1-800-ZAZ-9A00",
+   "valid": true,
+   "normalized": "+18009299200",
+   "problems": [],
+   "international": "+1 800-929-9200",
+   "national": "(800) 929-9200",
+   "rfc3966": "tel:+1-800-929-9200",
+   "country_calling_code": 1,
+   "national_number": "8009299200",
+   "country": "US",
+   "type": "toll_free",
+   "note": "letters A to Z and the digits 0 and 9 on the keypad (ITU E.161): 800-929-9200",
+   "source": "reference"
+  },
+  {
+   "value": "+999 123 456",
+   "valid": false,
+   "problems": [
+    "country"
+   ],
+   "note": "no calling code +999, no country to read it in",
+   "source": "reference"
+  },
+  {
+   "params": {
+    "country": "CH"
+   },
+   "value": "00 28",
+   "valid": false,
+   "problems": [
+    "length"
+   ],
+   "note": "after the international prefix 00 only two digits",
+   "source": "reference"
+  },
+  {
+   "value": "+800",
+   "valid": false,
+   "problems": [
+    "length"
+   ],
+   "note": "a calling code alone",
+   "source": "reference"
+  },
+  {
+   "params": {
+    "country": "CH"
+   },
+   "value": "41 44 668 18 00",
+   "valid": true,
+   "normalized": "+41446681800",
+   "problems": [],
+   "international": "+41 44 668 18 00",
+   "national": "044 668 18 00",
+   "rfc3966": "tel:+41-44-668-18-00",
+   "country_calling_code": 41,
+   "national_number": "446681800",
+   "country": "CH",
+   "type": "fixed_line",
+   "note": "the calling code without + is taken off when the rest is a Swiss number",
+   "source": "reference"
+  },
+  {
+   "params": {
+    "country": "CH"
+   },
+   "value": "00",
+   "valid": false,
+   "problems": [
+    "length"
+   ],
+   "note": "the international prefix alone",
+   "source": "reference"
+  },
+  {
+   "params": {
+    "country": "US"
+   },
+   "value": "+86 138 0013 8000",
+   "valid": true,
+   "normalized": "+8613800138000",
+   "problems": [],
+   "international": "+86 138 0013 8000",
+   "national": "138 0013 8000",
+   "rfc3966": "tel:+86-138-0013-8000",
+   "country_calling_code": 86,
+   "national_number": "13800138000",
+   "country": "CN",
+   "type": "mobile",
+   "note": "a +86 number read in the United States: the plan of China, not of the US, takes off a national prefix",
+   "source": "reference"
+  },
+  {
+   "params": {
+    "country": "JP"
+   },
+   "value": "00371234567890123",
+   "valid": true,
+   "normalized": "+8100371234567890123",
+   "problems": [],
+   "international": "+81 00371234567890123",
+   "national": "0037-123456-7890123",
+   "rfc3966": "tel:+81-00371234567890123",
+   "country_calling_code": 81,
+   "national_number": "00371234567890123",
+   "country": "JP",
+   "type": "toll_free",
+   "note": "a Japanese toll-free number of 17 digits, the longest national number libphonenumber reads",
+   "source": "reference"
   }
  ]
 }

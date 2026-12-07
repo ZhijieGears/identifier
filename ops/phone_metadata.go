@@ -148,6 +148,9 @@ func decodeTerritory(s string) (*phoneTerritory, error) {
 	if err := json.Unmarshal([]byte(s), &t.PhoneTerritory); err != nil {
 		return nil, fmt.Errorf("%w: %w", errPhoneBrokenRecord, err)
 	}
+	if len(t.General.Lengths) == 0 {
+		return nil, fmt.Errorf("%w: %s: no possible lengths", errPhoneBrokenRecord, t.Region)
+	}
 	var err error
 	compile := func(pattern, wrap string) *regexp.Regexp {
 		if pattern == "" || err != nil {
