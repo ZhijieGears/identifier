@@ -1,5 +1,10 @@
 {
- "reference": "python-stdnum 2.2",
+ "reference": {
+  "name": "python-stdnum",
+  "version": "2.2",
+  "runtime": "CPython 3.15.0",
+  "settings": "is_valid of stdnum.imei, isbn, isin, lei and stdnum.es.dni, nie (personal-id), nif (business-id)"
+ },
  "vectors": [
   {
    "value": "US0378331005",

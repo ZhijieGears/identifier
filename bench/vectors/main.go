@@ -61,6 +61,12 @@ type example struct {
 	Accepted []string `json:"accepted"`
 }
 
+// reference names jbub/banking exactly as candidates.yaml does, with its version and runtime (launchpad
+// docs/platform/gears.md section 2.4).
+var reference = map[string]string{
+	"name": "jbub/banking iban", "version": "v0.8.0", "runtime": "Go 1.27", "settings": "iban.Validate of github.com/jbub/banking",
+}
+
 func main() {
 	var out []example
 	for _, e := range registryExamples {
@@ -79,7 +85,7 @@ func main() {
 		}
 		out = append(out, x)
 	}
-	b, err := json.MarshalIndent(map[string]any{"reference": "github.com/jbub/banking v0.8.0", "examples": out}, "", " ")
+	b, err := json.MarshalIndent(map[string]any{"reference": reference, "examples": out}, "", " ")
 	if err == nil {
 		dir := filepath.Join(os.Args[1], "jbub-banking")
 		if err = os.MkdirAll(dir, 0o750); err == nil {

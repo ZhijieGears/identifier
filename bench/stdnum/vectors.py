@@ -3,6 +3,7 @@
 #   uv run --no-project --with python-stdnum==2.2 python -I stdnum/vectors.py ..
 import json
 import os
+import platform
 import sys
 
 import stdnum
@@ -24,6 +25,9 @@ files = {
     'isin.json': lambda c: isin.is_valid(c['value']),
     'lei.json': lambda c: lei.is_valid(c['value']),
 }
+reference = {'name': 'python-stdnum', 'version': stdnum.__version__,
+             'runtime': platform.python_implementation() + ' ' + platform.python_version(),
+             'settings': 'is_valid of stdnum.imei, isbn, isin, lei and stdnum.es.dni, nie (personal-id), nif (business-id)'}
 out_dir = os.path.join(root, 'tests', 'sources', 'python-stdnum')
 os.makedirs(out_dir, exist_ok=True)
 for name, valid in files.items():
@@ -34,5 +38,5 @@ for name, valid in files.items():
     vectors = [dict(**({'params': c['params']} if 'params' in c else {}), value=c['value'], valid=bool(valid(c)))
                for c in cases]
     with open(os.path.join(out_dir, name), 'w') as f:
-        json.dump({'reference': 'python-stdnum ' + stdnum.__version__, 'vectors': vectors}, f, indent=1, ensure_ascii=False)
+        json.dump({'reference': reference, 'vectors': vectors}, f, indent=1, ensure_ascii=False)
         f.write('\n')

@@ -2045,5 +2045,10 @@
    ]
   }
  ],
- "reference": "github.com/jbub/banking v0.8.0"
+ "reference": {
+  "name": "jbub/banking iban",
+  "runtime": "Go 1.27",
+  "settings": "iban.Validate of github.com/jbub/banking",
+  "version": "v0.8.0"
+ }
 }

@@ -7,6 +7,7 @@
 #   uv run --no-project --with phonenumbers==9.0.45 python -I phonenumbers/vectors.py ..
 import json
 import os
+import platform
 import sys
 
 import phonenumbers as pn
@@ -111,6 +112,9 @@ for value, country in inputs:
 out_dir = os.path.join(root, 'tests', 'sources', 'python-phonenumbers')
 os.makedirs(out_dir, exist_ok=True)
 with open(os.path.join(out_dir, 'phone.json'), 'w') as f:
-    f.write('{"reference": "phonenumbers ' + pn.__version__ + '", "vectors": [\n')
+    reference = {'name': 'phonenumbers', 'version': pn.__version__,
+                 'runtime': platform.python_implementation() + ' ' + platform.python_version(),
+                 'settings': 'parse, is_valid_number, is_possible_number_with_reason, format_number, number_type and region_code_for_number'}
+    f.write('{"reference": ' + json.dumps(reference, ensure_ascii=False) + ', "vectors": [\n')
     f.write(',\n'.join(json.dumps(v, ensure_ascii=False) for v in vectors))
     f.write('\n]}\n')

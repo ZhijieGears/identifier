@@ -14,14 +14,30 @@ import (
 	"github.com/ZhijieGears/identifier/v3/ops"
 )
 
+// readSource reads a reference's stored outputs into v after checking the header that names the reference exactly as
+// candidates.yaml does, with its version and runtime (launchpad docs/platform/gears.md section 2.4).
 func readSource(t *testing.T, v any, path ...string) {
 	t.Helper()
 	b, err := os.ReadFile(filepath.Join(append([]string{"tests", "sources"}, path...)...))
+	var h struct {
+		Reference struct {
+			Name     string `json:"name"`
+			Version  string `json:"version"`
+			Runtime  string `json:"runtime"`
+			Settings string `json:"settings"`
+		} `json:"reference"`
+	}
+	if err == nil {
+		err = casejson.Decode(b, &h)
+	}
 	if err == nil {
 		err = casejson.Decode(b, v)
 	}
 	if err != nil {
 		t.Fatal(err)
+	}
+	if r := h.Reference; r.Name == "" || r.Version == "" || r.Runtime == "" {
+		t.Fatalf("%v: the reference header lacks name, version or runtime", path)
 	}
 }
 
@@ -142,6 +158,37 @@ func TestPhoneAgainstPythonPhonenumbers(t *testing.T) {
 		if got := &out.Results[0]; !casejson.Matches(got, v, nil, []string{"value"}) {
 			b, _ := got.MarshalJSON()
 			t.Errorf("%v %q: own %s, phonenumbers %v", v["params"], v["value"], b, v)
+		}
+	}
+}
+
+// mrzDiffers are the values where the contract differs from mrz 0.6.2 on purpose, each with why (tests/cases/mrz.json).
+var mrzDiffers = map[string]string{
+	"I<ESPCAA123456<78X5<<<<<<<<<<<\n9001011M3101012ESP<<<<<<<<<<<0\nGARCIA<LOPEZ<<JUAN<<<<<<<<<<<<": "a 12-character document number (ICAO 9303-5 note j), which mrz 0.6.2 does not implement",
+	"P<CHNZHANG<<WEI<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\nE123456782CHN80<<<<6<3001019<<<<<<<<<<<<<<04":     "a birth date partly unknown, written with fillers (ICAO 9303-3 4.8), which mrz 0.6.2 rejects",
+}
+
+// TestMrzAgainstMrz compares validity with mrz 0.6.2, the reference, case by case on tests/cases/mrz.json
+// (bench/mrz writes the vectors): one vector per case in the same order, and a listed difference must still differ.
+func TestMrzAgainstMrz(t *testing.T) {
+	var f validity
+	readSource(t, &f, "mrz", "mrz.json")
+	cases := readCases(t, filepath.Join("tests", "cases", "mrz.json")).Cases
+	if len(f.Vectors) != len(cases) {
+		t.Fatalf("%d vectors for %d cases", len(f.Vectors), len(cases))
+	}
+	for i, v := range f.Vectors {
+		if v.Value != cases[i]["value"] {
+			t.Errorf("vector %d is %q, the case %q", i, v.Value, cases[i]["value"])
+			continue
+		}
+		got := ops.Mrz(v.Value, today).Valid
+		why, listed := mrzDiffers[v.Value]
+		switch {
+		case listed && got == v.Valid:
+			t.Errorf("%q: listed as differing (%s) but agrees", v.Value, why)
+		case !listed && got != v.Valid:
+			t.Errorf("%q: own %v, mrz %v", v.Value, got, v.Valid)
 		}
 	}
 }

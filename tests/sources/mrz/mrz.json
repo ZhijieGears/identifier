@@ -1,0 +1,66 @@
+{
+ "reference": {
+  "name": "mrz",
+  "version": "0.6.2",
+  "runtime": "CPython 3.15.0",
+  "settings": "bool of mrz.checker TD1CodeChecker, TD2CodeChecker, TD3CodeChecker, MRVACodeChecker or MRVBCodeChecker, expiry not checked, on the case's normalized zone or else its value"
+ },
+ "vectors": [
+  {
+   "value": "P<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<\nL898902C36UTO7408122F1204159ZE184226B<<<<<10",
+   "valid": true
+  },
+  {
+   "value": "p utoeriksson  anna maria                   l898902c36uto7408122f1204159ze184226b     10",
+   "valid": true
+  },
+  {
+   "value": "I<UTOD231458907<<<<<<<<<<<<<<<\n7408122F1204159UTO<<<<<<<<<<<6\nERIKSSON<<ANNA<MARIA<<<<<<<<<<",
+   "valid": true
+  },
+  {
+   "value": "I<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<\nD231458907UTO7408122F1204159<<<<<<<6",
+   "valid": true
+  },
+  {
+   "value": "V<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<\nL8988901C4XXX7408122F96121096ZE184226B<<<<<<",
+   "valid": true
+  },
+  {
+   "value": "V<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<\nL8988901C4XXX7408122F9612109<<<<<<<<",
+   "valid": true
+  },
+  {
+   "value": "I<ESPCAA123456<78X5<<<<<<<<<<<\n9001011M3101012ESP<<<<<<<<<<<0\nGARCIA<LOPEZ<<JUAN<<<<<<<<<<<<",
+   "valid": false
+  },
+  {
+   "value": "P<CHNZHANG<<WEI<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\nE123456782CHN80<<<<6<3001019<<<<<<<<<<<<<<04",
+   "valid": false
+  },
+  {
+   "value": "P<ESPGARCIA<<ANA<<<<<<<<<<<<<<<<<<<<<<<<<<<<\nPAB1234561ESP9013326F3001019<<<<<<<<<<<<<<02",
+   "valid": false
+  },
+  {
+   "value": "P<ZZZGARCIA<<ANA<<<<<<<<<<<<<<<<<<<<<<<<<<<<\nPAB1234561ZZZ9001011F3001019<<<<<<<<<<<<<<04",
+   "valid": false
+  },
+  {
+   "value": "P<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<\nL898902C35UTO7408122F1204159ZE184226B<<<<<10",
+   "valid": false
+  },
+  {
+   "value": "P<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<\nL898902C36UTO7408122F1204159ZE184226B<<<<<1",
+   "valid": false
+  },
+  {
+   "value": "P<UTOERIK*SON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<\nL898902C36UTO7408122F1204159ZE184226B<<<<<10",
+   "valid": false
+  },
+  {
+   "value": "",
+   "valid": false
+  }
+ ]
+}
