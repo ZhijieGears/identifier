@@ -128,9 +128,12 @@ func TestPhoneAgainstPythonPhonenumbers(t *testing.T) {
 		t.Fatal("no vectors")
 	}
 	for _, v := range f.Vectors {
-		req := &gen.PhoneCheckRequest{Values: []string{v["value"].(string)}}
+		value, _ := v["value"].(string)
+		req := &gen.PhoneCheckRequest{Values: []string{value}}
 		if p, ok := v["params"].(map[string]any); ok {
-			req.Country = gen.NewOptString(p["country"].(string))
+			if country, ok := p["country"].(string); ok {
+				req.Country = gen.NewOptString(country)
+			}
 		}
 		out, err := g.CheckPhone(context.Background(), req)
 		if err != nil {
