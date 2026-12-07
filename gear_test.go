@@ -529,3 +529,39 @@ func TestPhoneInputUpTo250Characters(t *testing.T) {
 		}
 	}
 }
+
+// Phone answers carry the data version and stale next to it (launchpad docs/platform/gears.md section 3.3):
+// libphonenumber publishes about every two weeks, so the package may lag behind it from 14 days after its version
+// date.
+func TestPhoneAnswersSayWhenTheDataMayBeStale(t *testing.T) {
+	m, err := datapack.ParseManifest(Manifest)
+	if err != nil {
+		t.Fatal(err)
+	}
+	i := slices.IndexFunc(m.Data, func(d datapack.Published) bool { return d.Name == "phonemeta" })
+	if i < 0 || m.Data[i].Updates != "P2W" {
+		t.Fatalf("gear.yaml lists no phonemeta with the update period P2W: %+v", m.Data)
+	}
+	version := m.Data[i].Version
+	retrieved, err := time.Parse("2006.01.02", version[:len("2006.01.02")])
+	if err != nil {
+		t.Fatal(err)
+	}
+	g, _, err := New(dataDir(t), gearkit.Config{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, c := range []struct {
+		on    time.Time
+		stale bool
+	}{{retrieved, false}, {retrieved.AddDate(0, 0, 13), false}, {retrieved.AddDate(0, 0, 14), true}} {
+		g.now = func() time.Time { return c.on }
+		out, err := g.CheckPhone(context.Background(), &gen.PhoneCheckRequest{Values: []string{"+41 44 668 18 00"}})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if out.Version != version || out.Stale != c.stale {
+			t.Errorf("on %s: version %s, stale %v; want %s, %v", c.on.Format(time.DateOnly), out.Version, out.Stale, version, c.stale)
+		}
+	}
+}

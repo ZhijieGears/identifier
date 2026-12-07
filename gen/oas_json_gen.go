@@ -1551,6 +1551,14 @@ func (s *CheckPhoneOK) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *CheckPhoneOK) encodeFields(e *jx.Encoder) {
 	{
+		e.FieldStart("version")
+		e.Str(s.Version)
+	}
+	{
+		e.FieldStart("stale")
+		e.Bool(s.Stale)
+	}
+	{
 		e.FieldStart("results")
 		e.ArrStart()
 		for _, elem := range s.Results {
@@ -1560,8 +1568,10 @@ func (s *CheckPhoneOK) encodeFields(e *jx.Encoder) {
 	}
 }
 
-var jsonFieldsNameOfCheckPhoneOK = [1]string{
-	0: "results",
+var jsonFieldsNameOfCheckPhoneOK = [3]string{
+	0: "version",
+	1: "stale",
+	2: "results",
 }
 
 // Decode decodes CheckPhoneOK from json.
@@ -1573,8 +1583,32 @@ func (s *CheckPhoneOK) Decode(d *jx.Decoder) error {
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
-		case "results":
+		case "version":
 			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Version = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"version\"")
+			}
+		case "stale":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Bool()
+				s.Stale = bool(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"stale\"")
+			}
+		case "results":
+			requiredBitSet[0] |= 1 << 2
 			if err := func() error {
 				s.Results = make([]PhoneResult, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
@@ -1601,7 +1635,7 @@ func (s *CheckPhoneOK) Decode(d *jx.Decoder) error {
 	// Validate required fields.
 	var failures []validate.FieldError
 	for i, mask := range [1]uint8{
-		0b00000001,
+		0b00000111,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.

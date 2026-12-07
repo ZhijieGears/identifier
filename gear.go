@@ -25,6 +25,7 @@ type Gear struct {
 
 type phones struct {
 	p       *ops.Phones
+	pack    *datapack.Pack
 	missing error
 }
 
@@ -48,7 +49,7 @@ func New(dataDir string, c gearkit.Config) (*Gear, *gearkit.Units, error) {
 			return phones{}, err
 		}
 		ps, err := phonedata.PhonesOf(p)
-		return phones{p: ps}, err
+		return phones{p: ps, pack: p}, err
 	})}
 	if err := units.Start(); err != nil {
 		return nil, nil, err
@@ -168,7 +169,7 @@ func (g *Gear) CheckPhone(_ context.Context, req *gen.PhoneCheckRequest) (*gen.C
 		}
 		results[i] = r
 	}
-	return &gen.CheckPhoneOK{Results: results}, nil
+	return &gen.CheckPhoneOK{Version: ps.pack.Meta.Version, Stale: ps.pack.Stale(g.now()), Results: results}, nil
 }
 
 func (g *Gear) NewError(ctx context.Context, err error) *gen.ProblemStatusCode {

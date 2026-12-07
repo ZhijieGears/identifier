@@ -27,6 +27,9 @@ var phonemeta = build.Recipe{
 		"Libphonenumber Authors, licensed under the Apache License 2.0, whose text is included in the package " +
 		"(https://github.com/google/libphonenumber)",
 	Snapshot: true,
+	// libphonenumber publishes a release about every two weeks: 30 tags from v9.0.16 (2025-10-10) to v9.0.45
+	// (2026-12-04), the longest gap 29 days (https://github.com/google/libphonenumber/releases).
+	Updates: "P2W",
 	Sources: func(time.Time) map[string]string {
 		base := "https://raw.githubusercontent.com/google/libphonenumber/" + libphonenumberTag + "/"
 		return map[string]string{

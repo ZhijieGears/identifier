@@ -27,12 +27,13 @@ models: []
 data:
   - name: phonemeta
     format: 1
-    version: "2026.12.05.2"
-    release: https://github.com/ZhijieGears/identifier/releases/download/data/phonemeta/2026.12.05.2/phonemeta.gpk
-    size: 337806
-    sha256: c6a25c56df3ef8921a1a13230a0d5a7d0d176ceca3edbf4600b6dc8cafc5e09f
+    version: "2026.12.07"
+    release: https://github.com/ZhijieGears/identifier/releases/download/data/phonemeta/2026.12.07/phonemeta.gpk
+    size: 337822
+    sha256: 331d242fc49560d0249d26e7f55da4fb0fdd3b777d5959ab0cd3c3f31c0b39bc
     license: Apache-2.0
     attribution: "libphonenumber v9.0.45 metadata (PhoneNumberMetadata.xml), Copyright The Libphonenumber Authors, licensed under the Apache License 2.0, whose text is included in the package (https://github.com/google/libphonenumber)"
+    updates: P2W
 provided: []
 services: []
 needs: []

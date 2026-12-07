@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: identifier
-  version: 3.3.2
+  version: 3.4.0
   description: |
     Validates and parses identifiers and codes. Every operation takes a batch of
     values and returns one result per value, in the same order. A value that is
@@ -445,8 +445,18 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [results]
+                required: [version, stale, results]
                 properties:
+                  version:
+                    type: string
+                    description: Version of the phone data package that answered, the date its sources were retrieved, for example 2026.12.07
+                  stale:
+                    type: boolean
+                    description: >-
+                      Whether the package of version may lag behind its source: libphonenumber publishes its numbering
+                      plans about every two weeks (the package's update period in gear.yaml, P2W) and that period has
+                      passed since the version date. The answer is still the package's; the source has likely published
+                      changes it lacks, such as newly opened number ranges reported as numbering_plan.
                   results:
                     type: array
                     items: {$ref: '#/components/schemas/PhoneResult'}

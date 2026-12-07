@@ -357,12 +357,40 @@ func (s *CheckPersonalIdOK) SetResults(val []PersonalIdResult) {
 }
 
 type CheckPhoneOK struct {
+	// Version of the phone data package that answered, the date its sources were retrieved, for example
+	// 2026.12.07.
+	Version string `json:"version"`
+	// Whether the package of version may lag behind its source: libphonenumber publishes its numbering
+	// plans about every two weeks (the package's update period in gear.yaml, P2W) and that period has
+	// passed since the version date. The answer is still the package's; the source has likely published
+	// changes it lacks, such as newly opened number ranges reported as numbering_plan.
+	Stale   bool          `json:"stale"`
 	Results []PhoneResult `json:"results"`
+}
+
+// GetVersion returns the value of Version.
+func (s *CheckPhoneOK) GetVersion() string {
+	return s.Version
+}
+
+// GetStale returns the value of Stale.
+func (s *CheckPhoneOK) GetStale() bool {
+	return s.Stale
 }
 
 // GetResults returns the value of Results.
 func (s *CheckPhoneOK) GetResults() []PhoneResult {
 	return s.Results
+}
+
+// SetVersion sets the value of Version.
+func (s *CheckPhoneOK) SetVersion(val string) {
+	s.Version = val
+}
+
+// SetStale sets the value of Stale.
+func (s *CheckPhoneOK) SetStale(val bool) {
+	s.Stale = val
 }
 
 // SetResults sets the value of Results.
