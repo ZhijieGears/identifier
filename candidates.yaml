@@ -6,7 +6,7 @@ load:
 functions:
   各国个人身份号码：校验与解析（按国家；例如中国居民身份证与港澳台居民居住证、美国 SSN、英国 NINO）:
     - part: 中国居民身份证
-      status: 已发布
+      status: 已选定
       country: CN
       refs: [{title: GB 11643-1999 公民身份号码}, {title: GB/T 2260 中华人民共和国行政区划代码}]
       strong: 用例全过（15/15），没有硬性缺陷；每个值 76–86 ns、分配 19 B，常驻约 23 KB（2026-12-06 的读数，量时别的程序占着 2–3 核，两轮之间的差算波动）；一次请求最多 1000 个值，换实现对项目没有实际差别
@@ -20,7 +20,7 @@ functions:
         - {own: true, form: cgo, cases: 15/15, ns: [234, 234], cpu: [333, 333], alloc: [265, 265], mem: [10448, 15976], out: slower, note: Rust 重写（标签 tried/rust 的 bench/lang/rust），经 cgo 链进 Go；读数来自 2026-12-04-rust 那一轮，与表里其余候选不是同一轮，倍数以那一轮为准, why: 一次一个值时跨 cgo 边界与转成契约结果的开销比检查本身大，慢约 3.5 倍；一次 1000 个值时与 Go 相当（README 的“语言与调用方式”）。cgo 要 C 工具链与按平台构建}
         - {own: true, form: wasm, cases: 15/15, ns: [276, 269], cpu: [375, 368], alloc: [257, 257], mem: [46792, 46936], out: slower, note: Rust 重写（标签 tried/rust 的 bench/lang/rust），编成 WASM 由 wazero 在同一进程里跑；读数来自 2026-12-04-rust 那一轮，倍数以那一轮为准, why: 一次一个值慢约 4 倍，运行时与模块常驻约 46 KiB；一次 1000 个值时只比 Go 多约 10%（README 的“语言与调用方式”）}
     - part: 中国港澳台居民居住证
-      status: 已发布
+      status: 已选定
       country: CN
       note: 与身份证号同一个检查（81、82、83 开头）；没有单独的库
       refs: [{title: 港澳台居民居住证申领发放办法}, {title: GB 11643-1999 公民身份号码}]
@@ -29,7 +29,7 @@ functions:
       candidates:
         - {own: true, lang: go, cases: 2/2, ns: [134, 134], cpu: [147, 146], alloc: [24, 24], mem: [95960, 96072], chosen: true}
     - part: 中国外国人永久居留身份证
-      status: 已发布
+      status: 已选定
       country: CN
       note: 2023 年 12 月起的 18 位号码（9 开头）与此前的 15 位号码；15 位号码的校验位算法没有公布，不查
       refs: [{title: 国家移民管理局 新版外国人永久居留身份证适配性改造要点（2023-10-13）, url: 'https://www.nia.gov.cn/20231013/2.pdf'}, {title: GB 11643-1999 公民身份号码（校验码）}]
@@ -41,7 +41,7 @@ functions:
         - {name: guanguans/id-validator, project: 'https://github.com/guanguans/id-validator', version: v1.3.0, lang: go, license: MIT, roles: [measured, reference], fit: {extras: 按地区代码查地名、生成假号码, released: '2024-04-28', commits: 14, license_use: project, deploy: Go 库，进程内，纯 Go，每次调用读一遍区划表, vulns: none}, cases: 9/13, ns: [9537, 8983], cpu: [14408, 13370], alloc: [7489, 7496], mem: [33192, 32312], why: 新旧两版永居证都判为不合法}
         - {name: sleagon/chinaid, project: 'https://github.com/sleagon/chinaid', version: v0.4.2, lang: go, license: MIT, roles: [measured], fit: {extras: none, released: '2020-09-15', commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go, vulns: none}, cases: 6/13, ns: [54, 54], cpu: [55, 55], alloc: [1, 1], mem: [1248, 0], why: 只算 18 位号码的校验码，不查省份、国籍与出生日期，不认 15 位旧号码}
     - part: 西班牙 DNI 与 NIE
-      status: 已发布
+      status: 已选定
       country: ES
       refs: [{title: Real Decreto 1065/2007（NIF 的组成）, url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2007-15984'}, {title: python-stdnum 2.2（参照实现）, url: 'https://pypi.org/project/python-stdnum/'}]
       strong: 用例全过（12/12），没有硬性缺陷；每个值 117–134 ns、分配 12 B（2026-12-06 的读数，量时别的程序占着 2–3 核，两轮之间的差算波动）；一次请求最多 1000 个值，换实现对项目没有实际差别
@@ -52,7 +52,7 @@ functions:
         - {name: python-stdnum, project: 'https://github.com/arthurdejong/python-stdnum', version: '2.2', lang: python, license: LGPL-2.1-or-later, roles: [reference], fit: {extras: 两百多种别的号码, released: '2026-01-04', commits: 30, license_use: project, deploy: Python 库：另起 Python 进程或服务, vulns: none}, note: refs 里的参照实现：用例的合法与否与它的 es.dni、es.nie 一致（tests/cases/personal-id.json 的说明）, why: Python 库，要另起 Python 进程；只当差分参照}
   各国企业与税务登记号：校验与解析（按国家；例如中国统一社会信用代码与组织机构代码、欧盟增值税号、美国 EIN）:
     - part: 中国统一社会信用代码
-      status: 已发布
+      status: 已选定
       country: CN
       refs: [{title: GB 32100-2015 法人和其他组织统一社会信用代码编码规则}, {title: GB 11714-1997 全国组织机构代码编制规则}]
       strong: 用例全过（9/9），没有硬性缺陷；每个值 0.18–0.21 µs、分配 18 B；一次请求最多 1000 个值，换实现对项目没有实际差别
@@ -61,7 +61,7 @@ functions:
         - {own: true, lang: go, cases: 9/9, ns: [178, 214], cpu: [187, 222], alloc: [18, 18], mem: [97840, 97728], chosen: true}
         - {name: issue9/webfilter gb32100, project: 'https://github.com/issue9/webfilter', version: v0.9.0, lang: go, license: MIT, roles: [measured, reference], fit: {extras: 别的过滤与校验（邮箱、网址、敏感词）, released: '2024-12-05', commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go；仓库已归档, vulns: none}, cases: 8/9, ns: [143, 138], cpu: [145, 140], alloc: [3, 3], mem: [13896, 13672], why: 不查其中的组织机构代码}
     - part: 中国组织机构代码
-      status: 已发布
+      status: 已选定
       country: CN
       note: 没有单独校验 GB 11714 的 Go 库
       refs: [{title: GB 11714-1997 全国组织机构代码编制规则}]
@@ -70,7 +70,7 @@ functions:
       candidates:
         - {own: true, lang: go, cases: 6/6, ns: [80, 94], cpu: [84, 98], alloc: [8, 8], mem: [97840, 97728], chosen: true}
     - part: 西班牙 NIF（含 CIF）
-      status: 已发布
+      status: 已选定
       country: ES
       note: marcelmiguel/aeatnif 要调税务局的网络服务核对，Gear 不联网，没有比
       refs: [{title: Orden EHA/451/2008（法人 NIF 的组成）, url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2008-3580'}, {title: Real Decreto 1065/2007（NIF 的组成）, url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2007-15984'}, {title: python-stdnum 2.2（参照实现）, url: 'https://pypi.org/project/python-stdnum/'}]
@@ -82,7 +82,7 @@ functions:
         - {name: python-stdnum, project: 'https://github.com/arthurdejong/python-stdnum', version: '2.2', lang: python, license: LGPL-2.1-or-later, roles: [reference], fit: {extras: 两百多种别的号码, released: '2026-01-04', commits: 30, license_use: project, deploy: Python 库：另起 Python 进程或服务, vulns: none}, note: K、L、M 号码照它按 DNI 的模 23 算；西班牙的每个用例与它的 nif 一致（tests/cases/business-id.json 的说明）, why: Python 库，要另起 Python 进程；只当差分参照}
   银行卡号校验与卡 BIN：发卡行、卡种；各国银行代码（例如美国 ABA、英国 sort code、中国联行号）:
     - part: 卡号校验
-      status: 已发布
+      status: 已选定
       refs: [{title: ISO/IEC 7812-1（卡号结构与 Luhn 校验）}]
       strong: 用例全过（8/8），没有硬性缺陷；每个值 0.15–0.17 µs、分配 16 B；一次请求最多 1000 个值，换实现对项目没有实际差别
       rewrite: {condition: flawed, why: issue9/webfilter 接受空值与 21 位，vdlbk/mimir 拒绝它不认识的发卡机构的有效卡号；自己的实现用例全过}
@@ -94,7 +94,7 @@ functions:
     - {part: 各国银行代码, status: 未开始, note: 数据由项目提供}
   IBAN、SWIFT BIC:
     - part: IBAN
-      status: 已发布
+      status: 已选定
       note: 自己按 SWIFT IBAN Registry 的 89 个国家的 BBAN 格式查长度、字符与 ISO 7064 MOD 97-10，换掉 jbub/banking（它初始化时建国家表 17608 B，只认 75 个国家，拒绝圣多美和普林西比、萨尔瓦多等的有效 IBAN）
       refs: [{title: 'ISO 13616-1:2020（IBAN）'}, {title: ISO 7064（mod 97-10）}, {title: SWIFT IBAN Registry（经 schwifty 2026.11.4 的 iban_registry/generated.json，提交 c9ab014）, url: 'https://github.com/mdomke/schwifty/blob/c9ab014c13b37c5e7bbb729d4a4a4c2fd8c2e453/schwifty/iban_registry/generated.json'}]
       strong: 用例全过（14/14），没有硬性缺陷；每个值 0.28–0.29 µs、分配 25 B，与最快的 jbub/banking（0.27–0.28 µs，错 2 个）相当；一次请求最多 1000 个值，换实现对项目没有实际差别
@@ -106,7 +106,7 @@ functions:
         - {name: vdlbk/mimir, project: 'https://github.com/vdlbk/mimir', version: v0.10.0, lang: go, license: MIT, roles: [measured], fit: {extras: 按卡号识别卡组织, released: '2019-05-30', commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go, vulns: none}, cases: 13/14, ns: [1019, 1046], cpu: [1334, 1369], alloc: [450, 450], mem: [32936], why: 慢约 3.6 倍，每个值分配 450 B，接受校验位 99, note: 错 DE99…（校验位 99）}
         - {name: schwifty, project: 'https://github.com/mdomke/schwifty', version: 2026.11.4, lang: python, license: MIT, roles: [blueprint], fit: {extras: BIC、各国银行代码表、生成 IBAN, released: '2026-11-23', commits: 177, license_use: project, deploy: Python 库：另起 Python 进程或服务, vulns: none}, note: 各国的 BBAN 格式取自它从 SWIFT IBAN Registry 的 TXT 版抽出的 generated.json, why: Python 库，要另起进程；只取它整理的注册表格式}
     - part: SWIFT BIC
-      status: 已发布
+      status: 已选定
       refs: [{title: ISO 9362（BIC）}, {title: ISO 3166-1（国家代码）}]
       strong: 用例全过（8/8），没有硬性缺陷；每个值 0.10–0.11 µs、分配 10 B；一次请求最多 1000 个值，换实现对项目没有实际差别
       rewrite: {condition: flawed, why: mavolin/standards 的 bic 接受用户自定义的国家代码 XX，jbub/banking 拒绝 8 位的代码与机构代码里的数字；自己查结构，国家代码查 ops/country.go 的常量}
@@ -116,7 +116,7 @@ functions:
         - {name: jbub/banking swift, project: 'https://github.com/jbub/banking', version: v0.8.0, lang: go, license: MIT, roles: [measured], fit: {extras: BBAN 的银行与分行代码等字段、SWIFT, released: '2023-09-13', commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go，初始化时建国家表（17608 B）, vulns: none}, cases: 5/8, ns: [51, 49], cpu: [52, 50], alloc: [2, 2], mem: [23024, 17416], why: 拒绝 8 位的代码与机构代码里的数字}
   ISBN、IMEI、LEI、ISIN:
     - part: ISBN
-      status: 已发布
+      status: 已选定
       refs: [{title: ISO 2108（ISBN）}, {title: python-stdnum 2.2（参照实现）, url: 'https://pypi.org/project/python-stdnum/'}]
       strong: 用例全过（10/10），没有硬性缺陷；每个值 180–197 ns、分配 39 B（2026-12-06 的读数，量时别的程序占着 2–3 核，两轮之间的差算波动）；一次请求最多 1000 个值，换实现对项目没有实际差别
       rewrite: {condition: cheap, why: ISBN 是 978、979 前缀加 EAN-13 或模 11 校验，算法很小；用例全过的 skowalak/isbn 慢约 2 倍、没有发布版本，别的把别的 EAN-13 当作 ISBN 或不认 979}
@@ -128,7 +128,7 @@ functions:
         - {name: osamingo/checkdigit, project: 'https://github.com/osamingo/checkdigit', version: v1.1.0, lang: go, license: MIT, roles: [measured], fit: {extras: Verhoeff、Damm 等别的校验位算法, released: '2025-03-22', commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go, vulns: none}, cases: 9/10, ns: [158, 156], cpu: [166, 164], alloc: [18, 18], mem: [0, 0], why: 只算校验位，把 978、979 以外的 EAN-13 当作 ISBN}
         - {name: python-stdnum, project: 'https://github.com/arthurdejong/python-stdnum', version: '2.2', lang: python, license: LGPL-2.1-or-later, roles: [reference], fit: {extras: 两百多种别的号码, released: '2026-01-04', commits: 30, license_use: project, deploy: Python 库：另起 Python 进程或服务, vulns: none}, note: 用例的合法与否与它的 isbn 一致（tests/cases/isbn.json 的说明）, why: Python 库，要另起 Python 进程；只当差分参照}
     - part: IMEI
-      status: 已发布
+      status: 已选定
       refs: [{title: 3GPP TS 23.003（IMEI 与 IMEISV）}, {title: python-stdnum 2.2（参照实现）, url: 'https://pypi.org/project/python-stdnum/'}]
       strong: 用例全过（7/7），没有硬性缺陷；每个值约 0.14 µs、分配 13 B；一次请求最多 1000 个值，换实现对项目没有实际差别
       rewrite: {condition: flawed, why: osamingo/checkdigit 只有 Luhn，不认 16 位的 IMEISV；自己用卡号校验的 Luhn，用例全过}
@@ -137,7 +137,7 @@ functions:
         - {name: osamingo/checkdigit, project: 'https://github.com/osamingo/checkdigit', version: v1.1.0, lang: go, license: MIT, roles: [measured], fit: {extras: Verhoeff、Damm 等别的校验位算法, released: '2025-03-22', commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go, vulns: none}, cases: 6/7, ns: [144, 138], cpu: [146, 139], alloc: [3, 3], mem: [0, 0], why: 只有 Luhn，不认 16 位的 IMEISV}
         - {name: python-stdnum, project: 'https://github.com/arthurdejong/python-stdnum', version: '2.2', lang: python, license: LGPL-2.1-or-later, roles: [reference], fit: {extras: 两百多种别的号码, released: '2026-01-04', commits: 30, license_use: project, deploy: Python 库：另起 Python 进程或服务, vulns: none}, note: 用例的合法与否与它的 imei 一致，只有 14 位不带校验位的 IMEI 它收、契约不收（tests/cases/imei.json 的说明）, why: Python 库，要另起 Python 进程；只当差分参照}
     - part: LEI
-      status: 已发布
+      status: 已选定
       refs: [{title: 'ISO 17442-1:2020（LEI）'}, {title: python-stdnum 2.2（参照实现）, url: 'https://pypi.org/project/python-stdnum/'}]
       strong: 用例全过（7/7），没有硬性缺陷；每个值 196–208 ns、分配 17 B（2026-12-06 的读数，量时别的程序占着 2–3 核，两轮之间的差算波动）；一次请求最多 1000 个值，换实现对项目没有实际差别
       rewrite: {condition: cheap, why: LEI 是 ISO 7064 MOD 97-10，算法很小，还要给出各部分；用例全过的 trisacrypto/lei 耗时相当，多一个依赖、不给出各部分；robfordww/finident 还要求第 5、6 位是 00}
@@ -147,7 +147,7 @@ functions:
         - {name: trisacrypto/lei, project: 'https://github.com/trisacrypto/lei', version: v1.0.0, lang: go, license: MIT, roles: [measured], fit: {extras: 生成 LEI, released: '2023-07-07', commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go, vulns: none}, out: slower, cases: 7/7, ns: [231, 217], cpu: [253, 238], alloc: [26, 26], mem: [23072], why: 每个值 217–231 ns 对自己写的 196–208 ns，只慢约 10%，在波动之内：性能相当时留现在的 main；多一个依赖，也不给出各部分}
         - {name: python-stdnum, project: 'https://github.com/arthurdejong/python-stdnum', version: '2.2', lang: python, license: LGPL-2.1-or-later, roles: [reference], fit: {extras: 两百多种别的号码, released: '2026-01-04', commits: 30, license_use: project, deploy: Python 库：另起 Python 进程或服务, vulns: none}, note: 用例的合法与否与它的 lei 一致（tests/cases/lei.json 的说明）, why: Python 库，要另起 Python 进程；只当差分参照}
     - part: ISIN
-      status: 已发布
+      status: 已选定
       refs: [{title: ISO 6166（ISIN）}, {title: python-stdnum 2.2（参照实现）, url: 'https://pypi.org/project/python-stdnum/'}]
       strong: 用例全过（9/9），没有硬性缺陷；每个值约 0.14 µs、分配 12 B；一次请求最多 1000 个值，换实现对项目没有实际差别
       rewrite: {condition: cheap, why: ISIN 是字母换成两位数字后的 Luhn，算法很小；robfordww/finident 与 cmdscale.com/corfin 都不查国家代码（收下校验位对、前缀没有分配的 ZZ0378331001），也都更慢（约 1.4 倍与 2.7 倍）}
@@ -158,7 +158,7 @@ functions:
         - {name: python-stdnum, project: 'https://github.com/arthurdejong/python-stdnum', version: '2.2', lang: python, license: LGPL-2.1-or-later, roles: [reference], fit: {extras: 两百多种别的号码, released: '2026-01-04', commits: 30, license_use: project, deploy: Python 库：另起 Python 进程或服务, vulns: none}, note: 用例的合法与否与它的 isin 一致（tests/cases/isin.json 的说明）, why: Python 库，要另起 Python 进程；只当差分参照}
   VIN 校验与解析:
     - part: VIN
-      status: 已发布
+      status: 已选定
       note: 没有 Go 库
       refs: [{title: ISO 3779（VIN）}, {title: 49 CFR 565（FMVSS，校验位）}, {title: GB 16735 道路车辆 车辆识别代号}]
       strong: 用例全过（6/6），没有硬性缺陷；每个值约 0.06 µs、分配 15 B；一次请求最多 1000 个值，换实现对项目没有实际差别
@@ -167,7 +167,7 @@ functions:
         - {own: true, lang: go, cases: 6/6, ns: [57, 57], cpu: [63, 63], alloc: [15, 15], mem: [97840, 97728], chosen: true}
   电话号码：E.164 格式化、号码类型、所属国家与地区、运营商:
     - part: 电话号码
-      status: 已发布
+      status: 已选定
       data: [phonemeta]
       note: 按 libphonenumber v9.0.45 的 PhoneNumberUtil 解析、校验与格式化：国际、本国、tel URI、字母号码与分机都能读；给出 E.164、国际、本国与 RFC 3966 的写法、号码类型与所属国家或地区。各国号段是数据包 phonemeta，从 libphonenumber 的 PhoneNumberMetadata.xml 构建；libphonenumber 约两周发一版号段，数据包的更新周期是 P2W，版本的日期过了两周，回答的 stale 为 true。比较时比合法与否、四种写法、类型与国家。运营商的部分未开始。Rust 的 rlibphonenumber 与 phonenumber 按原生方式测过（bench/rustphone、bench/native.yaml）
       refs: [{title: ITU-T E.164, url: 'https://www.itu.int/rec/T-REC-E.164'}, {title: RFC 3966 tel URI, url: 'https://www.rfc-editor.org/rfc/rfc3966'}, {title: libphonenumber v9.0.45（Apache-2.0，号段数据与参照实现）, url: 'https://github.com/google/libphonenumber/tree/v9.0.45'}]
@@ -193,7 +193,7 @@ functions:
         - {name: libphonenumber-js, project: 'https://github.com/catamphetamine/libphonenumber-js', version: 1.13.18, lang: javascript, license: MIT, fit: {extras: 边输边排、文本中找号码, released: '2026-12-03', commits: 14, license_use: project, deploy: JavaScript 库：要 Node 服务或进程内的 JS 解释器, vulns: none}, why: 要 JavaScript 运行时：另起 Node 服务部署成本明显不相称，进程内用 goja 是解释执行、注定慢一个量级}
   车牌号格式（按国家与地区）:
     - part: 中国车牌号
-      status: 已发布
+      status: 已选定
       country: CN
       note: 没有 Go 库
       refs: [{title: GA 36-2018 中华人民共和国机动车号牌, url: 'https://upload.wikimedia.org/wikipedia/commons/0/00/GA_36-2018.pdf'}, {title: GA 36-2018 第 2 号修改单（2026-02-28）}]
@@ -202,7 +202,7 @@ functions:
       candidates:
         - {own: true, lang: go, cases: 20/20, ns: [180, 172], cpu: [185, 177], alloc: [11, 11], mem: [97840, 97728], chosen: true}
     - part: 西班牙车牌号
-      status: 已发布
+      status: 已选定
       country: ES
       note: 没有 Go 库
       refs: [{title: Real Decreto 2822/1998 车辆总条例附件十八, url: 'https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826'}, {title: 西班牙车牌（旧的省份格式）, url: 'https://es.wikipedia.org/wiki/Matr%C3%ADculas_automovil%C3%ADsticas_de_Espa%C3%B1a'}]
@@ -212,7 +212,7 @@ functions:
         - {own: true, lang: go, cases: 17/17, ns: [168, 167], cpu: [179, 179], alloc: [26, 26], mem: [97840, 97728], chosen: true}
   旅行与居留证件号码格式（护照、通行证、居留证件，按签发国）；机读区（MRZ，ICAO 9303）解析:
     - part: 中国证件号码
-      status: 已发布
+      status: 已选定
       country: CN
       note: 普通护照、往来港澳与往来台湾通行证、港澳居民来往内地通行证（含非中国籍）、台湾居民来往大陆通行证，只查格式；公务与外交护照不在内；没有可用的库
       refs: [{title: 国家移民管理局 出入境证件简明手册（2019）, url: 'https://www.nia.gov.cn/n741440/n741547/c1197066/content.html'}, {title: 公安部 港澳居民来往内地通行证号码规则（2013）}, {title: 广州市公安局 非中国籍港澳居民来往内地通行证, url: 'https://gaj.gz.gov.cn/zwfw/ywtd/crjimmigration/crjzx/content/post_9745305.html'}]
@@ -221,7 +221,7 @@ functions:
       candidates:
         - {own: true, lang: go, cases: 23/23, ns: [118, 118], cpu: [122, 122], alloc: [7, 7], mem: [95960, 96072], chosen: true}
     - part: 西班牙护照号码
-      status: 已发布
+      status: 已选定
       country: ES
       note: 2009 年 6 月起签发的护照，三个字母与六位数字，只查格式；没有可用的库
       refs: [{title: PRADO ESP-AO-04001（西班牙电子护照）, url: 'https://www.consilium.europa.eu/prado/es/ESP-AO-04001/index.html'}]
@@ -230,7 +230,7 @@ functions:
       candidates:
         - {own: true, lang: go, cases: 4/4, ns: [134, 134], cpu: [142, 142], alloc: [16, 16], mem: [95960, 96072], chosen: true}
     - part: 机读区（MRZ）
-      status: 已发布
+      status: 已选定
       refs: [{title: ICAO Doc 9303 第 8 版（2021）第 3 至 7 部分, url: 'https://www.icao.int/publications/doc-series/doc-9303'}, {title: mrz 0.6.2（Python 参照实现）, url: 'https://pypi.org/project/mrz/'}]
       strong: 用例全过（14/14），没有硬性缺陷；每个值 0.74–0.76 µs、分配 198 B；一次请求最多 1000 个值，换实现对项目没有实际差别
       rewrite: {condition: flawed, why: gmrtd/gmrtd 的 mrz 把签证当成 TD2、TD3 判错，不查日期、国家代码与字符（14 个用例错 5 个）；Python 的 mrz 0.6.2 是 GPL-3.0 且不支持长证件号；自己的实现用例全过}
@@ -240,7 +240,7 @@ functions:
         - {name: mrz, project: 'https://github.com/Arg0s1080/mrz', version: 0.6.2, lang: python, license: GPL-3.0, roles: [reference], fit: {extras: 生成机读区, released: '2020-08-31', commits: 0, license_use: none, deploy: Python 库：另起 Python 进程或服务, vulns: none}, note: 用例的期望值按它核对，它对每个用例的判断由 bench/mrz 存成 tests/sources/mrz，测试逐条比；它不支持 ICAO 9303 允许的长证件号与部分未知的出生日期，这两种照原文，用例说明里写明, why: GPL-3.0 不能放进 Apache-2.0 的 Gear，要另起 Python 进程；2020 年以后没有发布}
   集装箱号（ISO 6346）、运单号校验（UPU S10 邮件号、IATA 航空运单号）:
     - part: 集装箱号
-      status: 已发布
+      status: 已选定
       note: 没有 Go 库
       refs: [{title: ISO 6346（集装箱编码）}]
       strong: 用例全过（8/8），没有硬性缺陷；每个值 约 0.12 µs、分配 15 B；一次请求最多 1000 个值，换实现对项目没有实际差别
@@ -248,7 +248,7 @@ functions:
       candidates:
         - {own: true, lang: go, cases: 8/8, ns: [117, 118], cpu: [124, 124], alloc: [15, 15], mem: [97840, 97728], chosen: true}
     - part: 运单号
-      status: 已发布
+      status: 已选定
       note: 没有别的 Go 库校验 UPU S10 与 IATA 运单号
       refs: [{title: UPU S10-12（邮件编号）, url: 'https://upu.int/UPU/media/upu/files/postalSolutions/programmesAndServices/standards/S10-12.pdf'}, {title: IATA Resolution 600a（航空运单号的模 7 校验）}]
       strong: 用例全过（9/9），没有硬性缺陷；每个值约 0.16 µs、分配 19 B；一次请求最多 1000 个值，换实现对项目没有实际差别
@@ -259,7 +259,7 @@ functions:
         - {name: tracking_number_data, project: 'https://github.com/jkeen/tracking_number_data', version: v2.0.0, lang: data, license: MIT, roles: [reference], fit: {extras: 各快递公司（UPS、FedEx、DHL 等）的单号规则, released: '2026-08-15', commits: 34, license_use: project, deploy: 数据文件（JSON），Ruby 与 JavaScript 的 tracking_number 库读它, vulns: none}, note: couriers/s10.json（提交 03af203）的 6 个 S10 样例号码与自己的结果一致（bench/compare/waybill_reference_test.go）, why: 只是规则数据，要另写读它的代码；没有 IATA 运单号}
   标准号解析与有效性核对（ISO、IEC、EN 与各国标准，例如 GB、ANSI、JIS）:
     - part: 标准号
-      status: 已发布
+      status: 已选定
       note: ISO、IEC、CEN 与 CENELEC、中国（国家、行业、地方、团体标准）与西班牙 UNE；标准是否现行由 launchpad 在请求里传入，Gear 不带标准清单。行业标准代号只查是两个字母，不对照国家标准委公布的代号表。草案（DIS、prEN、PNE）、ETSI 带版本号的 EN 与别国机构（BS、DIN 等）的写法不在内。
       no_reference: 能读 ISO 与 IEC 标准号的只有 pubid 的 Ruby 与 TypeScript 版，要 Ruby 或 Node 运行时，这个仓库不运行它们；pubid 的测试集 pubid-testsuite 没有许可证，它的规范写法不能存成 tests/sources 的向量；正确性由用例守住
       refs:
